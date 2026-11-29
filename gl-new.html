@@ -2693,7 +2693,7 @@ function spawnMonster(){ // король всплывает на соседне�
   if(!opts.length)return;
   const o=opts[d(opts.length)-1],loc=o.n[d(o.n.length)-1];G.monster={loc};
   log('🐉 Калм Белт: из глубины всплыл Морской король рядом с игроком '+o.q.name+'. Он караулит '+locName(loc)+' (атака '+MONSTER.a+', уклонение '+MONSTER.u+').');
-  fxEvent({sfx:'seaking',wk:'seaking',stage:'pre',loc,banner:true,tone:'bad',icon:'🐉',title:'Морской король!',desc:'Он караулит '+locName(loc)+' до конца Калм Белта',auto:3200});
+  fxEvent({sfx:'seaking',wk:'seaking',stage:'pre',loc,cat:'Калм Белт',icon:'🐉',title:'Морской король!',desc:'Он караулит '+locName(loc)+' до конца Калм Белта',auto:3200});
 }
 function monsterReward(p){
   {const t=p.tre.find(c=>c.key==='tamer'&&!c.active);if(t){t.active=true;fxCard(p,t);log('👑 '+p.name+' становится «Королём морей»: +5 к атаке во всех раундах дуэли.')}}
@@ -2785,11 +2785,12 @@ function endRound(cb){
     (G.weatherDiscard=G.weatherDiscard||[]).push(w);
     G.lastWeather=w;log('Погода: '+w.n+'.');
     const WI=WEATHER_INFO[w.k];LOGCAP=[];
+    if(w.k==='belt'&&!G.monster)spawnMonster(); // заставка короля идёт первой, затем плашка погоды
     fxEvent({stage:'pre',wk:w.k,cat:'Карта погоды',icon:WI.i,title:w.n,desc:WI.d});
     G.apMod=0;
     if(w.k==='zun')moveZunToSea(w.s);
     if(w.k==='tarai')G.apMod=1;
-    if(w.k==='belt'){G.apMod=-1;if(!G.monster)spawnMonster()}
+    if(w.k==='belt'){G.apMod=-1}
     else if(G.monster){G.monster=null;log('Калм Белт закончился: Морской король ушёл на глубину.')}
     if(w.k==='aqua'){const n=d(12);fxRoll('Погода · Аквалагуна',[n],12);log('Бросок 1d12: '+n+'. Флаги на локациях №'+n+' смываются.');
       for(const l of Object.keys(G.flags)){if(numOf(l)!==n)continue;const o=G.players[G.flags[l]];if(o.ch==='nami'){log('Флаг Наоми устоял (иммунитет).');continue}if(o.dolph>0){log('🐬 Флаг '+o.name+' устоял: дельфины гасят волну.');continue}if(outAt(l)){log('Форпост '+o.name+' на '+locName(l)+' выстоял.');continue}delete G.flags[l];o.fl++;log('Флаг '+o.name+' на '+locName(l)+' смыт.')}}
