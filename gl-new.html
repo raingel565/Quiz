@@ -1621,7 +1621,7 @@ body.dkon .tp-m .tm-od{display:none}
 #cardfx .cfrow{gap:14px}
 body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:rgba(10,14,18,.88)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N119</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N120</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/duel-scene.js?v=21"></script>
 <script>
@@ -5289,8 +5289,8 @@ document.addEventListener('keydown',e=>{if(!GALV)return;if(e.key==='Escape')galC
  document.addEventListener('touchend',e=>{if(!GALV||x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)galStep(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5)galClose()},{passive:true})})();
 function qoOpen(k){
   qoClose();const o=document.createElement('div');o.id='qoov';o.dataset.k=k;
-  o.innerHTML='<div class="modal">'+(k==='replay'?replayHtml():k==='hall'?hallHtml():k==='news'?newsHtml():k==='newspop'?newsPopHtml():k==='gallery'?galHtml():k==='mini'?miniHtml():setHtml())+'<button class="btn primary" data-qo="close">Закрыть</button></div>';
-  document.body.appendChild(o);if(k==='news'||k==='newspop')newsMark(k==='news');if(k==='mini')miniBind();if(k==='hall'){hallLoad();const lb=document.getElementById('hallog');if(lb)lb.onclick=logGate};
+  o.innerHTML='<div class="modal">'+(k==='replay'?replayHtml():k==='hall'?hallHtml():k==='news'?newsHtml():k==='newspop'?newsPopHtml():k==='gallery'?galHtml():k==='mini'?miniHtml():k==='duel'?duelHtml():setHtml())+'<button class="btn primary" data-qo="close">Закрыть</button></div>';
+  document.body.appendChild(o);if(k==='news'||k==='newspop')newsMark(k==='news');if(k==='mini')miniBind();if(k==='duel')duelBind();if(k==='hall'){hallLoad();const lb=document.getElementById('hallog');if(lb)lb.onclick=logGate};
 }
 function qoClose(){const o=document.getElementById('qoov');if(o)o.remove()}
 // ===== Мини-игры: Гонки пиратов (assets/race/, соло против ботов, трасса дня, рекорды в Firebase race/<день>/<uid>) =====
@@ -5301,12 +5301,12 @@ function miniHtml(){
   const b=raceBest(),sb=swimBest();
   return '<h2>🎮 Мини-игры</h2><div class="small" style="margin-bottom:8px">Играйте без сюжета и партии. Результаты не влияют на основную игру.</div>'
    +'<button class="mgc" data-race="1"><span class="e">🏁</span><span class="t"><b>Гонки пиратов</b><small>Доплывите до финиша первым, обходите скалы и мины, стреляйте по соперникам</small></span><em>'+(b?'рекорд дня<br>'+b.time.toFixed(1)+' с':'трасса дня')+'</em></button>'
-   +'<div class="hall-r" style="margin-top:8px;opacity:.6"><span class="hm">⚓</span><span class="hn">Морская дуэль<small>скоро в мини-играх</small></span></div>'
+   +'<button class="mgc" data-duel="1" style="margin-top:8px"><span class="e">⚓</span><span class="t"><b>Морская дуэль</b><small>Бой кораблей против капитанов и адмиралов Дозора: стреляйте и уворачивайтесь</small></span><em>'+(duelWins()?'побед: '+duelWins():'выберите врага')+'</em></button>'
    +'<button class="mgc" data-swim="1" style="margin-top:8px"><span class="e">♾️</span><span class="t"><b>Бесконечный заплыв</b><small>Плывите как можно дальше: шторм, боссы-заграждения, усиления на трассе</small></span><em>'+(sb?'рекорд дня<br>'+sb.score+' оч.':'трасса дня')+'</em></button>'
    +'<div class="grp" style="margin-top:12px"><b>Гонка: лучшее время дня</b></div><div id="racetop" class="small">Загрузка…</div>'
    +'<div class="grp" style="margin-top:12px"><b>Заплыв: лучшие очки дня</b></div><div id="swimtop" class="small">Загрузка…</div>';
 }
-function miniBind(){document.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>raceOpen());document.querySelectorAll('[data-swim]').forEach(b=>b.onclick=()=>raceOpen('endless'));raceTop();swimTop()}
+function miniBind(){document.querySelectorAll('[data-duel]').forEach(b=>b.onclick=()=>qoOpen('duel'));document.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>raceOpen());document.querySelectorAll('[data-swim]').forEach(b=>b.onclick=()=>raceOpen('endless'));raceTop();swimTop()}
 async function swimTop(){
   try{
     const rdb=await fbLoad();const sn=await rdb.ref('swim/'+raceSeed()).orderByChild('score').limitToLast(10).once('value');
@@ -5331,6 +5331,28 @@ function raceOpen(m){
   document.body.appendChild(f);
 }
 function raceClose(){const f=document.getElementById('racefr');if(f)f.remove();qoOpen('mini')}
+// ----- Морская дуэль в мини-играх: бой с ботом (assets/shipbattle.html, режим bot), счёт побед по уровням на устройстве -----
+const DUELLV=[['Солдат Дозора','лёгкий'],['Капитан','средний'],['Вице-адмирал','сложный'],['Адмирал','очень сложный']];
+function duelStats(){let o=null;try{o=JSON.parse(localStorage.getItem('gl_duel_stats')||'null')}catch(e){}return o&&o.w?o:{w:[0,0,0,0],l:[0,0,0,0]}}
+function duelWins(){return duelStats().w.reduce((a,b)=>a+b,0)}
+let DUELMSG='';
+function duelHtml(){const st=duelStats();
+  return '<h2>⚓ Морская дуэль</h2><div class="small" style="margin-bottom:8px">Ваш Рейд (50 прочности, 1 лазер) против корабля Дозора. Целься, стреляй и уворачивайся.</div>'+(DUELMSG?'<div class="hall-r" style="margin-bottom:8px"><span class="hn">'+esc(DUELMSG)+'</span></div>':'')
+   +DUELLV.map((l,i)=>'<button class="mgc" data-duelgo="'+i+'" style="margin-top:6px"><span class="e">'+['🪖','⚓','🎖️','👑'][i]+'</span><span class="t"><b>'+l[0]+'</b><small>'+l[1]+'</small></span><em>побед '+st.w[i]+'<br>поражений '+st.l[i]+'</em></button>').join('')
+   +'<button class="btn" data-duelback="1" style="margin-top:10px">← Мини-игры</button>';
+}
+function duelBind(){document.querySelectorAll('[data-duelgo]').forEach(b=>b.onclick=()=>duelOpen(+b.dataset.duelgo));document.querySelectorAll('[data-duelback]').forEach(b=>b.onclick=()=>{DUELMSG='';qoOpen('mini')})}
+function duelOpen(lv){
+  DUELMSG='';qoClose();const old=document.getElementById('duelfr');if(old)old.remove();
+  const f=document.createElement('iframe');f.id='duelfr';f.dataset.lv=lv;f.src='assets/shipbattle.html'+SFXV+'&mini=1&boss='+lv+'&hp=50&lz=1&ship=r';
+  f.setAttribute('allow','autoplay');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100000;background:#000';
+  document.body.appendChild(f);
+}
+function duelDone(m,f){
+  const lv=+f.dataset.lv||0,st=duelStats();if(m.win)st.w[lv]++;else st.l[lv]++;
+  try{localStorage.setItem('gl_duel_stats',JSON.stringify(st))}catch(e){}
+  DUELMSG=(m.win?'Победа над кораблём: ':'Поражение от корабля: ')+DUELLV[lv][0];f.remove();qoOpen('duel');
+}
 async function swimSave(r){
   if(!(r.score>0))return;const seed=raceSeed(),b=swimBest();
   if(b&&r.score<=b.score)return;
@@ -5349,6 +5371,7 @@ async function raceSave(r){
   }catch(e){}
 }
 window.addEventListener('message',e=>{
+  const df=document.getElementById('duelfr');if(df&&e.source===df.contentWindow&&e.data&&e.data.gl==='ship'){duelDone(e.data,df);return}
   const f=document.getElementById('racefr');if(!f||e.source!==f.contentWindow||!e.data)return;
   if(e.data.t==='race')raceSave(e.data);else if(e.data.t==='swim')swimSave(e.data);else if(e.data.t==='race-exit')raceClose();
 });
@@ -5368,7 +5391,7 @@ document.addEventListener('click',async ev=>{
   const bt=ev.target.closest&&ev.target.closest('[data-qo]');
   if(!bt){const o=document.getElementById('qoov');if(o&&ev.target===o)qoClose();return}
   const k=bt.dataset.qo,o=document.getElementById('qoov');
-  if(k==='replay'||k==='settings'||k==='hall'||k==='news'||k==='newspop'||k==='gallery'||k==='mini'){qoOpen(k);return}
+  if(k==='replay'||k==='settings'||k==='hall'||k==='news'||k==='newspop'||k==='gallery'||k==='mini'||k==='duel'){qoOpen(k);return}
   if(k==='close'){qoClose();return}
   if(k==='refresh'){gameRefresh(bt);return}
   if(k==='theme'){SET.theme=bt.dataset.v;setSave();applyTheme()}
