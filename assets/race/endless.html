@@ -383,7 +383,8 @@ function useLaser(){if(phase!=='run'||A.dead||LZN<=0)return;LZN--;laser(A);updLZ
 function updLZ(){var e=$('lzb2');e.classList.toggle('off',LZN<=0||phase!=='run');$('lzn2').textContent=LZN}
 function bossHit(o,d,x){if(o.dead)return;o.hp-=d;o.hf=.18;boom(x,o.s-A.s,false);txt('−'+d,x,o.s-A.s);
   if(o.hp<=0){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);SCORE+=100;BOSSK++;say('Босс повержен! +100');addO({s:o.s+6,x:.5,t:'barrel',w:.07});addO({s:o.s+10,x:.35,t:'pu',k:PUK[(Math.random()*4)|0],w:.07});addO({s:o.s+10,x:.65,t:'coin',w:.05})}}
-function laser(sh){var x0=sh.x,s0=sh.s,w=.05;
+var LSN=null;function lasersnd(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!LSN){LSN=new Audio('../sfx_laser.mp3?v=1');LSN.preload='auto'}var a=LSN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function laser(sh){if(sh.me)lasersnd(1);else if(Math.abs(sh.s-A.s)<30)lasersnd(.3);var x0=sh.x,s0=sh.s,w=.05;
   obs.forEach(function(o){if(o.dead||o.t==='barrel'||o.t==='coin'||o.t==='pu'||o.t==='wave')return;var dz=o.s-s0;if(dz<1.5||dz>LR)return;if(Math.abs(o.x-x0)<o.w/2+w){if(o.t==='boss'){bossHit(o,15,x0);return}o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,o.t==='rock')}});
   ships.forEach(function(t){if(t===sh||t.dead||t.fin)return;var dz=t.s-s0;if(dz<1.5||dz>LR)return;if(Math.abs(t.x-x0)<SW*.6+.03){hurt(t,10);t.slow=.8;boom(t.x,t.s-A.s)}});
   beam(sh)}
