@@ -1640,7 +1640,7 @@ body.dkon .tp-m .tm-od{display:none}
 #cardfx .cfrow{gap:14px}
 body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:rgba(10,14,18,.88)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N142</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N143</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=3"></script>
 <script src="assets/duel-scene.js?v=21"></script>
@@ -1900,6 +1900,7 @@ const P=()=>G.players[G.cur];
 let LOGCAP=null;
 // ---------- звуки (синтез WebAudio, без файлов; на ход игры не влияют) ----------
 const MAPV='?v=5'; // менять при замене assets/map.webp
+const SBV='&sb=143'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
 const SFXV='?v=70'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
 const ENEMY_MP3='assets/sfx_enemy.mp3'+SFXV;
 const WTF_MP3='assets/sfx_wtf.mp3'+SFXV;
@@ -3040,7 +3041,7 @@ function shipMount(){
   window.__shipKey=pe;
   const f=document.createElement('iframe');f.id='shipfr';
   const mine=pe.type==='ship3'?(NET.me===pe.who?0:1):0;
-  f.src='assets/shipbattle.html'+SFXV+(pe.type==='ship3'?'&net=1&role='+(mine?'b':'a')+'&c1='+(mine?pe.c2:pe.c1)+'&s1='+((mine?pe.s2:pe.s1)||'')+'&hp1='+(mine?pe.h2:pe.h1)+'&p1='+(mine?pe.a2:pe.a1)+'&lz1='+(mine?pe.L2:pe.L1)+'&n1='+encodeURIComponent(mine?pe.n2:pe.n1):pe.type==='ship2'?'&hot=1&c1='+pe.c1+'&c2='+pe.c2+'&s1='+(pe.s1||'')+'&s2='+(pe.s2||'')+'&hp1='+pe.h1+'&hp2='+pe.h2+'&p1='+pe.a1+'&p2='+pe.a2+'&lz1='+pe.L1+'&lz2='+pe.L2+'&n1='+encodeURIComponent(pe.n1)+'&n2='+encodeURIComponent(pe.n2):'&boss='+pe.boss+'&flag='+(pe.flag||0)+(pe.fin?'&fin='+pe.fin+'&cur='+pe.cur:'')+'&sid='+(pe.sid||'')+'&hp='+pe.hp+'&pw='+pe.pw+'&sp='+pe.sp+'&dd='+pe.dd+'&lz='+pe.L+'&ship=r');
+  f.src='assets/shipbattle.html'+SFXV+SBV+(pe.type==='ship3'?'&net=1&role='+(mine?'b':'a')+'&c1='+(mine?pe.c2:pe.c1)+'&s1='+((mine?pe.s2:pe.s1)||'')+'&hp1='+(mine?pe.h2:pe.h1)+'&p1='+(mine?pe.a2:pe.a1)+'&lz1='+(mine?pe.L2:pe.L1)+'&n1='+encodeURIComponent(mine?pe.n2:pe.n1):pe.type==='ship2'?'&hot=1&c1='+pe.c1+'&c2='+pe.c2+'&s1='+(pe.s1||'')+'&s2='+(pe.s2||'')+'&hp1='+pe.h1+'&hp2='+pe.h2+'&p1='+pe.a1+'&p2='+pe.a2+'&lz1='+pe.L1+'&lz2='+pe.L2+'&n1='+encodeURIComponent(pe.n1)+'&n2='+encodeURIComponent(pe.n2):'&boss='+pe.boss+'&flag='+(pe.flag||0)+(pe.fin?'&fin='+pe.fin+'&cur='+pe.cur:'')+'&sid='+(pe.sid||'')+'&hp='+pe.hp+'&pw='+pe.pw+'&sp='+pe.sp+'&dd='+pe.dd+'&lz='+pe.L+'&ship=r');
   f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:80;background:#000';
   f.addEventListener('load',()=>{f.__ld=1});
   document.body.appendChild(f);
@@ -5540,7 +5541,7 @@ function duelHtml(){const st=duelStats();
 function duelBind(){shipPickBind(()=>qoOpen('duel'));document.querySelectorAll('[data-duelgo]').forEach(b=>b.onclick=()=>duelOpen(+b.dataset.duelgo));document.querySelectorAll('[data-duelback]').forEach(b=>b.onclick=()=>{DUELMSG='';qoOpen('mini')})}
 function duelOpen(lv){
   DUELMSG='';qoClose();const old=document.getElementById('duelfr');if(old)old.remove();
-  const f=document.createElement('iframe');f.id='duelfr';f.dataset.lv=lv;f.src='assets/shipbattle.html'+SFXV+'&mini=1&boss='+lv+'&lz=1&sid='+miniShip();
+  const f=document.createElement('iframe');f.id='duelfr';f.dataset.lv=lv;f.src='assets/shipbattle.html'+SFXV+SBV+'&mini=1&boss='+lv+'&lz=1&sid='+miniShip();
   f.setAttribute('allow','autoplay');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100000;background:#000';
   document.body.appendChild(f);
 }
