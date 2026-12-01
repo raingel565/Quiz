@@ -14,7 +14,7 @@ var SHIPS=[
  {id:'destr', n:'Destroyer',        pow:7,dod:3,kmh:550,hp:50,price:60,art:1},
  {id:'love',  n:'Lovegate',         pow:4,dod:7,kmh:650,hp:30,price:50,art:1},
  {id:'king',  n:'Любовь короля',    pow:4,dod:7,kmh:600,hp:40,price:55,art:1},
- {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:650,hp:30,price:65,art:null}
+ {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:650,hp:30,price:65,art:1}
 ];
 function by(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i];return null}
 function rnd(v,s){return Math.round(v/s)*s}
