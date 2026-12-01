@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новая версия (в разработке)</title>
 <script>window.GL_NOVOX=1;/* N1: доступ к новой версии по паролю */(function(){let ok='';try{ok=localStorage.getItem('nv_ok')}catch(e){}if(ok!=='33ce908e0483bfa1ac129b24'){document.documentElement.style.display='none';location.replace('grandline-game.html')}})();</script>
-<script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
+<script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&](nocol|stream)(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="gl-manifest.json">
@@ -6743,6 +6743,8 @@ async function netWatch(code){
   if(!await netInit()){NET.busy=false;render();return}
   code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
   if(code.length<4){NET.err='Введите код комнаты (4 символа)';NET.busy=false;render();return}
+  // трансляция рассчитана на широкий экран: из десктопной колонки выходим на всю ширину
+  if(window.top!==window.self&&innerWidth>=420){try{window.top.location.replace(location.pathname+'?nocol&stream='+code);return}catch(e){}}
   try{
     const mref=NET.db.doc('games/'+code),snap=await mref.get();
     if(!snap.exists){NET.err='Комната «'+code+'» не найдена';NET.busy=false;render();return}
