@@ -3888,6 +3888,7 @@ function actions(){
   else if(pnA&&pnA.owner==null&&!guardOk(p,pnA))add('task','Вызвать хранителя понеглифа: '+GUARD[pnA.g].n+' (А'+gA()+' / У'+gU()+', 1 ОД)'+(gLimit(p)?' · уже вызывали в этом раунде':p.ch==='smoker'?'. Понеглиф только за победу всухую':'. Достаточно взять 1 раунд или ничью'),()=>{G.ap-=1;log(p.name+' вызывает хранителя понеглифа: '+GUARD[pnA.g].n+'.');guardFight(p,p.loc)},ap<1||G.duels>=3||gLimit(p));
   if(pnA&&pnA.owner==null&&p.ch!=='smoker')add('task','Карта понеглифа (2 ОД)'+(guardOk(p,pnA)?(guardFree(p,pnA)&&!pnA.ok.includes(p.i)?' · '+GUARD[pnA.g].n+' пропускает без боя':''):' · нужно пройти хранителя'),()=>{
     G.ap-=2;
+    if(guardFree(p,pnA)&&!pnA.ok.includes(p.i))fxGuard(pnA.g,'free',null,p.name); // свой хранитель: заставка, но без боя
     const def=G.decks.tpon.shift();
     const pn=T_PON.findIndex(x=>x.id===def.id)+1;fxRoll('Понеглиф · '+p.name,[pn],4,{kind:'pon',gate:1,who:p.i});
     p.task=giveTask(p,'pon',def,p.loc);G.ponAt[p.loc].owner=p.i;fxCard(p,{kind:'task',def});if(p.task.def.k==='world')fxRoll('Кругосветная Экспедиция · '+p.name+' бросает 1d12',[p.task.target],12,{gate:1,who:p.i});
@@ -4264,7 +4265,7 @@ function grFx(ev,done){
   if(window.__nor||fast||!document.body||!gd){done&&done();return}
   const old=document.getElementById('grfx');if(old)old.remove();
   const o=document.createElement('div');o.id='grfx';
-  o.innerHTML='<div class="grbox">'+(gd.vid?'<video playsinline preload="auto" poster="'+(gd.img||'')+'" src="'+gd.vid+SFXV+'"></video><button class="grm" hidden>🔊 Включить звук</button>':gd.img?'<img src="'+gd.img+'" alt="">':'<div class="grnone">🗿</div>')+'<button class="grx">✕ Закрыть</button><div class="grc"><div class="grk">ХРАНИТЕЛЬ ПОНЕГЛИФА</div><div class="grn">'+esc(gd.n)+'</div><div class="grs">'+(ev.A==null?'Испытание: мини-игра':'Атака '+ev.A+' · Уклонение '+ev.U)+(ev.who?' · вызов: '+esc(ev.who):'')+'</div></div></div>';
+  o.innerHTML='<div class="grbox">'+(gd.vid?'<video playsinline preload="auto" poster="'+(gd.img||'')+'" src="'+gd.vid+SFXV+'"></video><button class="grm" hidden>🔊 Включить звук</button>':gd.img?'<img src="'+gd.img+'" alt="">':'<div class="grnone">🗿</div>')+'<button class="grx">✕ Закрыть</button><div class="grc"><div class="grk">ХРАНИТЕЛЬ ПОНЕГЛИФА</div><div class="grn">'+esc(gd.n)+'</div><div class="grs">'+(ev.A==='free'?'Пропускает без боя':ev.A==null?'Испытание: мини-игра':'Атака '+ev.A+' · Уклонение '+ev.U)+(ev.who?' · вызов: '+esc(ev.who):'')+'</div></div></div>';
   document.body.appendChild(o);
   let fin=false;const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done()},260)};
   o.querySelector('.grx').onclick=e=>{e.stopPropagation();end()};
