@@ -121,7 +121,7 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 .gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}</style></head><body><div id="wrap">
 <div id="ar">
 <video id="bg" src="buster.mp4" autoplay muted loop playsinline></video>
-<div class="vig"></div><canvas id="em"></canvas>
+<div id="seaz" style="position:absolute;inset:0;pointer-events:none"></div><div class="vig"></div><canvas id="em"></canvas>
 <div class="refl" id="erf"><img id="eimg2" alt=""></div><div class="en" id="en"><img id="eimg" alt="Соперник"></div><div id="ewk"><i class="w1"></i><i class="w2"></i><i class="w3"></i></div>
 <div class="hbx" id="hbe"><i class="e"></i><i class="s"></i><i class="c"></i></div>
 <div class="pl" id="pl"><div class="in"><img id="pimg" alt="Ваш корабль"><div class="wake"></div></div></div>
@@ -137,13 +137,13 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 <div id="brief"><div class="box g"><div class="k" id="bk"></div><div class="t" id="bt"></div><p id="bp"></p><div class="row"><button id="bGo">Готов</button><button id="bGive">Сдаться (тюрьма)</button></div></div></div>
 <div id="res"><div><div class="t" id="rt"></div><p id="rp"></p><button id="rb">Продолжить</button></div></div>
 </div></div>
-<script src="ships.js?v=3"></script>
+<script src="ships.js?v=3"></script><script src="deck/sea.js"></script>
 <script>
 var SH={r:{n:'Рейд',rear:'ships/raid_rear.webp',front:'ships/raid_front.webp',acc:4,man:5,pow:2,note:'тяжёлый и мощный'},g:{n:'Корабль Дозора',rear:'ships/dozor_rear.webp',front:'ships/dozor_front.webp',acc:2,man:2,pow:5,note:'быстрый и юркий'}};
 var me='r',foe='g';
 (function(){
 var $=function(i){return document.getElementById(i)};
-var ar=$('ar'),W=0,H=0,HZ=0,pw=118,ew=84,ph=0,eh=0,HW=.17,MAXR=6;
+var ar=$('ar'),W=0,H=0,HZ=0,pw=118,ew=84,ph=0,eh=0,HW=.17,MAXR=6,FW=.42,RT=0,BOT=null,SEAOFF=false;
 var en=$('en'),erf=$('erf'),pl=$('pl'),xh=$('xh'),sl=$('sl'),se=$('se'),mk=$('mk'),red=$('red'),go=$('go'),gol=$('gol'),msg=$('msg');
 var hpMax=50,hpM=50,hpE=50,round=1,phase='idle',alive=true,t0=Date.now();
 var kd=0,WA=0,WD=false,Lm=.5,vm=0,dirm=0,Le=.5,ve=0,dire=0,La=.5,sp=1.6,last=Date.now();
@@ -161,7 +161,10 @@ function stat(k){var c=CSS[k];if(c)return Object.assign({},SH[k],{n:c.n,man:c.do
 function pS(k){return NAMES[k]||(k===me?'И1':'И2')}
 function mkBoss(i){return Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]})}
 function nx(L){return W*(.12+.76*L)}
-function fxm(L){return W*(.5+(L-.5)*.42)}
+function fxm(L){return W*(.5+(L-.5)*FW)}
+function seaUp(){if(!RT||SEAOFF||!window.DKSEA)return;var ch=ar.clientHeight;try{DKSEA.update({z:$('seaz'),before:null,W:ar.clientWidth,H:ch,Yh:ch*.47,sy:H*.955,sx:.5,bg:'duel/bg.webp',hf:.5})}catch(e){}}
+function lowfx(){if(SEAOFF)return;SEAOFF=true;try{DKSEA.off()}catch(e){}var v=$('bg');try{v.pause();v.style.display='none'}catch(e){}}
+var FQ={n:0,t:0};function fpsWatch(now){if(!RT||SEAOFF)return;if(!FQ.t){FQ.t=now;return}FQ.n++;if(now-FQ.t>=3000){var f=FQ.n*1000/(now-FQ.t);FQ.n=0;FQ.t=now;if(f<24&&phase!=='idle'&&phase!=='brief')lowfx()}}
 function say(t){msg.textContent=t}
 function later(f,ms){return setTimeout(function(){if(alive)f()},ms)}
 function setHp(){$('hpP').style.width=Math.max(0,hpM/hpMax*100)+'%';$('hpE').style.width=Math.max(0,hpE/hpEmax*100)+'%';$('hnP').textContent=Math.max(0,hpM)+' / '+hpMax;$('hnE').textContent=Math.max(0,hpE)+' / '+hpEmax}
@@ -178,7 +181,7 @@ function drawSel(){var h='<div id="tabs">';[['bot','Против бота'],['ho
  [].forEach.call($('tabs2').children,function(b){b.onclick=function(){if(phase==='idle'){hpMax=+b.getAttribute('data-h');applyAll()}}});
  [].forEach.call($('cards').children,function(b){b.onclick=function(){if(phase==='idle'){me=b.getAttribute('data-k');LV=Object.assign({},START[me]);applyAll()}}});
  if($('lv'))[].forEach.call($('lv').children,function(b){b.onclick=function(){if(phase==='idle'){lvl=+b.getAttribute('data-l');applyAll()}}})}
-function layout(){W=ar.clientWidth;H=ar.clientHeight*.802;ph=H*.4;eh=H*.23;HZ=H*.44+eh*.4;pl.style.height=ph+'px';pl.style.top=(H-ph-H*.045)+'px';pl.style.transition='none';en.style.height=eh+'px';erf.style.height=eh+'px'}
+function layout(){W=ar.clientWidth;H=ar.clientHeight*.802;ph=H*.4;eh=H*(RT?.27:.23);HZ=RT?ar.clientHeight*.485-eh*.08:H*.44+eh*.4;pl.style.height=ph+'px';pl.style.top=(H-ph-H*.045)+'px';pl.style.transition='none';en.style.height=eh+'px';erf.style.height=eh+'px';seaUp()}
 function applyAll(){foe=me==='r'?'g':'r';A=stat(me);
  if(mode==='bot'){B=mkBoss(lvl<0?2:lvl);if(lvl<0)B.n='Босс Дозора (случайный)';hpEmax=Math.max(10,Math.round(hpMax*B.hp))}else{B=stat(foe);hpEmax=hpMax}
  $('pimg').src=A.rear;$('eimg').src=B.front;$('eimg2').src=B.front;$('nP').textContent=A.n+(mode==='hot'?' (И1)':' (вы)');$('nE').textContent=mode==='hot'?B.n+' (И2)':B.n;
@@ -213,8 +216,8 @@ function tick(){var now=Date.now(),dt=Math.min(.05,(now-last)/1000);last=now;var
  var rm=vm/mx*7,re=ve/mx2*7;pl.style.left=(nx(Lm)-pw/2)+'px';pl.style.transform='rotate('+rm.toFixed(1)+'deg)';
  var ey=HZ-eh*.78+Math.sin(t*1.7)*2.5;en.style.left=(fxm(Le)-ew/2)+'px';en.style.top=ey+'px';en.style.transform='rotate('+re.toFixed(1)+'deg)';erf.style.left=(fxm(Le)-ew/2)+'px';erf.style.top=(ey+eh*.98)+'px';var ewk=$('ewk'),wy=ey+eh*.86,ww=ew*1.9;ewk.style.left=fxm(Le)+'px';ewk.style.top=wy+'px';var wi=ewk.children;wi[0].style.width=ww*1.25+'px';wi[0].style.height=eh*.2+'px';wi[1].style.width=ww+'px';wi[1].style.height=eh*.1+'px';wi[2].style.width=ww*1.3+'px';wi[2].style.height=eh*.13+'px';
  if(phase==='aim'||phase==='rec'||phase==='net'){La=Lm;xh.style.left=fxm(La)+'px';xh.style.top=(HZ-eh*.32)+'px'}
- var pt=H-ph-H*.045,hw=HW*.76*W*2;hb($('hbm'),nx(Lm),hw,pt+ph*.15,ph*.8);hb($('hbe'),fxm(Le),HW*.42*W*2,ey+eh*.2,eh*.75);
- if(NX.on)netTick(now);
+ var pt=H-ph-H*.045,hw=HW*.76*W*2;hb($('hbm'),nx(Lm),hw,pt+ph*.15,ph*.8);hb($('hbe'),fxm(Le),HW*FW*W*2,ey+eh*.2,eh*.75);
+ if(NX.on)netTick(now);fpsWatch(now);
  requestAnimationFrame(tick)}
 function aim(){phase='aim';$('rd').textContent='Раунд '+round+' из '+MAXR;say('Атака: наведите нос корабля штурвалом на соперника и жмите кнопку');gol.textContent='ОГОНЬ';xh.style.display='block';sp=(1.0+round*.15)*(1.35-A.acc*.12);$('sel').style.opacity=0;$('sel').style.pointerEvents='none'}
 var CAN=null;function cannon(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!CAN){CAN=new Audio('sfx_cannon.mp3?v=1');CAN.preload='auto'}var a=CAN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
@@ -232,13 +235,13 @@ function defend(){phase='def';dire=0;gol.textContent='—';say('Защита: у
    var d=Math.abs(Lb-Lm)/HW,r=dmgOf(d,B);if(r[0]){hpM-=r[0];setHp();hitFlash();shake();fx('ex',nx(Lb),H*.84);fl('−'+r[0],nx(Lb),H*.72);say(r[1]+': −'+r[0])}else{fx('sp',nx(Lb),H*.88);fl('Мимо',nx(Lb),H*.76);say('Мимо: вы ушли с линии')}
    if(hpM<=0)return end();later(function(){round++;if(round>MAXR)end();else aim()},1000)})},800)}
 function showEnd(t,col,p){phase='end';xh.style.display='none';$('rt').textContent=t;$('rt').style.color=col;$('rp').textContent=p;later(function(){$('res').style.display='flex'},700)}
-function end(){var kill=hpE<=0&&hpM>0,win=kill||(hpM>0&&hpE>0&&hpM>hpE);RESW=win;var why=kill?B.n+' уничтожен.':(hpM<=0?'Корабль потоплен.':'8 раундов прошли: у вас '+hpM+', у соперника '+hpE+'.');showEnd(win?'ПОБЕДА':'ПОРАЖЕНИЕ',win?'#7be0b0':'#ff6a3d',MINI?why+' Остаток прочности: '+Math.max(0,hpM)+'.':win?why+(FIN?' Остаток прочности: '+Math.max(0,hpM)+'.':' Награда +'+B.rew+' Берри.'+(GLF?' Флаг остаётся.':'')):why+(FIN?' Корабль разбит: нужен ремонт.':' Тюрьма на 2 хода.'+(GLF?' Флаг сгорел.':'')))}
+function end(){var kill=hpE<=0&&hpM>0,win=kill||(hpM>0&&hpE>0&&hpM>hpE);RESW=win;var why=kill?B.n+' уничтожен.':(hpM<=0?'Корабль потоплен.':'Время вышло: у вас '+Math.max(0,hpM)+', у соперника '+Math.max(0,hpE)+'.');showEnd(win?'ПОБЕДА':'ПОРАЖЕНИЕ',win?'#7be0b0':'#ff6a3d',MINI?why+' Остаток прочности: '+Math.max(0,hpM)+'.':win?why+(FIN?' Остаток прочности: '+Math.max(0,hpM)+'.':' Награда +'+B.rew+' Берри.'+(GLF?' Флаг остаётся.':'')):why+(FIN?' Корабль разбит: нужен ремонт.':' Тюрьма на 2 хода.'+(GLF?' Флаг сгорел.':'')))}
 function surrender(){RESW=false;showEnd('СДАЛИСЬ','#ffd27a',(MINI?'Вы сдались.':FIN?'Вы отступили: корабль разбит, нужен ремонт.':'Вы сдались: тюрьма на 2 хода.'+(GLF?' Флаг сгорел.':'')))}
 function showBrief(k,t,p,btn,cb,give){$('bk').textContent=k;$('bt').textContent=t;$('bp').textContent=p;$('bGo').textContent=btn;$('bGive').style.display=give?'block':'none';$('bGive').textContent=MINI?'Сдаться':FIN?'Отступить (корабль разбит)':'Сдаться (тюрьма)';$('brief').style.display='flex';$('bGo').onclick=function(){$('brief').style.display='none';cb()};$('bGive').onclick=function(){$('brief').style.display='none';surrender()}}
 function start(){bvInit();round=1;Lm=Le=.5;$('res').style.display='none';$('sel').style.opacity=0;$('sel').style.pointerEvents='none';
  if(mode==='hot')return hotStart();
  MAXR=8;var bi=lvl>=0?lvl:Math.floor(Math.random()*4);B=mkBoss(bi);hpM=CUR||hpMax;hpE=hpEmax=Math.max(10,Math.round(hpMax*B.hp));$('nE').textContent=B.n;setHp();phase='brief';
- showBrief(MINI?'МОРСКАЯ ДУЭЛЬ':FIN?'ПОСЛЕДНЕЕ ИСПЫТАНИЕ · '+FIN+' ИЗ 3':'BUSTER CALL',(FIN&&!MINI?'Корабль Дозора: ':MINI?'Противник: ':'Выпал: ')+B.n,MINI?'Через '+MAXR+' раундов побеждает тот, у кого осталось больше прочности, либо тот, кто потопит соперника раньше.':FIN?'Прочность между боями не восстанавливается. Через '+MAXR+' раундов побеждает тот, у кого её больше. Поражение: корабль разбит, ремонт стоит 10 Берри.':'Награда за победу: '+B.rew+' Берри. Через '+MAXR+' раундов побеждает тот, у кого осталось больше прочности. Проигрыш: тюрьма на 2 хода'+(GLF?' и сгоревший флаг.':'.'),'В бой',aim,true)}
+ showBrief(MINI?'МОРСКАЯ ДУЭЛЬ':FIN?'ПОСЛЕДНЕЕ ИСПЫТАНИЕ · '+FIN+' ИЗ 3':'BUSTER CALL',(FIN&&!MINI?'Корабль Дозора: ':MINI?'Противник: ':'Выпал: ')+B.n,MINI?'Бой идёт 60 секунд: побеждает тот, у кого осталось больше прочности, либо тот, кто потопит соперника раньше.':FIN?'Прочность между боями не восстанавливается. Бой идёт 60 секунд: побеждает тот, у кого её больше. Поражение: корабль разбит, ремонт стоит 10 Берри.':'Награда за победу: '+B.rew+' Берри. Бой идёт 60 секунд: побеждает тот, у кого осталось больше прочности. Проигрыш: тюрьма на 2 хода'+(GLF?' и сгоревший флаг.':'.'),'В бой',botBegin,true)}
 function setView(nk,fk){A=stat(nk);B=Object.assign({},stat(fk),{delay:0,good:0});Lm=Le=.5;vm=ve=0;dire=0;$('nP').textContent=A.n+' ('+pS(nk)+')';$('nE').textContent=B.n+' ('+pS(fk)+')';hpMax=HPMX[nk]||hpMax;hpEmax=HPMX[fk]||hpMax;hpM=HP[nk];hpE=HP[fk];setHp();
  var im=new Image();im.onload=function(){pw=ph*im.naturalWidth/im.naturalHeight};im.src=A.rear;var ie=new Image();ie.onload=function(){ew=eh*ie.naturalWidth/ie.naturalHeight};ie.src=B.front;$('pimg').src=A.rear;$('eimg').src=B.front;$('eimg2').src=B.front}
 function hotStart(){HP={};HP[me]=HPS?HPS.r:hpMax;HP[foe]=HPS?HPS.g:hpMax;if(HPS){HPMX.r=HPS.r;HPMX.g=HPS.g}HOT={vol:0,hits:{r:0,g:0},shots:[]};hotShoot()}
@@ -280,7 +283,41 @@ var v=$('bg');try{v.play&&v.play().catch(function(){})}catch(e){}
 function shell(L,fly,cb){var m=mk.cloneNode(true),b=se.cloneNode(true);m.removeAttribute('id');b.removeAttribute('id');ar.appendChild(m);ar.appendChild(b);m.style.left=nx(L)+'px';m.style.top=(H*.86)+'px';m.style.display='block';b.style.display='block';var x0=fxm(Le),y0=HZ-eh*.25;
  anim(fly,function(k){var e=Math.pow(k,1.7),x=x0+(nx(L)-x0)*e,y=y0+(H*.86-y0)*e,sz=10+44*e;b.style.width=b.style.height=sz+'px';b.style.left=(x-sz/2)+'px';b.style.top=(y-sz/2)+'px'},function(){m.remove();b.remove();cb()})}
 function lzShot(L,fly,cb){beam(nx(L),fxm(Le),H*.86,HZ-eh*.3,pw*.4);setTimeout(cb,fly)}
-function nsend(m){try{parent.postMessage({gl:'net',msg:m},'*')}catch(e){}}
+
+/* ===== бой с ботом: тот же одновременный бой, что и онлайн, но соперник считается здесь ===== */
+var BR=[{dly:900,sk:.05,thr:1.7,err:.3,rl:1.6,lead:0},{dly:550,sk:.35,thr:1.25,err:.18,rl:1.3,lead:0},{dly:280,sk:.6,thr:.9,err:.09,rl:1.05,lead:1},{dly:150,sk:.8,thr:.7,err:.03,rl:.9,lead:1}];
+function botBegin(){
+  BOT={L:.5,t:Date.now(),hp:hpE,dealt:0,ready:Date.now()+2200,th:[],tgt:.5,wt:0,ae:0,at:0};
+  NX={on:true,bot:true,role:'a',opL:.5,live:false,started:false,paused:false,ended:false,reload:1700,readyAt:0,lastRx:Date.now(),lastHb:0,lastPos:0,dur:60000,left:60000,dealt:0,lzUsed:0,op:{},opEnd:null,myEnd:false,helloT:0};
+  NAMES={};NAMES[me]='Вы';NAMES[foe]=B.n;netCount();
+}
+function botRecv(m){
+  if(!BOT||m.t!=='f')return;var now=Date.now(),R=BR[B.idx||0];
+  BOT.th.push({L:m.L,land:now+m.fly,react:now+R.dly*(.7+Math.random()*.6),ok:Math.random()<R.sk});
+  setTimeout(function(){
+    if(!NX.live||NX.ended)return;
+    var d=Math.abs(m.L-BOT.L)/HW,r=dmgOf(d,A);if(m.lz&&r[0])r=[r[0]*2,r[1]];
+    if(r[0])BOT.hp-=r[0];
+    netHitBack({dmg:r[0],txt:r[1],L:m.L,hp:Math.max(0,BOT.hp),lz:m.lz});
+  },m.fly);
+}
+function botTick(now){
+  var b=BOT;if(!b)return;NX.lastRx=now;if(!NX.live||NX.ended)return;
+  var dt=Math.min(.05,(now-b.t)/1000);b.t=now;var R=BR[B.idx||0],mv=(.3+B.man*.1)*(.85+.15*R.lead);
+  b.th=b.th.filter(function(q){return q.land>now-80});
+  // куда хочет встать бот: за игроком (с упреждением), либо уходить от летящего снаряда
+  if(now>b.at){b.at=now+500+Math.random()*400;b.ae=(Math.random()-.5)*2*R.err}
+  var tg=B.idx===0?(now>b.wt?(b.wt=now+1100+Math.random()*900,b.tgt=.15+Math.random()*.7):b.tgt):Lm+(R.lead?vm*(B.fly/1000)*.8:0)+b.ae;
+  var th=null;b.th.forEach(function(q){if(q.ok&&now>=q.react&&Math.abs(q.L-b.L)<HW*1.15&&(!th||q.land<th.land))th=q});
+  if(th){var side=th.L>b.L?-1:1;if(b.L+side*HW*1.6<.1||b.L+side*HW*1.6>.9)side=-side;tg=th.L+side*HW*1.6}
+  tg=Math.max(.1,Math.min(.9,tg));var dl=tg-b.L,st=Math.min(Math.abs(dl),mv*dt);b.L+=dl>0?st:-st;NX.opL=b.L;
+  // стрельба: когда перезарядилось и корабль примерно напротив игрока
+  if(now>=b.ready&&!th){
+    var aligned=B.idx===0?Math.random()<.02:Math.abs(b.L-(Lm+(R.lead?vm*(B.fly/1000)*.8:0)))<HW*R.thr;
+    if(aligned){b.ready=now+Math.round((1000+B.fly*.9)*R.rl*(1+Math.random()*.25));netIncoming({L:b.L,lz:false,fly:B.fly})}
+  }
+}
+function nsend(m){if(NX.bot){botRecv(m);return}try{parent.postMessage({gl:'net',msg:m},'*')}catch(e){}}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.gl==='netin'&&NX.on)nrecv(d.msg)});
 function nstat(){return{pw:LVS[me].pow,sp:LVS[me].spd,dd:LVS[me].dod,hp:hpMax,name:NAMES[me],lz:LZN,sid:CSS[me]?CSS[me].id:'',ci:ART[me]==null?-1:ART[me]}}
 function netInit(role){
@@ -316,8 +353,8 @@ function nrecv(m){
 }
 function netCount(){
   if(NX.started)return;NX.started=true;clearInterval(NX.helloT);var n=3;
-  var step=function(){if(!alive)return;if(n>0){showBrief('ОНЛАЙН-ДУЭЛЬ',''+n,NAMES[me]+' против '+NAMES[foe],'',function(){},false);$('bGo').style.display='none';n--;setTimeout(step,900)}
-   else{$('brief').style.display='none';NX.live=true;phase='net';NX.t0=Date.now();NX.readyAt=Date.now()+600;xh.style.display='block';gol.textContent='ОГОНЬ';say('Стреляйте кнопкой и уходите от красных меток штурвалом');updLZ()}};
+  var step=function(){if(!alive)return;if(n>0){showBrief(NX.bot?'БОЙ':'ОНЛАЙН-ДУЭЛЬ',''+n,NAMES[me]+' против '+NAMES[foe],'',function(){},false);$('bGo').style.display='none';n--;setTimeout(step,900)}
+   else{$('brief').style.display='none';NX.live=true;phase='net';NX.t0=Date.now();NX.reload=Math.round(1000+(A.fly||900)*.9);NX.readyAt=Date.now()+600;xh.style.display='block';gol.textContent='ОГОНЬ';say('Стреляйте кнопкой и уходите от красных меток штурвалом');updLZ()}};
   step();
 }
 function netFire(lz){
@@ -346,7 +383,7 @@ function netHitBack(m){
   if(hpE<=0)netEnd('win');
 }
 function netTick(now){
-  if(NX.ended)return;
+  if(NX.ended)return;if(NX.bot)botTick(now);
   if(now-NX.lastPos>90){NX.lastPos=now;nsend({t:'p',L:Lm})}
   if(now-NX.lastHb>1000){NX.lastHb=now;nsend({t:'hb'})}
   if(!NX.live)return;
@@ -369,6 +406,7 @@ function netEnd(why){
 }
 function netFinish(){
   if(NX.done)return;NX.done=true;clearTimeout(NX.finT);
+  if(NX.bot){hpE=Math.max(0,BOT.hp);end();return}
   var myHp=Math.max(0,hpM),opHp=NX.opEnd?Math.max(0,NX.opEnd.hp):Math.max(0,hpE),opDealt=NX.opEnd?NX.opEnd.dealt:0,w;
   if(NX.opEnd&&NX.opEnd.bye)w=1;else if(myHp<=0&&opHp<=0)w=NX.role==='b'?1:-1;else if(myHp<=0)w=-1;else if(opHp<=0)w=1;else if(myHp!==opHp)w=myHp>opHp?1:-1;else if(NX.dealt!==opDealt)w=NX.dealt>opDealt?1:-1;else w=NX.role==='b'?1:-1;
   var winRole=w>0?NX.role:(NX.role==='a'?'b':'a');NX.res={w:winRole==='a'?0:1,lzMine:NX.lzUsed,lzOp:NX.opEnd?NX.opEnd.lz:0};
@@ -382,6 +420,7 @@ if(Q.get('hot')==='1'){mode='hot';var g3=function(k){var a=(Q.get(k)||'0,0,0').s
  if(Q.get('c1')!=null)ART.r=(+Q.get('c1'))%6;if(Q.get('c2')!=null)ART.g=(+Q.get('c2'))%6;
  LVS={r:g3('p1'),g:g3('p2')};HPS={r:Math.max(1,+Q.get('hp1')||20),g:Math.max(1,+Q.get('hp2')||20)};LZS={r:Math.max(0,+Q.get('lz1')||0),g:Math.max(0,+Q.get('lz2')||0)};LZ0S={r:LZS.r,g:LZS.g};
  NAMES={r:(Q.get('n1')||'Игрок 1').slice(0,18),g:(Q.get('n2')||'Игрок 2').slice(0,18)};[['r','s1'],['g','s2']].forEach(function(z){var id=Q.get(z[1]);if(id&&window.GLSHIPS&&GLSHIPS.get(id)&&GLSHIPS.get(id).art)CSS[z[0]]=GLSHIPS.atLv(id,LVS[z[0]])});me='r';foe='g';hpMax=Math.max(HPS.r,HPS.g);document.body.className=(LZS.r+LZS.g)?'gl':'gl nolz'}
+RT=Q.get('hot')==='1'?0:1;if(RT){FW=.78;ar.style.background='#0b0708 url(duel/bg.webp) center/cover';var bv=$('bg');bv.poster='duel/bg.webp';bv.src='duel/bg.mp4'}
 layout();rs();applyAll();updLZ();$('sel').style.display='none';tick();ember();if(Q.get('net')==='1'){netInit(Q.get('role')==='b'?'b':'a')}else setTimeout(function(){if(phase==='idle')start()},350);
 })();
 </script><style>#qxx{position:fixed;right:calc(3px + env(safe-area-inset-right,0px));top:calc(2px + env(safe-area-inset-top,0px));z-index:30;font:700 13px system-ui;min-width:26px;height:22px;padding:0 7px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.35);color:#e8dccf;opacity:.5;line-height:20px}#qxx.on{background:rgba(190,50,40,.85);opacity:1;font-size:12px}</style><script>(function(){if(window.parent===window||new URLSearchParams(location.search).get('mini')!=='1')return;var b=document.createElement('button'),t=0,tm;b.id='qxx';b.textContent='✕';b.onclick=function(){if(t){window.parent.postMessage({gl:'ship-exit'},'*');return}t=1;b.className='on';b.textContent='Выйти?';tm=setTimeout(function(){t=0;b.className='';b.textContent='✕'},2500)};document.body.appendChild(b)})();</script></body></html>
