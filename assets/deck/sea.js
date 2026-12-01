@@ -53,7 +53,7 @@ function sample(src,hf,done){
   im.src=src}
 function size(){
   var w=st.W,h=Math.max(8,st.H-st.Yh);
-  cv.style.cssText='position:absolute;left:0;top:'+st.Yh+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%);mask-image:linear-gradient(180deg,transparent,#000 9%)';
+  cv.style.cssText='position:absolute;left:0;top:'+st.Yh+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 17%);mask-image:linear-gradient(180deg,transparent,#000 17%)';
   var nw=Math.round(w*Q),nh=Math.round(h*Q);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}gl.viewport(0,0,cv.width,cv.height)}
 function draw(now){
   raf=0;if(!cv||!cv.isConnected||document.hidden||!cv.offsetParent){st.on=0;return}
@@ -68,7 +68,7 @@ g.DKSEA={
   //    sy — y ватерлинии корабля игрока (px), sx — его x в долях ширины, bg — путь картинки фона, hf — доля горизонта на ней
   update:function(o){
     if(!init()||!o||!o.z)return false;
-    st.W=o.W;st.H=o.H;st.Yh=o.Yh;st.sy=o.sy||0;st.sx=o.sx==null?.5:o.sx;
+    st.W=o.W;st.H=o.H;st.Yh=o.Yh+o.H*.035;st.sy=o.sy||0;st.sx=o.sx==null?.5:o.sx;
     if(cv.parentNode!==o.z||(o.before&&cv.nextSibling!==o.before))o.z.insertBefore(cv,o.before||null);
     size();
     if(o.bg)sample(o.bg,o.hf||.4,function(c){cols.d=c.d;cols.m=c.m;cols.h=c.h});
