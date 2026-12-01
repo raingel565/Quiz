@@ -137,7 +137,7 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 <div id="brief"><div class="box g"><div class="k" id="bk"></div><div class="t" id="bt"></div><p id="bp"></p><div class="row"><button id="bGo">Готов</button><button id="bGive">Сдаться (тюрьма)</button></div></div></div>
 <div id="res"><div><div class="t" id="rt"></div><p id="rp"></p><button id="rb">Продолжить</button></div></div>
 </div></div>
-<script src="ships.js?v=2"></script>
+<script src="ships.js?v=3"></script>
 <script>
 var SH={r:{n:'Рейд',rear:'ships/raid_rear.webp',front:'ships/raid_front.webp',acc:4,man:5,pow:2,note:'тяжёлый и мощный'},g:{n:'Корабль Дозора',rear:'ships/dozor_rear.webp',front:'ships/dozor_front.webp',acc:2,man:2,pow:5,note:'быстрый и юркий'}};
 var me='r',foe='g';
@@ -155,7 +155,9 @@ var LZN=0,LZIMG='data:image/webp;base64,UklGRpQtAABXRUJQVlA4WAoAAAAQAAAAKwEA9wAA
 function updLZ(){var e=document.getElementById('lzb');if(!e)return;document.getElementById('lzn').textContent=LZN;e.classList.toggle('off',LZN<=0||!(phase==='aim'||phase==='rec'||(phase==='net'&&NX.live)))}
 function lvOf(k){return LVS&&LVS[k]?LVS[k]:(k===me?LV:START[k])}
 var CSS={}; // корабли из каталога (assets/ships.js) по сторонам r/g: точные числа вместо ступеней
-function stat(k){var c=CSS[k];if(c)return Object.assign({},SH[k],{n:c.n,man:c.dod,pow:c.pow,fly:c.fly,rear:GLSHIPS.img(c.id,'rear'),front:GLSHIPS.img(c.id,'front')});var l=lvOf(k);return Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]})}
+var ART={}; // индекс цвета игрока для базового корабля (у кого нет купленного): картинка в цвете игрока
+function baseArt(o,k){if(ART[k]!=null&&window.GLSHIPS){o.rear=GLSHIPS.img('base','rear',ART[k]);o.front=GLSHIPS.img('base','front',ART[k]);o.n='Базовый корабль'}return o}
+function stat(k){var c=CSS[k];if(c)return Object.assign({},SH[k],{n:c.n,man:c.dod,pow:c.pow,fly:c.fly,rear:GLSHIPS.img(c.id,'rear'),front:GLSHIPS.img(c.id,'front')});var l=lvOf(k);return baseArt(Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]}),k)}
 function pS(k){return NAMES[k]||(k===me?'И1':'И2')}
 function mkBoss(i){return Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]})}
 function nx(L){return W*(.12+.76*L)}
@@ -280,11 +282,12 @@ function shell(L,fly,cb){var m=mk.cloneNode(true),b=se.cloneNode(true);m.removeA
 function lzShot(L,fly,cb){beam(nx(L),fxm(Le),H*.86,HZ-eh*.3,pw*.4);setTimeout(cb,fly)}
 function nsend(m){try{parent.postMessage({gl:'net',msg:m},'*')}catch(e){}}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.gl==='netin'&&NX.on)nrecv(d.msg)});
-function nstat(){return{pw:LVS[me].pow,sp:LVS[me].spd,dd:LVS[me].dod,hp:hpMax,name:NAMES[me],lz:LZN,sid:CSS[me]?CSS[me].id:''}}
+function nstat(){return{pw:LVS[me].pow,sp:LVS[me].spd,dd:LVS[me].dod,hp:hpMax,name:NAMES[me],lz:LZN,sid:CSS[me]?CSS[me].id:'',ci:ART[me]==null?-1:ART[me]}}
 function netInit(role){
   NX={on:true,role:role,opL:.5,live:false,started:false,paused:false,ended:false,reload:1700,readyAt:0,lastRx:Date.now(),lastHb:0,lastPos:0,dur:60000,left:60000,dealt:0,lzUsed:0,op:null,opEnd:null,myEnd:false,helloT:0};
   me=role==='a'?'r':'g';foe=role==='a'?'g':'r';
   var g3=function(k){var a=(Q.get(k)||'0,0,0').split(',').map(Number);return{pow:Math.max(0,Math.min(3,a[0]||0)),spd:Math.max(0,Math.min(3,a[1]||0)),dod:Math.max(0,Math.min(3,a[2]||0))}};
+  if(Q.get('c1')!=null)ART[me]=(+Q.get('c1'))%6;
   LVS={};LVS[me]=g3('p1');var s1=Q.get('s1');if(s1&&window.GLSHIPS&&GLSHIPS.get(s1)&&GLSHIPS.get(s1).art)CSS[me]=GLSHIPS.atLv(s1,LVS[me]);LVS[foe]={pow:0,spd:0,dod:0};NAMES={};NAMES[me]=(Q.get('n1')||'Вы').slice(0,18);NAMES[foe]='Соперник';
   hpMax=Math.max(1,+Q.get('hp1')||20);LZN=Math.max(0,+Q.get('lz1')||0);LZ0=LZN;mode='net';
   document.body.className=LZN?'gl':'gl nolz';
@@ -299,7 +302,7 @@ function netInit(role){
 function nrecv(m){
   NX.lastRx=Date.now();
   if(m.t==='hello'){
-    if(NX.op)return;NX.op=m.s;LVS[foe]={pow:m.s.pw,spd:m.s.sp,dod:m.s.dd};if(m.s.sid&&window.GLSHIPS&&GLSHIPS.get(m.s.sid)&&GLSHIPS.get(m.s.sid).art)CSS[foe]=GLSHIPS.atLv(m.s.sid,LVS[foe]);NAMES[foe]=(m.s.name||'Соперник').slice(0,18);
+    if(NX.op)return;NX.op=m.s;if(m.s.ci>=0&&!m.s.sid)ART[foe]=m.s.ci%6;LVS[foe]={pow:m.s.pw,spd:m.s.sp,dod:m.s.dd};if(m.s.sid&&window.GLSHIPS&&GLSHIPS.get(m.s.sid)&&GLSHIPS.get(m.s.sid).art)CSS[foe]=GLSHIPS.atLv(m.s.sid,LVS[foe]);NAMES[foe]=(m.s.name||'Соперник').slice(0,18);
     hpEmax=Math.max(1,m.s.hp);hpE=hpEmax;B=Object.assign({},stat(foe),{delay:0,good:0});$('eimg').src=B.front;$('eimg2').src=B.front;$('nE').textContent=NAMES[foe];setHp();
     var ie=new Image();ie.onload=function(){ew=eh*ie.naturalWidth/ie.naturalHeight};ie.src=B.front;
     nsend({t:'hello',s:nstat()});
@@ -376,6 +379,7 @@ mode='bot';lvl=Math.max(0,Math.min(3,+Q.get('boss')||0));GLF=+Q.get('flag')||0;h
 var SID=Q.get('sid');if(SID&&window.GLSHIPS&&GLSHIPS.get(SID)&&GLSHIPS.get(SID).art){var slv=Q.get('sl'),L3=slv!=null?{pow:+slv,spd:+slv,dod:+slv}:(Q.get('pw')!=null?LV:{pow:3,spd:3,dod:3});CSS.r=GLSHIPS.atLv(SID,L3);me='r';foe='g';if(!Q.get('hp'))hpMax=CSS.r.hp;CUR=Math.min(CUR,hpMax)}
 if(Q.get('net')==='1'){document.body.className='gl';}
 if(Q.get('hot')==='1'){mode='hot';var g3=function(k){var a=(Q.get(k)||'0,0,0').split(',').map(Number);return{pow:Math.max(0,Math.min(3,a[0]||0)),spd:Math.max(0,Math.min(3,a[1]||0)),dod:Math.max(0,Math.min(3,a[2]||0))}};
+ if(Q.get('c1')!=null)ART.r=(+Q.get('c1'))%6;if(Q.get('c2')!=null)ART.g=(+Q.get('c2'))%6;
  LVS={r:g3('p1'),g:g3('p2')};HPS={r:Math.max(1,+Q.get('hp1')||20),g:Math.max(1,+Q.get('hp2')||20)};LZS={r:Math.max(0,+Q.get('lz1')||0),g:Math.max(0,+Q.get('lz2')||0)};LZ0S={r:LZS.r,g:LZS.g};
  NAMES={r:(Q.get('n1')||'Игрок 1').slice(0,18),g:(Q.get('n2')||'Игрок 2').slice(0,18)};[['r','s1'],['g','s2']].forEach(function(z){var id=Q.get(z[1]);if(id&&window.GLSHIPS&&GLSHIPS.get(id)&&GLSHIPS.get(id).art)CSS[z[0]]=GLSHIPS.atLv(id,LVS[z[0]])});me='r';foe='g';hpMax=Math.max(HPS.r,HPS.g);document.body.className=(LZS.r+LZS.g)?'gl':'gl nolz'}
 layout();rs();applyAll();updLZ();$('sel').style.display='none';tick();ember();if(Q.get('net')==='1'){netInit(Q.get('role')==='b'?'b':'a')}else setTimeout(function(){if(phase==='idle')start()},350);
