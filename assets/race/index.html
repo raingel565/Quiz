@@ -416,7 +416,8 @@ addEventListener('keyup',function(e){if(e.key==='ArrowLeft')keys.l=0;if(e.key===
 function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn}
 function mkEl(c){var d=document.createElement('div');d.className=c;world.appendChild(d);return d}
 function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=1.7;shoot(A);$('fb').style.opacity=.5}
-function shoot(sh){shells.push({x:sh.x,s:sh.s+2,own:sh,el:mkEl('shell')})}
+var CAN=null;function cannon(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!CAN){CAN=new Audio('../sfx_cannon.mp3?v=1');CAN.preload='auto'}var a=CAN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function shoot(sh){var d=sh.me?0:Math.abs(sh.s-A.s);if(sh.me)cannon(1);else if(d<30)cannon(.25);shells.push({x:sh.x,s:sh.s+2,own:sh,el:mkEl('shell')})}
 var LR=62,LZN=3;
 function useLaser(){if(phase!=='run'||A.dead||LZN<=0)return;LZN--;laser(A);updLZ()}
 function updLZ(){var e=$('lzb2');e.classList.toggle('off',LZN<=0||phase!=='run');$('lzn2').textContent=LZN}
