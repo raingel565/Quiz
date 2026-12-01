@@ -868,7 +868,7 @@ html:not([data-theme="light"]) #mapwrap{background:radial-gradient(120% 120% at 
 
 /* ===== V48: зал славы ===== */
 .hall-top,.hall-list{display:flex;flex-direction:column;gap:8px}
-.shp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}.shp button{padding:7px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:12px;line-height:1.25;text-align:center}.shp button b{display:block;font-size:12px}.shp button small{display:block;opacity:.7;font-size:10px}.shp button.on{border-color:#f2b84a;background:rgba(242,184,74,.2)}.shp button.lk{opacity:.4}.shpi{font-size:12px;opacity:.85;margin:0 0 8px}
+.shp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}.shp button{padding:7px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:12px;line-height:1.25;text-align:center}.shp button b{display:block;font-size:12px}.shp button small{display:block;opacity:.7;font-size:10px}.shp button.on{border-color:#f2b84a;background:rgba(242,184,74,.2)}.shp button.lk{opacity:.4}.shp button img{display:block;margin:0 auto 3px;height:64px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}.shp button.lk img{filter:grayscale(1) brightness(.6)}.btn.wimg{display:flex;align-items:center;gap:10px}.btn.wimg .shi{height:54px;width:54px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}.shpi{font-size:12px;opacity:.85;margin:0 0 8px}
 .mgc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(242,184,74,.45);background:linear-gradient(135deg,rgba(242,184,74,.16),rgba(79,179,184,.1));color:inherit;font:inherit;text-align:left;cursor:pointer}.mgc .e{font-size:28px;line-height:1}.mgc .t{display:flex;flex-direction:column;min-width:0}.mgc b{font-size:15px}.mgc small{color:var(--muted);font-size:12px;line-height:1.3;margin-top:2px}.mgc em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--gold);white-space:nowrap;text-align:right}
 .hall-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--sunk);box-shadow:var(--sh-in)}
 .hall-r .hm{width:28px;text-align:center;font-weight:800;color:var(--gold)}
@@ -1640,7 +1640,7 @@ body.dkon .tp-m .tm-od{display:none}
 #cardfx .cfrow{gap:14px}
 body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:rgba(10,14,18,.88)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N153</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N154</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=3"></script>
 <script src="assets/duel-scene.js?v=21"></script>
@@ -2889,7 +2889,7 @@ function dockOpen(p,disc,onDone){
 }
 function dockBuy(p,onDone){
   const opts=[];
-  for(const x of GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id)))opts.push({label:x.n+': '+x.price+' Берри · '+shipLine0(x.id),dis:p.berries<x.price,run:()=>{
+  for(const x of GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id)))opts.push({img:GLSHIPS.img(x.id,'front'),label:x.n+': '+x.price+' Берри · '+shipLine0(x.id),dis:p.berries<x.price,run:()=>{
     pay(p,x.price);fleetOf(p).push(p.ship);p.ship=shipNew(x.id);
     log(p.name+' покупает корабль «'+x.n+'» за '+x.price+' Берри и пересаживается на него.');dockOpen(p,0,onDone)}});
   opts.push({label:'← Назад',run:()=>dockOpen(p,0,onDone)});
@@ -2898,7 +2898,7 @@ function dockBuy(p,onDone){
 function dockSwap(p,onDone){
   const opts=[],fl=fleetOf(p);
   fl.forEach((x,i)=>{const a=x.id?GLSHIPS.atLv(x.id,x.lv):null;
-    opts.push({label:shipName(x)+' · прочность '+x.hp+(a?', мощность '+a.pow+', '+a.kmh+' км/ч, уклонение '+a.dod:', ступени '+x.lv.pow+'/'+x.lv.spd+'/'+x.lv.dod),run:()=>{
+    opts.push({img:GLSHIPS.img(x.id&&GLSHIPS.get(x.id)?x.id:'base','front'),label:shipName(x)+' · прочность '+x.hp+(a?', мощность '+a.pow+', '+a.kmh+' км/ч, уклонение '+a.dod:', ступени '+x.lv.pow+'/'+x.lv.spd+'/'+x.lv.dod),run:()=>{
       const cur=p.ship;p.ship=fl.splice(i,1)[0];fl.push(cur);log(p.name+' пересаживается на корабль «'+shipName(p.ship)+'».');dockOpen(p,0,onDone)}})});
   opts.push({label:'← Назад',run:()=>dockOpen(p,0,onDone)});
   ask('pick',{who:p.i,title:'⚓ Пересесть на другой корабль',text:'Сейчас: '+shipInfo(p)+'.',opts,noskip:true});
@@ -4767,7 +4767,7 @@ function pendingHtml(){
     return h+'<button class="btn" data-ui="picklist">Выбрать из списка</button></div></div></div>';
   }
   let h='<div class="ov"><div class="modal"><h2>'+esc(pe.title||'Выбор')+'</h2>'+(pe.text?'<div>'+esc(pe.text)+'</div>':'')+'<div class="grp">';
-  ACTS.forEach((a,i)=>{h+='<button class="btn" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+esc(a.label)+'</button>'});
+  ACTS.forEach((a,i)=>{h+='<button class="btn'+(a.img?' wimg':'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+(a.img?'<img class="shi" loading="lazy" alt="" src="'+a.img+'">':'')+(a.img?'<span>'+esc(a.label)+'</span>':esc(a.label))+'</button>'});
   if(pe.type==='pickloc'&&retr)h+='<button class="btn" data-ui="pickmap">Выбрать на карте</button>';
   return h+'</div></div></div>';
 }
@@ -5531,7 +5531,7 @@ let DUELMSG='';
 function miniShip(){let id='raid';try{id=localStorage.getItem('gl_ship')||id}catch(e){}const s=GLSHIPS.get(id);return s&&s.art?id:'raid'}
 function shipLine(id){const a=GLSHIPS.at(id);return 'мощность '+a.pow+' · уклонение '+a.dod+' · снаряд '+a.kmh+' км/ч · прочность '+a.hp}
 function shipPickHtml(){const cur=miniShip();
-  return '<div class="shp">'+GLSHIPS.list.map(s=>s.art&&!s.base?'<button data-shp="'+s.id+'" class="'+(s.id===cur?'on':'')+'"><b>'+esc(s.n)+'</b><small>'+s.hp+' ❤ · '+s.kmh+' км/ч</small></button>':'<button class="lk" disabled><b>'+esc(s.n)+'</b><small>🔒 скоро</small></button>').join('')+'</div><div class="shpi">'+esc(GLSHIPS.get(cur).n)+': '+shipLine(cur)+'</div>'}
+  return '<div class="shp">'+GLSHIPS.list.map(s=>s.art&&!s.base?'<button data-shp="'+s.id+'" class="'+(s.id===cur?'on':'')+'"><img loading="lazy" alt="" src="'+GLSHIPS.img(s.id,'front')+'"><b>'+esc(s.n)+'</b><small>'+s.hp+' ❤ · '+s.kmh+' км/ч</small></button>':'<button class="lk" disabled>'+(s.art?'<img loading="lazy" alt="" src="'+GLSHIPS.img(s.id,'front')+'">':'')+'<b>'+esc(s.n)+'</b><small>🔒 скоро</small></button>').join('')+'</div><div class="shpi">'+esc(GLSHIPS.get(cur).n)+': '+shipLine(cur)+'</div>'}
 function shipPickBind(again){document.querySelectorAll('[data-shp]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('gl_ship',b.dataset.shp)}catch(e){}again()})}
 function duelHtml(){const st=duelStats();
   return '<h2>⚓ Морская дуэль</h2><div class="small" style="margin-bottom:8px">Ваш корабль (1 лазер) против корабля Дозора. Целься, стреляй и уворачивайся.</div>'+shipPickHtml()+(DUELMSG?'<div class="hall-r" style="margin-bottom:8px"><span class="hn">'+esc(DUELMSG)+'</span></div>':'')
