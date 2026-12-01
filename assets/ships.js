@@ -29,7 +29,15 @@ function at(id,lv){
   o.hp=lv>=3?s.hp:Math.max(10,rnd(s.hp*k,5));
   o.fly=Math.round(360000/o.kmh);            // время полёта снаряда, мс (внутреннее)
   return o}
-g.GLSHIPS={list:SHIPS,img:function(id,k){return BASE+id+'_'+k+'.webp'},get:by,at:at,PCT:PCT,
+// ступени по показателям отдельно: lv={pow,spd,dod}; прочность растёт сама — по среднему уровню трёх показателей
+function hpLv(lv){return Math.floor((((lv&&lv.pow)|0)+((lv&&lv.spd)|0)+((lv&&lv.dod)|0))/3)}
+function atLv(id,lv){
+  var s=by(id);if(!s)return null;lv=lv||{pow:3,spd:3,dod:3};
+  var p=at(id,lv.pow),d=at(id,lv.dod),v=at(id,lv.spd),h=at(id,hpLv(lv));
+  return{id:s.id,n:s.n,pow:p.pow,dod:d.dod,kmh:v.kmh,fly:v.fly,hp:h.hp,price:s.price,art:s.art}}
+// цена улучшения с ступени lv на lv+1: 11% / 17% / 22% цены корабля, кратно 5, не меньше 5
+function upCost(id,lv){var s=by(id);if(!s)return 0;var k=[.11,.17,.22][lv|0]||.22;return Math.max(5,Math.round(s.price*k/5)*5)}
+g.GLSHIPS={list:SHIPS,atLv:atLv,upCost:upCost,hpLv:hpLv,img:function(id,k){return BASE+id+'_'+k+'.webp'},get:by,at:at,PCT:PCT,
   // с картинкой (доступны для выбора); остальные в списке показываются закрытыми
   ready:function(){return SHIPS.filter(function(s){return s.art})},
   // «ценность» для подсказок: сумма долей от максимума по всем 4 показателям
