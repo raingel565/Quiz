@@ -29,6 +29,7 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 @keyframes bl{50%{opacity:.4}}
 .ex{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd27a 35%,#ff6a2a 60%,rgba(255,60,20,0) 75%);animation:ex .6s ease-out forwards;pointer-events:none}
 @keyframes ex{to{transform:scale(5);opacity:0}}
+.exv{position:absolute;pointer-events:none;background:url(race/explosion.webp) 0 0/1600% 100% no-repeat;animation:exs .85s steps(15) forwards,exo .85s linear forwards;z-index:4}@keyframes exs{from{background-position:0 0}to{background-position:100% 0}}@keyframes exo{0%,70%{opacity:1}100%{opacity:0}}
 .sp{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:3px solid rgba(255,255,255,.75);animation:ex .7s ease-out forwards;pointer-events:none}
 .fl{position:absolute;font:800 24px system-ui;color:#fff;text-shadow:0 2px 6px #000,0 0 14px rgba(255,120,40,.9);pointer-events:none;animation:fu 1.1s ease-out forwards}
 @keyframes fu{to{transform:translateY(-44px);opacity:0}}
@@ -187,7 +188,8 @@ function applyAll(){foe=me==='r'?'g':'r';A=stat(me);
 function dmgOf(d,who){ // d = расстояние от центра в долях HW; возврат [урон, текст]
  var m=.7+who.pow*.15;if(d<.3)return[Math.round(10*m),'Центр'];if(d<.65)return[Math.round(5*m),'Борт'];if(d<1)return[Math.round(2*m),'Касание'];return[0,'Мимо']}
 function fl(txt,x,y){var e=document.createElement('div');e.className='fl';e.textContent=txt;e.style.left=(x-20)+'px';e.style.top=y+'px';ar.appendChild(e);setTimeout(function(){e.remove()},1100)}
-function fx(cls,x,y){var e=document.createElement('div');e.className=cls;e.style.left=x+'px';e.style.top=y+'px';ar.appendChild(e);setTimeout(function(){e.remove()},700)}
+(function(){var i=new Image();i.src='race/explosion.webp'})();
+function fx(cls,x,y){var e=document.createElement('div'),ms=700;if(cls==='ex'){var z=Math.round(W*.42);e.className='exv';e.style.width=e.style.height=z+'px';e.style.left=(x-z/2)+'px';e.style.top=(y-z*.7)+'px';ms=900}else{e.className=cls;e.style.left=x+'px';e.style.top=y+'px'}ar.appendChild(e);setTimeout(function(){e.remove()},ms)}
 var BV=[],BVI=0;function bvInit(){if(BV.length)return;for(var i=0;i<2;i++){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:fixed;left:-9999px;top:0;width:2px;height:2px;pointer-events:none';v.innerHTML='<source src="beam.webm" type="video/webm"><source src="beam.mp4" type="video/mp4">';document.body.appendChild(v);v.load();BV.push(v)}}
 var LSN=null;function lasersnd(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!LSN){LSN=new Audio('sfx_laser.mp3?v=1');LSN.preload='auto'}var a=LSN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function beam(xf,xn,yf,yn,w){lasersnd(1);var d=Math.hypot(xf-xn,yn-yf),ang=Math.atan2(xf-xn,yn-yf)*57.3;var ww=w*1.9,e=document.createElement('div');e.className='lzo';e.style.cssText='left:'+(xn-ww/2)+'px;top:'+(yn-d)+'px;width:'+ww+'px;height:'+d+'px;transform:rotate('+ang+'deg)';bvInit();var v=BV[BVI++%BV.length],life=460;
