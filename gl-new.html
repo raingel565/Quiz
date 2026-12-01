@@ -5122,6 +5122,7 @@ function setHtml(){
    +'<div class="tgrow"><b>Тема</b><div class="seg">'+seg('theme','dark','Тёмная')+seg('theme','light','Светлая')+'</div></div>'
    +'<div class="tgrow"><div><b>Уведомления в игре</b><div class="small">«Строка» — одна короткая строка внизу; полный список всегда в «📜 Что было».</div></div><div class="seg">'+seg('toast','off','Выкл')+seg('toast','one','Строка')+seg('toast','all','Все')+'</div></div>'
    +'<div class="tgrow"><div><b>Режим экономии</b><div class="small">Меньше анимаций, без размытия и фонового видео на палубе. Помогает, если телефон греется или быстро садится.</div></div><button class="btn tg'+(ecoOn()?' on':'')+'" data-qo="eco">'+(ecoOn()?'Вкл':'Выкл')+'</button></div>'
+   +'<div class="tgrow"><div><b>Статичный пейзаж</b><div class="small">Море на палубе без живой воды и волн — как раньше. Включи, если вода тормозит.</div></div><button class="btn tg'+(SET.still?' on':'')+'" data-qo="still">'+(SET.still?'Вкл':'Выкл')+'</button></div>'
    +tg('music','Музыка на стартовом экране','Играет до начала партии; в игре выключается.')
    +tg('adv','Совет хода','Строка «💡 Совет» подсказывает, что сейчас лучше сделать, и подсвечивает нужную кнопку и остров.')
    +tg('hints','Подсказка «что могу сделать»','Строка над картой подсказывает доступные действия и подсвечивает «Закончить ход».')
@@ -5566,6 +5567,7 @@ document.addEventListener('click',async ev=>{
   if(k==='theme'){SET.theme=bt.dataset.v;setSave();applyTheme()}
   else if(k==='install'){if(DEFER){try{DEFER.prompt();await DEFER.userChoice}catch(e){}DEFER=null}}
   else if(k==='toast'){SET.toast=bt.dataset.v;setSave();const h=document.getElementById('toasts');if(h){h.classList.toggle('one',SET.toast==='one');if(SET.toast==='off')h.querySelectorAll('.toast').forEach(e=>e.remove())}}
+  else if(k==='still'){SET.still=!SET.still;setSave();try{DK.sig='';render()}catch(e){}}
   else if(k==='eco'){SET.eco=!ecoOn();setSave();ecoApply();try{DK.sig='';render()}catch(e){}}
   else if(k==='music'){SET.music=!(SET.music!==false);setSave();musicSync()}
   else if(k==='hints'){SET.hints=!SET.hints;setSave();try{render()}catch(e){}}
@@ -5977,7 +5979,7 @@ function dkRender(){
   el.innerHTML=h;
   // фон-картинку не пересоздаём (на iPhone это давало чёрную вспышку): переносим прежний узел, если картинка та же
   oldBg.forEach(o=>{const n=[...el.querySelectorAll('.dkz img.dkbg,.dksky img')].find(x=>x.getAttribute('src')===o.getAttribute('src')&&x.parentNode&&x.parentNode.className===o.parentNode.className);if(n&&o.complete){o.setAttribute('style',n.getAttribute('style'));n.replaceWith(o)}});
-  if(window.DKSEA){const zz=el.querySelector('.dkz');if(zz&&!ecoOn()&&!wv&&!kwOn)DKSEA.update({z:zz,before:zz.querySelector('.dkisl'),W,H,Yh,sy:shTop+shH*0.9,sx:.5,bg:'assets/deck/bg-'+wk+'.webp',hf});else DKSEA.off()}
+  if(window.DKSEA){const zz=el.querySelector('.dkz');if(zz&&!ecoOn()&&!SET.still&&!wv&&!kwOn)DKSEA.update({z:zz,before:zz.querySelector('.dkisl'),W,H,Yh,sy:shTop+shH*0.9,sx:.5,bg:'assets/deck/bg-'+wk+'.webp',hf});else DKSEA.off()}
   dkPreload();
   {const eh=el.querySelector('.dkegght');clearTimeout(DK.hT);if(eh)DK.hT=setTimeout(dkHintHide,Math.max(300,(DK.hu||0)-Date.now()))}
   el.classList.toggle('fresh',fresh);el.classList.toggle('kwon',kwOn||!!wv);el.classList.toggle('wvon',!!wv);{const wk2=!!wv;el.classList.toggle('wvk',wk2);document.body.classList.toggle('wvk',wk2)}dkWv(el,wv);
