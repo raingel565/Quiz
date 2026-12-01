@@ -212,16 +212,17 @@ function tick(){var now=Date.now(),dt=Math.min(.05,(now-last)/1000);last=now;var
  if(NX.on)netTick(now);
  requestAnimationFrame(tick)}
 function aim(){phase='aim';$('rd').textContent='Раунд '+round+' из '+MAXR;say('Атака: наведите нос корабля штурвалом на соперника и жмите кнопку');gol.textContent='ОГОНЬ';xh.style.display='block';sp=(1.0+round*.15)*(1.35-A.acc*.12);$('sel').style.opacity=0;$('sel').style.pointerEvents='none'}
+var CAN=null;function cannon(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!CAN){CAN=new Audio('sfx_cannon.mp3?v=1');CAN.preload='auto'}var a=CAN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function fire(lz){if(phase!=='aim')return;phase='shot';var tg=La;xh.style.display='none';var fly=lz?300:A.fly;updLZ();
  // соперник уклоняется плавным движением
  var away=tg>=Le?-1:1,good=Math.random()<B.good;if(B.delay<fly)later(function(){dire=good?away:(Math.random()<.5?-1:1)},B.delay);later(function(){dire=0},fly*.95);
- var x0=nx(Lm),y0=H*.78,y1=HZ-eh*.3;sl.style.display=lz?'none':'block';$('sc').style.display='none';if(lz){beam(fxm(tg),nx(Lm),HZ-eh*.3,H-ph-H*.045+ph*.42,pw*.5);mz(nx(Lm),H-ph-H*.045+ph*.08);fl('ЛАЗЕР',nx(Lm),H*.62)}
+ if(!lz)cannon(1);var x0=nx(Lm),y0=H*.78,y1=HZ-eh*.3;sl.style.display=lz?'none':'block';$('sc').style.display='none';if(lz){beam(fxm(tg),nx(Lm),HZ-eh*.3,H-ph-H*.045+ph*.42,pw*.5);mz(nx(Lm),H-ph-H*.045+ph*.08);fl('ЛАЗЕР',nx(Lm),H*.62)}
  anim(fly,function(k){if(lz)return;var x1=fxm(tg),y=y0+(y1-y0)*k-Math.sin(k*Math.PI)*H*.06,sz=26-17*k;sl.style.width=sl.style.height=sz+'px';sl.style.left=(x0+(x1-x0)*k-sz/2)+'px';sl.style.top=(y-sz/2)+'px'},function(){sl.style.display='none';
   var d=Math.abs(tg-Le)/HW,r=dmgOf(d,A),x=fxm(tg);if(lz&&r[0])r=[r[0]*2,r[1]];
   if(r[0]){hpE-=r[0];setHp();fx('ex',x,y1);flick(en);shake();fl('−'+r[0],x,y1-24);say(r[1]+': −'+r[0])}else{fx('sp',x,y1+26);say('Мимо: соперник ушёл с линии')}
   if(hpE<=0)return end();later(defend,1000)})}
 function defend(){phase='def';dire=0;gol.textContent='—';say('Защита: уходите от красного пятна штурвалом (или ← →)');
- later(function(){var Lb=Math.max(.08,Math.min(.92,Lm+(Math.random()-.5)*B.spr));mk.style.left=nx(Lb)+'px';mk.style.top=(H*.86)+'px';mk.style.display='block';se.style.display='block';var x0=fxm(Le),y0=HZ-eh*.25,fly=B.fly;
+ later(function(){var Lb=Math.max(.08,Math.min(.92,Lm+(Math.random()-.5)*B.spr));mk.style.left=nx(Lb)+'px';mk.style.top=(H*.86)+'px';mk.style.display='block';se.style.display='block';cannon(.7);var x0=fxm(Le),y0=HZ-eh*.25,fly=B.fly;
   anim(fly,function(k){var e=Math.pow(k,1.7),x=x0+(nx(Lb)-x0)*e,y=y0+(H*.86-y0)*e,sz=10+44*e;se.style.width=se.style.height=sz+'px';se.style.left=(x-sz/2)+'px';se.style.top=(y-sz/2)+'px'},function(){se.style.display='none';mk.style.display='none';
    var d=Math.abs(Lb-Lm)/HW,r=dmgOf(d,B);if(r[0]){hpM-=r[0];setHp();hitFlash();shake();fx('ex',nx(Lb),H*.84);fl('−'+r[0],nx(Lb),H*.72);say(r[1]+': −'+r[0])}else{fx('sp',nx(Lb),H*.88);fl('Мимо',nx(Lb),H*.76);say('Мимо: вы ушли с линии')}
    if(hpM<=0)return end();later(function(){round++;if(round>MAXR)end();else aim()},1000)})},800)}
