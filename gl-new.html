@@ -5301,14 +5301,14 @@ function raceBest(){let v=null;try{v=JSON.parse(localStorage.getItem('gl_race_be
 function swimBest(){let v=null;try{v=JSON.parse(localStorage.getItem('gl_swim_best_'+raceSeed())||'null')}catch(e){}return v}
 function miniHtml(){
   const b=raceBest(),sb=swimBest();
-  return '<h2>🎮 Мини-игры</h2><div class="small" style="margin-bottom:8px">Играйте без сюжета и партии. Результаты не влияют на основную игру.</div>'
+  return '<h2>🎮 Мини-игры</h2><div class="small" style="margin-bottom:8px">Играйте без сюжета и партии. Результаты не влияют на основную игру.</div><div class="small" style="margin:2px 0">Ваш корабль для всех мини-игр:</div>'+shipPickHtml()
    +'<button class="mgc" data-race="1"><span class="e">🏁</span><span class="t"><b>Гонки пиратов</b><small>Доплывите до финиша первым, обходите скалы и мины, стреляйте по соперникам</small></span><em>'+(b?'рекорд дня<br>'+b.time.toFixed(1)+' с':'трасса дня')+'</em></button>'
    +'<button class="mgc" data-duel="1" style="margin-top:8px"><span class="e">⚓</span><span class="t"><b>Морская дуэль</b><small>Бой кораблей против капитанов и адмиралов Дозора: стреляйте и уворачивайтесь</small></span><em>'+(duelWins()?'побед: '+duelWins():'выберите врага')+'</em></button>'
    +'<button class="mgc" data-swim="1" style="margin-top:8px"><span class="e">♾️</span><span class="t"><b>Бесконечный заплыв</b><small>Плывите как можно дальше: шторм, боссы-заграждения, усиления на трассе</small></span><em>'+(sb?'рекорд дня<br>'+sb.score+' оч.':'трасса дня')+'</em></button>'
    +'<div class="grp" style="margin-top:12px"><b>Гонка: лучшее время дня</b></div><div id="racetop" class="small">Загрузка…</div>'
    +'<div class="grp" style="margin-top:12px"><b>Заплыв: лучшие очки дня</b></div><div id="swimtop" class="small">Загрузка…</div>';
 }
-function miniBind(){document.querySelectorAll('[data-duel]').forEach(b=>b.onclick=()=>qoOpen('duel'));document.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>raceOpen());document.querySelectorAll('[data-swim]').forEach(b=>b.onclick=()=>raceOpen('endless'));raceTop();swimTop()}
+function miniBind(){shipPickBind(()=>qoOpen('mini'));document.querySelectorAll('[data-duel]').forEach(b=>b.onclick=()=>qoOpen('duel'));document.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>raceOpen());document.querySelectorAll('[data-swim]').forEach(b=>b.onclick=()=>raceOpen('endless'));raceTop();swimTop()}
 async function swimTop(){
   try{
     const rdb=await fbLoad();const sn=await rdb.ref('swim/'+raceSeed()).orderByChild('score').limitToLast(10).once('value');
@@ -5328,7 +5328,7 @@ async function raceTop(){
 }
 function raceOpen(m){
   qoClose();const old=document.getElementById('racefr');if(old)old.remove();
-  const f=document.createElement('iframe');f.id='racefr';f.src='assets/race/'+(m==='endless'?'endless':'index')+'.html?seed='+raceSeed()+'&v='+Date.now();
+  const f=document.createElement('iframe');f.id='racefr';f.src='assets/race/'+(m==='endless'?'endless':'index')+'.html?seed='+raceSeed()+'&ship='+miniShip()+'&v='+Date.now();
   f.setAttribute('allow','autoplay');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100000;background:#000';
   document.body.appendChild(f);
 }
