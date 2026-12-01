@@ -14,7 +14,9 @@ var SHIPS=[
  {id:'destr', n:'Destroyer',        pow:7,dod:3,kmh:550,hp:50,price:60,art:1},
  {id:'love',  n:'Lovegate',         pow:4,dod:7,kmh:650,hp:30,price:50,art:1},
  {id:'king',  n:'Любовь короля',    pow:4,dod:7,kmh:600,hp:40,price:55,art:1},
- {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:650,hp:30,price:65,art:1}
+ {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:650,hp:30,price:65,art:1},
+ // базовый корабль: все стартуют на нём; не продаётся и не выбирается в списках; 6 цветов игрока (img с 3-м аргументом)
+ {id:'base',  n:'Базовый корабль',  pow:3,dod:3,kmh:500,hp:20,price:0,art:1,base:1}
 ];
 function by(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i];return null}
 function rnd(v,s){return Math.round(v/s)*s}
@@ -22,7 +24,7 @@ function rnd(v,s){return Math.round(v/s)*s}
 function at(id,lv){
   var s=by(id);if(!s)return null;
   lv=lv==null?3:Math.max(0,Math.min(3,lv|0));var k=PCT[lv];
-  var o={id:s.id,n:s.n,lv:lv,price:s.price,art:s.art};
+  var o={id:s.id,n:s.n,lv:lv,price:s.price,art:s.art,base:s.base};
   o.pow=lv>=3?s.pow:Math.max(1,Math.round(s.pow*k));
   o.dod=lv>=3?s.dod:Math.max(1,Math.round(s.dod*k));
   o.kmh=lv>=3?s.kmh:Math.max(300,rnd(s.kmh*k,50));
@@ -37,9 +39,9 @@ function atLv(id,lv){
   return{id:s.id,n:s.n,pow:p.pow,dod:d.dod,kmh:v.kmh,fly:v.fly,hp:h.hp,price:s.price,art:s.art}}
 // цена улучшения с ступени lv на lv+1: 11% / 17% / 22% цены корабля, кратно 5, не меньше 5
 function upCost(id,lv){var s=by(id);if(!s)return 0;var k=[.11,.17,.22][lv|0]||.22;return Math.max(5,Math.round(s.price*k/5)*5)}
-g.GLSHIPS={list:SHIPS,atLv:atLv,upCost:upCost,hpLv:hpLv,img:function(id,k){return BASE+id+'_'+k+'.webp'},get:by,at:at,PCT:PCT,
+g.GLSHIPS={list:SHIPS,atLv:atLv,upCost:upCost,hpLv:hpLv,img:function(id,k,c){return BASE+id+'_'+k+(c==null?'':c)+'.webp'},get:by,at:at,PCT:PCT,
   // с картинкой (доступны для выбора); остальные в списке показываются закрытыми
-  ready:function(){return SHIPS.filter(function(s){return s.art})},
+  ready:function(){return SHIPS.filter(function(s){return s.art&&!s.base})},
   // «ценность» для подсказок: сумма долей от максимума по всем 4 показателям
   rand:function(r){var a=this.ready();return a[Math.floor((r||Math.random)()*a.length)]}};
 })(typeof window!=='undefined'?window:this);
