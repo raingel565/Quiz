@@ -242,17 +242,17 @@ var fs='precision highp float;uniform vec2 R;uniform float HZ,YB,S,CX,ZOOM,T,SP,
 'vec2 q=vec2(wx,wz);float e=.03;float h0=H(q);float hx=H(q+vec2(e,0.))-h0;float hz=H(q+vec2(0.,e*6.))-h0;\n'+
 'vec3 n=normalize(vec3(-hx*2.2,e*1.4,-hz*1.2));\n'+
 'float fres=pow(1.-clamp(n.y,0.,1.),1.)*0.;float far=1.-smoothstep(0.,.9,v);\n'+
-'vec3 deep=vec3(.03,.035,.1),mid=vec3(.11,.1,.22),hor=vec3(.95,.46,.22);\n'+
+'vec3 deep=vec3(.02,.06,.12),mid=vec3(.05,.17,.27),hor=vec3(.62,.32,.3);\n'+
 'vec3 col=mix(deep,mid,smoothstep(.25,.85,h0));'+
 // sun glitter column
 'float sx=(gl_FragCoord.x/R.x-.5);float cone=exp(-sx*sx*(5.+30.*v));\n'+
 'float gls=pow(clamp(.5+ (hx*9.+hz*3.),0.,1.),5.)*cone*(1.6-v)*1.5;\n'+
 'col+=vec3(1.,.62,.3)*gls*(.22+.45*far);\n'+
-'col+=vec3(.5,.2,.08)*pow(far,2.)*.7;col=mix(col,hor*.85,pow(far,2.0)*.55);'+
+'col+=vec3(.35,.17,.1)*pow(far,3.)*.45;col=mix(col,hor*.8,pow(far,2.0)*.4);'+
 // foam on crests
-'float cr=smoothstep(.62,.9,h0)*smoothstep(.3,.7,fb(q*vec2(10.,1.6)+vec2(0.,T*.0)));col+=vec3(.95,.72,.62)*cr*(.3+.35*(1.-far));'+
+'float cr=smoothstep(.62,.9,h0)*smoothstep(.3,.7,fb(q*vec2(10.,1.6)+vec2(0.,T*.0)));col+=vec3(.7,.82,.95)*cr*(.3+.35*(1.-far));'+
 // speed streaks of foam
-'float spd=.25+.75*SP;float st=smoothstep(.72,.95,vn(vec2(wx*38.,wz*.35)));float st2=smoothstep(.78,.97,vn(vec2(wx*17.+3.,wz*.2)));col+=vec3(.95,.72,.62)*(st*.3+st2*.35)*spd*(1.-far);float wv=sin(wz*.9+fb(vec2(wx*3.,wz*.12))*5.)*.5+.5;col+=vec3(.5,.22,.15)*smoothstep(.82,1.,wv)*(1.-far)*(.2+.5*SP);\n'+
+'float spd=.25+.75*SP;float st=smoothstep(.72,.95,vn(vec2(wx*38.,wz*.35)));float st2=smoothstep(.78,.97,vn(vec2(wx*17.+3.,wz*.2)));col+=vec3(.78,.88,.98)*(st*.3+st2*.35)*spd*(1.-far);float wv=sin(wz*.9+fb(vec2(wx*3.,wz*.12))*5.)*.5+.5;col+=vec3(.25,.4,.55)*smoothstep(.82,1.,wv)*(1.-far)*(.2+.5*SP);\n'+
 'float wk=0.;float wd=0.;for(int i=0;i<4;i++){vec3 sh=SH[i];if(sh.z>0.){float d=sh.y-.8-wz;float dx=wx-sh.x;float f=sh.z;\n'+
 'if(d>-2.8&&d<34.){float dd=max(d,0.);float ad=abs(dx);\n'+
 'float n1=fb(vec2(wx*26.+T*.35,wz*1.3));float n2=W2>.5?.5:fb(vec2(wx*55.-T*.2,wz*2.6+3.));\n'+
