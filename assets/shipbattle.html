@@ -155,7 +155,7 @@ var LZN=0,LZIMG='data:image/webp;base64,UklGRpQtAABXRUJQVlA4WAoAAAAQAAAAKwEA9wAA
 function updLZ(){var e=document.getElementById('lzb');if(!e)return;document.getElementById('lzn').textContent=LZN;e.classList.toggle('off',LZN<=0||!(phase==='aim'||phase==='rec'||(phase==='net'&&NX.live)))}
 function lvOf(k){return LVS&&LVS[k]?LVS[k]:(k===me?LV:START[k])}
 var CS=null; // корабль из каталога (assets/ships.js): точные числа вместо ступеней
-function stat(k){if(CS&&k===me&&mode==='bot')return Object.assign({},SH[k],{n:CS.n,man:CS.dod,pow:CS.pow,fly:CS.fly});var l=lvOf(k);return Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]})}
+function stat(k){if(CS&&k===me&&mode==='bot')return Object.assign({},SH[k],{n:CS.n,man:CS.dod,pow:CS.pow,fly:CS.fly,rear:GLSHIPS.img(CS.id,'rear'),front:GLSHIPS.img(CS.id,'front')});var l=lvOf(k);return Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]})}
 function pS(k){return NAMES[k]||(k===me?'И1':'И2')}
 function mkBoss(i){return Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]})}
 function nx(L){return W*(.12+.76*L)}
@@ -369,7 +369,7 @@ function netFinish(){
 }
 var Q=new URLSearchParams(location.search);var MINI=Q.get('mini')==='1';document.body.className='gl';
 mode='bot';lvl=Math.max(0,Math.min(3,+Q.get('boss')||0));GLF=+Q.get('flag')||0;hpMax=+Q.get('hp')||20;CUR=Math.max(0,Math.min(hpMax,+Q.get('cur')||0));FIN=+Q.get('fin')||0;LV={pow:Math.max(0,Math.min(3,+Q.get('pw')||0)),spd:Math.max(0,Math.min(3,+Q.get('sp')||0)),dod:Math.max(0,Math.min(3,+Q.get('dd')||0))};LZN=Math.max(0,+Q.get('lz')||0);LZ0=LZN;if(!LZN)document.body.className='gl nolz';me=Q.get('ship')==='g'?'g':'r';
-var SID=Q.get('sid');if(SID&&window.GLSHIPS&&GLSHIPS.get(SID)&&GLSHIPS.get(SID).art){CS=GLSHIPS.at(SID,Q.get('sl')==null?3:+Q.get('sl'));me=CS.art;foe=me==='r'?'g':'r';if(!Q.get('hp'))hpMax=CS.hp;CUR=Math.min(CUR,hpMax)}
+var SID=Q.get('sid');if(SID&&window.GLSHIPS&&GLSHIPS.get(SID)&&GLSHIPS.get(SID).art){CS=GLSHIPS.at(SID,Q.get('sl')==null?3:+Q.get('sl'));me='r';foe='g';if(!Q.get('hp'))hpMax=CS.hp;CUR=Math.min(CUR,hpMax)}
 if(Q.get('net')==='1'){document.body.className='gl';}
 if(Q.get('hot')==='1'){mode='hot';var g3=function(k){var a=(Q.get(k)||'0,0,0').split(',').map(Number);return{pow:Math.max(0,Math.min(3,a[0]||0)),spd:Math.max(0,Math.min(3,a[1]||0)),dod:Math.max(0,Math.min(3,a[2]||0))}};
  LVS={r:g3('p1'),g:g3('p2')};HPS={r:Math.max(1,+Q.get('hp1')||20),g:Math.max(1,+Q.get('hp2')||20)};LZS={r:Math.max(0,+Q.get('lz1')||0),g:Math.max(0,+Q.get('lz2')||0)};LZ0S={r:LZS.r,g:LZS.g};
