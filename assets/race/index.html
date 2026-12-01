@@ -435,7 +435,7 @@ function reset(){
 // ---------- перспектива ----------
 function proj(z){var p=P0*(1-z/ZMAX);if(p<0)p=0;if(p>1.15)p=1.15;return p}
 function sy(p){return HZ+(YB-HZ)*Math.pow(p,1.55)}
-var ZOOM=4.4,camX=.5;
+var ZOOM=3.0,camX=.5;
 function sx(p,x){return W*.5+(x-camX)*W*ZOOM*(.28+.72*p)}
 function sc(p){return .1+.9*Math.pow(p,1.35)}
 // ---------- управление ----------
@@ -650,7 +650,7 @@ function loop(ts){var raw=(ts-lastT)/1000||0,dt=Math.min(.05,raw);lastT=ts;dtG=d
   if(phase==='run'&&!SIMPLE_&&SEAGL){QW+=raw;if(QW>2){fa+=raw;fn++;if(fn>=70){var avg=fa/fn*1000;if(avg>27&&QL<3){QL++;if(QL>=3)setSimple(true,false);else{SEAGL.setTier(QL);if(SKYGL)SKYGL.setTier(QL)}}fa=0;fn=0}}}else{QW=0;fa=0;fn=0}
   requestAnimationFrame(loop)}
 var WN=[];function mkWind(){var w=$('wind');w.innerHTML='';WN=[];for(var i=0;i<20;i++){var a=Math.random()*6.283;if(Math.abs(Math.cos(a))<.4)a+=1.1;var e=document.createElement('i');w.appendChild(e);WN.push({e:e,a:a,t:Math.random(),k:.6+Math.random()*.8})}}
-function layout(){W=ar.clientWidth;H=ar.clientHeight;HZ=H*HZR;YB=H*.98;SHH=H*.2;var bi=$('bgimg'),iw=W*1.14,ih=iw*2576/1438;bi.style.width=iw+'px';bi.style.height=ih+'px';bi.style.left=((W-iw)/2)+'px';bi.style.top=(HZ-.542*ih)+'px';if(SEAGL){if(!SEAGL.cv.parentNode){ar.insertBefore(SEAGL.cv,$('waves'));$('waves').style.display='none'}SEAGL.size(W,H,HZ,YB)}if(SKYGL){if(!SKYGL.cv.parentNode)ar.insertBefore(SKYGL.cv,$('bgimg'));SKYGL.size(W,H,HZ)}}
+function layout(){W=ar.clientWidth;H=ar.clientHeight;HZ=H*HZR;YB=H*.98;SHH=H*.15;var bi=$('bgimg'),iw=W*1.14,ih=iw*2576/1438;bi.style.width=iw+'px';bi.style.height=ih+'px';bi.style.left=((W-iw)/2)+'px';bi.style.top=(HZ-.542*ih)+'px';if(SEAGL){if(!SEAGL.cv.parentNode){ar.insertBefore(SEAGL.cv,$('waves'));$('waves').style.display='none'}SEAGL.size(W,H,HZ,YB)}if(SKYGL){if(!SKYGL.cv.parentNode)ar.insertBefore(SKYGL.cv,$('bgimg'));SKYGL.size(W,H,HZ)}}
 function start(){sndInit();reset();layout();$('intro').style.display='none';var n=3,c=$('cnt');phase='count';c.style.display='flex';
   (function tick(){if(n>0){c.textContent=n;n--;setTimeout(tick,800)}else{c.textContent='ПЛЫВЁМ!';setTimeout(function(){c.style.display='none'},500);phase='run';t0=performance.now()}})()}
 $('rb').onclick=start;$('bGo').onclick=start;
