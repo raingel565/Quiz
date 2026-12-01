@@ -9,7 +9,7 @@ var SHIPS=[
  {id:'raid',  n:'Галеон Рейд',      pow:7,dod:3,kmh:750,hp:70,price:90,art:1},
  {id:'shark', n:'SharkMarine',      pow:4,dod:5,kmh:500,hp:40,price:35,art:1},
  {id:'renn',  n:'Роннисанс',        pow:4,dod:7,kmh:650,hp:40,price:60,art:1},
- {id:'neo',   n:'Неошторм',         pow:3,dod:8,kmh:650,hp:30,price:50,art:null},
+ {id:'neo',   n:'Неошторм',         pow:3,dod:8,kmh:650,hp:30,price:50,art:1},
  {id:'donat', n:'Донат',            pow:6,dod:3,kmh:550,hp:60,price:60,art:null},
  {id:'destr', n:'Destroyer',        pow:7,dod:3,kmh:550,hp:50,price:60,art:null},
  {id:'love',  n:'Lovegate',         pow:4,dod:7,kmh:650,hp:30,price:50,art:null},
