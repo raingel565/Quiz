@@ -20,13 +20,13 @@ var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,S,CX,ZOOM,T,P0,
 'float wk=0.,wd=0.;if(SH.z>0.){float d=SH.y-.8-wz;float dx=wx-SH.x;float f=SH.z;\n'+
 'if(d>-2.8&&d<34.){float dd=max(d,0.);float ad=abs(dx);\n'+
 'float n1=fb(vec2(wx*26.+T*.35,wz*1.3));float n2=fb(vec2(wx*55.-T*.2,wz*2.6+3.));\n'+
-'float tw=.045+.0035*dd;float turb=smoothstep(tw,tw*.35,ad)*(1.-smoothstep(1.,26.,dd))*smoothstep(-2.8,0.,d);\n'+
-'float foam=turb*smoothstep(.22,.5,n1*.65+n2*.5)*1.4;\n'+
-'float w=.06+.0042*dd;float arm=smoothstep(.016+.0006*dd,0.,abs(ad-w))*(1.-smoothstep(4.,34.,dd))*smoothstep(0.,3.,d);\n'+
-'foam+=arm*smoothstep(.3,.6,n1*.55+n2*.55)*1.1;\n'+
+'float tw=.05+.0042*dd;float turb=smoothstep(tw,tw*.35,ad)*(1.-smoothstep(1.,26.,dd))*smoothstep(-2.8,0.,d);\n'+
+'float foam=turb*smoothstep(.2,.5,n1*.65+n2*.5)*1.7;\n'+
+'float w=.075+.0034*dd;float arm=smoothstep(.026+.001*dd,0.,abs(ad-w))*(1.-smoothstep(4.,34.,dd))*smoothstep(0.,3.,d);\n'+
+'foam+=arm*smoothstep(.25,.55,n1*.55+n2*.55)*1.4;\n'+
 'float sp=smoothstep(.07+.003*dd,.02,abs(ad-w*1.5))*(1.-smoothstep(2.,30.,dd))*smoothstep(.5,4.,d);foam+=sp*smoothstep(.62,.84,n2)*.8;\n'+
 'wk+=foam*f;wd+=turb*.5*f;}}\n'+
-'col*=1.-clamp(wd,0.,.5)*.3;col=mix(col,vec3(.92,.96,1.),clamp(wk,0.,1.)*.85);\n'+
+'col*=1.-clamp(wd,0.,.5)*.3;col=mix(col,vec3(.92,.96,1.),clamp(wk,0.,1.)*.8);\n'+
 'col*=1.-.3*smoothstep(.55,1.,v)*(1.-cone);\n'+
 'gl_FragColor=vec4(col,1.);}';
 var P0=.68,ZMAX=62,ZOOM=1.7,Q=.6,FPS=28;
