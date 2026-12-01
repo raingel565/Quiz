@@ -30,7 +30,7 @@ var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,S,CX,ZOOM,T,P0,
 'col*=1.-.3*smoothstep(.55,1.,v)*(1.-cone);\n'+
 'gl_FragColor=vec4(col,1.);}';
 var P0=.68,ZMAX=62,ZOOM=1.7,Q=.6,FPS=28;
-var cv=null,gl=null,U=null,ok=null,S0=0,T0=0,last=0,raf=0,st={W:0,H:0,Yh:0,sy:0,sx:.5,on:0},cache={},cols={d:[.03,.07,.1],m:[.07,.17,.22],h:[.5,.3,.2]};
+var cv=null,gl=null,U=null,ok=null,S0=0,T0=0,last=0,raf=0,SAIL=null,st={W:0,H:0,Yh:0,sy:0,sx:.5,on:0},cache={},cols={d:[.03,.07,.1],m:[.07,.17,.22],h:[.5,.3,.2]};
 function init(){
   if(ok!==null)return ok;
   try{cv=document.createElement('canvas');cv.className='dksea';
@@ -61,7 +61,11 @@ function draw(now){
   var k=Q,v=Math.max(.05,Math.min(1,(st.sy-st.Yh)/(st.H-st.Yh))),p=Math.pow(v,1/1.55),z=ZMAX*(1-p/P0);
   gl.uniform2f(U.R,cv.width,cv.height+st.Yh*k);gl.uniform1f(U.HZ,st.Yh*k);gl.uniform1f(U.YB,st.H*k);
   gl.uniform1f(U.S,S0);gl.uniform1f(U.CX,.5);gl.uniform1f(U.ZOOM,ZOOM);gl.uniform1f(U.T,T0);gl.uniform1f(U.P0,P0);gl.uniform1f(U.ZMAX,ZMAX);
-  gl.uniform3f(U.SH,st.sx,S0+z+.8,st.sy>0?.6:0);gl.uniform3fv(U.CD,cols.d);gl.uniform3fv(U.CM,cols.m);gl.uniform3fv(U.CH,cols.h);
+  var sx=st.sx,sy=st.sy,f=st.sy>0?.6:0;
+  if(SAIL){var t=(performance.now()-SAIL.t0)/SAIL.dur;if(t>=1){SAIL=null}else{var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,py=SAIL.y0+(SAIL.y1-SAIL.y0)*e,px=SAIL.x0+(SAIL.x1-SAIL.x0)*e;
+    var vv=Math.max(.05,Math.min(1,(py-st.Yh)/(st.H-st.Yh))),pp=Math.pow(vv,1/1.55);sy=py;sx=.5+(px-st.W/2)/(st.W*ZOOM*(.28+.72*pp));f=Math.min(1,.6+t*3)}}
+  if(sy!==st.sy){var v2=Math.max(.05,Math.min(1,(sy-st.Yh)/(st.H-st.Yh))),p2=Math.pow(v2,1/1.55);z=ZMAX*(1-p2/P0)}
+  gl.uniform3f(U.SH,sx,S0+z+.8,f);gl.uniform3fv(U.CD,cols.d);gl.uniform3fv(U.CM,cols.m);gl.uniform3fv(U.CH,cols.h);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 g.DKSEA={
   // o: z — контейнер сцены (.dkz), before — узел, перед которым вставить холст, W,H,Yh — размеры/горизонт в px,
@@ -74,6 +78,8 @@ g.DKSEA={
     if(o.bg)sample(o.bg,o.hf||.4,function(c){cols.d=c.d;cols.m=c.m;cols.h=c.h});
     if(!raf){st.on=1;last=0;raf=requestAnimationFrame(draw)}
     return true},
+  // кильватер плывущего корабля: ватерлиния идёт из (x0,y0) в (x1,y1) за dur мс; true — вода включена и след рисует шейдер
+  sail:function(o){if(!ok||!cv||!cv.isConnected||!cv.offsetParent||!o)return false;SAIL={t0:performance.now(),dur:o.dur,x0:o.x0,y0:o.y0,x1:o.x1,y1:o.y1};return true},
   off:function(){if(cv&&cv.parentNode)cv.remove();if(raf){cancelAnimationFrame(raf);raf=0}},
   get ok(){return ok}};
 })(window);
