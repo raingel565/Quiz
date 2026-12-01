@@ -360,7 +360,7 @@ function netCount(){
 function netFire(lz){
   if(!NX.live||NX.paused||NX.ended)return 0;var now=Date.now();if(now<NX.readyAt)return 0;
   if(lz===true){if(LZN<=0)return 0;LZN--;NX.lzUsed++;updLZ()}
-  var tg=Lm,fly=lz?300:A.fly;NX.readyAt=now+NX.reload;
+  var tg=Lm,fly=lz?300:A.fly;NX.readyAt=now+NX.reload;if(lz!==true)cannon(1);
   nsend({t:'f',L:tg,lz:lz===true,fly:fly});
   var x0=nx(Lm),y0=H*.78,y1=HZ-eh*.3;
   if(lz===true){beam(fxm(tg),nx(Lm),HZ-eh*.3,H-ph-H*.045+ph*.42,pw*.5);mz(nx(Lm),H-ph-H*.045+ph*.08);fl('ЛАЗЕР',nx(Lm),H*.62)}
@@ -369,6 +369,7 @@ function netFire(lz){
   return 1;
 }
 function netIncoming(m){
+  if(!m.lz)cannon(.7);
   (m.lz?lzShot:shell)(m.L,m.fly,function(){
     if(!NX.live||NX.ended)return;
     var d=Math.abs(m.L-Lm)/HW,r=dmgOf(d,B);if(m.lz&&r[0])r=[r[0]*2,r[1]];
