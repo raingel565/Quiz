@@ -978,6 +978,20 @@ body.stream #mapscroll{flex:1;min-height:0;display:flex;align-items:center;justi
 body.stream #mapscroll #map{min-width:0!important;width:100%;height:100%;max-height:none}
 body.stream #legend{font-size:clamp(11px,.9vw,15px)}
 body.stream #side{overflow:hidden;min-height:0}
+/* трансляция: палубы всех игроков в ряд */
+body.stream.tvdk #mapscroll,body.stream.tvdk #legend,body.stream.tvdk #mapz,body.stream.tvdk #mapdk{display:none!important}
+body.stream.tvdk main{grid-template-columns:minmax(0,1fr)}body.stream.tvdk #side{display:none}
+body.stream.tvdk #mapwrap{padding:8px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.stream #mapwrap #deck.tvdeck{flex:1;height:auto;min-height:0;max-height:none;border-radius:12px}
+#deck .tvc{position:absolute;top:0;bottom:0;overflow:hidden;border-radius:14px;--pc:#888;contain:strict}
+#deck .tvc::before{content:'';position:absolute;inset:0;z-index:8;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 3px var(--pc)}
+#deck .tvc:not(.act)::after{content:'';position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.3);pointer-events:none}
+#deck .tvc.act::before{box-shadow:inset 0 0 0 5px var(--pc),inset 0 0 28px var(--pc)}
+.tvlog{display:flex;gap:18px;overflow:hidden;white-space:nowrap;padding:8px 14px 2px;font-size:clamp(13px,1.2vw,20px);color:#f3ead6}
+.tvlog[hidden]{display:none}body.stream #mapdk{display:none!important}
+.tvlog span{opacity:.6}.tvlog span:first-child{opacity:1;font-weight:700}
+.sttop .tvbtn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit}
+
 body.stream #top{padding:10px 18px}
 body.stream #top .title{font-size:clamp(18px,1.8vw,30px)}
 body.stream #now{font-size:clamp(14px,1.3vw,22px)}
@@ -1623,7 +1637,7 @@ body.dkon .tp-m .tm-od{display:none}
 #cardfx .cfrow{gap:14px}
 body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:rgba(10,14,18,.88)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N135</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N136</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=2"></script>
 <script src="assets/duel-scene.js?v=21"></script>
@@ -5845,6 +5859,7 @@ function dkEvents(p,neigh,show){
   if(DK.cq.length)setTimeout(dkPlay,80);
 }
 function dkRender(){
+  if(document.body.classList.contains('stream'))return;
   const wrap=document.getElementById('mapwrap');if(!wrap)return;
   let el=document.getElementById('deck');
   const on=dkOn();
@@ -6616,7 +6631,7 @@ function renderSetup(){
 // ---------- online (каждый на своём устройстве) ----------
 // Схема: у всех одинаковый seed и одинаковые стартовые данные; по сети ходят только решения игроков
 // (индекс действия или выкладка карт перед дуэлью). Каждое устройство пересчитывает партию само.
-const STREAM={on:false,fix:0};
+const STREAM={on:false,fix:0,view:'decks'};
 const NET={on:false,stage:'menu',code:null,uid:null,me:-1,db:null,meta:null,seats:[],remote:{},log:[],started:false,wq:Promise.resolve(),desync:false,err:'',unsub:[],name:''};
 const CHUNK=20,chunkId=i=>'c'+String(i).padStart(4,'0');
 const safeId=x=>String(x).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,100);
@@ -6708,16 +6723,61 @@ function startOnline(meta){
 // ---------- режим трансляции: только карта и журнал, без управления ----------
 function streamTop(){
   const p=P();
+  const tvb='<button class="pill tvbtn" data-tv="1">'+(STREAM.view==='map'?'🚢 Палубы':'🗺 Карта')+'</button>';
   const adm=G.akainu?'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+adm().col+'">'+av(G.adm||'akainu')+'</span>'+adm().short+': '+esc(locName(G.akainu.loc))+(G.akainu.stun>0?' 💫':'')+'</span>':'';
   return '<span class="title">Гранд Лайн</span><div class="sttop"><span class="pill">📺 Комната <span class="code">'+esc(NET.code||'')+'</span></span><span class="pill">Раунд '+G.round+'</span>'
     +(G.winner==null&&p?'<span class="pill" style="box-shadow:0 0 0 2px '+p.color+'"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span> Ход: '+esc(p.name)+' · ОД '+G.ap+'</span>':'')
-    +(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')+adm+'</div>';
+    +tvb+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')+adm+'</div>';
 }
 function streamSide(){
   const pl=G.players.map((q,i)=>'<div class="spl'+(i===G.cur&&G.winner==null?' act':'')+'" style="--pc:'+q.color+'"><span class="avw" style="--pc:'+q.color+'">'+av(q.ch)+'</span><div><b>'+esc(q.name)+'</b><small>'+esc(CH[q.ch].n)+(q.jail>0?' · в тюрьме':'')+'</small></div><div class="st"><span>🪙 '+q.berries+'</span><span>⚑ '+(4-q.fl)+'</span><span>🗿 '+q.pon.length+'</span></div></div>').join('');
   const lg=G.log.slice(0,26).map(l=>'<div class="ll">'+esc(lgv(l))+'</div>').join('');
   return '<div class="splist">'+pl+'</div><div class="slog"><h3>Журнал</h3>'+lg+'</div>';
 }
+
+// палуба одного игрока для трансляции: только картинка, без плашек и управления
+function tvScene(q,W,H){
+  const wk=dkWeather(),neigh=dkNeigh(q.loc);
+  const near=neigh.filter(x=>dkSea(x)===dkSea(q.loc)||x==='Z'||x==='L').sort((a,b)=>nodeNum(a)-nodeNum(b));
+  const far=neigh.filter(x=>!near.includes(x)).sort();
+  const hf=DK_BG[wk],bs=Math.max(W/1080,H/1935),bw=1080*bs,bh=1935*bs;
+  let Yh=H*0.40;let top=Yh-hf*bh;top=Math.min(0,Math.max(H-bh,top));Yh=top+hf*bh;
+  const two=far.length>0,rowNear=two?Yh+H*0.15:Yh+H*0.012,rowFar=Yh+H*0.004,isl=[];
+  const place=(arr,y,maxW,scale)=>{const n=arr.length;if(!n)return;const gap=W/n,w=Math.min(gap*0.92,maxW)*scale;arr.forEach((id,i)=>isl.push({id,cx:gap*(i+.5),y,w,far:scale<1}))};
+  place(far,rowFar,Math.min(W*0.28,H*0.3),0.62);
+  place(near,rowNear,two?Math.min(W*0.36,H*0.36):Math.min(W*0.42,H*0.42),1);
+  const bgst='left:'+((W-bw)/2).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+bw.toFixed(1)+'px;height:'+bh.toFixed(1)+'px';
+  let h='<div class="dkz"><img class="dkbg" src="assets/deck/bg-'+wk+'.webp" alt="" style="'+bgst+'">';
+  if(wk==='still'||wk==='tarai'||wk==='storm'||wk==='buster')h+='<div class="dksky" style="height:'+(Yh+4).toFixed(0)+'px"><img src="assets/deck/bg-'+wk+'.webp" alt="" style="left:'+((W-bw)/2-8).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+(bw+16).toFixed(1)+'px;height:'+bh.toFixed(1)+'px"></div>';
+  h+=dkFx(wk,W,H,Yh,'back')+'<div class="dkisl wx-'+wk+'">';
+  for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a]||DK_ART.base,iw=o.w,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(a==='fin'?0.97:0.9);
+    h+='<img class="dki'+(G.dead&&G.dead[o.id]?' dead':'')+'" src="assets/deck/'+a+'.webp" alt="" style="left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px">';
+    if(a!=='fin'){const fw=o.w*1.12,fh=Math.max(14,o.w*0.2);h+='<i class="dkfoam" style="left:'+(o.cx-fw/2).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.55).toFixed(1)+'px;width:'+fw.toFixed(1)+'px;height:'+fh.toFixed(1)+'px"></i>'}}
+  h+='</div>';
+  const shH=two?Math.min(H*0.28,W*0.55):Math.min(H*0.33,W*0.62),shW=shH*400/779,shTop=rowNear+H*0.068;
+  h+='<div class="dkship wx-'+wk+'" style="left:'+(W/2-shW/2).toFixed(0)+'px;top:'+shTop.toFixed(0)+'px;width:'+shW.toFixed(0)+'px"><img src="'+GLSHIPS.img('base','rear',(q.i|0)%6)+'" alt=""></div>';
+  playersAt(q.loc).filter(o=>o!==q).forEach((o,k)=>{const sh=shH*0.38,sw=sh*360/294;h+='<img class="dkopp fl" src="'+oppImg(o)+'" alt="" style="left:'+(W*0.97-sw-k*sw*0.5).toFixed(0)+'px;top:'+(shTop+shH*0.62-sh+k*8).toFixed(0)+'px;width:'+sw.toFixed(0)+'px">'});
+  return h+dkFx(wk,W,H,Yh,'front')+'</div>';
+}
+function tvDecks(){
+  const wrap=document.getElementById('mapwrap');if(!wrap)return;
+  document.body.classList.toggle('tvdk',STREAM.view!=='map');
+  let el=document.getElementById('deck'),lg=document.getElementById('tvlog');
+  if(STREAM.view==='map'){if(el)el.hidden=true;if(lg)lg.hidden=true;return}
+  if(!el){el=document.createElement('div');el.id='deck';wrap.insertBefore(el,wrap.firstChild)}
+  if(!lg){lg=document.createElement('div');lg.id='tvlog';lg.className='tvlog';wrap.appendChild(lg)}
+  el.hidden=false;lg.hidden=false;el.classList.add('tvdeck');
+  const TW=el.clientWidth||innerWidth-60,H=Math.round(el.clientHeight||innerHeight-200),N=G.players.length,gap=10;
+  const cw=Math.min(Math.floor((TW-gap*(N-1))/N),Math.round(H*0.62)),x0=Math.round((TW-(cw*N+gap*(N-1)))/2);
+  let h='';
+  G.players.forEach((q,i)=>{try{h+='<div class="tvc'+(i===G.cur&&G.winner==null?' act':'')+'" style="--pc:'+q.color+';left:'+(x0+i*(cw+gap))+'px;width:'+cw+'px">'+tvScene(q,cw,H)+'</div>'}catch(e){console.error('tvScene',e)}});
+  const sig=h+'|'+cw+'x'+H;
+  if(el._sig!==sig){el._sig=sig;el.innerHTML=h}
+  lg.innerHTML=G.log.slice(0,3).map(l=>'<span>'+esc(lgv(l))+'</span>').join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tv]');if(b&&STREAM.on){STREAM.view=STREAM.view==='map'?'decks':'map';render()}});
+document.addEventListener('keydown',e=>{if(!STREAM.on||(e.target.tagName||'')==='INPUT')return;if(e.key===' '||e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();STREAM.view=STREAM.view==='map'?'decks':'map';render()}});
+let _tvR=0;addEventListener('resize',()=>{if(!STREAM.on)return;clearTimeout(_tvR);_tvR=setTimeout(()=>{try{const el=document.getElementById('deck');if(el)el._sig='';render()}catch(e){}},300)});
 function renderStream(){
   document.body.classList.add('ingame','stream');
   if(G.turnNo!==SNDT){SNDT=G.turnNo}
@@ -6735,6 +6795,7 @@ function renderStream(){
   else if(G.pending&&G.pending.type==='duelResult')m=pendingHtml();
   else if(NET.desync&&STREAM.fix<3){STREAM.fix++;m='<div class="stwin"><div>Пересчёт партии…</div></div>';setTimeout(()=>{if(STREAM.on&&NET.meta)netRebuild()},800)}
   $('#modal').innerHTML=m;
+  tvDecks();
   dsMount();
   try{document.title='📺 Трансляция · Гранд Лайн'}catch(e){}
 }
