@@ -4173,7 +4173,7 @@ function kwFx(ev,done){
 }
 const WXVID={aqua:'assets/aqua.mp4'+SFXV,tarai:'assets/tarai.mp4'+SFXV,storm:'assets/storm-v.mp4'+SFXV,buster:'assets/buster.mp4'+SFXV,seaking:'assets/seaking.mp4'+SFXV,zunvid:'assets/zunesha.mp4'+SFXV,still:'assets/still.mp4'+SFXV};
 function aquaFx(ev,done){ // видео-заставки Аквалагуны и Течения Тарай: звук берётся из самого видео
-  try{if(!ev.popup&&!ecoOn()&&document.body.classList.contains('dkon')&&dkOn()&&document.getElementById('deck')&&Element.prototype.animate&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.__nor){
+  try{const myDk=NET.on&&G&&G.players[NET.me]&&!(document.body.classList.contains('dkon')&&document.getElementById('deck'));if(!ev.popup&&!ecoOn()&&((document.body.classList.contains('dkon')&&document.getElementById('deck'))||myDk)&&dkOn()&&Element.prototype.animate&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.__nor){
     // на палубе видео идёт фоном вместо статичной картинки и в конце плавно растворяется в неё
     DK.wv={wk:ev.wk,until:Date.now()+13000,done};DK.wvEl=null;DK.sig='';dkRender();
     const v=DK.wvEl;if(v){return} // заставка идёт на чистой палубе; кубики и плашки показываются после неё (двойной тап по палубе пропускает)
@@ -5879,11 +5879,13 @@ function dkRender(){
   const on=dkOn();
   const bt=on&&botTurnLock();
   const p=on?(bt?G.players[viewerNeeded()]:dkFocus()):null;
-  const picks=on&&!bt?ACTS.filter(a=>a.loc&&!a.dis).map(a=>a.loc):[];
+  // V158: в онлайне видео погоды идёт на палубе и у тех, кто сейчас не ходит (на это время палуба показывается без действий)
+  const wvOn=!!(on&&p&&NET.on&&NET.me===p.i&&DK.wv&&Date.now()<DK.wv.until),idle=wvOn&&viewerNeeded()!==p.i;
+  const picks=on&&!bt&&!idle?ACTS.filter(a=>a.loc&&!a.dis).map(a=>a.loc):[];
   const neigh=p?dkNeigh(p.loc):[];
-  const SKY=new Set(on&&!bt?ACTS.filter(a=>a.sky&&a.loc&&!a.dis).map(a=>a.loc):[]);
+  const SKY=new Set(on&&!bt&&!idle?ACTS.filter(a=>a.sky&&a.loc&&!a.dis).map(a=>a.loc):[]);
   const extra=picks.filter(x=>x!==(p&&p.loc)&&!neigh.includes(x)&&!SKY.has(x));
-  const show=on&&p&&viewerNeeded()===p.i&&!extra.length&&!(G.pending&&G.pending.pick);
+  const show=on&&p&&(viewerNeeded()===p.i||wvOn)&&!extra.length&&!(!idle&&G.pending&&G.pending.pick);
   wrap.classList.toggle('dk',!!show);document.body.classList.toggle('dkon',!!show);
   try{dkEvents(p,neigh,!!show)}catch(e){console.error('dkev',e)}
   if(!show){document.body.classList.remove('wvk');if(el)el.hidden=true;return}
