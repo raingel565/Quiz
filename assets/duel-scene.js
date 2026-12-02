@@ -109,15 +109,16 @@ function solve(P){ // → точки в локальных координата�
   const oy=-low+(P.dy||0),ox=P.dx||0;
   for(const k in pts){pts[k]={x:pts[k].x+ox,y:pts[k].y+oy}}
   return pts}
-function bone(g,a,b,w,c){const o=document.createElementNS(NS,'line'),i=document.createElementNS(NS,'line');
-  for(const [e,col,ww] of [[o,c,w+5],[i,'#0d1118',w]]){e.setAttribute('stroke',col);e.setAttribute('stroke-width',ww);e.setAttribute('stroke-linecap','round');g.appendChild(e)}return (A,B)=>{for(const e of [o,i]){e.setAttribute('x1',A.x);e.setAttribute('y1',A.y);e.setAttribute('x2',B.x);e.setAttribute('y2',B.y)}}}
-function circ(g,r,c){const o=document.createElementNS(NS,'circle'),i=document.createElementNS(NS,'circle');o.setAttribute('r',r+3);o.setAttribute('fill',c);i.setAttribute('r',r);i.setAttribute('fill','#0d1118');g.appendChild(o);g.appendChild(i);return (p)=>{for(const e of [o,i]){e.setAttribute('cx',p.x);e.setAttribute('cy',p.y)}}}
+function bone(g,a,b,w,c){const o=document.createElementNS(NS,'line');
+  o.setAttribute('stroke',c);o.setAttribute('stroke-width',Math.min(12,w*.6+3));o.setAttribute('stroke-linecap','round');g.appendChild(o);return (A,B)=>{o.setAttribute('x1',A.x);o.setAttribute('y1',A.y);o.setAttribute('x2',B.x);o.setAttribute('y2',B.y)}}
+function circ(g,r,c,solid){const o=document.createElementNS(NS,'circle'),i=document.createElementNS(NS,'circle');
+  o.setAttribute('r',solid?r-1:r+2.5);o.setAttribute('fill',c);i.setAttribute('r',r-1);i.setAttribute('fill',solid?c:'#10141b');g.appendChild(o);g.appendChild(i);return (p)=>{for(const e of [o,i]){e.setAttribute('cx',p.x);e.setAttribute('cy',p.y)}}}
 class Fighter{
   constructor(gEl,x,dir,col){this.g=gEl;this.x=x;this.dir=dir;this.col=col;this.pose=Object.assign({},POSE.guard);this.idle=true;this.ph=Math.random()*6;
     const g=this.inner=document.createElementNS(NS,'g');this.g.appendChild(g);
     this.sBA=bone(g,0,0,12,col);this.sBL=bone(g,0,0,15,col);this.sT=bone(g,0,0,26,col);this.sFL=bone(g,0,0,15,col);this.sFA=bone(g,0,0,12,col);
     this.sBU=bone(g,0,0,12,col);this.sFU=bone(g,0,0,12,col);this.sBT=bone(g,0,0,15,col);this.sFT=bone(g,0,0,15,col);
-    this.cH=circ(g,17,col);this.cBH=circ(g,8,col);this.cFH=circ(g,8,col);
+    this.cH=circ(g,17,col);this.cBH=circ(g,7.5,col,1);this.cFH=circ(g,7.5,col,1);
     this.band=document.createElementNS(NS,'line');this.band.setAttribute('stroke',col);this.band.setAttribute('stroke-width',6);this.band.setAttribute('stroke-linecap','round');g.appendChild(this.band);
     this.rib=[0,1].map(()=>{const r=document.createElementNS(NS,'path');r.setAttribute('fill','none');r.setAttribute('stroke',col);r.setAttribute('stroke-width',4.2);r.setAttribute('stroke-linecap','round');g.appendChild(r);return r});this._rs=[null,null];
     this.home=x;this.sc=1;this._f=(t)=>this.draw(t);subs.add(this._f)}
