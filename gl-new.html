@@ -1640,7 +1640,7 @@ body.dkon .tp-m .tm-od{display:none}
 #cardfx .cfrow{gap:14px}
 body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:rgba(10,14,18,.88)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N157</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N158</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=3"></script>
 <script src="assets/duel-scene.js?v=21"></script>
@@ -4173,7 +4173,7 @@ function kwFx(ev,done){
 }
 const WXVID={aqua:'assets/aqua.mp4'+SFXV,tarai:'assets/tarai.mp4'+SFXV,storm:'assets/storm-v.mp4'+SFXV,buster:'assets/buster.mp4'+SFXV,seaking:'assets/seaking.mp4'+SFXV,zunvid:'assets/zunesha.mp4'+SFXV,still:'assets/still.mp4'+SFXV};
 function aquaFx(ev,done){ // видео-заставки Аквалагуны и Течения Тарай: звук берётся из самого видео
-  try{if(!ev.popup&&!ecoOn()&&document.body.classList.contains('dkon')&&dkOn()&&document.getElementById('deck')&&Element.prototype.animate&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.__nor){
+  try{const myDk=NET.on&&G&&G.players[NET.me]&&!(document.body.classList.contains('dkon')&&document.getElementById('deck'));if(!ev.popup&&!ecoOn()&&((document.body.classList.contains('dkon')&&document.getElementById('deck'))||myDk)&&dkOn()&&Element.prototype.animate&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.__nor){
     // на палубе видео идёт фоном вместо статичной картинки и в конце плавно растворяется в неё
     DK.wv={wk:ev.wk,until:Date.now()+13000,done};DK.wvEl=null;DK.sig='';dkRender();
     const v=DK.wvEl;if(v){return} // заставка идёт на чистой палубе; кубики и плашки показываются после неё (двойной тап по палубе пропускает)
@@ -5879,11 +5879,13 @@ function dkRender(){
   const on=dkOn();
   const bt=on&&botTurnLock();
   const p=on?(bt?G.players[viewerNeeded()]:dkFocus()):null;
-  const picks=on&&!bt?ACTS.filter(a=>a.loc&&!a.dis).map(a=>a.loc):[];
+  // V158: в онлайне видео погоды идёт на палубе и у тех, кто сейчас не ходит (на это время палуба показывается без действий)
+  const wvOn=!!(on&&p&&NET.on&&NET.me===p.i&&DK.wv&&Date.now()<DK.wv.until),idle=wvOn&&viewerNeeded()!==p.i;
+  const picks=on&&!bt&&!idle?ACTS.filter(a=>a.loc&&!a.dis).map(a=>a.loc):[];
   const neigh=p?dkNeigh(p.loc):[];
-  const SKY=new Set(on&&!bt?ACTS.filter(a=>a.sky&&a.loc&&!a.dis).map(a=>a.loc):[]);
+  const SKY=new Set(on&&!bt&&!idle?ACTS.filter(a=>a.sky&&a.loc&&!a.dis).map(a=>a.loc):[]);
   const extra=picks.filter(x=>x!==(p&&p.loc)&&!neigh.includes(x)&&!SKY.has(x));
-  const show=on&&p&&viewerNeeded()===p.i&&!extra.length&&!(G.pending&&G.pending.pick);
+  const show=on&&p&&(viewerNeeded()===p.i||wvOn)&&!extra.length&&!(!idle&&G.pending&&G.pending.pick);
   wrap.classList.toggle('dk',!!show);document.body.classList.toggle('dkon',!!show);
   try{dkEvents(p,neigh,!!show)}catch(e){console.error('dkev',e)}
   if(!show){document.body.classList.remove('wvk');if(el)el.hidden=true;return}
