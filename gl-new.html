@@ -1824,7 +1824,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N200</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N202</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=4"></script>
 <script src="assets/duel-scene.js?v=24"></script>
@@ -3499,8 +3499,8 @@ function sideFromPrep(p,pr){
   const slots=pr.slots.map(sl=>sl.map(id=>p.atk.find(c=>c.cid===id)));
   const pas=pr.pas.map(id=>p.pas.find(c=>c.cid===id)||p.tre.find(c=>c.cid===id));
   const s=stats(p);
-  const tp=pr.tap,cl=x=>Array.isArray(x)?x.slice(0,3).map(v=>v==null?null:(v|0)>=2?2:(v|0)===1?1:0):[];
-  return{p,A:s.A,U:s.U,slots,pas,ch:p.ch,name:p.name,tap:tp&&typeof tp==='object'?{a:cl(tp.a),e:cl(tp.e)}:null};
+  const tp=pr.tap,nn=!!(tp&&tp.n),cl=(x,mx)=>Array.isArray(x)?x.slice(0,3).map(v=>v==null?null:nn?Math.max(0,Math.min(mx,v|0)):(v|0)>=2?2:(v|0)===1?1:0):[];
+  return{p,A:s.A,U:s.U,slots,pas,ch:p.ch,name:p.name,tap:tp&&typeof tp==='object'?{a:cl(tp.a,20),e:cl(tp.e,4),n:nn?1:0}:null};
 }
 function runDuel(S1,S2,full){
   if(window.__PROBE){const P=window.__PROBE;P.cap=[S1,S2,full];throw P} // зонд: ручной бой узнаёт стороны до расчёта
@@ -3527,12 +3527,12 @@ function runDuel(S1,S2,full){
       const nodice=x.s.ch==='sanji'&&GIRLS.includes(opp.s.ch);
       const hi=x.keys.includes('jinwoo')?20:12,tq=x.s.tap;
       let roll=nodice?0:d(hi);
-      if(!nodice&&tq&&tq.a&&tq.a[r]!=null){const q=tq.a[r];roll=q>=2?hi:q===1?Math.ceil(hi*.65):Math.ceil(hi*.25)} // ручной бой: тап вместо кубика
+      if(!nodice&&tq&&tq.a&&tq.a[r]!=null){const q=tq.a[r];roll=tq.n?Math.min(hi,q):q>=2?hi:q===1?Math.ceil(hi*.65):Math.ceil(hi*.25)} // ручной бой: тап вместо кубика
       let pa=0;if(x.has('will'))pa+=2;if(x.rumble)pa+=3;if(x.s.p&&x.s.p.pengu>0)pa+=1; // пингвин на корабле: +1 к атаке
       const att=x.s.A+val+roll+pa+x.tA+x.carry;
       let ev=x.s.U+x.tU+(x.has('chopper')?2:0);
       if(x.keys.includes('fist')&&!opp.has('will'))ev+=10;
-      if(tq&&tq.e&&tq.e[r]!=null)ev+=[0,1,3][tq.e[r]]||0; // ручной бой: тап-уклонение
+      if(tq&&tq.e&&tq.e[r]!=null)ev+=tq.n?Math.min(4,tq.e[r]|0):[0,1,3][tq.e[r]]||0; // ручной бой: тап-уклонение
       return{val,roll,att,ev,ann,tp:tq?[tq.a&&tq.a[r],tq.e&&tq.e[r]]:null,cs:(x.s.slots[r]||[]).map(c=>c.v),carry:x.carry,pa,nodice};
     });
     st.forEach(x=>x.carry=0);
@@ -3575,7 +3575,7 @@ function applyDuelCards(res){
 // ---------- ручной бой: тапы вместо кубика (только бои с NPC; тапы уходят в расстановку как pr.tap) ----------
 function manualOk(pe,p){return !!(pe&&pe.type==='prep'&&pe.opp&&pe.opp.npc&&window.DuelScene&&p&&!p.bot&&!window.__nor&&!window.__rep&&!UI.mdBusy)}
 function duelProbe(pe,pr){const P={};window.__PROBE=P;const sv=seedv;try{pe.cb(Object.assign({},pr))}catch(e){if(e!==P)throw e}finally{window.__PROBE=null;seedv=sv}return P.cap||null}
-function duelDry(cap,tap){const S1=Object.assign({},cap[0],{tap:{a:tap.a.slice(),e:tap.e.slice()}});const sv=seedv;try{return runDuel(S1,cap[1],cap[2])}finally{seedv=sv}}
+function duelDry(cap,tap){const S1=Object.assign({},cap[0],{tap:{a:tap.a.slice(),e:tap.e.slice(),n:tap.n}});const sv=seedv;try{return runDuel(S1,cap[1],cap[2])}finally{seedv=sv}}
 function mdClose(){const o=document.getElementById('md');if(o)o.remove();try{DuelScene.close()}catch(e){}document.removeEventListener('keydown',mdKey,true);MD.tap=null}
 const MD={tap:null};
 function mdKey(e){if((e.code==='Space'||e.code==='Enter')&&MD.tap){e.preventDefault();e.stopPropagation();MD.tap()}}
@@ -3591,16 +3591,17 @@ async function manualDuel(pe,pr){
    +'#md .m{color:#8d98ab;font-size:13px}#md button{font:inherit;color:#eef3f8;background:#212836;border:1px solid #2f394d;border-radius:12px;padding:12px 10px;cursor:pointer}#md button:active{transform:scale(.98)}'
    +'#md .bg{height:68px;font-size:20px;font-weight:800;letter-spacing:.05em;border:0}#md .bh{background:linear-gradient(#ff7a68,#d6402d)}#md .bd{background:linear-gradient(#5ad1ff,#2a8fc4);color:#052133}'
    +'#md .pri{background:linear-gradient(#f6cf6a,#e3a92a);color:#2a1d05;border:0;font-weight:800}#md .row{display:flex;gap:8px}#md .row>*{flex:1}'
-   +'#mdb{position:relative;height:34px;border-radius:10px;background:#0b0e13;border:1px solid #2a3242;overflow:hidden}#mdb .z{position:absolute;top:0;bottom:0}#mdb .mk{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;background:#fff;border-radius:3px;box-shadow:0 0 10px #fff}';
+   +'#mdb{position:relative;display:flex;height:50px;border-radius:10px;background:#0b0e13;border:1px solid #2a3242;overflow:hidden}#mdb .sg{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border-right:1px solid rgba(0,0,0,.35)}#mdb .sg:last-of-type{border-right:0}#mdb .sg.pk{outline:3px solid #fff;outline-offset:-3px}#mdb .mk{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;background:#fff;border-radius:3px;box-shadow:0 0 10px #fff;pointer-events:none}'
+   +'#md .bt{margin-top:auto;position:sticky;bottom:0;padding:6px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0a0c10 30%)}#md .bt .bg{width:100%;height:84px;font-size:24px}#md .bt .bg:disabled{opacity:.35}#md .rs{display:flex;flex-direction:column;gap:4px;font-size:14px}#md .rs b{color:#f2c14e}#md .rs .big{font-size:22px;font-weight:900;text-align:center;color:#fff}';
    document.head.appendChild(st)}
   const o=document.createElement('div');o.id='md';
-  o.innerHTML='<div class="w"><div class="top"><span id="mdt">Ручной бой</span><small id="mdr"></small></div><div class="sl" id="mdsl"><div class="tt" id="mdtt"></div></div><div class="ct" id="mdc"></div></div>';
+  o.innerHTML='<div class="w"><div class="top"><span id="mdt">Ручной бой</span><small id="mdr"></small></div><div class="sl" id="mdsl"><div class="tt" id="mdtt"></div></div><div class="ct" id="mdc"></div><div class="bt"><button class="bg" id="mdbtn" disabled>…</button></div></div>';
   document.body.appendChild(o);
   const C=o.querySelector('#mdc'),TT=o.querySelector('#mdtt'),RR=o.querySelector('#mdr');
   const toast=(t,col)=>{TT.className='tt';void TT.offsetWidth;TT.textContent=t;TT.style.color=col||'#fff';TT.className='tt on'};
   const choice=await new Promise(res=>{
     C.innerHTML='<b>Как проведёте бой?</b><div class="m">Вы А'+S1.A+' / У'+S1.U+' · '+esc(S2.name)+' А'+S2.A+' / У'+S2.U+'</div>'
-     +'<div class="m">Руками: в каждом раунде жмёте УДАР в зелёной зоне шкалы (вместо кубика) и УКЛОН, когда кольцо сойдётся (бонус к уклонению). Чем сильнее соперник, тем быстрее и уже зона. Автобой: как раньше, кубики.</div>'
+     +'<div class="m">Руками: в каждом раунде вы бьёте, потом уклоняетесь. Жмите одну и ту же кнопку, когда маркер на высоком числе шкалы: удар заменяет кубик, уклонение добавляет защиту. Чем сильнее соперник, тем быстрее маркер и уже зелёная зона. Автобой: кубики, как раньше.</div>'
      +'<div class="row"><button class="pri" data-m="1">Играть руками</button><button data-m="0">Автобой</button></div>';
     C.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>res(b.dataset.m==='1'));
   });
@@ -3613,8 +3614,22 @@ async function manualDuel(pe,pr){
   const LFa=()=>DuelScene._t.LF()[0],RFa=()=>DuelScene._t.RF();
   const back=async()=>{const a=LFa(),b=RFa();if(a)a.to('guard',260,undefined,{dx:0}).then(()=>a.rest());if(b)b.to('guard',260,undefined,{dx:0}).then(()=>b.rest());await wait(300)};
   const waitTap=ms=>new Promise(res=>{let done=false;const tm=setTimeout(()=>{if(!done){done=true;MD.tap=null;res(null)}},ms);MD.tap=()=>{if(!done){done=true;clearTimeout(tm);MD.tap=null;res(performance.now())}}});
+  const BT=o.querySelector('#mdbtn');BT.onpointerdown=e=>{e.preventDefault();MD.tap&&MD.tap()};
+  const setBtn=(t,cls)=>{BT.textContent=t;BT.className='bg'+(cls?' '+cls:'');BT.disabled=!cls};
+  const col3=f=>f>=.75?'#5fe08a':f>=.4?'#f2c14e':'#ff5d5d';
+  const segCol=f=>'hsl('+Math.round(f*125)+',62%,'+(24+f*14)+'%)';
+  const runScale=async(vals,mx,v,hint,lab,cls)=>{
+    const N=vals.length;
+    C.innerHTML='<div class="m">'+hint+'</div><div id="mdb">'+vals.map(x=>'<div class="sg" style="background:'+segCol(x/mx)+'">'+x+'</div>').join('')+'<div class="mk" id="mdk"></div></div>';
+    setBtn(lab,cls);
+    let pos=0,raf=0;const t0=performance.now();const tick=()=>{const t=(performance.now()-t0)/1000*v,ph=t%2;pos=ph<1?ph:2-ph;const k=C.querySelector('#mdk');if(k)k.style.left=(pos*100)+'%';raf=requestAnimationFrame(tick)};tick();
+    const tp=await waitTap(4200);cancelAnimationFrame(raf);setBtn(lab,null);
+    if(tp==null)return 0;
+    const i=Math.min(N-1,Math.floor(pos*N)),sg=C.querySelectorAll('#mdb .sg')[i];if(sg)sg.classList.add('pk');
+    return vals[i];
+  };
   document.addEventListener('keydown',mdKey,true);
-  const tap={a:[],e:[]};
+  const tap={a:[],e:[],n:1};
   const hi=S1.keys&&S1.keys.includes('jinwoo')?20:12;
   for(let r=0;r<3;r++){
     if(r===2){const dry=duelDry(cap,tap);if(dry.rounds.length<3)break}
@@ -3622,38 +3637,41 @@ async function manualDuel(pe,pr){
     // --- удар ---
     const nod=S1.ch==='sanji'&&typeof GIRLS!=='undefined'&&GIRLS.includes(S2.ch);
     if(nod){tap.a[r]=null}else{
-      const d=S1.A-S2.U,perfW=cl(.12+.012*d,.045,.2),goodW=perfW*2.4,c=.3+Math.random()*.4,v=cl(.85-.07*d,.45,1.45);
-      C.innerHTML='<div class="m">Ваш удар: жмите, когда маркер в зелёной зоне</div><div id="mdb"><div class="z" style="left:'+((c-goodW/2)*100)+'%;width:'+(goodW*100)+'%;background:rgba(242,193,78,.35)"></div><div class="z" style="left:'+((c-perfW/2)*100)+'%;width:'+(perfW*100)+'%;background:rgba(95,224,138,.85)"></div><div class="mk" id="mdk"></div></div><button class="bg bh" id="mdh">УДАР</button>';
+      const d=S1.A-S2.U,step=cl((2.4-.14*d)*hi/12,.9*hi/12,3.4*hi/12),ci=3+Math.floor(Math.random()*7),v=cl(.85-.07*d,.45,1.45);
+      const vals=Array.from({length:13},(_,i)=>Math.max(0,Math.round(hi-Math.abs(i-ci)*step)));
       const A=LFa();if(A)A.to('windup',200);
-      const hb=C.querySelector('#mdh');hb.onpointerdown=e=>{e.preventDefault();MD.tap&&MD.tap()};
-      let pos=0,raf=0;const t0=performance.now();const tick=()=>{const t=(performance.now()-t0)/1000*v,ph=t%2;pos=ph<1?ph:2-ph;const k=C.querySelector('#mdk');if(k)k.style.left=(pos*100)+'%';raf=requestAnimationFrame(tick)};tick();
-      const tp=await waitTap(4200);cancelAnimationFrame(raf);
-      const q=tp==null?0:Math.abs(pos-c)<=perfW/2?2:Math.abs(pos-c)<=goodW/2?1:0;
+      const q=await runScale(vals,hi,v,'Ваш удар: жмите на высоком числе','УДАР','bh');
       tap.a[r]=q;
       if(A)A.to('punch',80);
       const B=RFa();if(B&&q>0)B.to('hit',100,undefined,{dx:-12});
-      toast(q===2?'ИДЕАЛЬНО!':q===1?'Хорошо':'Слабо',q===2?'#5fe08a':q===1?'#f2c14e':'#ff5d5d');
-      await wait(520);await back();
+      toast('Удар: '+q+' из '+hi,col3(q/hi));
+      await wait(900);await back();
     }
     // --- уклонение ---
     {
-      const d=S1.U-S2.A,T=(.9+Math.random()*.5)*cl(1+.06*d,.6,1.4),gw=cl(.2+.03*d,.07,.4),pw=gw*.4;
-      C.innerHTML='<div class="m">Враг замахивается: жмите УКЛОН, когда кольцо сойдётся с целью</div><svg viewBox="-80 -80 160 160" style="width:150px;height:150px;margin:0 auto;display:block"><circle r="34" fill="none" stroke="#f2c14e" stroke-opacity=".35" id="mg"/><circle r="34" fill="none" stroke="#5fe08a" stroke-opacity=".9" id="mp"/><circle r="70" fill="none" stroke="#fff" stroke-width="3" id="mo"/><circle r="3" fill="#fff" opacity=".7"/></svg><button class="bg bd" id="mdd">УКЛОН</button>';
-      const dd=C.querySelector('#mdd');dd.onpointerdown=e=>{e.preventDefault();MD.tap&&MD.tap()};
-      const t0=performance.now(),Tc=t0+T*1000+60,speed=36/(T+.06);
-      C.querySelector('#mg').setAttribute('stroke-width',(2*gw*speed).toFixed(1));C.querySelector('#mp').setAttribute('stroke-width',(2*pw*speed).toFixed(1));
+      const dd=S1.U-S2.A,step=cl(1.1-.06*dd,.6,1.6),ci=2+Math.floor(Math.random()*5),v=cl(.95-.06*dd,.5,1.5);
+      const vals=Array.from({length:9},(_,i)=>Math.max(0,Math.round(4-Math.abs(i-ci)*step)));
       const B=RFa();if(B)B.to('windup',240);
-      let raf=0,alive=true;const mo=C.querySelector('#mo');const tick=()=>{if(!alive)return;mo.setAttribute('r',Math.max(14,34+(Tc-performance.now())/1000*speed).toFixed(1));raf=requestAnimationFrame(tick)};tick();
-      const strike=wait(T*1000).then(()=>{const b=RFa();if(b)b.to('punch',110)});
-      const tp=await waitTap(T*1000+170);
-      await strike;await wait(Math.max(0,Tc-60+110-performance.now()));
-      alive=false;cancelAnimationFrame(raf);
-      let q=0;if(tp!=null){const dl=(tp-Tc)/1000;q=Math.abs(dl)<=pw?2:Math.abs(dl)<=gw?1:0}
+      const q=await runScale(vals,4,v,'Враг замахивается: жмите на высоком числе','УКЛОН','bd');
       tap.e[r]=q;
+      if(B)B.to('punch',110);
+      await wait(130);
       const A=LFa();
-      if(A){if(q===2)A.to('stagger',90,undefined,{dx:-26});else A.to('hit',90)}
-      toast(q===2?'УКЛОН!':q===1?'Частично':'Пропущен удар',q===2?'#5fe08a':q===1?'#f2c14e':'#ff5d5d');
-      await wait(520);await back();
+      if(A){if(q>=3)A.to('stagger',90,undefined,{dx:-26});else A.to('hit',90)}
+      toast('Уклонение: +'+q+' из 4',col3(q/4));
+      await wait(900);await back();
+    }
+    // --- итог раунда ---
+    {
+      const dry=duelDry(cap,tap),R=dry.rounds[r];
+      if(R){
+        const c=R.cur,w=R.sc[0]>R.sc[1]?'Раунд ваш':R.sc[1]>R.sc[0]?'Раунд за соперником':'Ничья в раунде';
+        C.innerHTML='<div class="rs"><div class="big">'+w+'</div>'
+         +'<div>Ваш удар <b>'+tap.a[r]+'</b> · уклонение <b>+'+tap.e[r]+'</b></div>'
+         +'<div>Вы: атака '+c[0].att+' − уклонение врага '+c[1].ev+' = <b>'+R.sc[0]+'</b></div>'
+         +'<div>'+esc(S2.name)+': атака '+c[1].att+' − ваше уклонение '+c[0].ev+' = <b>'+R.sc[1]+'</b></div></div>';
+        setBtn('Дальше',null);await wait(2300);
+      }
     }
   }
   mdClose();
@@ -5169,7 +5187,7 @@ function dsMount(){
 }
 function resultHtml(pe){
   const res=pe.res;
-  if(!UI.dz||UI.dz.key!==pe){const sig=dzSig(pe);if(UI.dz&&UI.dz.sig===sig)UI.dz.key=pe;else{if(UI.dz){clearTimeout(UI.dz.at);if(UI.dz.sc)UI.dz.sc.close()}UI.dz={key:pe,sig,shown:0,spin:[false,false],done:[false,false],fast:dsMode()==='fast',sc:null,at:0,busy:false,q:Promise.resolve()}}}
+  if(!UI.dz||UI.dz.key!==pe){const sig=dzSig(pe);if(UI.dz&&UI.dz.sig===sig)UI.dz.key=pe;else{if(UI.dz){clearTimeout(UI.dz.at);if(UI.dz.sc)UI.dz.sc.close()}const mn=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length));UI.dz={key:pe,sig,shown:mn?res.rounds.length:0,spin:[false,false],done:[false,false],fast:mn||dsMode()==='fast',nosc:mn,ready:mn,sc:null,at:0,busy:false,q:Promise.resolve()}}}
   const Z=UI.dz,n=res.rounds.length;
   const wins=[0,0];
   for(let r=0;r<Z.shown;r++){const o=res.rounds[r].out;if(o>=0)wins[o]++}
