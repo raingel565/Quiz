@@ -230,6 +230,7 @@ table.t td,table.t th{border:1px solid var(--line);padding:3px 6px;text-align:ce
 #evfx.wk-zun .evc{animation:shk .7s 2}
 #evfx.bnrfx .evc{background:rgba(12,18,20,.9);border:2px solid #29afe7;box-shadow:0 0 40px rgba(41,175,231,.45)}
 #evfx.bnrfx .evi{font-size:64px;animation:finin .6s}
+#evfx .evcv{width:min(78vw,310px);height:auto;margin:-26px -22px -22px}
 #evfx .evimg{display:block;width:min(60vw,230px);height:auto;filter:drop-shadow(0 6px 18px rgba(255,190,80,.55))}
 #evfx.bnrfx .evt{font-size:30px;font-weight:900;letter-spacing:.04em}
 #evfx.bnrfx.bad .evc{border-color:#d9534f;box-shadow:0 0 40px rgba(217,83,79,.5)}
@@ -1827,7 +1828,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N211</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N213</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=4"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2539,8 +2540,27 @@ function mgDraw(box){
   });
   box.querySelectorAll('[data-mgh]').forEach(b=>b.onclick=()=>{M.hint=0;M.show=true;M.pos=0;mgDraw(box)});
 }
-const PON_IMG='assets/deck/pon-cube.webp?v=1';
-function ponGotFx(p,desc){fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,title:'Первоисточник получен!',desc:desc,auto:3200})}
+// видео на зелёном фоне: вырезаем зелёный на canvas, звук идёт от самого ролика; после конца кадр остаётся
+function keyVid(cv,src,fallback){
+  const fb=()=>{if(cv.isConnected&&fallback){const im=document.createElement('img');im.className='evimg';im.src=fallback;cv.replaceWith(im)}};
+  const v=document.createElement('video');v.muted=!(window.SFX&&SFX.on);v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=src;
+  const ctx=cv.getContext('2d',{willReadFrequently:true}),W=cv.width,H=cv.height;let done=false;
+  v.addEventListener('ended',()=>{done=true});v.addEventListener('error',fb);
+  const drawFn=function draw(){
+    if(!cv.isConnected){try{v.pause()}catch(e){}return}
+    if(v.readyState>=2){
+      ctx.drawImage(v,0,0,W,H);let im;try{im=ctx.getImageData(0,0,W,H)}catch(e){fb();return}
+      const d=im.data;
+      for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b),k=g-m;
+        if(k>28){d[i+3]=k>70?0:Math.round(255*(1-(k-28)/42));d[i+1]=m}else if(k>0)d[i+1]=m}
+      ctx.putImageData(im,0,0);
+    }
+    if(!done)requestAnimationFrame(draw)};
+  let tries=0;(function wait(){if(cv.isConnected||tries++>30){requestAnimationFrame(function go(){drawFn()})}else requestAnimationFrame(wait)})();
+  const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;const q2=v.play();if(q2&&q2.catch)q2.catch(fb)});
+}
+const PON_IMG='assets/deck/pon-cube.webp?v=1',PON_VID='assets/deck/pon-cube.mp4?v=1';
+function ponGotFx(p,desc){fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,vid:PON_VID,title:'Первоисточник получен!',desc:desc,auto:5600})}
 function guardTake(p,loc,gd,mind){ // хранитель побеждён (дуэль или мини-игра): первоисточник сразу
   if(!(G.ponAt[loc]&&G.ponAt[loc].owner==null))return;
   const pa=G.ponAt[loc];
@@ -4548,7 +4568,7 @@ function eventFx(ev,done){
   const pre=ev.stage==='pre';
   const WL={storm:'<i class="rain"></i><i class="rain r2"></i><i class="flash"></i>',buster:'<i class="bflash"></i><i class="ring"></i><i class="ring r2"></i><i class="smoke"></i>',aqua:'<svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 100 Q150 20 300 100 T600 100 T900 100 T1200 100 V200 H0Z" fill="rgba(60,160,210,.6)"/></svg><svg class="wave w2" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 110 Q150 40 300 110 T600 110 T900 110 T1200 110 V200 H0Z" fill="rgba(30,110,170,.6)"/></svg>',tarai:'<i class="cur"></i><i class="cur c2"></i><i class="cur c3"></i>',belt:'<i class="mist"></i><i class="mist m2"></i>',zun:'<i class="quake"></i>'};
   if(ev.wk){o.className='wk-'+ev.wk+(ev.banner?' bnrfx '+(ev.tone||''):'')}else if(ev.banner)o.className='bnrfx '+(ev.tone||'');
-  if(ev.banner){o.innerHTML='<div class="evc"><div class="evi">'+(ev.img?'<img class="evimg" src="'+ev.img+'" alt="">':(ev.icon||''))+'</div><div class="evt">'+esc(ev.title)+'</div><div class="evd">'+esc(ev.desc||'')+'</div></div>'}else
+  if(ev.banner){o.innerHTML='<div class="evc"><div class="evi">'+(ev.vid?'<canvas class="evimg evcv" width="360" height="360"></canvas>':ev.img?'<img class="evimg" src="'+ev.img+'" alt="">':(ev.icon||''))+'</div><div class="evt">'+esc(ev.title)+'</div><div class="evd">'+esc(ev.desc||'')+'</div></div>';if(ev.vid)keyVid(o.querySelector('.evcv'),ev.vid,ev.img)}else
   o.innerHTML=(ev.wk&&WL[ev.wk]?'<div class="wfx wfx-'+ev.wk+'">'+WL[ev.wk]+'</div>':'')+'<div class="evc"><div class="evk">'+(pre?'Сейчас будет':'Что произошло')+' · '+esc(ev.cat)+'</div><div class="evi">'+(ev.icon||'')+'</div><div class="evt">'+esc(ev.title)+'</div>'
    +(pre?'<div class="evd">'+esc(ev.desc)+'</div>':'<div class="evl">'+ev.lines.map(l=>'<div class="evr">'+esc(l)+'</div>').join('')+'</div>')
    +(pre?'<div class="dhint">нажмите, чтобы пропустить</div>':'<button class="btn primary">Понятно</button>')+'</div>';
