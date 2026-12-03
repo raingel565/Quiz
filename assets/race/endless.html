@@ -352,7 +352,9 @@ var ar=$('ar'),world=$('world'),W=0,H=0,HZ=0,YB=0;
 var Q=new URLSearchParams(location.search);
 var SEED=+Q.get('seed')||(Math.random()*1e9|0);
 var MODE=Q.get('mode')||window.GL_MODE||'race',EN=MODE==='endless',BOSSD=900,SCORE=0;
-var NB=EN?0:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
+var GT=Q.get('gt')==='1',GTW=false;
+function gtPost(ok){try{if(window.parent!==window)window.parent.postMessage({t:'gt',ok:!!ok},'*')}catch(e){}}
+var NB=EN?0:GT?1:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
 var STAT={spd:+Q.get('spd')||0,dod:+Q.get('dod')||0,pow:+Q.get('pow')||0};
 var HP0=+Q.get('hp')||50;
 var TRACK=+Q.get('len')||1800,ZMAX=62,P0=.68,HZR=.36;
@@ -453,7 +455,7 @@ var LR=62,LZN=3;
 function useLaser(){if(phase!=='run'||A.dead||LZN<=0)return;LZN--;laser(A);updLZ()}
 function updLZ(){var e=$('lzb2');e.classList.toggle('off',LZN<=0||phase!=='run');$('lzn2').textContent=LZN}
 function bossHit(o,d,x){if(o.dead)return;o.hp-=d;o.hf=.18;boom(x,o.s-A.s,false);txt('−'+d,x,o.s-A.s);
-  if(o.hp<=0){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);SCORE+=100;BOSSK++;say('Босс повержен! +100');addO({s:o.s+6,x:.5,t:'barrel',w:.07});addO({s:o.s+10,x:.35,t:'pu',k:PUK[(Math.random()*4)|0],w:.07});addO({s:o.s+10,x:.65,t:'coin',w:.05})}}
+  if(o.hp<=0){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);SCORE+=100;BOSSK++;if(GT&&!GTW){GTW=true;setTimeout(function(){if(phase!=='end')end(true,'')},1800)}say('Босс повержен! +100');addO({s:o.s+6,x:.5,t:'barrel',w:.07});addO({s:o.s+10,x:.35,t:'pu',k:PUK[(Math.random()*4)|0],w:.07});addO({s:o.s+10,x:.65,t:'coin',w:.05})}}
 var LSN=null;function lasersnd(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!LSN){LSN=new Audio('../sfx_laser.mp3?v=1');LSN.preload='auto'}var a=LSN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function laser(sh){if(sh.me)lasersnd(1);else if(Math.abs(sh.s-A.s)<30)lasersnd(.3);var x0=sh.x,s0=sh.s,w=.05;
   obs.forEach(function(o){if(o.dead||o.t==='barrel'||o.t==='coin'||o.t==='pu'||o.t==='wave')return;var dz=o.s-s0;if(dz<1.5||dz>LR)return;if(Math.abs(o.x-x0)<o.w/2+w){if(o.t==='boss'){bossHit(o,15,x0);return}o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,o.t==='rock')}});
@@ -619,7 +621,8 @@ function end(win,why){if(phase==='end')return;phase='end';
   if(EN){var dist=Math.floor(A.s),sc2=SCORE+Math.floor(A.s/10);$('rt').textContent='КОРАБЛЬ РАЗБИТ';$('rt').style.color='#ff6a3d';$('rp').textContent='Дистанция '+dist+' м · очки '+sc2+' · боссов побеждено: '+BOSSK;
     try{if(window.parent!==window)window.parent.postMessage({t:'swim',seed:SEED,dist:dist,score:sc2},'*')}catch(e){}
     try{var bk='glr_swim_best',bv=+localStorage.getItem(bk)||0;if(sc2>bv){localStorage.setItem(bk,sc2);$('rp').textContent+=' · новый рекорд!'}}catch(e){}
-    setTimeout(function(){$('res').style.display='flex'},900);return}
+    if(GT){setTimeout(function(){gtPost(GTW)},GTW?0:1200)}
+    setTimeout(function(){$('res').style.display=GT?'none':'flex'},900);return}
 
   $('rt').textContent=A.dead?'КОРАБЛЬ РАЗБИТ':win?'ПОБЕДА':'ФИНИШ: '+(order.indexOf(A)+1)+' место';$('rt').style.color=A.dead?'#ff6a3d':win?'#7be0b0':'#9fe3ff';
   $('rp').textContent=(why?why+'. ':'')+'Зерно трассы: '+SEED+'. Время '+((performance.now()-t0)/1000).toFixed(1)+' с.';
