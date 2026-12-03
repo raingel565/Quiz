@@ -1738,6 +1738,7 @@ body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:rgba(10,
 .ov.solid .cyh h1,.ov.solid.lb .cyh h1{text-shadow:0 0 24px rgba(90,209,255,.55),0 0 2px rgba(255,255,255,.6);animation:holofl 8s infinite}
 .ov.solid .lbh b,.ov.solid h2,.ov.solid.lb .lbh b,.ov.solid.lb h2{text-shadow:0 0 10px rgba(90,209,255,.35)}
 .ov.solid .lbh .num,.ov.solid.lb .lbh .num{box-shadow:0 0 10px rgba(90,209,255,.4),inset 0 0 8px rgba(90,209,255,.2)}
+.ov.solid .lbh b,.ov.solid.lb .lbh b{color:#ff9a2e;text-shadow:0 0 10px rgba(255,154,46,.45)}
 .ov.solid .chars .btn.cc,.ov.solid.lb .chars .btn.cc{background-color:rgba(8,15,24,.5);box-shadow:inset 0 0 18px rgba(90,209,255,.06)}
 .ov.solid .pst,.ov.solid.lb .pst{background:linear-gradient(180deg,rgba(90,209,255,.12),rgba(90,209,255,.03));backdrop-filter:blur(8px)}
 
@@ -1825,10 +1826,10 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N205</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N206</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=4"></script>
-<script src="assets/duel-scene.js?v=24"></script>
+<script src="assets/duel-scene.js?v=25"></script>
 <script src="assets/deck/sea.js?v=1"></script>
 <script>
 (function(){
@@ -1929,7 +1930,7 @@ const SPECIAL_PAY={dozor:{4:['dandan']},pirate:{}};
 const activeC=c=>!(TRE[c.key].cond||TRE[c.key].tamer)||c.active;
 const BOSS={
  dozor:[[1,'Солдат Рубежа',4,2,3],[2,'Капитан Рубежа',5,3,2],[3,'Страж Рубежа',5,5,2],[4,'Гончая Рубежа',7,5,2],[5,'Герой Рубежа',8,5,1]],
- pirate:[[1,'Простой пират',4,2,3],[2,'Капитан пиратов',5,3,2],[3,'Шичибукай',5,5,2],[4,'Великий пират',4,8,2],[5,'Правитель морей',9,3,1]]
+ pirate:[[1,'Простой пират',4,2,3],[2,'Капитан пиратов',5,3,2],[3,'Райдер',5,5,2],[4,'Панк-корсар',4,8,2],[5,'Смотритель Бездны',9,3,1]]
 };
 const REWARD={1:5,2:10,3:15,4:25,5:35};
 const BADGE={dock:{i:'🛠️',c:'#2b8fa8'},start:{i:'⚑',c:'#2fae5f'},event:{i:'❗',c:'#f0902a'},dozor:{i:'⚓',c:'#3b7be0'},battle:{i:'⚔️',c:'#e0493c'},jail:{i:'⛓️',c:'#7d8490'},market:{i:'💰',c:'#2a2a33'}};
@@ -3560,8 +3561,8 @@ function duelDry(cap,tap){const S1=Object.assign({},cap[0],{tap:{a:tap.a.slice()
 function mdClose(){const o=document.getElementById('md');if(o)o.remove();try{DuelScene.close()}catch(e){}document.removeEventListener('keydown',mdKey,true);MD.tap=null}
 const MD={tap:null};
 function mdKey(e){if((e.code==='Space'||e.code==='Enter')&&MD.tap){e.preventDefault();e.stopPropagation();MD.tap()}}
-async function manualDuel(pe,pr){
-  const cap=duelProbe(pe,pr);if(!cap)return null;
+async function manualDuel(pe,pr,cap0,forced){
+  const cap=cap0||duelProbe(pe,pr);if(!cap)return null;
   const S1=cap[0],S2=cap[1],wait=ms=>new Promise(r=>setTimeout(r,ms)),cl=(x,l,h)=>Math.max(l,Math.min(h,x));
   if(!document.getElementById('mdcss')){const st=document.createElement('style');st.id='mdcss';st.textContent=
    '#md{position:fixed;inset:0;z-index:9500;background:#0a0c10;overflow:auto;color:#eef3f8}#md .w{max-width:480px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:100%}'
@@ -3580,7 +3581,7 @@ async function manualDuel(pe,pr){
   document.body.appendChild(o);
   const C=o.querySelector('#mdc'),TT=o.querySelector('#mdtt'),RR=o.querySelector('#mdr');
   const toast=(t,col)=>{TT.className='tt';void TT.offsetWidth;TT.textContent=t;TT.style.color=col||'#fff';TT.className='tt on'};
-  const choice=await new Promise(res=>{
+  const choice=forced?true:await new Promise(res=>{
     C.innerHTML='<b>Как проведёте бой?</b><div class="m">Вы А'+S1.A+' / У'+S1.U+' · '+esc(S2.name)+' А'+S2.A+' / У'+S2.U+'</div>'
      +'<div class="m">Руками: в каждом раунде вы бьёте, потом уклоняетесь. Жмите одну и ту же кнопку, когда маркер на высоком числе шкалы: удар заменяет кубик, уклонение добавляет защиту. Чем сильнее соперник, тем быстрее маркер и уже зелёная зона. Автобой: кубики, как раньше.</div>'
      +'<div class="row"><button class="pri" data-m="1">Играть руками</button><button data-m="0">Автобой</button></div>';
@@ -5601,8 +5602,8 @@ document.addEventListener('keydown',e=>{if(!GALV)return;if(e.key==='Escape')galC
  document.addEventListener('touchend',e=>{if(!GALV||x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)galStep(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5)galClose()},{passive:true})})();
 function qoOpen(k){
   qoClose();const o=document.createElement('div');o.id='qoov';o.dataset.k=k;
-  o.innerHTML='<div class="modal">'+(k==='replay'?replayHtml():k==='hall'?hallHtml():k==='news'?newsHtml():k==='newspop'?newsPopHtml():k==='gallery'?galHtml():k==='mini'?miniHtml():k==='duel'?duelHtml():k==='live'?liveHtml():setHtml())+'<button class="btn primary" data-qo="close">Закрыть</button></div>';
-  document.body.appendChild(o);if(k==='news'||k==='newspop')newsMark(k==='news');if(k==='mini')miniBind();if(k==='duel')duelBind();if(k==='live')liveBind();if(k==='hall'){hallLoad();const lb=document.getElementById('hallog');if(lb)lb.onclick=logGate};
+  o.innerHTML='<div class="modal">'+(k==='replay'?replayHtml():k==='hall'?hallHtml():k==='news'?newsHtml():k==='newspop'?newsPopHtml():k==='gallery'?galHtml():k==='mini'?miniHtml():k==='duel'?duelHtml():k==='mduel'?mduelHtml():k==='live'?liveHtml():setHtml())+'<button class="btn primary" data-qo="close">Закрыть</button></div>';
+  document.body.appendChild(o);if(k==='news'||k==='newspop')newsMark(k==='news');if(k==='mini')miniBind();if(k==='duel')duelBind();if(k==='mduel')mduelBind();if(k==='live')liveBind();if(k==='hall'){hallLoad();const lb=document.getElementById('hallog');if(lb)lb.onclick=logGate};
 }
 function qoClose(){const o=document.getElementById('qoov');if(o)o.remove()}
 // ===== Мини-игры: Гонки пиратов (assets/race/, соло против ботов, трасса дня, рекорды в Firebase race/<день>/<uid>) =====
@@ -5613,13 +5614,14 @@ function miniHtml(){
   const b=raceBest(),sb=swimBest();
   return '<h2>🎮 Мини-игры</h2><div class="small" style="margin-bottom:8px">Играйте без сюжета и партии. Результаты не влияют на основную игру.</div><div class="small" style="margin:2px 0">Ваш корабль для всех мини-игр:</div>'+shipPickHtml()
    +'<button class="mgc" data-race="1"><span class="e">🏁</span><span class="t"><b>Гонки пиратов</b><small>Доплывите до финиша первым, обходите скалы и мины, стреляйте по соперникам</small></span><em>'+(b?'рекорд дня<br>'+b.time.toFixed(1)+' с':'трасса дня')+'</em></button>'
+   +'<button class="mgc" data-mduel="1" style="margin-top:8px"><span class="e">🥊</span><span class="t"><b>Дуэль на шкале</b><small>Бой один на один руками: жмите кнопку на высоком числе шкалы, бьёте и уклоняетесь по очереди</small></span><em>'+(mduelWins()?'побед: '+mduelWins():'выберите врага')+'</em></button>'
    +'<button class="mgc" data-duel="1" style="margin-top:8px"><span class="e">⚓</span><span class="t"><b>Морская дуэль</b><small>Бой кораблей против капитанов и Гончих Рубежа: стреляйте и уворачивайтесь</small></span><em>'+(duelWins()?'побед: '+duelWins():'выберите врага')+'</em></button>'
    +'<button class="mgc" data-swim="1" style="margin-top:8px"><span class="e">♾️</span><span class="t"><b>Бесконечный заплыв</b><small>Плывите как можно дальше: шторм, боссы-заграждения, усиления на трассе</small></span><em>'+(sb?'рекорд дня<br>'+sb.score+' оч.':'трасса дня')+'</em></button>'
    +'<button class="mgc" data-live="1" style="margin-top:8px"><span class="e">🌐</span><span class="t"><b>Живой заезд</b><small>Гонка в реальном времени с друзьями: до 4 кораблей, по коду комнаты</small></span></button>'
    +'<div class="grp" style="margin-top:12px"><b>Гонка: лучшее время дня</b></div><div id="racetop" class="small">Загрузка…</div>'
    +'<div class="grp" style="margin-top:12px"><b>Заплыв: лучшие очки дня</b></div><div id="swimtop" class="small">Загрузка…</div>';
 }
-function miniBind(){shipPickBind(()=>qoOpen('mini'));document.querySelectorAll('[data-duel]').forEach(b=>b.onclick=()=>qoOpen('duel'));document.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>raceOpen());document.querySelectorAll('[data-swim]').forEach(b=>b.onclick=()=>raceOpen('endless'));document.querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>qoOpen('live'));raceTop();swimTop()}
+function miniBind(){shipPickBind(()=>qoOpen('mini'));document.querySelectorAll('[data-duel]').forEach(b=>b.onclick=()=>qoOpen('duel'));document.querySelectorAll('[data-mduel]').forEach(b=>b.onclick=()=>qoOpen('mduel'));document.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>raceOpen());document.querySelectorAll('[data-swim]').forEach(b=>b.onclick=()=>raceOpen('endless'));document.querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>qoOpen('live'));raceTop();swimTop()}
 async function swimTop(){
   try{
     const rdb=await fbLoad();const sn=await rdb.ref('swim/'+raceSeed()).orderByChild('score').limitToLast(10).once('value');
@@ -5800,6 +5802,30 @@ function duelDone(m,f){
   const lv=+f.dataset.lv||0,st=duelStats();if(m.win)st.w[lv]++;else st.l[lv]++;
   try{localStorage.setItem('gl_duel_stats',JSON.stringify(st))}catch(e){}
   DUELMSG=(m.win?'Победа над кораблём: ':'Поражение от корабля: ')+DUELLV[lv][0];f.remove();qoOpen('duel');
+}
+// ----- Дуэль на шкале в мини-играх: только ручной бой, уровни врага как у стражей Рубежа -----
+const MDLV=[['Солдат Рубежа','лёгкий','🪖'],['Капитан Рубежа','средний','⚓'],['Страж Рубежа','сложный','🎖️'],['Гончая Рубежа','очень сложный','👑']];
+function mduelStats(){let o=null;try{o=JSON.parse(localStorage.getItem('gl_mduel_stats')||'null')}catch(e){}return o&&o.w?o:{w:[0,0,0,0],l:[0,0,0,0]}}
+function mduelWins(){return mduelStats().w.reduce((a,b)=>a+b,0)}
+let MDUELMSG='';
+function mduelHtml(){const st=mduelStats();
+  return '<h2>🥊 Дуэль на шкале</h2><div class="small" style="margin-bottom:8px">Вы (атака 5 / уклонение 3) против бойца Рубежа. В каждом раунде вы бьёте и уклоняетесь: жмите одну кнопку, когда маркер на высоком числе шкалы. Серия до двух побед.</div>'
+   +(MDUELMSG?'<div class="hall-r" style="margin-bottom:8px"><span class="hn">'+esc(MDUELMSG)+'</span></div>':'')
+   +MDLV.map((l,i)=>{const B=BOSS.dozor[i];return '<button class="mgc" data-mduelgo="'+i+'" style="margin-top:6px"><span class="e">'+l[2]+'</span><span class="t"><b>'+l[0]+'</b><small>'+l[1]+' · атака '+B[2]+' / уклонение '+B[3]+'</small></span><em>побед '+st.w[i]+'<br>поражений '+st.l[i]+'</em></button>'}).join('')
+   +'<button class="btn" data-mduelback="1" style="margin-top:10px">← Мини-игры</button>';
+}
+function mduelBind(){document.querySelectorAll('[data-mduelgo]').forEach(b=>b.onclick=()=>mduelPlay(+b.dataset.mduelgo));document.querySelectorAll('[data-mduelback]').forEach(b=>b.onclick=()=>{MDUELMSG='';qoOpen('mini')})}
+async function mduelPlay(lv){
+  MDUELMSG='';qoClose();
+  const B=BOSS.dozor[lv],S1={p:null,A:5,U:3,slots:[[],[],[]],pas:[],ch:'smoker',name:'Вы'},S2={p:null,A:B[2],U:B[3],slots:[[],[],[]],pas:[],ch:'npc',name:B[1]};
+  let tap=null;
+  try{tap=await manualDuel(null,null,[S1,S2,undefined],true)}catch(e){try{mdClose()}catch(_){}}
+  if(!tap){qoOpen('mduel');return}
+  const res=runDuel(Object.assign({},S1,{tap}),S2),w=res.winner,st=mduelStats();
+  if(w===0)st.w[lv]++;else if(w===1)st.l[lv]++;
+  try{localStorage.setItem('gl_mduel_stats',JSON.stringify(st))}catch(e){}
+  MDUELMSG=(w===0?'Победа ':w===1?'Поражение ':'Ничья ')+res.w[0]+':'+res.w[1]+' · '+B[1];
+  qoOpen('mduel');
 }
 async function swimSave(r){
   if(!(r.score>0))return;const seed=raceSeed(),b=swimBest();

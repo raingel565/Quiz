@@ -1020,7 +1020,7 @@ const CHMAP={zoro:'sword',ace:'fire',kata:'viol',luffy:'pink',hancock:'blue',law
 const NPCMAP={akainu:'akainu',kizaru:'kizaru',fujitora:'fujitora',aokiji:'aokiji',shanks:'shanks',whitebeard:'wb',kaido:'kaido',bigmom:'bm',imu:'imu'};
 const PIRL=['shanks','wb','kaido','bm'].flatMap(i=>BIGCH[i].l),PIRH=['shanks','wb','kaido','bm'].flatMap(i=>BIGCH[i].h);
 const ADML=['akainu','kizaru','fujitora','aokiji'].flatMap(i=>BIGCH[i].l),ADMH=['akainu','kizaru','fujitora','aokiji'].flatMap(i=>BIGCH[i].h);
-const DOZN=['Солдат Рубежа','Капитан Рубежа','Страж Рубежа','Гончая Рубежа','Герой Рубежа'],PIRN=['Простой пират','Капитан пиратов','Шичибукай','Великий пират','Правитель морей'];
+const DOZN=['Солдат Рубежа','Капитан Рубежа','Страж Рубежа','Гончая Рубежа','Герой Рубежа'],PIRN=['Простой пират','Капитан пиратов','Райдер','Панк-корсар','Смотритель Бездны'];
 function kit(id,extra){const b=CHARS[id]||BIGCH[id];return Object.assign({id,elem:ELEM[id]||'punch'},b,extra||{})}
 function npcKit(ch,name){
  if(NPCMAP[ch])return kit(NPCMAP[ch]);
