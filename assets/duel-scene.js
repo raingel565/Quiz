@@ -1,4 +1,4 @@
-/* Гранд Лайн — сцена дуэли (stickman). Общий модуль для grandline-game.html и grandline-coop.html.
+/* Бездна — сцена дуэли (stickman). Общий модуль для grandline-game.html и grandline-coop.html.
    Сцена ничего не решает: она только показывает готовый результат runDuel по раундам. */
 (function(){
 'use strict';
@@ -173,7 +173,7 @@ function hitFx(F,col,big){const p=F.W('head'),c=F.W('sh');const x=(p.x+c.x)/2,y=
 const VOX={};function voice(src){try{if(window.GL_NOVOX||!API.soundOn()||speed>1)return;const a=VOX[src]||(VOX[src]=new Audio(src));a.currentTime=0;a.volume=1;const q=a.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
 const ABIL={
  none:{n:'Обычный удар',col:'#ffe9a8'},
- fire:{n:'Огненный кулак',col:'#ff7a1a',
+ fire:{n:'Ярость Огня',col:'#ff7a1a',
   async pre(F,T){voice('assets/sfx_ace.mp3');F.to('windup',320,E.out);const ps=[];const h0=()=>F.W('fh');
    await run(520,t=>{const h=h0();if(Math.random()<.8){const a=Math.random()*6.28,r=60+Math.random()*30;ps.push({e:el('circle',{r:3+Math.random()*3,fill:Math.random()<.5?'#ffd25a':'#ff6a1a'}),a,r,l:0})}
      for(const q of ps){q.l+=.05;q.r*=.93;q.e.setAttribute('cx',h.x+Math.cos(q.a+q.l*3)*q.r);q.e.setAttribute('cy',h.y+Math.sin(q.a+q.l*3)*q.r);q.e.setAttribute('opacity',Math.min(1,q.l*4)*(q.r>6?1:0))}});
@@ -937,12 +937,12 @@ const BIGCH={
  bm:{name:'Хранитель: Небесная Айрис — ветер и бури',col:'#7fd4ff',glow:'127,212,255',ent:'guardian',bg:'guardian',sc:1.25,x:645,l:['gust','whirl','skykick'],h:['tornado','stormcloud','hail']},
  hero:{name:'Босс 5 уровня: белый (кулаки)',col:'#ffffff',glow:'255,255,255',ent:'boss',bg:'boss',sc:1.4,x:655,l:['jab','combo','forcepulse'],h:['giantfist','wavebarrage','shockpunch']}
 };
-BIGCH.moria={name:'Гекко Мория: тени',col:'#6e5c94',glow:'170,130,255',ent:'boss',bg:'boss',sc:1.5,x:660,l:['shadowsteal','shadowbats','shadowblade'],h:['shadowclones','shadowarmy','shadowgiant']};
-BIGCH.marco={name:'Марко: синее пламя',col:'#ffd23a',glow:'79,182,255',band:'#4fb6ff',ent:'phoenix',bg:'boss',sc:1.3,x:650,l:['bluekick','phoenixdash','flamekicks'],h:['phoenixkick','phoenixdive','bluewheel']};
-BIGCH.magellan={name:'Магеллан: яд и гидра',col:'#e0303a',fill:'#b48cff',glow:'224,48,58',ent:'boss',fog:'#9a6ac8',bg:'boss',sc:1.5,x:660,l:['poisonspit','poisoncoat','hydrabite'],h:['hydra3','poisonrain','poisonflood']};
-BIGCH.neptune={name:'Король Нептун: трезубец и вода',col:'#4fb6ff',glow:'79,182,255',ent:'sea',bg:'sea',sc:1.5,x:660,tail:1,trident:1,l:['tridentthrust','tridentwave','bubbles'],h:['tridentthrow','tidal','tridentstorm']};
-BIGCH.seaking={name:'Морской король: змей бездны',col:'#2a9d98',glow:'47,184,176',ent:'sea',bg:'sea',sc:1.5,x:660,serpent:1,l:['serpbite'],h:['abyssjet']};
-BIGCH.dofla={name:'Дофламинго: нити',col:'#ff6fae',glow:'255,111,174',band:'#ffe14a',ent:'strings',bg:'boss',sc:1.5,x:660,l:['stringcut','flamingokick','stringbullet'],h:['puppet','birdcage','overheat']};
+BIGCH.moria={name:'Тень: тени',col:'#6e5c94',glow:'170,130,255',ent:'boss',bg:'boss',sc:1.5,x:660,l:['shadowsteal','shadowbats','shadowblade'],h:['shadowclones','shadowarmy','shadowgiant']};
+BIGCH.marco={name:'Рейк: синее пламя',col:'#ffd23a',glow:'79,182,255',band:'#4fb6ff',ent:'phoenix',bg:'boss',sc:1.3,x:650,l:['bluekick','phoenixdash','flamekicks'],h:['phoenixkick','phoenixdive','bluewheel']};
+BIGCH.magellan={name:'Каратель: яд и гидра',col:'#e0303a',fill:'#b48cff',glow:'224,48,58',ent:'boss',fog:'#9a6ac8',bg:'boss',sc:1.5,x:660,l:['poisonspit','poisoncoat','hydrabite'],h:['hydra3','poisonrain','poisonflood']};
+BIGCH.neptune={name:'Король Морей: трезубец и вода',col:'#4fb6ff',glow:'79,182,255',ent:'sea',bg:'sea',sc:1.5,x:660,tail:1,trident:1,l:['tridentthrust','tridentwave','bubbles'],h:['tridentthrow','tidal','tridentstorm']};
+BIGCH.seaking={name:'Аспид: змей бездны',col:'#2a9d98',glow:'47,184,176',ent:'sea',bg:'sea',sc:1.5,x:660,serpent:1,l:['serpbite'],h:['abyssjet']};
+BIGCH.dofla={name:'Филин: нити',col:'#ff6fae',glow:'255,111,174',band:'#ffe14a',ent:'strings',bg:'boss',sc:1.5,x:660,l:['stringcut','flamingokick','stringbullet'],h:['puppet','birdcage','overheat']};
 BIGCH.imu={name:'Има: чёрная сущность в короне',col:'#f4f4f8',glow:'208,49,74',ent:'imu',bg:'imu',sc:1.6,x:670,crown:1,l:['demonclaws','shadowbolt','soulgrab'],h:['giantclaws','hellportal','soulstorm']};
 const HEAVY=new Set();for(const id in CHARS)CHARS[id].h.forEach(k=>HEAVY.add(k));for(const id in BIGCH)BIGCH[id].h.forEach(k=>HEAVY.add(k));
 
@@ -1015,12 +1015,12 @@ Object.assign(ABIL,{
 });
 
 /* ---------- кто есть кто в игре ---------- */
-BIGCH.roger=Object.assign({},BIGCH.shanks,{name:'Роджер: Камусари',col:'#9a1c2c',glow:'210,40,60',sc:1.12,x:620,ent:'',bg:''});ELEM.roger='elec';
+BIGCH.roger=Object.assign({},BIGCH.shanks,{name:'Денвер: Камусари',col:'#9a1c2c',glow:'210,40,60',sc:1.12,x:620,ent:'',bg:''});ELEM.roger='elec';
 const CHMAP={zoro:'sword',ace:'fire',kata:'viol',luffy:'pink',hancock:'blue',law:'navy',nami:'orange',robin:'lilac',kid:'red',sanji:'yellow',olesya:'maroon',roger:'roger',smoker:'smoke'};
 const NPCMAP={akainu:'akainu',kizaru:'kizaru',fujitora:'fujitora',aokiji:'aokiji',shanks:'shanks',whitebeard:'wb',kaido:'kaido',bigmom:'bm',imu:'imu'};
 const PIRL=['shanks','wb','kaido','bm'].flatMap(i=>BIGCH[i].l),PIRH=['shanks','wb','kaido','bm'].flatMap(i=>BIGCH[i].h);
 const ADML=['akainu','kizaru','fujitora','aokiji'].flatMap(i=>BIGCH[i].l),ADMH=['akainu','kizaru','fujitora','aokiji'].flatMap(i=>BIGCH[i].h);
-const DOZN=['Солдат дозора','Капитан дозора','Вице-адмирал дозора','Адмирал дозора','Герой дозора'],PIRN=['Простой пират','Капитан пиратов','Шичибукай','Великий пират','Правитель морей'];
+const DOZN=['Солдат Рубежа','Капитан Рубежа','Страж Рубежа','Гончая Рубежа','Герой Рубежа'],PIRN=['Простой пират','Капитан пиратов','Шичибукай','Великий пират','Правитель морей'];
 function kit(id,extra){const b=CHARS[id]||BIGCH[id];return Object.assign({id,elem:ELEM[id]||'punch'},b,extra||{})}
 function npcKit(ch,name){
  if(NPCMAP[ch])return kit(NPCMAP[ch]);
@@ -1028,13 +1028,13 @@ function npcKit(ch,name){
  const nm=String(name||'');
  if(/^(Эйс|Кинг)/.test(nm))return kit('fire',{sc:1.1,x:620});
  if(/Гранд-адмирал/.test(nm))return {id:'gadm',elem:'light',name:nm,col:'#f2f4f8',glow:'230,235,245',sc:1.45,x:660,bg:'admiral',ent:'admiral',l:ADML,h:ADMH};
- if(/Рейли/.test(nm))return kit('shanks',{name:'Тёмный король Рейли',col:'#6a7a96',glow:'150,170,210'});
- if(/Мория/.test(nm))return kit('moria');
- if(/^Марко/.test(nm))return kit('marco');
- if(/Магеллан/.test(nm))return kit('magellan');
- if(/Нептун/.test(nm))return kit('neptune');
- if(/Морской король/.test(nm))return kit('seaking');
- if(/Дофламинго/.test(nm))return kit('dofla');
+ if(/Рейн/.test(nm))return kit('shanks',{name:'Хранитель Бездны Рейн',col:'#6a7a96',glow:'150,170,210'});
+ if(/^Тень/.test(nm))return kit('moria');
+ if(/^Рейк/.test(nm))return kit('marco');
+ if(/Каратель/.test(nm))return kit('magellan');
+ if(/Морей/.test(nm))return kit('neptune');
+ if(/Аспид/.test(nm))return kit('seaking');
+ if(/Филин/.test(nm))return kit('dofla');
  let lv=DOZN.indexOf(nm);
  if(lv===4)return kit('hero');
  if(lv===3)return {id:'admpool',elem:'light',name:nm,col:'#dfe8f2',glow:'200,220,255',sc:1.3,x:650,bg:'admiral',ent:'admiral',l:ADML,h:ADMH};
@@ -1050,7 +1050,7 @@ function npcKit(ch,name){
 let FELL=[false,false],LF=[],RF=null,LIVES=[2,2],WN=2,RNG=Math.random,CFG=null;
 const GAP=F=>Math.abs(((F&&F.tgt)||F||{home:0}).home-((F&&F.home)||0));
 
-/* ---------- морской король: змей с головой дракона ---------- */
+/* ---------- Аспид: змей с головой дракона ---------- */
 function attachSerpent(F,col){const g=F.inner;[...g.childNodes].forEach(n=>{if(n.style)n.style.display='none'});
  const S=el('g',{},g),dark='#0b3340',mid=col,hi='#8ff0e6';F.jaw=0;
  const sp=el('ellipse',{cx:-90,cy:8,rx:92,ry:12,fill:'rgba(120,220,230,.35)'},S);
