@@ -1831,7 +1831,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N217</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N218</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=4"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2462,7 +2462,7 @@ function drawToken(loc){
   }else if(G.fixT&&G.fixT[loc]){t=G.fixT[loc];delete G.fixT[loc]}else t=G.boxes[s].pop();
   G.type[loc]=t;try{dkReveal(loc,t)}catch(e){}
   log('Фишка вскрыта на '+SEAS[s]+' '+numOf(loc)+': '+TYPES[t].n+'.');
-  if(G.ponAt[loc]&&G.ponAt[loc].owner==null){const gn=GUARD[G.ponAt[loc].g].n;log(G.gsp?'Появился хранитель '+gn+'. Место видно всем.':'Под фишкой найден первоисточник! Его охраняет '+gn+'. Теперь место видно всем.');fxEvent({banner:true,tone:'good',icon:'🗿',img:G.gsp?GUARD[G.ponAt[loc].g].img:undefined,title:G.gsp?'Появился хранитель!':'Найден первоисточник!',desc:G.gsp?gn+' · '+SEAS[s]+' '+numOf(loc):SEAS[s]+' '+numOf(loc)+' · хранитель: '+gn,auto:3200})}
+  if(G.ponAt[loc]&&G.ponAt[loc].owner==null){const gn=GUARD[G.ponAt[loc].g].n;log(G.gsp?'Появился хранитель '+gn+'. Место видно всем.':'Под фишкой найден первоисточник! Его охраняет '+gn+'. Теперь место видно всем.');if(G.gsp)fxGuard(G.ponAt[loc].g,null,null,null,'Появился: '+SEAS[s]+' '+numOf(loc));else fxEvent({banner:true,tone:'good',icon:'🗿',title:'Найден первоисточник!',desc:SEAS[s]+' '+numOf(loc)+' · хранитель: '+gn,auto:3200})}
   return t;
 }
 // ---------- хранители по очереди ----------
@@ -2478,7 +2478,7 @@ function guardPlace(g,avoidSea,ok){
   G.ponAt[id]={owner:null,g,ok:ok||[]};
   const sk=seaOf(id),gn=GUARD[g].n;
   if(!G.type[id]){G.gsp=1;try{drawToken(id)}finally{G.gsp=0}}
-  else{log('Хранитель '+gn+' появился: '+SEAS[sk]+' '+numOf(id)+'.');fxEvent({banner:true,tone:'good',icon:'🗿',img:GUARD[g].img,title:'Появился хранитель!',desc:gn+' · '+SEAS[sk]+' '+numOf(id),auto:3600})}
+  else{log('Хранитель '+gn+' появился: '+SEAS[sk]+' '+numOf(id)+'.');fxGuard(g,null,null,null,'Появился: '+SEAS[sk]+' '+numOf(id))}
   return true}
 function guardSpawn(){if(G.gq&&G.gq.length)guardPlace(G.gq.shift(),null)}
 function guardNext(){if(G.gq&&G.gq.length&&!Object.values(G.ponAt).some(x=>x.owner==null))guardSpawn()}
@@ -2605,7 +2605,7 @@ function guardTrial(p,loc){
   const pa=G.ponAt[loc],gd=GUARD[pa.g],k=gd.tr;
   if(G.tb>=3)p.gRound=G.round;
   if(k==='simon'||G.tut)return guardMind(p,loc);
-  fxGuard(pa.g,null,null,p.name);
+  fxGuard(pa.g,null,null,p.name,'Испытание: '+({swim:'бесконечный заплыв',naval:'морская дуэль',race:'гонка'})[k]+' · вызов: '+p.name);
   const done=ok=>{if(ok)guardTake(p,loc,gd,true);else{log(p.name+' проиграл испытание хранителя '+gd.n+' и ничего не теряет.');guardMove(loc)}};
   if(p.bot||window.__nor){done(rnd()<guardP(p,k));return}
   if(k==='naval'){
@@ -4385,7 +4385,7 @@ function fxGate(){
   document.body.classList.toggle('dgate-inc',inc||(!!document.getElementById('dicefx')&&document.body.classList.contains('dgate-inc')))
 }
 function fxEvent(ev){if(window.__nor)return;FXQ.push(Object.assign({t:'e'},ev))}
-function fxGuard(g,A,U,who){if(window.__nor)return;FXQ.push({t:'g',g,A,U,who})}
+function fxGuard(g,A,U,who,sub){if(window.__nor)return;FXQ.push({t:'g',g,A,U,who,sub})}
 function fxAkainu(locn,hits,lines){if(window.__nor)return;FXQ.push({t:'k',loc:locn,hits:hits||[],lines:lines||[],adm:G.adm||'akainu'})}
 const AKVID=k=>'assets/'+k+'.mp4'+SFXV;
 function akFx(ev,done){
@@ -4557,7 +4557,7 @@ function grFx(ev,done){
   if(window.__nor||fast||!document.body||!gd){done&&done();return}
   const old=document.getElementById('grfx');if(old)old.remove();
   const o=document.createElement('div');o.id='grfx';
-  o.innerHTML='<div class="grbox">'+(gd.vid?'<video playsinline preload="auto" poster="'+(gd.img||'')+'" src="'+gd.vid+SFXV+'"></video><button class="grm" hidden>🔊 Включить звук</button>':gd.img?'<img src="'+gd.img+'" alt="">':'<div class="grnone">🗿</div>')+'<button class="grx">✕ Закрыть</button><div class="grc"><div class="grk">ХРАНИТЕЛЬ ПЕРВОИСТОЧНИКА</div><div class="grn">'+esc(gd.n)+'</div><div class="grs">'+(ev.A==='free'?'Пропускает без боя':ev.A==null?'Испытание: мини-игра':'Атака '+ev.A+' · Уклонение '+ev.U)+(ev.who?' · вызов: '+esc(ev.who):'')+'</div></div></div>';
+  o.innerHTML='<div class="grbox">'+(gd.vid?'<video playsinline preload="auto" poster="'+(gd.img||'')+'" src="'+gd.vid+SFXV+'"></video><button class="grm" hidden>🔊 Включить звук</button>':gd.img?'<img src="'+gd.img+'" alt="">':'<div class="grnone">🗿</div>')+'<button class="grx">✕ Закрыть</button><div class="grc"><div class="grk">ХРАНИТЕЛЬ ПЕРВОИСТОЧНИКА</div><div class="grn">'+esc(gd.n)+'</div><div class="grs">'+(ev.sub?esc(ev.sub):ev.A==='free'?'Пропускает без боя':ev.A==null?'Испытание: мини-игра':'Атака '+ev.A+' · Уклонение '+ev.U)+(ev.who?' · вызов: '+esc(ev.who):'')+'</div></div></div>';
   document.body.appendChild(o);
   let fin=false;const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done()},260)};
   o.querySelector('.grx').onclick=e=>{e.stopPropagation();end()};
