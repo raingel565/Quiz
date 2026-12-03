@@ -6261,7 +6261,7 @@ function dkRender(){
     for(const m of moves){const A=pos(m.from),B=pos(m.to);if(!A&&!B)continue;const side=(nodeNum(m.to==null?m.from:m.to)%2)?-80:W+80;const a=A||{x:side,y:Yh+H*0.01,s:(B.s)*0.7},bb=B||{x:side,y:Yh+H*0.01,s:a.s*0.7};const sw=a.s*360/294;
       h+='<div class="dkmov" data-dx="'+(bb.x-a.x).toFixed(0)+'" data-dy="'+(bb.y-a.y).toFixed(0)+'" data-sc="'+(bb.s/a.s).toFixed(3)+'" style="left:'+(a.x-sw/2).toFixed(0)+'px;top:'+(a.y-a.s*0.86).toFixed(0)+'px;width:'+sw.toFixed(0)+'px">'+(bb.x<a.x?'<i class="dkfk" style="left:70%;--o:0%;transform-origin:0 50%"></i><i class="dkfk b" style="left:70%;--o:0%;transform-origin:0 50%"></i>':'<i class="dkfk" style="right:70%;--o:100%;transform-origin:100% 50%"></i><i class="dkfk b" style="right:70%;--o:100%;transform-origin:100% 50%"></i>')+'<img class="'+(bb.x<a.x?'fl':'')+'" src="'+oppImg(m.q)+'" alt=""></div>'}}
   const ca=dkArt(p.loc),[caw,cah]=DK_ART[ca],gdI=ca==='pon',fw=gdI?Math.min(W*0.64,H*0.52):Math.min(W*0.8,H*0.62),fh=fw*cah/caw;
-  h+='<img class="dkfg wx-'+wk+'" src="assets/deck/'+dkImg(p.loc,ca)+'.webp?v=13" alt="" style="left:'+(-fw*(gdI?0.2:0.54)).toFixed(0)+'px;top:'+(Math.min(H*0.78,shTop+shH*0.9)-fh*0.85).toFixed(0)+'px;width:'+fw.toFixed(0)+'px">';
+  h+='<img class="dkfg wx-'+wk+'" src="assets/deck/'+dkImg(p.loc,ca)+'.webp?v=13" alt="" style="left:'+(-fw*(gdI?0.3:0.54)).toFixed(0)+'px;top:'+(Math.min(H*0.78,shTop+shH*0.9)-fh*0.85).toFixed(0)+'px;width:'+fw.toFixed(0)+'px">';
   h+=dkFx(wk,W,H,Yh,'front');
   h+='</div>';
   // интерфейс сцены
