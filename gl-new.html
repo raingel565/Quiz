@@ -2355,16 +2355,13 @@ function newGame(cfg){
      log:[],pending:null,winner:null,endAfter:false,roll:null,search:{phase:'idle',rolls:[],veto:null},laftel:null,mode:MODES[cfg.mode]?cfg.mode:'std',
      guest:['laxus','natsu','jinwoo'][d(3)-1],guestBought:false,tb:cfg.tb?Math.max(1,cfg.tb|0):0,apMod:0,lastWeather:null,stolen:false,over:false};
   const WW=cfg.wseed!=null?worldFor(cfg.wseed):worldFor(1+Math.floor(rnd()*2e9));G.wseed=WW.seed;G.adm=window.__adm||ADMK[(Math.imul((WW.seed|0)^0x2545F491,2654435761)>>>0)%3];G.grav={};
-  {const gk=Object.keys(GUARD);let sd=(WW.seed>>>0)^0x9e3779b9;const rg=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296};
-   for(let i=gk.length-1;i>0;i--){const j=Math.floor(rg()*(i+1));[gk[i],gk[j]]=[gk[j],gk[i]]}
-   if(G.mode==='easy'){ // V142: упрощённый режим — 2 моря, первоисточник в каждом, без Рексуса-первоисточника
+  { // хранители выходят по очереди: Айрис, СтоунСоул, Райчи, FireFly (на карте один, следующий после победы)
+   G.gq=['bigmom','stonesoul','raichi','firefly'];
+   if(G.mode==='easy'){ // V142: упрощённый режим — 2 моря, 2 хранителя
      const used=[...new Set(cfg.players.map(c=>c.sea))];
      while(used.length<2){const o=SEAK.filter(x=>!used.includes(x));used.push(o[(WW.seed>>>0)%o.length])}
-     G.seas=used.slice(0,2);
-     G.seas.forEach((s,i)=>{let n=WW.pon[s];if(!n){n=2+((WW.seed>>>3)%11);}G.ponAt[s+n]={owner:null,g:gk[i],ok:[]}});
-   }else{
-   ['W','N','S'].forEach((s,i)=>{G.ponAt[s+WW.pon[s]]={owner:null,g:gk[i],ok:[]}});
-   G.ponAt.Z={owner:null,g:gk[3],ok:[]}}}
+     G.seas=used.slice(0,2);G.gq=G.gq.slice(0,2);
+   }}
   if(G.seas)cfg.players.forEach((c,i)=>{if(!G.seas.includes(c.sea))c.sea=G.seas[i%2]});
   cfg.players.forEach((c,i)=>{
     const p={i,bot:!!c.bot,lv:c.lv||2,name:c.name,ch:c.ch,sea:c.sea,loc:c.sea+'1',berries:20,atk:[card('atk',{v:3}),card('atk',{v:5}),card('atk',{v:7})],pas:[],tre:[],task:null,pon:[],fl:4,skip:0,jail:0,bA:0,bU:0,guest:null,prev:c.sea+'1',
@@ -2389,6 +2386,7 @@ function newGame(cfg){
       const c=[];for(let n=2;n<=12;n++){const id=sk+n;if(ADJ[id]&&!G.ponAt[id]&&!G.type[id]&&!(G.fixT&&G.fixT[id]))c.push(id)}
       if(!c.length)continue;bx.splice(j,1);const id=c[Math.floor(rg()*c.length)];G.fixT=G.fixT||{};G.fixT[id]='base';G.dock[sk]=id}
   }
+  guardSpawn();
   G.cur=0;log('Игра началась. Первым ходит '+pname(G.players[0])+'.');
   UI.viewer=-1;UI.pp={};UI.nav=null;UI.navs={};
   beginTurn();
@@ -2460,9 +2458,31 @@ function drawToken(loc){
   }else if(G.fixT&&G.fixT[loc]){t=G.fixT[loc];delete G.fixT[loc]}else t=G.boxes[s].pop();
   G.type[loc]=t;try{dkReveal(loc,t)}catch(e){}
   log('Фишка вскрыта на '+SEAS[s]+' '+numOf(loc)+': '+TYPES[t].n+'.');
-  if(G.ponAt[loc]&&G.ponAt[loc].owner==null){const gn=GUARD[G.ponAt[loc].g].n;log('Под фишкой найден первоисточник! Его охраняет '+gn+'. Теперь место видно всем.');fxEvent({banner:true,tone:'good',icon:'🗿',title:'Найден первоисточник!',desc:SEAS[s]+' '+numOf(loc)+' · хранитель: '+gn,auto:3200})}
+  if(G.ponAt[loc]&&G.ponAt[loc].owner==null){const gn=GUARD[G.ponAt[loc].g].n;log(G.gsp?'Появился хранитель '+gn+'. Место видно всем.':'Под фишкой найден первоисточник! Его охраняет '+gn+'. Теперь место видно всем.');fxEvent({banner:true,tone:'good',icon:'🗿',img:G.gsp?GUARD[G.ponAt[loc].g].img:undefined,title:G.gsp?'Появился хранитель!':'Найден первоисточник!',desc:G.gsp?gn+' · '+SEAS[s]+' '+numOf(loc):SEAS[s]+' '+numOf(loc)+' · хранитель: '+gn,auto:3200})}
   return t;
 }
+// ---------- хранители по очереди ----------
+function guardPlace(g,avoidSea,ok){
+  const seas=(G.seas||['W','N','S']).filter(x=>x!==avoidSea),dm=G.players.map(q=>navBfs(q.loc==='Z'||q.loc==='L'?(G.zun&&q.loc==='Z'?G.zun.cell:'N1'):q.loc)),cand=[];
+  for(const sk of seas)for(let n=2;n<=12;n++){const id=sk+n;
+    if(!ADJ[id]||deadAt(id)||G.ponAt[id]||G.flags[id]!=null||(G.dock&&G.dock[sk]===id)||(G.fixT&&G.fixT[id])||(G.zun&&G.zun.cell===id)||(G.akainu&&G.akainu.loc===id)||G.players.some(q=>q.loc===id))continue;
+    if(G.type[id]&&G.type[id]!=='base')continue;
+    const md=Math.min(...dm.map(m=>m[id]==null?99:m[id]));cand.push({id,md})}
+  if(!cand.length)return false;
+  let mx=Math.max(...cand.map(c=>c.md));const far=cand.filter(c=>c.md>=5),pool=far.length?far:cand.filter(c=>c.md===mx);
+  const id=pool[d(pool.length)-1].id;
+  G.ponAt[id]={owner:null,g,ok:ok||[]};
+  const sk=seaOf(id),gn=GUARD[g].n;
+  if(!G.type[id]){G.gsp=1;try{drawToken(id)}finally{G.gsp=0}}
+  else{log('Хранитель '+gn+' появился: '+SEAS[sk]+' '+numOf(id)+'.');fxEvent({banner:true,tone:'good',icon:'🗿',img:GUARD[g].img,title:'Появился хранитель!',desc:gn+' · '+SEAS[sk]+' '+numOf(id),auto:3600})}
+  return true}
+function guardSpawn(){if(G.gq&&G.gq.length)guardPlace(G.gq.shift(),null)}
+function guardNext(){if(G.gq&&G.gq.length&&!Object.values(G.ponAt).some(x=>x.owner==null))guardSpawn()}
+function guardMove(loc){ // испытание проиграно: хранитель переезжает в другое море
+  const pa=G.ponAt[loc];if(!pa||pa.owner!=null)return;
+  delete G.ponAt[loc];
+  if(!guardPlace(pa.g,seaOf(loc),pa.ok)){G.ponAt[loc]=pa;return}
+  log('Хранитель '+GUARD[pa.g].n+' уходит в другое море.')}
 function nodeNum(id){return id==='Z'?numOf(G.zun.cell):(id==='L'?0:numOf(id))}
 function locName(id){if(id==='Z')return'Рексус (Тираниум)';if(id==='L')return'Бездна Миров';return SEAS[seaOf(id)]+' '+numOf(id)}
 function flagCount(p){return 4-p.fl}
@@ -2548,16 +2568,16 @@ function guardTake(p,loc,gd,mind){ // хранитель побеждён (ду�
     if(p.cpon.length>=1){p.berries+=100;log(p.name+' одолел хранителя '+gd.n+', но уже несёт первоисточник: забрать второй нельзя. +100 токенов.');giveLaser(p);return}
     G.ponBak=G.ponBak||{};G.ponBak[loc]=pa.g;delete G.ponAt[loc];p.cpon.push(loc);p.berries+=100;p.cnt.winAny++;
     log(p.name+' одолел хранителя '+gd.n+' и конфискует первоисточник! Его нужно сдать на Рубеж.');
-    fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,title:'Первоисточник конфискован',desc:p.name+' · +100 токенов',auto:3200});giveLaser(p);return}
+    fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,title:'Первоисточник конфискован',desc:p.name+' · +100 токенов',auto:3200});giveLaser(p);guardNext();return}
   p.berries+=100;p.cnt.winAny++;delete G.ponAt[loc];p.pon.push(loc);rogerGold(p);
   log(p.name+' проходит испытание хранителя '+gd.n+': получает первоисточник и 100 токенов!');
-  ponGotFx(p,p.name+(mind?': испытание пройдено':': хранитель побеждён')+' · +100 токенов');giveLaser(p);
+  ponGotFx(p,p.name+(mind?': испытание пройдено':': хранитель побеждён')+' · +100 токенов');giveLaser(p);guardNext();
 }
 function guardMind(p,loc){ // хранитель-загадка: вместо дуэли мини-игра, победа сразу даёт первоисточник
   const pa=G.ponAt[loc],gd=GUARD[pa.g];
   if(G.tb>=3)p.gRound=G.round;
   fxGuard(pa.g,null,null,p.name); // заставка хранителя (раньше была только у боевых)
-  const done=ok=>{if(ok)guardTake(p,loc,gd,true);else log(p.name+' не справился с испытанием хранителя '+gd.n+' и ничего не теряет.')};
+  const done=ok=>{if(ok)guardTake(p,loc,gd,true);else{log(p.name+' не справился с испытанием хранителя '+gd.n+' и ничего не теряет.');guardMove(loc)}};
   if(p.bot||window.__nor){done(rnd()<[.4,.55,.75][Math.max(0,Math.min(2,(p.lv||2)-1))]);return}
   ask('mind',{who:p.i,kind:gd.mind,gname:gd.n,title:'Испытание хранителя: '+gd.n,opts:[{label:'Пройдено',run:()=>done(true)},{label:'Не удалось',run:()=>done(false)}]});
 }
@@ -2578,18 +2598,18 @@ function guardFight(p,loc){
         else if(res.winner===0&&res.w[1]===0&&G.ponAt[loc]&&G.ponAt[loc].owner==null){
           G.ponBak=G.ponBak||{};G.ponBak[loc]=G.ponAt[loc].g;delete G.ponAt[loc];p.cpon.push(loc);p.berries+=100;p.cnt.winAny++;
           log(p.name+' разгромил хранителя '+gd.n+' всухую и конфискует первоисточник! Его нужно сдать на Рубеж.');
-          fxEvent({banner:true,tone:'good',icon:'🗿',title:'Хранитель разгромлен',desc:p.name+' конфискует первоисточник · +100 токенов',auto:3200});
+          fxEvent({banner:true,tone:'good',icon:'🗿',title:'Хранитель разгромлен',desc:p.name+' конфискует первоисточник · +100 токенов',auto:3200});guardNext();
         }else log(p.name+' не одолел хранителя '+gd.n+' всухую: первоисточник остаётся на месте.');
       }else if(res.winner===0){
         if(G.ponAt[loc]&&G.ponAt[loc].owner==null){
           p.berries+=100;p.cnt.winAny++;delete G.ponAt[loc];p.pon.push(loc);rogerGold(p);
           log(p.name+' одолел хранителя '+gd.n+': получает первоисточник и 100 токенов!');
-          ponGotFx(p,p.name+': хранитель побеждён · +100 токенов');
+          ponGotFx(p,p.name+': хранитель побеждён · +100 токенов');guardNext();
         }
       }else if(res.w[0]>=1||res.draws>=1){
         if(!pa.ok.includes(p.i))pa.ok.push(p.i);
         log(p.name+' достоин: '+gd.n+' допускает его к заданию первоисточника.');
-      }else log(p.name+' проиграл хранителю '+gd.n+' и ничего не теряет.');
+      }else {log(p.name+' проиграл хранителю '+gd.n+' и ничего не теряет.');guardMove(loc)}
     }}]});
   });
 }
@@ -4176,7 +4196,7 @@ function actions(){
     if(guardFree(p,pnA)&&!pnA.ok.includes(p.i))fxGuard(pnA.g,'free',null,p.name); // свой хранитель: заставка, но без боя
     const def=G.decks.tpon.shift();
     const pn=T_PON.findIndex(x=>x.id===def.id)+1;fxRoll('Первоисточник · '+p.name,[pn],4,{kind:'pon',gate:1,who:p.i});
-    p.task=giveTask(p,'pon',def,p.loc);G.ponAt[p.loc].owner=p.i;fxCard(p,{kind:'task',def});if(p.task.def.k==='world')fxRoll('Кругосветная Экспедиция · '+p.name+' бросает 1d12',[p.task.target],12,{gate:1,who:p.i});
+    p.task=giveTask(p,'pon',def,p.loc);G.ponAt[p.loc].owner=p.i;guardNext();fxCard(p,{kind:'task',def});if(p.task.def.k==='world')fxRoll('Кругосветная Экспедиция · '+p.name+' бросает 1d12',[p.task.target],12,{gate:1,who:p.i});
     log(p.name+' читает первоисточник №'+pn+': «'+def.t+'».');
   },ap<2||!!p.task||!guardOk(p,pnA));
   // laftel: финал — три корабля Рубежа и дуэль с Мергером
@@ -7960,7 +7980,7 @@ function backStep(){
       if(guards>0){const n=guards;guards=0;try{history.go(-n)}catch(e){}}}
   });
 })();
-window.__g={imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,guardFight,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__g={guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,guardFight,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
@@ -8003,7 +8023,7 @@ window.__g={imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,
       if(p.pon.length+Object.keys(G.ponAt).length>4+0&&false)err.push('pon');
     }
     for(const c of G.discard){if(seen.has(c.cid))err.push('dup discard '+c.cid);seen.add(c.cid)}
-    const tot=G.players.reduce((a,p)=>a+ponN(p),0)+Object.keys(G.ponAt).length;
+    const tot=G.players.reduce((a,p)=>a+ponN(p),0)+Object.keys(G.ponAt).length+(G.gq?G.gq.length:0);
     if(tot!==4)err.push('poneglyph total '+tot);
     if(G.ap<0)err.push('ap<0 '+G.ap);
     return err;
