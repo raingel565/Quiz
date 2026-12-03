@@ -230,6 +230,7 @@ table.t td,table.t th{border:1px solid var(--line);padding:3px 6px;text-align:ce
 #evfx.wk-zun .evc{animation:shk .7s 2}
 #evfx.bnrfx .evc{background:rgba(12,18,20,.9);border:2px solid #29afe7;box-shadow:0 0 40px rgba(41,175,231,.45)}
 #evfx.bnrfx .evi{font-size:64px;animation:finin .6s}
+#evfx .evcv{width:min(78vw,310px);height:auto;margin:-26px -22px -22px}
 #evfx .evimg{display:block;width:min(60vw,230px);height:auto;filter:drop-shadow(0 6px 18px rgba(255,190,80,.55))}
 #evfx.bnrfx .evt{font-size:30px;font-weight:900;letter-spacing:.04em}
 #evfx.bnrfx.bad .evc{border-color:#d9534f;box-shadow:0 0 40px rgba(217,83,79,.5)}
@@ -1472,10 +1473,13 @@ body.wvk #evfx,body.wvk #cardfx,body.wvk #toasts,body.wvk .dgplate{display:none!
 #dkcine .dkbars.h i{width:100%;height:2.6%;transform:translateX(-105%)}
 #dkcine .dkdim{position:absolute;inset:0;background:rgba(5,4,10,.0)}
 #deck .dkfw{max-width:none;pointer-events:none;transform-origin:50% 92%;animation:dkfwv 2.3s ease-in-out infinite alternate}
+#deck canvas.dkfw{animation:none;transform:none}
+#deck canvas.dkfw.bk{-webkit-mask:linear-gradient(#000 44%,transparent 52%);mask:linear-gradient(#000 44%,transparent 52%)}
+#deck canvas.dkfw.fr{-webkit-mask:linear-gradient(transparent 40%,#000 48%);mask:linear-gradient(transparent 40%,#000 48%)}
 #deck .dkfw.bk{-webkit-mask:linear-gradient(#000 38%,transparent 48%);mask:linear-gradient(#000 38%,transparent 48%)}
 #deck .dkfw.fr{-webkit-mask:linear-gradient(transparent 38%,#000 48%);mask:linear-gradient(transparent 38%,#000 48%)}
 @keyframes dkfwv{from{transform:scale(1,.97) skewX(-.6deg)}to{transform:scale(1.015,1.04) skewX(.6deg)}}
-#deck .dkfwg{border-radius:50%;background:radial-gradient(ellipse,rgba(255,140,40,.5),rgba(255,90,20,.18) 50%,transparent 72%);mix-blend-mode:screen;pointer-events:none;animation:dkpulse 1.6s ease-in-out infinite}
+#deck .dkfwg{border-radius:50%;background:radial-gradient(ellipse,rgba(255,140,40,.32),rgba(255,90,20,.1) 50%,transparent 72%);mix-blend-mode:screen;pointer-events:none;animation:dkpulse 1.6s ease-in-out infinite}
 #deck .dkout{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
 #deck .dkout svg{width:100%;height:100%;overflow:visible;display:block}
 #deck .dkmon{position:absolute;pointer-events:none;z-index:6}
@@ -1827,7 +1831,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N211</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N215</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=4"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2559,8 +2563,27 @@ function mgDraw(box){
   });
   box.querySelectorAll('[data-mgh]').forEach(b=>b.onclick=()=>{M.hint=0;M.show=true;M.pos=0;mgDraw(box)});
 }
-const PON_IMG='assets/deck/pon-cube.webp?v=1';
-function ponGotFx(p,desc){fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,title:'Первоисточник получен!',desc:desc,auto:3200})}
+// видео на зелёном фоне: вырезаем зелёный на canvas, звук идёт от самого ролика; после конца кадр остаётся
+function keyVid(cv,src,fallback){
+  const fb=()=>{if(cv.isConnected&&fallback){const im=document.createElement('img');im.className='evimg';im.src=fallback;cv.replaceWith(im)}};
+  const v=document.createElement('video');v.muted=!(window.SFX&&SFX.on);v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=src;
+  const ctx=cv.getContext('2d',{willReadFrequently:true}),W=cv.width,H=cv.height;let done=false;
+  v.addEventListener('ended',()=>{done=true});v.addEventListener('error',fb);
+  const drawFn=function draw(){
+    if(!cv.isConnected){try{v.pause()}catch(e){}return}
+    if(v.readyState>=2){
+      ctx.drawImage(v,0,0,W,H);let im;try{im=ctx.getImageData(0,0,W,H)}catch(e){fb();return}
+      const d=im.data;
+      for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b),k=g-m;
+        if(k>28){d[i+3]=k>70?0:Math.round(255*(1-(k-28)/42));d[i+1]=m}else if(k>0)d[i+1]=m}
+      ctx.putImageData(im,0,0);
+    }
+    if(!done)requestAnimationFrame(draw)};
+  let tries=0;(function wait(){if(cv.isConnected||tries++>30){requestAnimationFrame(function go(){drawFn()})}else requestAnimationFrame(wait)})();
+  const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;const q2=v.play();if(q2&&q2.catch)q2.catch(fb)});
+}
+const PON_IMG='assets/deck/pon-cube.webp?v=1',PON_VID='assets/deck/pon-cube.mp4?v=1';
+function ponGotFx(p,desc){fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,vid:PON_VID,title:'Первоисточник получен!',desc:desc,auto:5600})}
 function guardTake(p,loc,gd,mind){ // хранитель побеждён (дуэль или мини-игра): первоисточник сразу
   if(!(G.ponAt[loc]&&G.ponAt[loc].owner==null))return;
   const pa=G.ponAt[loc];
@@ -4568,7 +4591,7 @@ function eventFx(ev,done){
   const pre=ev.stage==='pre';
   const WL={storm:'<i class="rain"></i><i class="rain r2"></i><i class="flash"></i>',buster:'<i class="bflash"></i><i class="ring"></i><i class="ring r2"></i><i class="smoke"></i>',aqua:'<svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 100 Q150 20 300 100 T600 100 T900 100 T1200 100 V200 H0Z" fill="rgba(60,160,210,.6)"/></svg><svg class="wave w2" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 110 Q150 40 300 110 T600 110 T900 110 T1200 110 V200 H0Z" fill="rgba(30,110,170,.6)"/></svg>',tarai:'<i class="cur"></i><i class="cur c2"></i><i class="cur c3"></i>',belt:'<i class="mist"></i><i class="mist m2"></i>',zun:'<i class="quake"></i>'};
   if(ev.wk){o.className='wk-'+ev.wk+(ev.banner?' bnrfx '+(ev.tone||''):'')}else if(ev.banner)o.className='bnrfx '+(ev.tone||'');
-  if(ev.banner){o.innerHTML='<div class="evc"><div class="evi">'+(ev.img?'<img class="evimg" src="'+ev.img+'" alt="">':(ev.icon||''))+'</div><div class="evt">'+esc(ev.title)+'</div><div class="evd">'+esc(ev.desc||'')+'</div></div>'}else
+  if(ev.banner){o.innerHTML='<div class="evc"><div class="evi">'+(ev.vid?'<canvas class="evimg evcv" width="360" height="360"></canvas>':ev.img?'<img class="evimg" src="'+ev.img+'" alt="">':(ev.icon||''))+'</div><div class="evt">'+esc(ev.title)+'</div><div class="evd">'+esc(ev.desc||'')+'</div></div>';if(ev.vid)keyVid(o.querySelector('.evcv'),ev.vid,ev.img)}else
   o.innerHTML=(ev.wk&&WL[ev.wk]?'<div class="wfx wfx-'+ev.wk+'">'+WL[ev.wk]+'</div>':'')+'<div class="evc"><div class="evk">'+(pre?'Сейчас будет':'Что произошло')+' · '+esc(ev.cat)+'</div><div class="evi">'+(ev.icon||'')+'</div><div class="evt">'+esc(ev.title)+'</div>'
    +(pre?'<div class="evd">'+esc(ev.desc)+'</div>':'<div class="evl">'+ev.lines.map(l=>'<div class="evr">'+esc(l)+'</div>').join('')+'</div>')
    +(pre?'<div class="dhint">нажмите, чтобы пропустить</div>':'<button class="btn primary">Понятно</button>')+'</div>';
@@ -5350,6 +5373,32 @@ function setSave(){try{localStorage.setItem('gl_set',JSON.stringify(SET))}catch(
 function applyTheme(){const r=document.documentElement;if(SET.theme==='light')r.setAttribute('data-theme','light');else r.setAttribute('data-theme','dark')}
 applyTheme();
 // режим экономии: меньше анимаций, без размытия и видео на палубе (SET.eco: true/false, по умолчанию — вкл при «экономии трафика» в системе)
+// огненная стена: одно видео на зелёном фоне, зелёный вырезаем, цвета приглушаем; рисуем в передний и задний холсты
+const FWV={v:null,off:null,raf:0,cvs:[]};
+function fwBind(root){
+  FWV.cvs=[...root.querySelectorAll('canvas.dkfwc')];
+  if(!FWV.cvs.length){if(FWV.v){try{FWV.v.pause()}catch(e){}}return}
+  if(!FWV.v){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src='assets/deck/firewall.mp4?v=1';FWV.v=v;
+    FWV.off=document.createElement('canvas');FWV.off.width=720;FWV.off.height=360}
+  const v=FWV.v,q=v.play();if(q&&q.catch)q.catch(()=>{});
+  if(FWV.raf)return;
+  const oc=FWV.off.getContext('2d',{willReadFrequently:true});
+  (function draw(){
+    FWV.cvs=FWV.cvs.filter(c=>c.isConnected);
+    if(!FWV.cvs.length){FWV.raf=0;try{v.pause()}catch(e){}return}
+    if(v.readyState>=2&&!document.hidden){
+      oc.drawImage(v,0,0,720,360);let im;try{im=oc.getImageData(0,0,720,360)}catch(e){FWV.raf=0;return}
+      const d=im.data,br=d[0],bg=d[1],bb=d[2],kb=Math.max(40,bg-Math.max(br,bb));
+      for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];const k=Math.max(0,g-Math.max(r,b));
+        let a=1-k/kb;if(a<.12){d[i+3]=0;continue}if(a>.97)a=1;
+        if(a<1){r=(r-(1-a)*br)/a;g=(g-(1-a)*bg)/a;b=(b-(1-a)*bb)/a;const mm=r*.72;if(g>mm)g=mm;r=r<0?0:r>255?255:r;g=g<0?0:g>255?255:g;b=b<0?0:b>255?255:b}
+        const l=r*.3+g*.59+b*.11;
+        d[i]=(l+(r-l)*.62)*.93;d[i+1]=(l+(g-l)*.62)*.93;d[i+2]=(l+(b-l)*.62)*.93;d[i+3]=Math.round(255*a)}
+      oc.putImageData(im,0,0);
+      FWV.cvs.forEach(c=>{const x=c.getContext('2d');x.clearRect(0,0,720,360);x.drawImage(FWV.off,0,0)})
+    }
+    FWV.raf=requestAnimationFrame(draw)})();
+}
 function ecoOn(){if(SET.eco===true)return true;if(SET.eco===false)return false;try{return !!(navigator.connection&&navigator.connection.saveData)}catch(e){return false}}
 function ecoApply(){document.documentElement.classList.toggle('eco',ecoOn())}
 ecoApply();
@@ -6223,9 +6272,10 @@ function dkRender(){
   if(G.zun&&!neigh.includes('Z')&&p.loc!=='Z'&&dkSea('Z')===dkSea(p.loc)){const zw=Math.min(W*0.78,H*0.5);h+='<div class="dkzun" style="left:'+(W*0.26).toFixed(0)+'px;top:'+(Yh-zw*0.617*0.92).toFixed(0)+'px;width:'+zw.toFixed(0)+'px"><img src="assets/deck/zun.webp?v=2" alt=""></div>'}
   // огненная стена Кинга: задняя дуга за островом, передняя перед ним
   let fwF='';
-  if(G.fire){const o=isl.find(x=>x.id===G.fire.loc);if(o){const art=DK_ART[dkArt(o.id)]||DK_ART.base,ih0=o.w*art[1]/art[0],rw=o.w*1.32,rh=rw*702/1135,fx=o.cx-0.44*rw,fy=(o.y-ih0*0.30)-0.60*rh,st='left:'+fx.toFixed(0)+'px;top:'+fy.toFixed(0)+'px;width:'+rw.toFixed(0)+'px;height:'+rh.toFixed(0)+'px';
-    h+='<i class="dkfwg" style="left:'+(o.cx-rw*0.55).toFixed(0)+'px;top:'+(fy+rh*0.25).toFixed(0)+'px;width:'+(rw*1.1).toFixed(0)+'px;height:'+(rh*0.8).toFixed(0)+'px"></i><img class="dkfw bk" src="assets/deck/firewall.webp" alt="" style="'+st+'">';
-    fwF='<img class="dkfw fr" src="assets/deck/firewall.webp" alt="" style="'+st+'">'+[0,1,2,3,4,5].map(k=>'<i class="dkember" style="left:'+(fx+rw*(0.2+k*0.12)).toFixed(0)+'px;top:'+(fy+rh*0.45).toFixed(0)+'px;animation-delay:-'+(k*0.9).toFixed(1)+'s"></i>').join('')}}
+  if(G.fire){const o=isl.find(x=>x.id===G.fire.loc);if(o){const art=DK_ART[dkArt(o.id)]||DK_ART.base,ih0=o.w*art[1]/art[0],vid=!ecoOn(),rw=o.w*(vid?1.3:1.32),rh=vid?rw/2:rw*702/1135,fx=o.cx-(vid?0.5:0.44)*rw,fy=(o.y-ih0*0.30)-0.60*rh,st='left:'+fx.toFixed(0)+'px;top:'+fy.toFixed(0)+'px;width:'+rw.toFixed(0)+'px;height:'+rh.toFixed(0)+'px';
+    const el1=c=>vid?'<canvas class="dkfw dkfwc '+c+'" width="720" height="360" style="'+st+'"></canvas>':'<img class="dkfw '+c+'" src="assets/deck/firewall.webp" alt="" style="'+st+'">';
+    h+='<i class="dkfwg" style="left:'+(o.cx-rw*0.55).toFixed(0)+'px;top:'+(fy+rh*0.25).toFixed(0)+'px;width:'+(rw*1.1).toFixed(0)+'px;height:'+(rh*0.8).toFixed(0)+'px"></i>'+el1('bk');
+    fwF=el1('fr')+(vid?'':[0,1,2,3,4,5].map(k=>'<i class="dkember" style="left:'+(fx+rw*(0.2+k*0.12)).toFixed(0)+'px;top:'+(fy+rh*0.45).toFixed(0)+'px;animation-delay:-'+(k*0.9).toFixed(1)+'s"></i>').join(''))}}
   // острова
   h+='<div class="dkisl wx-'+wk+'">';
   for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a],fk=a==='fin'?1:1,iw=o.w*fk,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(a==='fin'?0.97:0.9);o.ih=ih;o.ty=ty;o.iw=iw;
@@ -6320,6 +6370,7 @@ function dkRender(){
   el.querySelectorAll('.dkmov').forEach(m=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.transform='translate('+m.dataset.dx+'px,'+m.dataset.dy+'px) scale('+m.dataset.sc+')'}));setTimeout(()=>m.remove(),2600)});
   el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a,a=ACTS[i];DK.more=false;DK.galOpen=false;if(a&&a.g==='end'&&!G.tut)endAsk(i);else submit({t:'a',i})});
   {const v=el.querySelector('video.dkvid');if(v){v.muted=true;const pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(()=>{})}}
+  fwBind(el);
   dkZoomApply();
 }
 // подсказка пасхалки: один раз за ход и недолго (5,5 с), закрывается нажатием
@@ -7980,7 +8031,7 @@ function backStep(){
       if(guards>0){const n=guards;guards=0;try{history.go(-n)}catch(e){}}}
   });
 })();
-window.__g={guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,guardFight,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__g={dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,guardFight,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
