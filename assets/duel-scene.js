@@ -1,4 +1,4 @@
-/* Гранд Лайн — сцена дуэли (stickman). Общий модуль для grandline-game.html и grandline-coop.html.
+/* Бездна — сцена дуэли (stickman). Общий модуль для grandline-game.html и grandline-coop.html.
    Сцена ничего не решает: она только показывает готовый результат runDuel по раундам. */
 (function(){
 'use strict';
@@ -941,7 +941,7 @@ BIGCH.moria={name:'Гекко Мория: тени',col:'#6e5c94',glow:'170,130,
 BIGCH.marco={name:'Марко: синее пламя',col:'#ffd23a',glow:'79,182,255',band:'#4fb6ff',ent:'phoenix',bg:'boss',sc:1.3,x:650,l:['bluekick','phoenixdash','flamekicks'],h:['phoenixkick','phoenixdive','bluewheel']};
 BIGCH.magellan={name:'Магеллан: яд и гидра',col:'#e0303a',fill:'#b48cff',glow:'224,48,58',ent:'boss',fog:'#9a6ac8',bg:'boss',sc:1.5,x:660,l:['poisonspit','poisoncoat','hydrabite'],h:['hydra3','poisonrain','poisonflood']};
 BIGCH.neptune={name:'Король Нептун: трезубец и вода',col:'#4fb6ff',glow:'79,182,255',ent:'sea',bg:'sea',sc:1.5,x:660,tail:1,trident:1,l:['tridentthrust','tridentwave','bubbles'],h:['tridentthrow','tidal','tridentstorm']};
-BIGCH.seaking={name:'Морской король: змей бездны',col:'#2a9d98',glow:'47,184,176',ent:'sea',bg:'sea',sc:1.5,x:660,serpent:1,l:['serpbite'],h:['abyssjet']};
+BIGCH.seaking={name:'Аспид: змей бездны',col:'#2a9d98',glow:'47,184,176',ent:'sea',bg:'sea',sc:1.5,x:660,serpent:1,l:['serpbite'],h:['abyssjet']};
 BIGCH.dofla={name:'Дофламинго: нити',col:'#ff6fae',glow:'255,111,174',band:'#ffe14a',ent:'strings',bg:'boss',sc:1.5,x:660,l:['stringcut','flamingokick','stringbullet'],h:['puppet','birdcage','overheat']};
 BIGCH.imu={name:'Има: чёрная сущность в короне',col:'#f4f4f8',glow:'208,49,74',ent:'imu',bg:'imu',sc:1.6,x:670,crown:1,l:['demonclaws','shadowbolt','soulgrab'],h:['giantclaws','hellportal','soulstorm']};
 const HEAVY=new Set();for(const id in CHARS)CHARS[id].h.forEach(k=>HEAVY.add(k));for(const id in BIGCH)BIGCH[id].h.forEach(k=>HEAVY.add(k));
@@ -1020,7 +1020,7 @@ const CHMAP={zoro:'sword',ace:'fire',kata:'viol',luffy:'pink',hancock:'blue',law
 const NPCMAP={akainu:'akainu',kizaru:'kizaru',fujitora:'fujitora',aokiji:'aokiji',shanks:'shanks',whitebeard:'wb',kaido:'kaido',bigmom:'bm',imu:'imu'};
 const PIRL=['shanks','wb','kaido','bm'].flatMap(i=>BIGCH[i].l),PIRH=['shanks','wb','kaido','bm'].flatMap(i=>BIGCH[i].h);
 const ADML=['akainu','kizaru','fujitora','aokiji'].flatMap(i=>BIGCH[i].l),ADMH=['akainu','kizaru','fujitora','aokiji'].flatMap(i=>BIGCH[i].h);
-const DOZN=['Солдат дозора','Капитан дозора','Вице-адмирал дозора','Адмирал дозора','Герой дозора'],PIRN=['Простой пират','Капитан пиратов','Шичибукай','Великий пират','Правитель морей'];
+const DOZN=['Солдат Рубежа','Капитан Рубежа','Страж Рубежа','Гончая Рубежа','Герой Рубежа'],PIRN=['Простой пират','Капитан пиратов','Шичибукай','Великий пират','Правитель морей'];
 function kit(id,extra){const b=CHARS[id]||BIGCH[id];return Object.assign({id,elem:ELEM[id]||'punch'},b,extra||{})}
 function npcKit(ch,name){
  if(NPCMAP[ch])return kit(NPCMAP[ch]);
@@ -1033,7 +1033,7 @@ function npcKit(ch,name){
  if(/^Марко/.test(nm))return kit('marco');
  if(/Магеллан/.test(nm))return kit('magellan');
  if(/Нептун/.test(nm))return kit('neptune');
- if(/Морской король/.test(nm))return kit('seaking');
+ if(/Аспид/.test(nm))return kit('seaking');
  if(/Дофламинго/.test(nm))return kit('dofla');
  let lv=DOZN.indexOf(nm);
  if(lv===4)return kit('hero');
@@ -1050,7 +1050,7 @@ function npcKit(ch,name){
 let FELL=[false,false],LF=[],RF=null,LIVES=[2,2],WN=2,RNG=Math.random,CFG=null;
 const GAP=F=>Math.abs(((F&&F.tgt)||F||{home:0}).home-((F&&F.home)||0));
 
-/* ---------- морской король: змей с головой дракона ---------- */
+/* ---------- Аспид: змей с головой дракона ---------- */
 function attachSerpent(F,col){const g=F.inner;[...g.childNodes].forEach(n=>{if(n.style)n.style.display='none'});
  const S=el('g',{},g),dark='#0b3340',mid=col,hi='#8ff0e6';F.jaw=0;
  const sp=el('ellipse',{cx:-90,cy:8,rx:92,ry:12,fill:'rgba(120,220,230,.35)'},S);

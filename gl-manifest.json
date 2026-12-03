@@ -1,7 +1,7 @@
 {
-  "name": "Гранд Лайн: настольная игра",
-  "short_name": "Гранд Лайн",
-  "description": "One Piece: настольная игра «Гранд Лайн» — онлайн и на одном экране",
+  "name": "Бездна: настольная игра",
+  "short_name": "Бездна",
+  "description": "Настольная игра «Бездна» — онлайн и на одном экране",
   "start_url": "./grandline-game.html",
   "scope": "./",
   "display": "standalone",
