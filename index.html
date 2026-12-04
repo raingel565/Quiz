@@ -1834,9 +1834,9 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N246</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N248</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
-<script src="assets/ships.js?v=4"></script>
+<script src="assets/ships.js?v=5"></script>
 <script src="assets/duel-scene.js?v=25"></script>
 <script src="assets/deck/sea.js?v=1"></script>
 <script>
@@ -2379,6 +2379,7 @@ function newGame(cfg){
     const p={i,bot:!!c.bot,lv:c.lv||2,name:c.name,ch:c.ch,sea:c.sea,loc:c.sea+'1',berries:20,atk:[card('atk',{v:3}),card('atk',{v:5}),card('atk',{v:7})],pas:[],tre:[],task:null,pon:[],fl:4,skip:0,jail:0,bA:0,bU:0,guest:null,prev:c.sea+'1',
       cnt:{winP:0,winB:0,winD:0,winAny:0,moves:0},color:COLORS[i],poseidonUsed:false,ship:{hp:20,pers:false,lv:{pow:0,spd:0,dod:0}},laser:0,evq:0};
     p.pas.push(decks.pas.pop(),decks.pas.pop());
+    if(p.ch==='smoker')p.ship=shipNew('dozor'); // Белый Охотник стартует на своём корабле (этап 0), другие ему не продаются
     if(p.ch==='roger'){ // V137: Гол Д. Денвер
       p.berries=5000;
       for(const k of ['marco','key']){const j=decks.tre.findIndex(c=>c.key===k);const c=j>=0?decks.tre.splice(j,1)[0]:card('tre',{key:k});if(k==='key')c.active=true;p.tre.push(c)}
@@ -3120,7 +3121,7 @@ function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.at
 function dockOpen(p,disc,onDone){
   if(disc)return dockUp(p,disc,onDone); // Галеон: только улучшение со скидкой
   const s=shipOf(p),opts=[];
-  const free=GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id));
+  const free=p.ch==='smoker'?[]:GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id));
   opts.push({label:'🔧 Улучшить корабль',run:()=>dockUp(p,0,onDone)});
   if(free.length)opts.push({label:'🛒 Купить корабль (доступно: '+free.length+')',run:()=>dockBuy(p,onDone)});
   if(fleetOf(p).length)opts.push({label:'⚓ Пересесть на другой корабль (у вас ещё: '+fleetOf(p).length+')',run:()=>dockSwap(p,onDone)});
