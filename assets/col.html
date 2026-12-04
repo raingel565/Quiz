@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Гранд Лайн</title>
+<title>Бездна</title>
 <style>
 html,body{margin:0;height:100%;background:#070b12}
 body{display:flex;justify-content:center;overflow:hidden}
@@ -9,12 +9,12 @@ body{display:flex;justify-content:center;overflow:hidden}
 #fr{position:relative;width:min(480px,100vw);height:100vh;height:100dvh;border:0;background:#0b1220;box-shadow:0 0 70px rgba(0,0,0,.65)}
 </style>
 <div id="bg"></div>
-<iframe id="fr" title="Гранд Лайн" allow="autoplay; fullscreen; clipboard-write; clipboard-read"></iframe>
+<iframe id="fr" title="Бездна" allow="autoplay; fullscreen; clipboard-write; clipboard-read"></iframe>
 <script>
 /* Десктопная оболочка: игра в вертикальной колонке ~480px. Внутри iframe работает мобильная раскладка без подгонок. */
 (function(){
 var q=location.search,h=location.hash;
-document.getElementById('fr').src='../gl-new.html'+q+h;
-addEventListener('resize',function(){if(innerWidth<=900)location.replace('../gl-new.html'+q+h)});
+document.getElementById('fr').src='../index.html'+q+h;
+addEventListener('resize',function(){if(innerWidth<=900)location.replace('../index.html'+q+h)});
 })();
 </script>
