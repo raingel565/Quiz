@@ -1831,7 +1831,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N226</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N227</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=4"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2085,7 +2085,7 @@ let LOGCAP=null;
 // ---------- звуки (синтез WebAudio, без файлов; на ход игры не влияют) ----------
 const MAPV='?v=5'; // менять при замене assets/map.webp
 const SBV='&sb=158'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
-const SFXV='?v=73'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
+const SFXV='?v=74'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
 const ENEMY_MP3='assets/sfx_enemy.mp3'+SFXV;
 const WTF_MP3='assets/sfx_wtf.mp3'+SFXV;
 const ZORO_MP3='assets/sfx_zoro.mp3'+SFXV;
@@ -2228,6 +2228,10 @@ const SFX=(()=>{
   };
 })();
 if(window.DuelScene)DuelScene.soundOn=()=>SFX.on&&!window.__nor;
+// звук получения токенов: срабатывает, когда у любого игрока токенов стало больше (первый кадр партии — только запоминаем)
+const COINB={k:null,v:[]};let COINA=null,COINT=0;
+function coinSnd(){try{if(window.__nor||!SFX.on)return;const t=Date.now();if(t-COINT<250)return;COINT=t;if(!COINA){COINA=new Audio('assets/sfx_coin.mp3'+SFXV);COINA.preload='auto'}const a=COINA.cloneNode();a.volume=.7;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function coinWatch(){if(!G||!G.players)return;const k=G.players.map(p=>p.name).join('|')+'#'+(G.wseed|0);const cur=G.players.map(p=>p.berries|0);let up=false;if(COINB.k===k){for(let i=0;i<cur.length;i++)if(cur[i]>(COINB.v[i]|0))up=true}COINB.k=k;COINB.v=cur;if(up)coinSnd()}
 function fxSnd(n){if(window.__nor)return;FXQ.push({t:'s',n})}
 function logSnd(s){
   if(/ставит флаг|сжигает флаг/.test(s))fxSnd('flag');
@@ -4832,6 +4836,7 @@ function render(){
   if(!G){if(NET.on)renderLobby();else renderSetup();return}
   if(STREAM.on){renderStream();return}
   if(window.DKHOLD>Date.now()&&(G.pending||FXQ.length)&&!(G.pending&&G.pending.pick)){clearTimeout(render.hd);render.hd=setTimeout(render,window.DKHOLD-Date.now()+40);return}
+  try{coinWatch()}catch(e){}
   const need=viewerNeeded();
   if(G.turnNo!==SNDT){SNDT=G.turnNo;if(!window.__nor&&(!NET.on||need===NET.me))fxSnd('turn')}
   if(G.pending&&G.pending.type==='duelResult'&&SNDD!==G.pending&&!duelSpect(G.pending)){SNDD=G.pending;fxSnd('duel')}

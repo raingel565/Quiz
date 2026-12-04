@@ -449,6 +449,7 @@ addEventListener('keyup',function(e){if(e.key==='ArrowLeft')keys.l=0;if(e.key===
 function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn}
 function mkEl(c){var d=document.createElement('div');d.className=c;world.appendChild(d);return d}
 function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=1.7;shoot(A);$('fb').style.opacity=.5}
+var COI=null;function coinsnd(){try{if(localStorage.getItem('gl_snd')==='0')return;if(!COI){COI=new Audio('../sfx_coin.mp3?v=74');COI.preload='auto'}var a=COI.cloneNode();a.volume=.6;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 var CAN=null;function cannon(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!CAN){CAN=new Audio('../sfx_cannon.mp3?v=1');CAN.preload='auto'}var a=CAN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function shoot(sh){var d=sh.me?0:Math.abs(sh.s-A.s);if(sh.me)cannon(1);else if(d<30)cannon(.25);shells.push({x:sh.x,s:sh.s+2,own:sh,el:mkEl('shell')})}
 var LR=62,LZN=3;
@@ -521,7 +522,7 @@ function step(dt){
     obs.forEach(function(o){if(o.dead)return;if(o.t==='coin'||o.t==='pu'){if(EN&&sh.me&&sh.mag>0&&o.t==='coin'){var mz=o.s-sh.s;if(mz>-1&&mz<16&&Math.abs(o.x-sh.x)<.3){o.x+=(sh.x-o.x)*Math.min(1,dt*7);o.s-=Math.min(1,dt*10)*mz*.5}}}
     if(Math.abs(o.s-sh.s)<(o.t==='boss'?3:1.4)&&Math.abs(o.x-sh.x)<(o.w+SW)/2){
       if(o.t==='wave'){if(!o.hit&&sh.me){o.hit=1;if(o.k==='crest'){sh.wb=1.6;say('Попутная волна! Ускорение')}else{sh.wt=1.2;say('Водоворот! Замедляет')}}return}
-      if(o.t==='coin'){if(sh.me){o.dead=true;o.el.style.display='none';SCORE+=10;txt('+10',o.x,o.s-A.s)}return}
+      if(o.t==='coin'){if(sh.me){o.dead=true;o.el.style.display='none';SCORE+=10;coinsnd();txt('+10',o.x,o.s-A.s)}return}
       if(o.t==='pu'){if(sh.me){o.dead=true;o.el.style.display='none';
         if(o.k==='shield'){sh.shield=1;say('Щит!')}else if(o.k==='magnet'){sh.mag=9;say('Магнит')}else if(o.k==='boost'){sh.fb=3.2;say('Форсаж: ломаем всё')}else{LZN++;say('+1 лазер')}
         SCORE+=20;txt('+20',o.x,o.s-A.s)}return}
