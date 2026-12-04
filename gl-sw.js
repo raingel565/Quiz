@@ -1,6 +1,6 @@
-// Гранд Лайн: service worker. Сеть в приоритете (чтобы всегда была свежая версия), кэш — на случай офлайна.
-const CACHE = 'gl-v4';
-const CORE = ['./gl-manifest.json', './gl-icon-192.png', './gl-icon-512.png'];
+// Бездна: service worker. Сеть в приоритете (чтобы всегда была свежая версия), кэш — на случай офлайна.
+const CACHE = 'gl-v5';
+const CORE = ['./gl-manifest.json', './gl-icon-192.png?v=2', './gl-icon-512.png?v=2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
