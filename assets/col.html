@@ -14,7 +14,7 @@ body{display:flex;justify-content:center;overflow:hidden}
 /* Десктопная оболочка: игра в вертикальной колонке ~480px. Внутри iframe работает мобильная раскладка без подгонок. */
 (function(){
 var q=location.search,h=location.hash;
-document.getElementById('fr').src='../gl-new.html'+q+h;
-addEventListener('resize',function(){if(innerWidth<=900)location.replace('../gl-new.html'+q+h)});
+document.getElementById('fr').src='../index.html'+q+h;
+addEventListener('resize',function(){if(innerWidth<=900)location.replace('../index.html'+q+h)});
 })();
 </script>

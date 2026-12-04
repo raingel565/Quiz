@@ -2,7 +2,7 @@
   "name": "Бездна: настольная игра",
   "short_name": "Бездна",
   "description": "Настольная игра «Бездна» — онлайн и на одном экране",
-  "start_url": "./grandline-game.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
