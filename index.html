@@ -1834,7 +1834,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N252</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N253</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=5"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -4399,6 +4399,8 @@ window.addEventListener('scroll',()=>{if(document.body.classList.contains('dgate
 window.addEventListener('resize',()=>{if(document.body.classList.contains('dgate'))fxNavH()});
 // кубик «мой»: бросать должен именно тот, чей сейчас ход (чужие и устаревшие записи экран не блокируют)
 function fxMine(r){return !!(r&&r.t==='d'&&r.gate&&G&&G.winner==null&&r.who===G.cur&&(NET.on?r.who===NET.me:!(G.players[r.who]&&G.players[r.who].bot)))}
+// до броска кубиков дохода ход заблокирован: ни переходов, ни действий, ни «Конец хода» (пока играют заставки погоды и событий, бросок ждёт в очереди)
+function incLock(){try{return !window.__nor&&!!G&&G.winner==null&&(FXQ.some(r=>fxMine(r)&&r.inc)||(!!document.getElementById('dicefx')&&document.body.classList.contains('dgate-inc')))}catch(e){return false}}
 function fxGate(){
   const g=FXQ.some(fxMine);
   const inc=FXQ.some(r=>fxMine(r)&&r.inc);
@@ -6010,7 +6012,7 @@ function endAsk(i){if(botTurnLock())return; // V156: подтверждение 
 function endAskClose(){const o=document.getElementById('endask');if(o)o.remove()}
 function bind(){
   document.querySelectorAll('#modal [data-a]').forEach(b=>b.onclick=()=>{submit({t:'a',i:+b.dataset.a})});
-  document.querySelectorAll('#side [data-a],#now [data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a,a=ACTS[i];if(a&&a.g==='end'&&!G.tut)endAsk(i);else submit({t:'a',i})});
+  document.querySelectorAll('#side [data-a],#now [data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a,a=ACTS[i];if(incLock())return;if(a&&a.g==='end'&&!G.tut)endAsk(i);else submit({t:'a',i})});
   document.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.ui;
     if(k==='ready'){UI.viewer=+b.dataset.p;render()}
@@ -6379,7 +6381,7 @@ function dkRender(){
   if(DK.arv&&Date.now()-DK.arv<4000){DK.arv=0;const z0=el.querySelector('.dkz'),im0=el.querySelector('.dkship img');if(z0)z0.classList.add('arv');
     if(im0){try{const arvKf=[{transform:'translate(0,14px) rotate(-2deg)'},{transform:'translate(0,-3px) rotate(1.2deg)',offset:.6},{transform:'translate(0,0) rotate(0)'}],arvOp={duration:1100,easing:'ease-out'};im0.animate(arvKf,arvOp);el.querySelectorAll('.dkship .dkcw').forEach(q=>q.animate(arvKf,arvOp))}catch(_){}}}
   el.querySelectorAll('.dkmov').forEach(m=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.transform='translate('+m.dataset.dx+'px,'+m.dataset.dy+'px) scale('+m.dataset.sc+')'}));setTimeout(()=>m.remove(),2600)});
-  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a,a=ACTS[i];DK.more=false;DK.galOpen=false;if(a&&a.g==='end'&&!G.tut)endAsk(i);else submit({t:'a',i})});
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a,a=ACTS[i];DK.more=false;DK.galOpen=false;if(incLock())return;if(a&&a.g==='end'&&!G.tut)endAsk(i);else submit({t:'a',i})});
   {const v=el.querySelector('video.dkvid');if(v){v.muted=true;const pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(()=>{})}}
   fwBind(el);
   dkZoomApply();
@@ -6516,7 +6518,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('[data-galclose]')){DK.galOpen=false;DK.sig='';render();return}
   if(e.target.closest&&e.target.closest('[data-dkon]')){try{localStorage.setItem('nv_deck','1')}catch(_){}DK.sig='';render();return}
   const b=e.target.closest&&e.target.closest('#deck .dkhit.pk');if(!b||(DK.drag&&Date.now()-DK.drag<250))return;
-  const id=b.dataset.dk,i=ACTS.findIndex(x=>x.loc===id&&!x.dis);if(i<0)return;
+  const id=b.dataset.dk,i=ACTS.findIndex(x=>x.loc===id&&!x.dis);if(i<0||incLock())return;
   if(!dkSail(b,()=>submit({t:'a',i})))submit({t:'a',i});
 });
 window.addEventListener('resize',()=>{DK.sig='';if(G)try{dkRender()}catch(e){}});
@@ -7040,6 +7042,7 @@ function botTurnLock(){ // ход бота: человек не вмешивае
 }
 function submit(m,fromBot){
   if(!fromBot&&botTurnLock())return;
+  if(!fromBot&&m&&m.t==='a'&&incLock())return;
   if(!NET.on||!G){if(doMove(m)&&G&&!NET.on&&!window.__rep)saveMove(m);return}
   if(G.winner!=null||NET.desync||NET.me<0||viewerNeeded()!==NET.me)return;
   if(!doMove(m))return;
@@ -8040,7 +8043,7 @@ function backStep(){
       if(guards>0){const n=guards;guards=0;try{history.go(-n)}catch(e){}}}
   });
 })();
-window.__g={guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__g={incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
