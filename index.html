@@ -724,6 +724,9 @@ select,input[type=text],input[type=number]{background:var(--sunk);color:var(--in
 .cc.sel .ccn,.cc.sel .ccs{right:50%}
 .cc.sel .ccav{right:50%}
 .chars .btn.cc.sel{height:auto;min-height:184px}
+.dtx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.dtx.open{display:block;overflow:visible}
+.dmore{display:inline-block;align-self:flex-start;margin-top:3px;font-size:11.5px;font-weight:700;color:#52b6e1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cc .dmore{margin-left:10px}
 .cc .cci{animation:cciin .4s .1s both;position:relative;margin-left:50%;padding:14px 12px 14px 4px;z-index:4;display:flex;flex-direction:column;gap:8px;color:#e6eef0}
 .cc .ccst{display:flex;gap:14px;font-size:11px;color:#9aa8ad}.cc .ccst b{color:#52b6e1;font-size:14px;margin-left:3px}
 .cc .ccd{font-size:11.5px;line-height:1.38;color:#dfe7ea;padding-left:10px;border-left:2px solid #e9b94a88}
@@ -1831,9 +1834,9 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N245</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N249</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
-<script src="assets/ships.js?v=4"></script>
+<script src="assets/ships.js?v=5"></script>
 <script src="assets/duel-scene.js?v=25"></script>
 <script src="assets/deck/sea.js?v=1"></script>
 <script>
@@ -2376,6 +2379,7 @@ function newGame(cfg){
     const p={i,bot:!!c.bot,lv:c.lv||2,name:c.name,ch:c.ch,sea:c.sea,loc:c.sea+'1',berries:20,atk:[card('atk',{v:3}),card('atk',{v:5}),card('atk',{v:7})],pas:[],tre:[],task:null,pon:[],fl:4,skip:0,jail:0,bA:0,bU:0,guest:null,prev:c.sea+'1',
       cnt:{winP:0,winB:0,winD:0,winAny:0,moves:0},color:COLORS[i],poseidonUsed:false,ship:{hp:20,pers:false,lv:{pow:0,spd:0,dod:0}},laser:0,evq:0};
     p.pas.push(decks.pas.pop(),decks.pas.pop());
+    if(p.ch==='smoker')p.ship=shipNew('dozor'); // Белый Охотник стартует на своём корабле (этап 0), другие ему не продаются
     if(p.ch==='roger'){ // V137: Гол Д. Денвер
       p.berries=5000;
       for(const k of ['marco','key']){const j=decks.tre.findIndex(c=>c.key===k);const c=j>=0?decks.tre.splice(j,1)[0]:card('tre',{key:k});if(k==='key')c.active=true;p.tre.push(c)}
@@ -3117,7 +3121,7 @@ function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.at
 function dockOpen(p,disc,onDone){
   if(disc)return dockUp(p,disc,onDone); // Галеон: только улучшение со скидкой
   const s=shipOf(p),opts=[];
-  const free=GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id));
+  const free=p.ch==='smoker'?[]:GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id));
   opts.push({label:'🔧 Улучшить корабль',run:()=>dockUp(p,0,onDone)});
   if(free.length)opts.push({label:'🛒 Купить корабль (доступно: '+free.length+')',run:()=>dockBuy(p,onDone)});
   if(fleetOf(p).length)opts.push({label:'⚓ Пересесть на другой корабль (у вас ещё: '+fleetOf(p).length+')',run:()=>dockSwap(p,onDone)});
@@ -4345,6 +4349,9 @@ function after(){
 // ---------- UI ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// длинное описание сворачиваем до 3 строк, «Показать больше» раскрывает
+const dmore=(d,tag,cls)=>{const t=esc(d||'');return t.length>110?'<'+tag+' class="'+cls+' dtx">'+t+'</'+tag+'><span class="dmore" role="button">Показать больше</span>':'<'+tag+' class="'+cls+'">'+t+'</'+tag+'>'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dmore');if(!b)return;e.stopPropagation();e.preventDefault();const x=b.previousElementSibling;if(x){const o=x.classList.toggle('open');b.textContent=o?'Свернуть':'Показать больше'}},true);
 let ACTS=[];
 function duelSpect(pe){ // V164: чужая дуэль — без окна, только итог строкой
   if(!pe||pe.type!=='duelResult'||!pe.res||!pe.res.st)return false;
@@ -5024,12 +5031,12 @@ function handHtml(p){
   const cnt={};for(const c of p.atk)cnt[c.v]=(cnt[c.v]||0)+1;
   const st=stats(p);
   let h0='';
-  const mc=(t,d,badge)=>'<div class="mc"><div class="mc-t"><b>'+esc(t)+'</b>'+(badge?'<span class="chip bad">'+badge+'</span>':'')+'</div>'+(d?'<div class="mc-d">'+esc(d)+'</div>':'')+'</div>';
+  const mc=(t,d,badge)=>'<div class="mc"><div class="mc-t"><b>'+esc(t)+'</b>'+(badge?'<span class="chip bad">'+badge+'</span>':'')+'</div>'+(d?dmore(d,'div','mc-d'):'')+'</div>';
   if(isMob()){ // V156: «Инвентарь» на телефоне
     let m='<div class="card hand pr2 m-inv"><h3 class="mh">Инвентарь</h3>';
     m+='<div class="invst"><span class="chip gold"><i class="coin"></i>'+p.berries+' Б</span><span class="chip">Флаги '+flagCount(p)+'/4</span>'+(outOf(p)?'<span class="chip">🏰 '+esc(locName(outOf(p)))+(ponStored(p)?' · 🗿'+ponStored(p):'')+'</span>':'')+(p.ch==='smoker'?'<span class="chip">⚓ Улики '+(p.cpon||[]).length+' · на базах '+vaultCount()+'/3</span>':'<span class="chip">Первоисточники '+p.pon.length+'</span>')+'<span class="chip">Карты '+(p.atk.length+p.pas.length+p.tre.length)+'</span><span class="chip">⚔ Атака '+st.A+'</span><span class="chip">🛡 Уклонение '+st.U+'</span></div>';
     m+='<div class="blk"><div class="bt">Карты атаки <em>'+p.atk.length+'/10</em></div><div class="pcs">'+(Object.keys(cnt).length?Object.keys(cnt).sort((a,b)=>a-b).map(v=>'<div class="pc"><b>'+v+'</b><small>×'+cnt[v]+'</small></div>').join(''):'<span class="small">нет карт</span>')+'</div></div>';
-    const cg=(t,d,cl)=>'<div class="mgc'+(cl||'')+'"><b>'+esc(t)+'</b><span>'+esc(d)+'</span></div>';
+    const cg=(t,d,cl)=>'<div class="mgc'+(cl||'')+'"><b>'+esc(t)+'</b>'+dmore(d,'span','mgd')+'</div>';
     m+='<div class="blk"><div class="bt">Способность и пассивки <em>'+p.pas.length+'/10</em></div><div class="mgcs">'+cg(CH[p.ch].n,CH[p.ch].d,' ab')+p.pas.map(c=>cg(PAS[c.key].n,PAS[c.key].d)).join('')+'</div></div>';
     h0=m;
   }
@@ -6856,7 +6863,7 @@ function secretAsk(done,k){
 const charBtn=k=>(SECRETS[k]&&!secretOk(k))?'<button class="btn" data-secret="'+k+'"><span class="avw" style="--pc:#555;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center">?</span><b>???</b><span>Секретный персонаж</span><span class="small">Нужен пароль</span></button>':null;
 const CHIMG={zoro:'reid',luffy:'ronnie',hancock:'nairi',law:'mark',nami:'naomi',robin:'robi',ace:'king',sanji:'sendo',kid:'child',kata:'keiran',olesya:'olesya'}; // N: обезличенные персонажи — свои картинки
 const CHW={smoker:1,roger:1,kid:1,ace:1,zoro:1,sanji:1,nami:1,robin:1,hancock:1,kata:1,law:1,luffy:1,olesya:1},CHV={roger:1,olesya:1}; // CHV: есть видео assets/ch/<id>.mp4 // персонажи с фото по пояс: assets/ch/<id>.webp
-const chBtn=(k,attr,dis,sel)=>charBtn(k)||'<button class="btn cc'+(sel?' sel':'')+'" '+attr+'="'+k+'"'+(dis?' disabled':'')+'><span class="ccg"></span>'+(CHW[k]?'<img class="ccfig'+(CHIMG[k]?' ccbg':'')+'" loading="lazy" src="assets/ch/'+(CHIMG[k]||k)+'.webp" alt="">'+(CHV[k]&&sel?'<canvas class="ccv" data-k="'+k+'" width="260" height="360"></canvas>':''):'<span class="ccav">'+av(k)+'</span>')+'<span class="ccn">'+CH[k].n+'</span><span class="ccs">атака '+CH[k].A+' · уклонение '+CH[k].U+'</span>'+(sel?'<span class="cci"><span class="ccst"><span>Атака <b>'+CH[k].A+'</b></span><span>Уклонение <b>'+CH[k].U+'</b></span></span><span class="ccd">'+esc(CH[k].d)+'</span></span>':'')+'</button>';
+const chBtn=(k,attr,dis,sel)=>charBtn(k)||'<button class="btn cc'+(sel?' sel':'')+'" '+attr+'="'+k+'"'+(dis?' disabled':'')+'><span class="ccg"></span>'+(CHW[k]?'<img class="ccfig'+(CHIMG[k]?' ccbg':'')+'" loading="lazy" src="assets/ch/'+(CHIMG[k]||k)+'.webp" alt="">'+(CHV[k]&&sel?'<canvas class="ccv" data-k="'+k+'" width="260" height="360"></canvas>':''):'<span class="ccav">'+av(k)+'</span>')+'<span class="ccn">'+CH[k].n+'</span><span class="ccs">атака '+CH[k].A+' · уклонение '+CH[k].U+'</span>'+(sel?'<span class="cci"><span class="ccst"><span>Атака <b>'+CH[k].A+'</b></span><span>Уклонение <b>'+CH[k].U+'</b></span></span>'+dmore(CH[k].d,'span','ccd')+'</span>':'')+'</button>';
 // видео выбранного персонажа: белый фон роликов убирается на лету (canvas), чтобы фигура «жила» на тёмной карточке
 // плавное раскрытие/перестановка карточек: запоминаем положение до перерисовки и «доезжаем» после неё (FLIP)
 let CH_SNAP=null;
