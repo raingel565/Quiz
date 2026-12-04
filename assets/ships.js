@@ -16,6 +16,8 @@ var SHIPS=[
  {id:'king',  n:'Любовь короля',    pow:4,dod:7,kmh:600,hp:40,price:55,art:1},
  {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:650,hp:30,price:65,art:1},
  // базовый корабль: все стартуют на нём; не продаётся и не выбирается в списках; 6 цветов игрока (img с 3-м аргументом)
+ // корабль Белого Охотника: выдаётся ему со старта (этап 0), качается как у всех; не продаётся и в списках выбора не показывается
+ {id:'dozor', n:'Корабль Рубежа',   pow:5,dod:4,kmh:600,hp:40,price:55,art:1,base:1},
  {id:'base',  n:'Базовый корабль',  pow:3,dod:3,kmh:500,hp:20,price:0,art:1,base:1}
 ];
 function by(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i];return null}

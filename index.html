@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Бездна">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="apple-touch-icon" href="gl-icon-180.png">
+<link rel="apple-touch-icon" href="gl-icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"></noscript>
@@ -451,17 +451,17 @@ select,input[type=text],input[type=number]{background:var(--sunk);color:var(--in
 /* всплывашка хранителя при вызове на дуэль */
 #grfx{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(4,8,20,.9);animation:dfin .25s ease both;padding:12px}
 #grfx.out{animation:dfout .26s ease both}
-#grfx .grbox{position:relative;width:min(100%,900px);max-height:100%;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px rgba(127,212,255,.75),0 0 60px rgba(80,160,255,.45)}
-#grfx .grbox img{display:block;width:100%;height:auto;max-height:calc(100vh - 24px);object-fit:cover;animation:grz 5s ease-out both}
+#grfx .grbox{position:relative;display:flex;flex-direction:column;width:min(100%,900px);max-height:100%;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px rgba(127,212,255,.75),0 0 60px rgba(80,160,255,.45)}
+#grfx .grbox img{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);object-fit:cover;animation:grz 5s ease-out both}
 @keyframes grz{from{transform:scale(1.08)}to{transform:scale(1)}}
 #grfx .grnone{height:min(60vh,420px);display:flex;align-items:center;justify-content:center;font-size:96px;background:radial-gradient(circle,#26324f,#0a0d18)}
-#grfx video{display:block;width:100%;height:auto;max-height:calc(100vh - 24px);background:#000}
+#grfx video{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);min-height:0;background:#000}
 #grfx .grm{position:absolute;top:10px;left:10px;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(10,14,28,.78);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer}
 #grfx .grx{position:absolute;top:10px;right:10px;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(10,14,28,.78);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer}
-#grfx .grc{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(2,6,18,.88));color:#e8f6ff;text-align:left}
+#grfx .grc{position:static;flex:none;padding:8px 14px 10px;background:#050a16;color:#e8f6ff;text-align:left}
 #grfx .grk{font-size:11px;letter-spacing:.22em;font-weight:800;color:#7fd4ff}
-#grfx .grn{font-size:clamp(24px,7vw,40px);font-weight:900;line-height:1.1;margin-top:3px;text-shadow:0 0 18px rgba(80,170,255,.7)}
-#grfx .grs{font-size:13px;margin-top:4px;color:#bcd9ee}
+#grfx .grn{font-size:clamp(20px,5.5vw,30px);font-weight:900;line-height:1.1;margin-top:2px;text-shadow:0 0 18px rgba(80,170,255,.7)}
+#grfx .grs{font-size:13px;margin-top:2px;color:#bcd9ee}
 /* заставка «Бездна» */
 #splash.ab{background:#05060a;--cd:2.2s}
 #splash.ab .abbg{position:absolute;inset:-6%;background:url(assets/abyss.webp) 50% 40%/cover;filter:blur(18px) brightness(.45) saturate(1.2)}
@@ -724,6 +724,9 @@ select,input[type=text],input[type=number]{background:var(--sunk);color:var(--in
 .cc.sel .ccn,.cc.sel .ccs{right:50%}
 .cc.sel .ccav{right:50%}
 .chars .btn.cc.sel{height:auto;min-height:184px}
+.dtx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.dtx.open{display:block;overflow:visible}
+.dmore{display:inline-block;align-self:flex-start;margin-top:3px;font-size:11.5px;font-weight:700;color:#52b6e1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cc .dmore{margin-left:10px}
 .cc .cci{animation:cciin .4s .1s both;position:relative;margin-left:50%;padding:14px 12px 14px 4px;z-index:4;display:flex;flex-direction:column;gap:8px;color:#e6eef0}
 .cc .ccst{display:flex;gap:14px;font-size:11px;color:#9aa8ad}.cc .ccst b{color:#52b6e1;font-size:14px;margin-left:3px}
 .cc .ccd{font-size:11.5px;line-height:1.38;color:#dfe7ea;padding-left:10px;border-left:2px solid #e9b94a88}
@@ -1831,9 +1834,9 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N239</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N251</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
-<script src="assets/ships.js?v=4"></script>
+<script src="assets/ships.js?v=5"></script>
 <script src="assets/duel-scene.js?v=25"></script>
 <script src="assets/deck/sea.js?v=1"></script>
 <script>
@@ -1861,7 +1864,7 @@ const CH={
  ace:{n:'Кинг',A:6,U:3,d:'«Огненная стена»: раз за ход всех игроков (1 ОД) окружает огнём свой или соседний остров (в т.ч. первоисточник и Бездну). Другие игроки не могут туда войти, пока стена не погаснет в начале следующего хода Кинга'},
  roger:{n:'Джей Д. Денвер',A:15,U:8,d:'Покоритель Бездны. Старт: 5000 токенов, «Ключ от Тюрьмы» и «Восставший из Рая» (нужно победить Рейка). «Воля Владыки» без карты: 1 ОД, раз в 3 раунда. Хаки усиления: в дуэлях с игроками получает лишь половину урона. Ходит на любой остров любого моря за 1 ОД. Первый же первоисточник становится золотым: открывает Бездну, и в Бездне Денвер сразу побеждает. «Зона короля» раз за игру: барьер на острове, вход только за 100 токенов Денверу или после победы над ним в дуэли'},
  kid:{n:'Чилд',A:6,U:2,d:'Если Чилд и другой игрок оказываются на одном острове (кто бы ни пришёл), Чилд сразу начинает дуэль. В тюрьме нельзя откупиться или сбежать: вместо этого сразу начинается дуэль с бойцом Рубежа'},
- smoker:{n:'Белый Охотник',A:6,U:4,navy:true,d:'Страж Рубежа. Побеждая пирата в дуэли, сажает его в тюрьму и конфискует первоисточник (или 30 токенов). Может драться с хранителями: первоисточник забирает только за победу всухую. Носит с собой один первоисточник. Сданные первоисточники остаются на Рубежах под охраной Гранд-адмирала Рубежа (А12/У6). Победа — 3 первоисточника на базах. Всадники и Рубежи его не трогают, базы видны ему с начала игры. Ход через два острова за 1 ОД. «Дым»: раз за дуэль отменяет проигранный раунд, если у соперника нет Воли вооружения'},
+ smoker:{n:'Белый Охотник',A:6,U:4,navy:true,d:'Страж Рубежа. Победив пирата в дуэли, сажает его в тюрьму и забирает первоисточник (или 30 токенов). С хранителями — только победа всухую. Носит один первоисточник, сданные остаются на Рубежах. Победа — 3 первоисточника на базах. Всадники его не трогают. «Дым»: раз за дуэль отменяет проигранный раунд, если у соперника нет Воли вооружения'},
  sanji:{n:'Сэндо',A:4,U:5,d:'Против девушек (Наоми, Найри, Олеся, Роби) не бросает кубик и наносит максимум 1 урона. «Небесная походка»: раз в ход перелёт через один остров за 1 ОД'}
 };
 const GIRLS=['nami','hancock','olesya','robin'];
@@ -2085,7 +2088,7 @@ let LOGCAP=null;
 // ---------- звуки (синтез WebAudio, без файлов; на ход игры не влияют) ----------
 const MAPV='?v=5'; // менять при замене assets/map.webp
 const SBV='&sb=158'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
-const SFXV='?v=78'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
+const SFXV='?v=80'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
 const ENEMY_MP3='assets/sfx_enemy.mp3'+SFXV;
 const WTF_MP3='assets/sfx_wtf.mp3'+SFXV;
 const ZORO_MP3='assets/sfx_zoro.mp3'+SFXV;
@@ -2376,6 +2379,7 @@ function newGame(cfg){
     const p={i,bot:!!c.bot,lv:c.lv||2,name:c.name,ch:c.ch,sea:c.sea,loc:c.sea+'1',berries:20,atk:[card('atk',{v:3}),card('atk',{v:5}),card('atk',{v:7})],pas:[],tre:[],task:null,pon:[],fl:4,skip:0,jail:0,bA:0,bU:0,guest:null,prev:c.sea+'1',
       cnt:{winP:0,winB:0,winD:0,winAny:0,moves:0},color:COLORS[i],poseidonUsed:false,ship:{hp:20,pers:false,lv:{pow:0,spd:0,dod:0}},laser:0,evq:0};
     p.pas.push(decks.pas.pop(),decks.pas.pop());
+    if(p.ch==='smoker')p.ship=shipNew('dozor'); // Белый Охотник стартует на своём корабле (этап 0), другие ему не продаются
     if(p.ch==='roger'){ // V137: Гол Д. Денвер
       p.berries=5000;
       for(const k of ['marco','key']){const j=decks.tre.findIndex(c=>c.key===k);const c=j>=0?decks.tre.splice(j,1)[0]:card('tre',{key:k});if(k==='key')c.active=true;p.tre.push(c)}
@@ -2507,7 +2511,7 @@ function locName(id){if(id==='Z')return'Рексус (Тираниум)';if(id==
 function flagCount(p){return 4-p.fl}
 function playersAt(id){return G.players.filter(q=>q.loc===id)}
 // ---------- arrival ----------
-const GUARD={bigmom:{tr:'simon',n:'Небесная Айрис',img:'assets/guards/iris-pop.webp',vid:'assets/guards/iris.mp4'},raichi:{tr:'naval',n:'Райчи',img:'assets/guards/raichi-pop.webp',vid:'assets/guards/raichi.mp4'},firefly:{tr:'race',n:'FireFly',img:'assets/guards/firefly-pop.webp',vid:'assets/guards/firefly.mp4'},stonesoul:{tr:'swim',n:'СтоунСоул',img:'assets/guards/stonesoul-pop.webp',vid:'assets/guards/stonesoul.mp4'}};
+const GUARD={bigmom:{tr:'simon',n:'Небесная Айрис',img:'assets/guards/iris-pop.webp',vid:'assets/guards/iris2.mp4'},raichi:{tr:'naval',n:'Райчи',img:'assets/guards/raichi-pop.webp',vid:'assets/guards/raichi.mp4'},firefly:{tr:'race',n:'FireFly',img:'assets/guards/firefly-pop.webp',vid:'assets/guards/firefly.mp4'},stonesoul:{tr:'swim',n:'СтоунСоул',img:'assets/guards/stonesoul-pop.webp',vid:'assets/guards/stonesoul.mp4'}};
 const GUARD_A=9,GUARD_U=6;
 // V148: в новых партиях (tb≥3) хранитель сильнее и вызывается не чаще раза за раунд
 let GUARD_A3=11,GUARD_U3=8;
@@ -3117,7 +3121,7 @@ function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.at
 function dockOpen(p,disc,onDone){
   if(disc)return dockUp(p,disc,onDone); // Галеон: только улучшение со скидкой
   const s=shipOf(p),opts=[];
-  const free=GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id));
+  const free=p.ch==='smoker'?[]:GLSHIPS.list.filter(x=>x.art&&!x.base&&!shipOwned(p,x.id));
   opts.push({label:'🔧 Улучшить корабль',run:()=>dockUp(p,0,onDone)});
   if(free.length)opts.push({label:'🛒 Купить корабль (доступно: '+free.length+')',run:()=>dockBuy(p,onDone)});
   if(fleetOf(p).length)opts.push({label:'⚓ Пересесть на другой корабль (у вас ещё: '+fleetOf(p).length+')',run:()=>dockSwap(p,onDone)});
@@ -4165,7 +4169,7 @@ function actions(){
         if(Y==='Z'||Y==='L'||Y===p.loc||direct.has(Y)||seen.has(Y)||deadAt(Y)||(G.zun&&Y===G.zun.cell)||walled(Y,p))continue;
         seen.add(Y);
         const dis=ap<1||(isCombat(Y)&&G.duels>=3&&G.type[Y]!=='dozor');
-        A.push({g:'move',far:true,label:locName(Y)+' через '+locName(X)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:''),loc:Y,dis,run:()=>{G.ap-=1;p.cnt.moves++;log(p.name+' проходит через '+locName(X)+' на '+locName(Y)+'.');arrive(p,Y,{},null)}});
+        A.push({g:'move',far:true,hop:true,label:locName(Y)+' через '+locName(X)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:''),loc:Y,dis,run:()=>{G.ap-=1;p.cnt.moves++;log(p.name+' проходит через '+locName(X)+' на '+locName(Y)+'.');arrive(p,Y,{},null)}});
       }
     }
     if(p.cpon&&p.cpon.length&&G.type[p.loc]==='dozor')add('task','⚓ Сдать первоисточник на Рубеж (1 ОД) · в хранилищах '+vaultCount()+'/3',()=>{G.ap-=1;smokerDeliver(p)},ap<1);
@@ -4345,6 +4349,9 @@ function after(){
 // ---------- UI ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// длинное описание сворачиваем до 3 строк, «Показать больше» раскрывает
+const dmore=(d,tag,cls)=>{const t=esc(d||'');return t.length>110?'<'+tag+' class="'+cls+' dtx">'+t+'</'+tag+'><span class="dmore" role="button">Показать больше</span>':'<'+tag+' class="'+cls+'">'+t+'</'+tag+'>'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dmore');if(!b)return;e.stopPropagation();e.preventDefault();const x=b.previousElementSibling;if(x){const o=x.classList.toggle('open');b.textContent=o?'Свернуть':'Показать больше'}},true);
 let ACTS=[];
 function duelSpect(pe){ // V164: чужая дуэль — без окна, только итог строкой
   if(!pe||pe.type!=='duelResult'||!pe.res||!pe.res.st)return false;
@@ -5024,12 +5031,12 @@ function handHtml(p){
   const cnt={};for(const c of p.atk)cnt[c.v]=(cnt[c.v]||0)+1;
   const st=stats(p);
   let h0='';
-  const mc=(t,d,badge)=>'<div class="mc"><div class="mc-t"><b>'+esc(t)+'</b>'+(badge?'<span class="chip bad">'+badge+'</span>':'')+'</div>'+(d?'<div class="mc-d">'+esc(d)+'</div>':'')+'</div>';
+  const mc=(t,d,badge)=>'<div class="mc"><div class="mc-t"><b>'+esc(t)+'</b>'+(badge?'<span class="chip bad">'+badge+'</span>':'')+'</div>'+(d?dmore(d,'div','mc-d'):'')+'</div>';
   if(isMob()){ // V156: «Инвентарь» на телефоне
     let m='<div class="card hand pr2 m-inv"><h3 class="mh">Инвентарь</h3>';
     m+='<div class="invst"><span class="chip gold"><i class="coin"></i>'+p.berries+' Б</span><span class="chip">Флаги '+flagCount(p)+'/4</span>'+(outOf(p)?'<span class="chip">🏰 '+esc(locName(outOf(p)))+(ponStored(p)?' · 🗿'+ponStored(p):'')+'</span>':'')+(p.ch==='smoker'?'<span class="chip">⚓ Улики '+(p.cpon||[]).length+' · на базах '+vaultCount()+'/3</span>':'<span class="chip">Первоисточники '+p.pon.length+'</span>')+'<span class="chip">Карты '+(p.atk.length+p.pas.length+p.tre.length)+'</span><span class="chip">⚔ Атака '+st.A+'</span><span class="chip">🛡 Уклонение '+st.U+'</span></div>';
     m+='<div class="blk"><div class="bt">Карты атаки <em>'+p.atk.length+'/10</em></div><div class="pcs">'+(Object.keys(cnt).length?Object.keys(cnt).sort((a,b)=>a-b).map(v=>'<div class="pc"><b>'+v+'</b><small>×'+cnt[v]+'</small></div>').join(''):'<span class="small">нет карт</span>')+'</div></div>';
-    const cg=(t,d,cl)=>'<div class="mgc'+(cl||'')+'"><b>'+esc(t)+'</b><span>'+esc(d)+'</span></div>';
+    const cg=(t,d,cl)=>'<div class="mgc'+(cl||'')+'"><b>'+esc(t)+'</b>'+dmore(d,'span','mgd')+'</div>';
     m+='<div class="blk"><div class="bt">Способность и пассивки <em>'+p.pas.length+'/10</em></div><div class="mgcs">'+cg(CH[p.ch].n,CH[p.ch].d,' ab')+p.pas.map(c=>cg(PAS[c.key].n,PAS[c.key].d)).join('')+'</div></div>';
     h0=m;
   }
@@ -5634,7 +5641,7 @@ const GAL_EXTRA={zoro:[{f:'assets/gallery/zoro-1.webp',s:'assets/gallery/zoro-1-
 const GAL_NPC={hunter1:{n:'Охотник за головами',A:9,U:5,d:'Нанимается на чёрном рынке. Идёт по следу игрока с первоисточником, пока не догонит.'},hunter2:{n:'Охотница за головами',A:9,U:5,d:'Нанимается на чёрном рынке. Идёт по следу игрока с первоисточником, пока не догонит.'}};
 const GAL_GRD={
  all:{n:'Хранители первоисточников',d:'Четыре хранителя, которые стерегут первоисточники.',ph:[{f:'assets/gallery/guards-all.webp',s:'assets/gallery/guards-all-s.webp'}]},
- bigmom:{n:'Небесная Айрис',ph:[{f:'assets/guards/iris-pop.webp',s:'assets/gallery/iris-s.webp'},{f:'assets/guards/iris.webp',s:'assets/gallery/iris-s.webp',v:'assets/guards/iris.mp4'}]},
+ bigmom:{n:'Небесная Айрис',ph:[{f:'assets/guards/iris-pop.webp',s:'assets/gallery/iris-s.webp'},{f:'assets/guards/iris.webp',s:'assets/gallery/iris-s.webp',v:'assets/guards/iris.mp4'},{f:'assets/guards/iris2.webp',s:'assets/gallery/iris-s.webp',v:'assets/guards/iris2.mp4'}]},
  raichi:{n:'Райчи',ph:[{f:'assets/guards/raichi-pop.webp',s:'assets/gallery/raichi-s.webp'},{f:'assets/guards/raichi.webp',s:'assets/gallery/raichi-s.webp',v:'assets/guards/raichi.mp4'}]},
  firefly:{n:'FireFly',ph:[{f:'assets/guards/firefly-pop.webp',s:'assets/gallery/firefly-s.webp'},{f:'assets/guards/firefly.webp',s:'assets/gallery/firefly-s.webp',v:'assets/guards/firefly.mp4'},{f:'assets/gallery/firefly-1.webp',s:'assets/gallery/firefly-1-s.webp'}]},
  stonesoul:{n:'СтоунСоул',ph:[{f:'assets/guards/stonesoul-pop.webp',s:'assets/gallery/stonesoul-s.webp'},{f:'assets/guards/stonesoul.webp',s:'assets/gallery/stonesoul-s.webp',v:'assets/guards/stonesoul.mp4'}]}};
@@ -6240,7 +6247,7 @@ function dkRender(){
   const wvOn=!!(on&&p&&NET.on&&NET.me===p.i&&DK.wv&&Date.now()<DK.wv.until),idle=wvOn&&viewerNeeded()!==p.i;
   const picks=on&&!bt&&!idle?ACTS.filter(a=>a.loc&&!a.dis).map(a=>a.loc):[];
   const neigh=p?dkNeigh(p.loc):[];
-  const SKY=new Set(on&&!bt&&!idle?ACTS.filter(a=>a.sky&&a.loc&&!a.dis).map(a=>a.loc):[]);
+  const SKY=new Set(on&&!bt&&!idle?ACTS.filter(a=>(a.sky||a.hop)&&a.loc&&!a.dis).map(a=>a.loc):[]);
   const extra=picks.filter(x=>x!==(p&&p.loc)&&!neigh.includes(x)&&!SKY.has(x));
   const show=on&&p&&(viewerNeeded()===p.i||wvOn)&&!extra.length&&!(!idle&&G.pending&&G.pending.pick);
   wrap.classList.toggle('dk',!!show);document.body.classList.toggle('dkon',!!show);
@@ -6291,7 +6298,7 @@ function dkRender(){
   h+='</div>'+fwF;
   // эффекты островов, флаги, аватарки, подписи
   for(const o of isl){const a=dkArt(o.id),L=dkLabel(o.id,o.far&&!SKY.has(o.id)),pk=picks.includes(o.id)&&mine;
-    if(SKY.has(o.id))L.sub=(L.sub&&L.sub!=='Неизвестно'?L.sub+' · ':'')+'☁ перелёт';
+    if(SKY.has(o.id))L.sub=(L.sub&&L.sub!=='Неизвестно'?L.sub+' · ':'')+(p.ch==='smoker'?'через остров':'☁ перелёт');
     if(outAt(o.id)){L.top+=' 🏰'}
     if(G.monster&&G.monster.loc===o.id){L.top+=' 🐉';const mw=Math.max(44,o.w*0.78),mcx=Math.min(W-mw*0.64-3,Math.max(mw*0.64+3,o.cx));h+='<div class="dkmon" style="left:'+(mcx-mw*0.5).toFixed(0)+'px;top:'+(o.y-mw*0.34).toFixed(0)+'px;width:'+mw.toFixed(0)+'px"><img class="sk" src="assets/deck/seaking.webp?v=2" alt="" onload="this.parentNode.classList.add(\'hasimg\')" onerror="this.remove()"><i></i><i style="animation-delay:-1.2s"></i><svg viewBox="0 0 120 60"><g class="fin"><path d="M10 56 Q22 20 46 4 Q42 32 62 56Z" fill="#1f6f86" stroke="#6fd0d8" stroke-width="1.5"/><path d="M46 4 L40 18 M46 4 L52 20" stroke="#6fd0d8" stroke-width="1.5" fill="none"/></g><g class="fin f2"><path d="M70 56 Q80 34 96 26 Q94 44 108 56Z" fill="#1f6f86" stroke="#6fd0d8" stroke-width="1.5"/></g></svg></div>'}
     if(a==='battle')for(let k=0;k<3;k++)h+='<i class="dksmoke" style="left:'+(o.cx+o.w*(k*0.12-0.08)).toFixed(0)+'px;top:'+(o.ty+o.ih*0.2).toFixed(0)+'px;animation-delay:-'+(k*1.6).toFixed(1)+'s"></i>';
@@ -6855,8 +6862,8 @@ function secretAsk(done,k){
 }
 const charBtn=k=>(SECRETS[k]&&!secretOk(k))?'<button class="btn" data-secret="'+k+'"><span class="avw" style="--pc:#555;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center">?</span><b>???</b><span>Секретный персонаж</span><span class="small">Нужен пароль</span></button>':null;
 const CHIMG={zoro:'reid',luffy:'ronnie',hancock:'nairi',law:'mark',nami:'naomi',robin:'robi',ace:'king',sanji:'sendo',kid:'child',kata:'keiran',olesya:'olesya'}; // N: обезличенные персонажи — свои картинки
-const CHW={smoker:1,roger:1,kid:1,ace:1,zoro:1,sanji:1,nami:1,robin:1,hancock:1,kata:1,law:1,luffy:1,olesya:1},CHV={smoker:1,roger:1,olesya:1}; // CHV: есть видео assets/ch/<id>.mp4 // персонажи с фото по пояс: assets/ch/<id>.webp
-const chBtn=(k,attr,dis,sel)=>charBtn(k)||'<button class="btn cc'+(sel?' sel':'')+'" '+attr+'="'+k+'"'+(dis?' disabled':'')+'><span class="ccg"></span>'+(CHW[k]?'<img class="ccfig'+(CHIMG[k]?' ccbg':'')+'" loading="lazy" src="assets/ch/'+(CHIMG[k]||k)+'.webp" alt="">'+(CHV[k]&&sel?'<canvas class="ccv" data-k="'+k+'" width="260" height="360"></canvas>':''):'<span class="ccav">'+av(k)+'</span>')+'<span class="ccn">'+CH[k].n+'</span><span class="ccs">атака '+CH[k].A+' · уклонение '+CH[k].U+'</span>'+(sel?'<span class="cci"><span class="ccst"><span>Атака <b>'+CH[k].A+'</b></span><span>Уклонение <b>'+CH[k].U+'</b></span></span><span class="ccd">'+esc(CH[k].d)+'</span></span>':'')+'</button>';
+const CHW={smoker:1,roger:1,kid:1,ace:1,zoro:1,sanji:1,nami:1,robin:1,hancock:1,kata:1,law:1,luffy:1,olesya:1},CHV={roger:1,olesya:1}; // CHV: есть видео assets/ch/<id>.mp4 // персонажи с фото по пояс: assets/ch/<id>.webp
+const chBtn=(k,attr,dis,sel)=>charBtn(k)||'<button class="btn cc'+(sel?' sel':'')+'" '+attr+'="'+k+'"'+(dis?' disabled':'')+'><span class="ccg"></span>'+(CHW[k]?'<img class="ccfig'+(CHIMG[k]?' ccbg':'')+'" loading="lazy" src="assets/ch/'+(CHIMG[k]||k)+'.webp" alt="">'+(CHV[k]&&sel?'<canvas class="ccv" data-k="'+k+'" width="260" height="360"></canvas>':''):'<span class="ccav">'+av(k)+'</span>')+'<span class="ccn">'+CH[k].n+'</span><span class="ccs">атака '+CH[k].A+' · уклонение '+CH[k].U+'</span>'+(sel?'<span class="cci"><span class="ccst"><span>Атака <b>'+CH[k].A+'</b></span><span>Уклонение <b>'+CH[k].U+'</b></span></span>'+dmore(CH[k].d,'span','ccd')+'</span>':'')+'</button>';
 // видео выбранного персонажа: белый фон роликов убирается на лету (canvas), чтобы фигура «жила» на тёмной карточке
 // плавное раскрытие/перестановка карточек: запоминаем положение до перерисовки и «доезжаем» после неё (FLIP)
 let CH_SNAP=null;
@@ -6923,8 +6930,7 @@ function renderSetup(){
     const PC=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],md=S.mode||'std';
     h+='<header class="cyh"><div class="cyk">// БЕЗДНА · СИСТЕМА</div><h1>БЕЗДНА</h1><div class="cys">Найдите Бездну раньше остальных</div><nav class="cyq"><button data-qo="settings">Настройки</button><button data-rules>Об игре</button><button data-qo="hall">Зал славы</button></nav>'+presBadge()+'</header>';
     h+=resumeCardHtml();
-    h+='<div class="lbcard"><div class="lbh"><span class="num">1</span><b>Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'"><div class="mt">'+esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span></div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div></div>';
-    h+='<div class="lbcard"><div class="lbh"><span class="num">2</span><b>Выберите кол-во игроков<small class="hsub">можно сыграть с ботом</small></b><span class="sp"></span><div class="seg" role="group" aria-label="Число игроков">'+[2,3,4].map(n=>'<button type="button" data-n="'+n+'" class="'+(S.n===n?'on':'')+'">'+n+' игрока</button>').join('')+'</div></div>';
+    h+='<div class="lbcard"><div class="lbh"><span class="num">1</span><b>Выберите кол-во игроков<small class="hsub">можно сыграть с ботом</small></b><span class="sp"></span><div class="seg" role="group" aria-label="Число игроков">'+[2,3,4].map(n=>'<button type="button" data-n="'+n+'" class="'+(S.n===n?'on':'')+'">'+n+' игрока</button>').join('')+'</div></div>';
     h+='<div class="seats">'+[0,1,2,3].slice(0,S.n).map(i=>{
       const bot=!!S.bots[i],lv=(S.lv&&S.lv[i])||2;
       return '<div class="seat'+(bot?' isbot':'')+'" style="--c:'+PC[i]+'"><div class="badge">'+(i+1)+'</div>'
@@ -6933,8 +6939,9 @@ function renderSetup(){
        +'<input type="hidden" id="bl'+i+'" value="'+lv+'"><div class="seg sm lvl" role="group" aria-label="Уровень бота">'+[[1,'Простой'],[2,'Средний'],[3,'Сложный']].map(o=>'<button type="button" data-lv="'+i+':'+o[0]+'" class="'+(lv===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div></div>'}).join('')+'</div>';
     if(S.bots.slice(0,S.n).some(Boolean))h+='<div class="botnote"><b>Простой</b>: гуляет по карте, дерётся и покупает карты. <b>Средний</b>: ищет острова первоисточников, проходит испытания хранителей и Бездны. <b>Сложный</b>: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.</div>';
     h+='</div>';
-    h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
     h+='<button class="lbtut" data-tut="1"><span>🎓</span><span class="tt"><b>Обучение</b><small>Узнайте основы игры и условия победы</small></span><em>первая партия за 3 минуты</em></button>';
+    h+='<div class="lbcard"><div class="lbh"><span class="num">2</span><b>Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'"><div class="mt">'+esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span></div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div></div>';
+    h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
     h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
     h+='<div class="lbtools bot"><button class="net" data-ui="net"><span class="ic"><img src="assets/ui/globe.webp?v=1" alt=""></span>Играть по сети</button><button data-ui="stream"><span class="ic"><img src="assets/ui/tv.webp?v=1" alt=""></span>Трансляция</button><button data-qo="gallery"><span class="ic"><img src="assets/ui/gallery.webp?v=1" alt=""></span>Галерея</button><button data-news data-qo="news"><span class="ic"><img src="assets/ui/news.webp?v=1" alt=""></span>Новости'+(newsSeen()!==NEWS[0].id?'<i class="ndot"></i>':'')+'</button><button data-qo="settings"><span class="ic"><img src="assets/ui/gear.webp?v=1" alt=""></span>Настройки</button><a class="coopt" href="grandline-coop.html"><span class="ic"><img src="assets/ui/anchor.webp?v=1" alt=""></span>Кооператив<i>бета</i></a></div>';
   }else if(S.step==='roll'){
