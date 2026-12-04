@@ -1834,7 +1834,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N249</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N250</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=5"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -4169,7 +4169,7 @@ function actions(){
         if(Y==='Z'||Y==='L'||Y===p.loc||direct.has(Y)||seen.has(Y)||deadAt(Y)||(G.zun&&Y===G.zun.cell)||walled(Y,p))continue;
         seen.add(Y);
         const dis=ap<1||(isCombat(Y)&&G.duels>=3&&G.type[Y]!=='dozor');
-        A.push({g:'move',far:true,label:locName(Y)+' через '+locName(X)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:''),loc:Y,dis,run:()=>{G.ap-=1;p.cnt.moves++;log(p.name+' проходит через '+locName(X)+' на '+locName(Y)+'.');arrive(p,Y,{},null)}});
+        A.push({g:'move',far:true,hop:true,label:locName(Y)+' через '+locName(X)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:''),loc:Y,dis,run:()=>{G.ap-=1;p.cnt.moves++;log(p.name+' проходит через '+locName(X)+' на '+locName(Y)+'.');arrive(p,Y,{},null)}});
       }
     }
     if(p.cpon&&p.cpon.length&&G.type[p.loc]==='dozor')add('task','⚓ Сдать первоисточник на Рубеж (1 ОД) · в хранилищах '+vaultCount()+'/3',()=>{G.ap-=1;smokerDeliver(p)},ap<1);
@@ -6247,7 +6247,7 @@ function dkRender(){
   const wvOn=!!(on&&p&&NET.on&&NET.me===p.i&&DK.wv&&Date.now()<DK.wv.until),idle=wvOn&&viewerNeeded()!==p.i;
   const picks=on&&!bt&&!idle?ACTS.filter(a=>a.loc&&!a.dis).map(a=>a.loc):[];
   const neigh=p?dkNeigh(p.loc):[];
-  const SKY=new Set(on&&!bt&&!idle?ACTS.filter(a=>a.sky&&a.loc&&!a.dis).map(a=>a.loc):[]);
+  const SKY=new Set(on&&!bt&&!idle?ACTS.filter(a=>(a.sky||a.hop)&&a.loc&&!a.dis).map(a=>a.loc):[]);
   const extra=picks.filter(x=>x!==(p&&p.loc)&&!neigh.includes(x)&&!SKY.has(x));
   const show=on&&p&&(viewerNeeded()===p.i||wvOn)&&!extra.length&&!(!idle&&G.pending&&G.pending.pick);
   wrap.classList.toggle('dk',!!show);document.body.classList.toggle('dkon',!!show);
@@ -6298,7 +6298,7 @@ function dkRender(){
   h+='</div>'+fwF;
   // эффекты островов, флаги, аватарки, подписи
   for(const o of isl){const a=dkArt(o.id),L=dkLabel(o.id,o.far&&!SKY.has(o.id)),pk=picks.includes(o.id)&&mine;
-    if(SKY.has(o.id))L.sub=(L.sub&&L.sub!=='Неизвестно'?L.sub+' · ':'')+'☁ перелёт';
+    if(SKY.has(o.id))L.sub=(L.sub&&L.sub!=='Неизвестно'?L.sub+' · ':'')+(p.ch==='smoker'?'через остров':'☁ перелёт');
     if(outAt(o.id)){L.top+=' 🏰'}
     if(G.monster&&G.monster.loc===o.id){L.top+=' 🐉';const mw=Math.max(44,o.w*0.78),mcx=Math.min(W-mw*0.64-3,Math.max(mw*0.64+3,o.cx));h+='<div class="dkmon" style="left:'+(mcx-mw*0.5).toFixed(0)+'px;top:'+(o.y-mw*0.34).toFixed(0)+'px;width:'+mw.toFixed(0)+'px"><img class="sk" src="assets/deck/seaking.webp?v=2" alt="" onload="this.parentNode.classList.add(\'hasimg\')" onerror="this.remove()"><i></i><i style="animation-delay:-1.2s"></i><svg viewBox="0 0 120 60"><g class="fin"><path d="M10 56 Q22 20 46 4 Q42 32 62 56Z" fill="#1f6f86" stroke="#6fd0d8" stroke-width="1.5"/><path d="M46 4 L40 18 M46 4 L52 20" stroke="#6fd0d8" stroke-width="1.5" fill="none"/></g><g class="fin f2"><path d="M70 56 Q80 34 96 26 Q94 44 108 56Z" fill="#1f6f86" stroke="#6fd0d8" stroke-width="1.5"/></g></svg></div>'}
     if(a==='battle')for(let k=0;k<3;k++)h+='<i class="dksmoke" style="left:'+(o.cx+o.w*(k*0.12-0.08)).toFixed(0)+'px;top:'+(o.ty+o.ih*0.2).toFixed(0)+'px;animation-delay:-'+(k*1.6).toFixed(1)+'s"></i>';
