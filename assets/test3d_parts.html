@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Бездна · тест частей корабля</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0a1226;color:#e8f2ff;font:14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;background:url(race/bg.jpg) center 30%/cover no-repeat}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 10px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center;background:linear-gradient(180deg,transparent,rgba(6,10,24,.8) 35%)}
+.row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+button{border:1px solid rgba(127,212,255,.45);background:rgba(10,18,40,.7);color:#e8f2ff;border-radius:99px;padding:10px 14px;font:600 13px/1 inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+button:active{background:rgba(41,175,231,.4)}
+#ex{width:min(80vw,320px)}
+#info{font-size:12px;color:#a9c4de;text-align:center;min-height:16px}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0a1226;z-index:9;font-size:16px}
+#load.h{display:none}
+label{font-size:12px;color:#a9c4de;display:flex;gap:8px;align-items:center}
+</style></head><body>
+<div id="stage"></div>
+<div id="bar">
+<div id="info">Крути пальцем — камера</div>
+<div class="row"><button id="bM">Сломать мачту</button><button id="bS">Парус ↕</button><button id="bF">Выстрел</button></div>
+<div class="row"><button id="bA">Сборка в доке</button><button id="bR">Сброс</button><label>Разнести <input id="ex" type="range" min="0" max="100" value="0"></label></div>
+</div>
+<div id="load">Загрузка частей…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id),st=$('stage');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.5;st.appendChild(r.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,60);
+sc.add(new THREE.HemisphereLight(0xffd7b0,0x2a3a6a,1.9));
+const key=new THREE.DirectionalLight(0xffc08a,3.2);key.position.set(3,4,-3);sc.add(key);
+const fill=new THREE.DirectionalLight(0x8fb4e8,1.4);fill.position.set(-4,2,3);sc.add(fill);
+function rs(){const w=innerWidth,h=innerHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+// вода
+const WY=-.5,wg=new THREE.PlaneGeometry(90,90,90,90);wg.rotateX(-Math.PI/2);
+const water=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:0x1d4f80,roughness:.35,metalness:.1,transparent:true,opacity:.9}));water.position.y=WY;sc.add(water);
+const wp=wg.attributes.position,w0=Float32Array.from(wp.array);
+// камера
+let yaw=2.5,pit=.2,dist=7;const tgt=new THREE.Vector3(0,.25,0);sc.fog=new THREE.Fog(0x4a6a96,9,34);
+function placeCam(){cam.position.set(tgt.x+dist*Math.sin(yaw)*Math.cos(pit),tgt.y+dist*Math.sin(pit),tgt.z+dist*Math.cos(yaw)*Math.cos(pit));cam.lookAt(tgt)}
+let dr=null;st.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY};st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(!dr)return;yaw-=(e.clientX-dr.x)*.008;pit=Math.max(.02,Math.min(1.2,pit+(e.clientY-dr.y)*.006));dr={x:e.clientX,y:e.clientY}});
+st.addEventListener('pointerup',()=>dr=null);
+// --- части ---
+const ship=new THREE.Group();sc.add(ship);
+const P={hull:null,cannons:[],masts:[],sails:[],stat:[]};
+const ease={out:t=>1-Math.pow(1-t,3),inn:t=>t*t*t,io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,back:t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+new GLTFLoader().load('ships/raid_parts.glb',g=>{
+  g.scene.updateMatrixWorld(true);
+  const meshes=[];g.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
+  const byN={};meshes.forEach(m=>byN[parseInt(m.name.replace(/\D/g,''))]=m);
+  const mk=(n,mode)=>{const m=byN[n],b=new THREE.Box3().setFromObject(m),c=b.getCenter(new THREE.Vector3());
+    const pv=c.clone();if(mode==='top')pv.y=b.max.y;else if(mode==='base')pv.y=b.min.y;
+    const gr=new THREE.Group();gr.position.copy(pv);m.removeFromParent();m.position.copy(pv).negate();m.rotation.set(0,0,0);m.scale.set(1,1,1);m.updateMatrix();gr.add(m);ship.add(gr);
+    return {g:gr,m,home:pv.clone(),c,b,pos0:pv.clone()}};
+  P.hull=mk(0,'c');
+  [2,7].forEach(n=>P.stat.push(mk(n,'c')));
+  [3,4,5,6].forEach(n=>{const p=mk(n,'c');p.dir=Math.sign(p.c.z)||1;P.cannons.push(p)});
+  [12,13,14].forEach(n=>P.masts.push(mk(n,'base')));
+  [1,8,9,10,11].forEach(n=>{const p=mk(n,'top');P.sails.push(p)});
+  P.masts.sort((a,b)=>a.c.x-b.c.x);
+  // паруса -> ближайшая мачта по x
+  P.sails.forEach(s=>{let best=null,bd=9;P.masts.forEach(m=>{const d=Math.abs(m.c.x-s.c.x);if(d<bd){bd=d;best=m}});s.mast=best;(best.sails=best.sails||[]).push(s)});
+  // «подвес» парусов: паруса остаются в мировых координатах, но прикрепляем к группе мачты
+  P.masts.forEach(m=>{(m.sails||[]).forEach(s=>{const wp=s.g.position.clone();m.g.add(s.g);s.g.position.copy(wp).sub(m.g.position)})});
+  $('load').classList.add('h');window.__t={P,ship,cam,go:()=>1};
+},undefined,e=>{$('load').textContent='Ошибка: '+e.message});
+// --- анимации ---
+const anims=[];let T=0;
+function add(fn){anims.push({t0:T,fn,done:false})}
+const splashes=[];
+const sg=new THREE.SphereGeometry(.018,6,6),sm=new THREE.MeshBasicMaterial({color:0xe8f6ff,transparent:true});
+function splash(x,z,n=26,pw=1){for(let i=0;i<n;i++){const m=new THREE.Mesh(sg,sm.clone());m.position.set(x,WY,z);const a=Math.random()*6.28,s=(.3+Math.random()*.8)*pw;m.userData={v:new THREE.Vector3(Math.cos(a)*s*.6,1.2+Math.random()*1.6*pw,Math.sin(a)*s*.6),t:0};sc.add(m);splashes.push(m)}
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.05,.07,32),new THREE.MeshBasicMaterial({color:0xcfeaff,transparent:true,side:2}));ring.rotation.x=-Math.PI/2;ring.position.set(x,WY+.01,z);ring.userData={ring:1,t:0};sc.add(ring);splashes.push(ring)}
+function wl(p){return p.g.getWorldPosition(new THREE.Vector3())}
+// сломать мачту
+let mi=0;const broken=new Set();
+$('bM').onclick=()=>{const ms=P.masts.filter(m=>!broken.has(m));if(!ms.length){$('info').textContent='Все мачты сломаны — «Сброс»';return}
+  const m=ms[mi++%ms.length];broken.add(m);const side=Math.random()<.5?1:-1,fl=(Math.random()-.5)*.4,hit=wl(m);
+  const base=m.g.position.clone();let sp=false;
+  add(t=>{ // 0..0.12 удар-кик, потом падение по ease-in, потом тонет
+    const k=Math.min(t/1.5,1);let a;
+    if(t<.12)a=-.05*Math.sin(t/.12*Math.PI/1);else a=ease.inn(Math.min((t-.12)/1.1,1))*1.45-.0;
+    m.g.rotation.set(fl*Math.min(a*1.2,1),0,-side*a);
+    if(t>1.0){const s=Math.min((t-1)/1.2,1);m.g.position.y=base.y-ease.inn(s)*.9;m.g.position.x=base.x+side*0*s}
+    if(t>1.05&&!sp){sp=true;splash(hit.x+Math.sin(0)*0,hit.z+side*.6,34,1.1)}
+    ship.rotation.z=Math.sin(t*14)*.012*Math.max(0,1-t/.6)*side;
+    if(t>2.4){m.g.visible=false;return true}});
+  $('info').textContent='Мачта '+broken.size+'/3 упала'};
+// парус
+let furl=0;$('bS').onclick=()=>{const to=furl?0:1;furl=to;const from=to?0:1;const t0=T;
+  P.sails.forEach((s,i)=>add(t=>{const d=i*.12,k=Math.min(Math.max(t-d,0)/.9,1),e=ease.io(k);const v=from+(to-from)*e;
+    s.g.scale.y=1-.86*v;s.g.scale.x=1-.12*v;s.g.rotation.x=Math.sin(k*Math.PI)*.1*(i%2?1:-1);return k>=1}));
+  $('info').textContent=to?'Паруса свёрнуты':'Паруса подняты'};
+// выстрел
+let bs=1;const ballG=new THREE.SphereGeometry(.05,16,12),ballM=new THREE.MeshStandardMaterial({color:0x22313c,metalness:.7,roughness:.35,emissive:0x1fb6ff,emissiveIntensity:.8});
+$('bF').onclick=()=>{bs=-bs;const cs=P.cannons.filter(c=>c.dir===bs);if(!cs.length)return;
+  cs.forEach((c,i)=>{const d=i*.09;let fired=false;const p0=c.g.position.clone();
+    add(t=>{const k=t-d;if(k<0)return;const rec=k<.07?ease.out(k/.07):1-ease.io(Math.min((k-.07)/.45,1));c.g.position.z=p0.z-c.dir*.07*rec;
+      if(!fired){fired=true;const ball=new THREE.Mesh(ballG,ballM);const o=wl(c);ball.position.set(o.x,o.y,o.z+c.dir*.22);ball.userData={dir:c.dir,t:0,x:o.x,y:o.y};sc.add(ball);balls.push(ball);
+        const fl=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffc060,transparent:true,blending:THREE.AdditiveBlending}));fl.position.copy(ball.position);fl.userData={f:1,t:0};sc.add(fl);splashes.push(fl);
+        ship.rotation.x=-c.dir*.0}
+      return k>.6})});
+  add(t=>{ship.rotation.x=-bs*.035*Math.sin(Math.min(t/.7,1)*Math.PI)*(1-Math.min(t/.7,1)*.3);return t>.7});
+  $('info').textContent='Залп: '+(bs>0?'левый':'правый')+' борт'};
+const balls=[];
+// взрыв/разнос
+const hc=new THREE.Vector3(0,-.4,0);
+$('ex').oninput=e=>explode(e.target.value/100);
+function explode(k){if(!P.hull)return;[...P.cannons,...P.masts,...P.stat].forEach(p=>{const d=p.c.clone().sub(hc);d.y=Math.max(d.y,.1);d.normalize();p.g.position.copy(p.pos0).addScaledVector(d,k*1.1)});
+  P.sails.forEach(s=>{if(s.mast){s.g.position.copy(s.pos0).sub(s.mast.pos0);}});
+  P.hull.g.position.copy(P.hull.pos0).addScaledVector(new THREE.Vector3(0,-1,0),k*.5);
+  P.sails.forEach(s=>{const d=s.c.clone().sub(hc);d.normalize();const lp=s.pos0.clone().sub(s.mast.pos0);s.g.position.copy(lp).addScaledVector(d,k*.9)})}
+// сборка в доке: этапы
+let asm=0;$('bA').onclick=()=>{
+  const stages=[[P.hull,...P.stat],P.cannons,P.masts,P.sails];
+  [...P.cannons,...P.masts,...P.sails,...P.stat,P.hull].forEach(p=>p.g.visible=false);
+  ship.rotation.set(0,0,0);P.masts.forEach(m=>{m.g.rotation.set(0,0,0);m.g.position.copy(m.pos0)});
+  P.sails.forEach(s=>{s.g.scale.set(1,1,1);s.g.rotation.set(0,0,0);s.g.position.copy(s.pos0).sub(s.mast.pos0)});
+  broken.clear();furl=0;
+  const names=['Корпус','Пушки','Мачты','Паруса'];let st=0;
+  const step=()=>{if(st>=4){$('info').textContent='Готово';return}
+    $('info').textContent='Этап '+(st+1)+': '+names[st];
+    const list=stages[st];list.forEach((p,i)=>{p.g.visible=true;const d=i*.18;const isS=st===3;const tgt=p.g.position.clone();const fromY=st===0?1.4:(isS?.6:1.2);
+      const base=p.g.position.clone();p.g.position.y=base.y+fromY;
+      add(t=>{const k=Math.min(Math.max(t-d,0)/.7,1);p.g.position.y=base.y+fromY*(1-ease.back(k));
+        if(isS){p.g.scale.y=.05+.95*ease.out(k)}
+        return k>=1})});
+    const last=list.length*.18+.9;st++;let tt=T;setTimeout(step,last*1000+250)};
+  step()};
+$('bR').onclick=()=>{anims.length=0;broken.clear();furl=0;mi=0;ship.rotation.set(0,0,0);$('ex').value=0;
+  [...P.cannons,...P.masts,...P.stat,P.hull].forEach(p=>{p.g.visible=true;p.g.rotation.set(0,0,0);p.g.position.copy(p.pos0)});
+  P.sails.forEach(s=>{s.g.visible=true;s.g.scale.set(1,1,1);s.g.rotation.set(0,0,0);s.g.position.copy(s.pos0).sub(s.mast.pos0)});$('info').textContent='Корабль собран'};
+// цикл
+let last=performance.now();
+function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;T+=dt;
+  for(let i=anims.length-1;i>=0;i--){const a=anims[i];if(a.fn(T-a.t0)===true)anims.splice(i,1)}
+  // волны и качка
+  for(let i=0;i<wp.count;i++){const x=w0[i*3],z=w0[i*3+2];wp.array[i*3+1]=(Math.abs(x)<8&&Math.abs(z)<8?1:0)*(Math.sin(x*1.3+T*1.4)*.025+Math.sin(z*1.7-T*1.1)*.02)}wp.needsUpdate=true;
+  if(P.hull){const bob=Math.sin(T*1.2)*.02;ship.position.y=bob;if(!anims.length){ship.rotation.z=Math.sin(T*.9)*.012;ship.rotation.x=Math.sin(T*.7+1)*.008}}
+  // колебание парусов
+  P.sails.forEach((s,i)=>{if(s.g.visible&&!anims.length)s.g.rotation.x=Math.sin(T*1.6+i*1.7)*.012*(1-furl*.7)});
+  for(let i=balls.length-1;i>=0;i--){const b=balls[i],u=b.userData;u.t+=dt;b.position.z+=u.dir*2.6*dt;b.position.y=u.y+.25*u.t-.9*u.t*u.t;b.rotation.x+=14*dt;b.rotation.z+=9*dt;if(b.position.y<WY){splash(b.position.x,b.position.z,18,.8);sc.remove(b);balls.splice(i,1)}}
+  for(let i=splashes.length-1;i>=0;i--){const m=splashes[i],u=m.userData;u.t+=dt;
+    if(u.ring){const s=1+u.t*9;m.scale.set(s,s,s);m.material.opacity=Math.max(0,.8-u.t*1.3);if(u.t>.7){sc.remove(m);splashes.splice(i,1)}}
+    else if(u.f){m.scale.setScalar(1+u.t*5);m.material.opacity=Math.max(0,.9-u.t*7);if(u.t>.14){sc.remove(m);splashes.splice(i,1)}}
+    else{u.v.y-=5*dt;m.position.addScaledVector(u.v,dt);m.material.opacity=Math.max(0,1-u.t*1.3);if(u.t>.8||m.position.y<WY){sc.remove(m);splashes.splice(i,1)}}}
+  placeCam();r.render(sc,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+window.__setCam=(y,p,d)=>{yaw=y;pit=p;dist=d};
+</script></body></html>
