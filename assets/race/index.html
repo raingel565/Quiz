@@ -130,7 +130,7 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 .me .wake{display:block}
 .ob{position:absolute}
 .ob{background-repeat:no-repeat;background-position:50% 100%;background-size:contain}
-.ob.rock.v0{background-image:url(rock_n1.webp)}.ob.rock.v1{background-image:url(rock_n2.webp)}.ob.rock.v2{background-image:url(rock_n3.webp)}.ob.rock{background-size:100% auto!important;background-position:50% 100%!important;background-repeat:no-repeat}
+.ob.rock.v0{background-image:url(rock_n1.webp)}.ob.rock.v1{background-image:url(rock_n2.webp)}.ob.rock.v2{background-image:url(rock_n3.webp)}.ob.rock.v3{background-image:url(rock_m1.webp)}.ob.rock.v4{background-image:url(rock_m2.webp)}.ob.rock.v5{background-image:url(rock_m3.webp)}.ob.rock{background-size:100% auto!important;background-position:50% 100%!important;background-repeat:no-repeat}
 .ob.rock:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-3%;height:15%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);filter:blur(2px);z-index:-1}
 .ob.mine.v0{background-image:url(mine_a.webp);filter:drop-shadow(0 0 10px rgba(255,60,40,.55))}.ob.mine.v1{background-image:url(mine_b.webp);filter:drop-shadow(0 0 10px rgba(255,60,40,.55))}
 .ob.barrel{background-image:url(crate.webp);filter:drop-shadow(0 0 12px rgba(100,240,255,.8))}
@@ -371,7 +371,7 @@ function mkObs(o){var d=document.createElement('div');
   else if(o.t==='coin')d.className='ob pu coin';
   else if(o.t==='pu'){d.className='ob pu p-'+o.k;d.textContent=PUI[o.k]}
   else if(o.t==='boss'){d.className='ob boss';d.innerHTML='<i></i><i></i><i></i><b><u></u></b>'}
-  else d.className='ob '+o.t+' v'+(o.id%(o.t==='rock'?3:2));
+  else d.className='ob '+o.t+' v'+(o.id%(o.t==='rock'?6:2));
   world.appendChild(d);o.el=d;return o}
 function addO(o){o.id=GS.id++;o.dead=false;obs.push(mkObs(o))}
 function genTo(limit){
