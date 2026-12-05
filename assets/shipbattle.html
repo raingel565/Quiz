@@ -501,7 +501,7 @@ var want=true;try{var Q3=new URLSearchParams(location.search);want=Q3.get('3d')!
 if(!want)return;
 var cw=document.createElement('canvas');try{if(!(cw.getContext('webgl2')||cw.getContext('webgl')))return}catch(e){return}
 // st — неподвижные, dr — отваливающиеся (пушки/турбины), ms — мачты (+at: паруса и снасти), mo — порядок падения мачт, sc — масштаб канваса [игрок, соперник]
-var SM={raid:{glb:'raid_parts.glb',st:[0,2,7],dr:[3,4,5,6],ms:[12,13,14],at:[1,8,9,10,11],mo:[1,2,0],sc:[1.7,1.15],ly:-.12},king:{glb:'king_parts.glb',st:[0,2],dr:[4,5,1],ms:[10,3],at:[9,6,7,8],mo:[0,1],sc:[1.35,1.1],ly:.07}};
+var SM={raid:{glb:'raid_parts.glb',st:[0,2,7],dr:[3,4,5,6],ms:[12,13,14],at:[1,8,9,10,11],mo:[1,2,0],sc:[1.7,1.15],ly:-.12},king:{glb:'king_parts.glb',st:[0,2],dr:[4,5,1],ms:[10,3],at:[9,6,7,8],mo:[0,1],sc:[1.35,1.1],ly:.07},wave:{glb:'wave_parts.glb',st:[7,6],dr:[3,4,5],ms:[0,1,2],at:[],mo:[0,2,1],sc:[.72,.62],ly:-.1}};
 var SW=320,SH_=400,r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
 r.setPixelRatio(1);r.setSize(SW,SH_,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.5;
 var sc=new T.Scene();sc.add(new T.HemisphereLight(0xffd7b0,0x2a3a6a,1.9));
