@@ -548,7 +548,7 @@ function step(dt){
       if(o.t==='boss'){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);sh.v*=.4;sh.slow=1;hurt(sh,30);return}
       if(o.t==='barrel'){if(sh.me){o.dead=true;o.el.style.display='none';sh.hp=Math.min(sh.mhp,sh.hp+8);txt('+8',sh.x,0);setHud()}return}
       if(o.t==='mine'){o.dead=true;o.el.style.display='none'}
-      sh.slow=.9;sh.v*=.6;if(o.t==='mine'&&sh.me)mineBoom(o,o.s-A.s);else boom(o.x,o.s-A.s);hurt(sh,o.t==='rock'?8:6);
+      sh.slow=.9;sh.v*=.6;boom(o.x,o.s-A.s);hurt(sh,o.t==='rock'?8:6);
       if(!o.dead)sh.x+=(sh.x<o.x?-1:1)*.05;
     }});
   });
