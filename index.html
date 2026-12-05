@@ -456,6 +456,21 @@ select,input[type=text],input[type=number]{background:var(--sunk);color:var(--in
 @keyframes grz{from{transform:scale(1.08)}to{transform:scale(1)}}
 #grfx .grnone{height:min(60vh,420px);display:flex;align-items:center;justify-content:center;font-size:96px;background:radial-gradient(circle,#26324f,#0a0d18)}
 #grfx video{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);min-height:0;background:#000}
+#grfx.epx{overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(255,190,70,.38),rgba(6,8,22,0) 64%),#060816}
+#grfx .epr{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.22) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 46%);mask:radial-gradient(circle,#000 0,transparent 46%);animation:epspin 26s linear infinite}
+@keyframes epspin{to{transform:rotate(360deg)}}
+#grfx .epb{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%}
+#grfx .epcv{width:min(84vw,400px);height:auto;margin:-10px 0 -18px;filter:drop-shadow(0 0 34px rgba(255,190,70,.75));animation:epin .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes epin{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+#grfx .epk{font-size:13px;letter-spacing:.42em;font-weight:800;color:#ffd47a;text-indent:.42em;animation:epup .6s .5s ease both}
+#grfx .ept{font-size:clamp(26px,8.4vw,52px);font-weight:900;line-height:1.05;margin-top:4px;letter-spacing:.03em;background:linear-gradient(180deg,#fff6d8,#ffc65a 55%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,180,60,.65));animation:epup .7s .7s ease both}
+#grfx .epw{font-size:15px;margin-top:10px;color:#f1e6cf;max-width:min(92vw,460px);animation:epup .7s .95s ease both}
+@keyframes epup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+#grfx .eph{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,236,200,.6);z-index:1}
+#grfx .epf{position:absolute;inset:0;background:#fff;pointer-events:none;animation:epfl .9s ease-out both}
+@keyframes epfl{from{opacity:.95}to{opacity:0}}
+#grfx .eps{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:#ffd47a;box-shadow:0 0 10px #ffb43c;opacity:0;animation:epsp 4s linear infinite}
+@keyframes epsp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh);opacity:0}}
 #grfx .grm{position:absolute;top:10px;left:10px;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(10,14,28,.78);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer}
 #grfx .grx{position:absolute;top:10px;right:10px;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(10,14,28,.78);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer}
 #grfx .grc{position:static;flex:none;padding:8px 14px 10px;background:#050a16;color:#e8f6ff;text-align:left}
@@ -1834,7 +1849,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N262</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N263</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=5"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2604,7 +2619,6 @@ function keyVid(cv,src,fallback){
   const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;const q2=v.play();if(q2&&q2.catch)q2.catch(fb)});
 }
 const PON_IMG='assets/deck/pon-cube.webp?v=1',PON_VID='assets/deck/pon-cube.mp4?v=1';
-function ponGotFx(p,desc){fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,vid:PON_VID,title:'Первоисточник получен!',desc:desc,auto:5600})}
 function guardTake(p,loc,gd,mind){ // хранитель побеждён (дуэль или мини-игра): первоисточник сразу
   if(!(G.ponAt[loc]&&G.ponAt[loc].owner==null))return;
   const pa=G.ponAt[loc];
@@ -2612,7 +2626,7 @@ function guardTake(p,loc,gd,mind){ // хранитель побеждён (ду�
     if(p.cpon.length>=1){p.berries+=100;log(p.name+' одолел хранителя '+gd.n+', но уже несёт первоисточник: забрать второй нельзя. +100 токенов.');giveLaser(p);return}
     G.ponBak=G.ponBak||{};G.ponBak[loc]=pa.g;delete G.ponAt[loc];p.cpon.push(loc);p.berries+=100;p.cnt.winAny++;
     log(p.name+' одолел хранителя '+gd.n+' и конфискует первоисточник! Его нужно сдать на Рубеж.');
-    fxEvent({banner:true,tone:'good',icon:'🗿',img:PON_IMG,title:'Первоисточник конфискован',desc:p.name+' · +100 токенов',auto:3200});giveLaser(p);guardNext();return}
+    ponGotFx(p,p.name+' · +100 токенов','ПЕРВОИСТОЧНИК КОНФИСКОВАН');giveLaser(p);guardNext();return}
   p.berries+=100;p.cnt.winAny++;delete G.ponAt[loc];p.pon.push(loc);rogerGold(p);
   log(p.name+' проходит испытание хранителя '+gd.n+': получает первоисточник и 100 токенов!');
   ponGotFx(p,p.name+(mind?': испытание пройдено':': хранитель побеждён')+' · +100 токенов');giveLaser(p);guardNext();
@@ -3032,7 +3046,7 @@ function outStorm(p,loc,cb,gate){
         for(const x of cur.pon)p.pon.push(x);
         delete G.out[loc];delete G.flags[loc];ow.fl++;
         p.cnt.winAny++;
-        if(n){rogerGold(p);log(p.name+' разрушает форпост '+ow.name+' на '+locName(loc)+' и забирает первоисточник'+(n>1?'ы ('+n+')':'')+'! Флаг тоже сгорел.')}
+        if(n){rogerGold(p);log(p.name+' разрушает форпост '+ow.name+' на '+locName(loc)+' и забирает первоисточник'+(n>1?'ы ('+n+')':'')+'! Флаг тоже сгорел.');ponGotFx(p,p.name+' забирает первоисточник с форпоста '+ow.name)}
         else{p.berries+=OUT_BOUNTY;log(p.name+' разрушает пустой форпост '+ow.name+' на '+locName(loc)+' (+'+TKN(OUT_BOUNTY)+'). Флаг тоже сгорел.')}
         fxEvent({banner:true,tone:'good',icon:'🏰',title:'Форпост разрушен!',desc:p.name+(n?' забирает первоисточники: '+n:' · +'+TKN(OUT_BOUNTY)),auto:3200});
         cb&&cb(true);
@@ -3784,7 +3798,7 @@ function afterPvp(p,q,res){
     if(L.cpon&&L.cpon.length&&!L.pon.length){const x=L.cpon.pop();if(W.ch==='smoker'){W.cpon.push(x)}else{W.pon.push(x);rogerGold(W)}log(W.name+' отбивает у Белого Охотника конфискованный первоисточник!');finish();return}
     const x=L.pon.pop();W.pon.push(x);rogerGold(W);
     G.ponAt[x]=undefined;delete G.ponAt[x];
-    log(W.name+' забирает первоисточник у '+L.name+'.');finish();
+    log(W.name+' забирает первоисточник у '+L.name+'.');ponGotFx(W,W.name+' забирает первоисточник у '+L.name);finish();
   };
   if(hasP||hasT){
     const o=[];
@@ -3825,7 +3839,7 @@ function gadmFight(p,loc){ // V161: пират отбивает первоист
       if(res.winner===0&&v.length){
         const n=v.length;for(const x of v)p.pon.push(x);delete G.vault[loc];rogerGold(p);p.cnt.winAny++;
         const sm=G.players.find(q=>q.ch==='smoker');if(sm)sm.smD=vaultCount();
-        log(p.name+' побеждает Гранд-адмирала Рубежа и забирает с базы первоисточник'+(n>1?'ы ('+n+')':'')+'!');
+        log(p.name+' побеждает Гранд-адмирала Рубежа и забирает с базы первоисточник'+(n>1?'ы ('+n+')':'')+'!');ponGotFx(p,p.name+' забирает первоисточники с Рубежа: '+n);
         fxEvent({banner:true,tone:'good',icon:'🏴',title:'Рубеж взята!',desc:p.name+' забирает первоисточники: '+n,auto:3200});
       }else{
         log(p.name+' проиграл Гранд-адмиралу Рубежа и попадает в тюрьму на 1 ход.');
@@ -3903,7 +3917,7 @@ function huntResolve(q,h,res){
   if(h.tg!==q.i){log(q.name+' проигрывает охотнику за головами. Охота продолжается.');return}
   if(i>=0)G.hunt.splice(i,1);
   const by=G.players[h.by];let what='';
-  if(q.pon.length){const x=q.pon.pop();by.pon.push(x);rogerGold(by);what=' и отдаёт его первоисточник '+by.name}
+  if(q.pon.length){const x=q.pon.pop();by.pon.push(x);rogerGold(by);what=' и отдаёт его первоисточник '+by.name;ponGotFx(by,by.name+' получает первоисточник за голову '+q.name)}
   q.jail=Math.max(q.jail,2);if(q.i===G.cur)G.endAfter=true;
   log('Охотник за головами побеждает '+q.name+what+'. '+q.name+' в тюрьме на 2 хода.');
   fxEvent({banner:true,tone:'bad',icon:'🎯',title:'Охотник победил',desc:q.name+(what?': первоисточник уходит к '+by.name:'')+' · тюрьма 2 хода',auto:3200});
@@ -3922,7 +3936,7 @@ function dealAsk(d){
   if(d.k==='card'){
     const vals=[...new Set(T.atk.filter(c=>c.v>=d.v).map(c=>c.v))].sort((a,b)=>a-b);
     for(const v of vals)o.push({label:'Отдать карту атаки '+v+' за '+TKN(d.pr),run:()=>{const c=T.atk.find(x=>x.v===v);T.atk.splice(T.atk.indexOf(c),1);F.atk.push(c);F.berries-=d.pr;T.berries+=d.pr;fxCard(F,c);log('🤝 Сделка: '+T.name+' продаёт '+F.name+' карту атаки за '+TKN(d.pr)+'.')}});
-  }else if(d.k==='pon')o.push({label:'Продать первоисточник за '+TKN(d.pr),run:()=>{const x=T.pon.pop();F.pon.push(x);rogerGold(F);F.berries-=d.pr;T.berries+=d.pr;log('🤝 Сделка: '+T.name+' продаёт '+F.name+' первоисточник за '+TKN(d.pr)+'!');fxEvent({banner:true,tone:'info',icon:'🤝',title:'Первоисточник продан',desc:T.name+' → '+F.name+' · '+TKN(d.pr),auto:2600})}});
+  }else if(d.k==='pon')o.push({label:'Продать первоисточник за '+TKN(d.pr),run:()=>{const x=T.pon.pop();F.pon.push(x);rogerGold(F);F.berries-=d.pr;T.berries+=d.pr;log('🤝 Сделка: '+T.name+' продаёт '+F.name+' первоисточник за '+TKN(d.pr)+'!');ponGotFx(F,F.name+' покупает первоисточник у '+T.name);fxEvent({banner:true,tone:'info',icon:'🤝',title:'Первоисточник продан',desc:T.name+' → '+F.name+' · '+TKN(d.pr),auto:2600})}});
   else o.push({label:'Заключить пакт'+(d.pr?' (+'+TKN(d.pr)+')':''),run:()=>{(G.pacts=G.pacts||[]).push({a:d.f,b:d.to,until:G.round+2});F.berries-=d.pr;T.berries+=d.pr;log('🤝 '+F.name+' и '+T.name+' заключают пакт о ненападении до конца раунда '+(G.round+2)+'.')}});
   o.push({label:o.length?'Отказаться':'Нет подходящей карты — отказаться',run:()=>log('🤝 '+T.name+' отказывается от сделки с '+F.name+'.')});
   ask('deal',{who:d.to,title:'Предложение сделки',text:dealText(d),d,opts:o});
@@ -4575,6 +4589,20 @@ function akScene(ev,done){
   o.onclick=()=>{if(Date.now()-t0>900)end()};const t0=Date.now();
   if(fast)setTimeout(end,1500);else if(STREAM.on)setTimeout(end,ev.hits&&ev.hits.length?12500:(ev.lines&&ev.lines.length?10000:7500)); // обычная игра: окно держится, пока не нажмут
 }
+function ponFx(ev,done){
+  const fast=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.__nor||fast||!document.body){done&&done();return}
+  const old=document.getElementById('grfx');if(old)old.remove();
+  const o=document.createElement('div');o.id='grfx';o.className='epx';
+  let sp='';for(let i=0;i<14;i++)sp+='<i class="eps" style="left:'+(4+i*7)+'%;animation-delay:'+((i*.37)%3.6).toFixed(2)+'s;animation-duration:'+(3.2+(i%4)*.7).toFixed(1)+'s"></i>';
+  o.innerHTML='<div class="epr"></div>'+sp+'<div class="epb"><canvas class="epcv" width="360" height="360"></canvas><div class="epk">ЭПИЧНОЕ СОБЫТИЕ</div><div class="ept">'+esc(ev.title||'ПЕРВОИСТОЧНИК ПОЛУЧЕН')+'</div><div class="epw">'+esc(ev.desc||'')+'</div></div><div class="eph">нажмите, чтобы закрыть</div><div class="epf"></div>';
+  document.body.appendChild(o);
+  let fin=false,t0=Date.now();const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done()},260)};
+  o.onclick=()=>{if(Date.now()-t0>900)end()};
+  keyVid(o.querySelector('.epcv'),PON_VID,PON_IMG);
+  setTimeout(end,STREAM.on?4200:7200);
+}
+function ponGotFx(p,desc,title){if(window.__nor)return;FXQ.push({t:'pn',name:p.name,desc:desc||p.name,title:title})}
 function grFx(ev,done){
   const fast=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,gd=GUARD[ev.g];
   if(window.__nor||fast||!document.body||!gd){done&&done();return}
@@ -4711,6 +4739,7 @@ function flushFx(){
   if(FXQ[0].t==='s'){SFX.play(FXQ.shift().n,0);next();return}
   if(FXQ[0].t==='kw'){kwFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='k'){akFx(FXQ.shift(),next)}
+  else if(FXQ[0].t==='pn'){ponFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='g'){grFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='e'&&WXVID[FXQ[0].wk]&&FXQ[0].stage==='pre'){aquaFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='e'){eventFx(FXQ.shift(),next)}
@@ -8045,7 +8074,7 @@ function backStep(){
       if(guards>0){const n=guards;guards=0;try{history.go(-n)}catch(e){}}}
   });
 })();
-window.__g={incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__g={ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
