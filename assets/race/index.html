@@ -639,7 +639,7 @@ try{G3.want=Q.get('3d')!=null?Q.get('3d')==='1':localStorage.getItem('rc_3d')!==
 function g3Txt(){['q31','q32'].forEach(function(i){var b=$(i);if(b){b.style.display=EN?'none':'';b.textContent='3D-корабли: '+(G3.want?'вкл':'выкл')+(G3.fail?' (не загрузились)':'')+' · сменить'}})}
 function g3Toggle(){G3.want=!G3.want;try{localStorage.setItem('rc_3d',G3.want?'1':'0')}catch(e){}location.reload()}
 // модели кораблей: st — неподвижные детали, ms — мачты (с привязанными парусами/снастями at), mo — порядок падения мачт (индексы после сортировки по x)
-var SM={raid:{glb:'raid_parts.glb',st:[0,2,7],dr:[3,4,5,6],ms:[12,13,14],at:[1,8,9,10,11],mo:[1,2,0],dm:1},king:{glb:'king_parts.glb',st:[0,2],dr:[4,5,1],ms:[10,3],at:[9,6,7,8],mo:[0,1],dm:.78},wave:{glb:'wave_parts.glb',st:[7,6],dr:[3,4,5],ms:[0,1,2],at:[],mo:[0,2,1],dm:.8,ly:-.44},donat:{glb:'donat_parts.glb',st:[4],dr:[0,1,2],ms:[3],at:[],mo:[0],dm:.85,ly:-.55},destr:{glb:'destr_parts.glb',st:[3,4],ms:[2],at:[0,1],mo:[0],dm:.75,ly:-.4},base:{glb:'base_parts.glb',st:[0,2,4,6],dr:[5],ms:[3],at:[1],mo:[0],dm:.72,ly:-.3},love:{glb:'love_parts.glb',st:[0,1,2],ms:[3],at:[],mo:[0],dm:.8,ly:-.5}};
+var SM={raid:{glb:'raid_parts.glb',st:[0,2,7],dr:[3,4,5,6],ms:[12,13,14],at:[1,8,9,10,11],mo:[1,2,0],dm:1},king:{glb:'king_parts.glb',st:[0,2],dr:[4,5,1],ms:[10,3],at:[9,6,7,8],mo:[0,1],dm:.78},wave:{glb:'wave_parts.glb',st:[7,6],dr:[3,4,5],ms:[0,1,2],at:[],mo:[0,2,1],dm:.8,ly:-.44},donat:{glb:'donat_parts.glb',st:[4],dr:[0,1,2],ms:[3],at:[],mo:[0],dm:.85,ly:-.55},destr:{glb:'destr_parts.glb',st:[3,4],ms:[2],at:[0,1],mo:[0],dm:.75,ly:-.4},shark:{glb:'shark_parts.glb',st:[0],ms:[],at:[],mo:[],en:[[1,0,-.1,0,1],[2,0,-.1,0,-1]],ea:.95,dm:.62,ly:-.25},base:{glb:'base_parts.glb',st:[0,2,4,6],dr:[5],ms:[3],at:[1],mo:[0],dm:.72,ly:-.3},love:{glb:'love_parts.glb',st:[0,1,2],ms:[3],at:[],mo:[0],dm:.8,ly:-.5}};
 function g3Init(){
   if(!G3.want||SIMPLE_||G3.T||G3.fail)return;
   try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0}catch(e){G3.fail=true;g3Txt();return}
@@ -662,7 +662,9 @@ function g3Load(key){
     var md=new T.Group(),byN={};g.scene.traverse(function(o){if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
     function mk(n,mode){var o=byN[n],bb=new T.Box3().setFromObject(o),c=bb.getCenter(new T.Vector3()),pv=c.clone();if(mode==='top')pv.y=bb.max.y;else if(mode==='base')pv.y=bb.min.y;
       var gr=new T.Group();gr.position.copy(pv);o.removeFromParent();o.position.copy(pv).negate();o.rotation.set(0,0,0);o.scale.set(1,1,1);gr.add(o);md.add(gr);return{g:gr,c:c,p0:pv.clone()}}
-    var P={masts:[],sails:[]};sp.st.concat(sp.dr||[]).forEach(function(n){mk(n,'c')});
+    function mkp(n,p){var o=byN[n],pv=new T.Vector3(p[0],p[1],p[2]),gr=new T.Group();gr.position.copy(pv);o.removeFromParent();o.position.copy(pv).negate();o.rotation.set(0,0,0);o.scale.set(1,1,1);gr.add(o);md.add(gr);return{g:gr,sg:p[3]}}
+    var P={masts:[],sails:[]};
+    P.en=(sp.en||[]).map(function(e){return mkp(e[0],[e[1],e[2],e[3],e[4]])});sp.st.concat(sp.dr||[]).forEach(function(n){mk(n,'c')});
     sp.ms.forEach(function(n){P.masts.push(mk(n,'base'))});P.masts.sort(function(a,c){return a.c.x-c.c.x});
     sp.at.forEach(function(n){var q=mk(n,'top'),best=null,bd=9;P.masts.forEach(function(mm){var d=Math.abs(mm.c.x-q.c.x);if(d<bd){bd=d;best=mm}});q.mast=best;P.sails.push(q)});
     P.sails.forEach(function(q){var wp=q.g.position.clone();q.mast.g.add(q.g);q.g.position.copy(wp).sub(q.mast.g.position)});
@@ -696,6 +698,7 @@ function g3Draw(sh,tt){
   if(P){if(!sh.mb){sh.mb=[];for(var mk0=0;mk0<NM;mk0++)sh.mb.push(null)}
     for(var mk2=0;mk2<NM;mk2++){if(sh.mb[mk2]==null&&(sh.dead||fr<=1-(mk2+1)/(NM<3?NM+1:NM))){sh.mb[mk2]=nw;if(!sh.dead)boom(sh.x,sh.s-A.s,false)}}
     var fv=1-(sh.me?sail:1);
+    if(P.en&&P.en.length){var eT=1-fv;sh.ea=sh.ea==null?eT:sh.ea+(eT-sh.ea)*.12;P.en.forEach(function(q){q.g.rotation.x=q.sg*SM[sh.mk].ea*sh.ea})}
     if(!P.sails.length)P.masts.forEach(function(q){q.g.scale.set(1,1-.55*fv,1)});P.sails.forEach(function(q,qi){q.g.scale.set(1-.12*fv,1-.86*fv,1);q.g.rotation.x=Math.sin(tt*1.6+qi*1.7+sh.i)*.012*(1-fv*.7)});
     P.masts.forEach(function(mm,mi2){var k2=ORD[mi2],t0=sh.mb[k2];
       if(t0==null){mm.g.visible=true;mm.g.rotation.set(0,0,0);mm.g.position.copy(mm.p0);return}
