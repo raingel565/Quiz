@@ -20,8 +20,8 @@ function init(){
       model.traverse(o=>{if(o.isMesh&&/part1$/.test(o.name)){sail=o;sailMat=o.material=o.material.clone()}});
       model.position.sub(c);pv.add(model);pv.rotation.y=-Math.PI/2;
       D.size=b.getSize(new THREE.Vector3());D.ready=true;
-    },undefined,()=>{D.fail=true});
-  }catch(e){D.fail=true}
+    },undefined,()=>{D.fail=true;window.DK3DFAIL=1});
+  }catch(e){D.fail=true;window.DK3DFAIL=1}
 }
 // камера: вид с кормы сверху, модель целиком в кадре, корма внизу кадра
 let PTS=null,FIT={};
@@ -53,5 +53,6 @@ function loop(now){
   const l=[...document.querySelectorAll('canvas.dk3d')];if(!l.length||!D.ready)return;
   for(const cv of l)if(cv.isConnected)draw(cv,now)
 }
+window.addEventListener('error',e=>{if(e&&e.filename&&/deck3d|three/.test(e.filename))window.DK3DFAIL=1});
 window.DK3D={on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)}};
 if(document.querySelector('canvas.dk3d'))DK3D.mount();
