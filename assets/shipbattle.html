@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Бой кораблей</title>
+<html lang="ru"><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Бой кораблей</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
@@ -206,7 +206,7 @@ function lowfx(){if(SEAOFF)return;SEAOFF=true;try{DKSEA.off()}catch(e){}var v=$(
 var FQ={n:0,t:0};function fpsWatch(now){if(!RT||SEAOFF)return;if(!FQ.t){FQ.t=now;return}FQ.n++;if(now-FQ.t>=3000){var f=FQ.n*1000/(now-FQ.t);FQ.n=0;FQ.t=now;if(f<24&&phase!=='idle'&&phase!=='brief')lowfx()}}
 function say(t){msg.textContent=t}
 function later(f,ms){return setTimeout(function(){if(alive)f()},ms)}
-function setHp(){$('hpP').style.width=Math.max(0,hpM/hpMax*100)+'%';$('hpE').style.width=Math.max(0,hpE/hpEmax*100)+'%';$('hnP').textContent=Math.max(0,hpM)+' / '+hpMax;$('hnE').textContent=Math.max(0,hpE)+' / '+hpEmax}
+function setHp(){window.D3H=[hpM/hpMax,hpE/hpEmax];$('hpP').style.width=Math.max(0,hpM/hpMax*100)+'%';$('hpE').style.width=Math.max(0,hpE/hpEmax*100)+'%';$('hnP').textContent=Math.max(0,hpM)+' / '+hpMax;$('hnE').textContent=Math.max(0,hpE)+' / '+hpEmax}
 function dots(n){return '●'.repeat(n)+'○'.repeat(5-n)}
 function drawSel(){var h='<div id="tabs">';[['bot','Против бота'],['hot','Один телефон']].forEach(function(o){h+='<button class="g'+(o[0]===mode?' on':'')+'" data-m="'+o[0]+'">'+o[1]+'</button>'});h+='</div><div id="tabs2">';[[20,'Шаблонный: 20'],[50,'Личный: 50']].forEach(function(o){h+='<button class="g'+(o[0]===hpMax?' on':'')+'" data-h="'+o[0]+'">'+o[1]+'</button>'});h+='</div><div id="cards">';
  ['r','g'].forEach(function(k){var o=SH[k];h+='<button class="g'+(k===me?' on':'')+'" data-k="'+k+'">'+o.n+(mode==='hot'?' · '+pn(k):'')+'<span class="st">'+o.note+'</span></button>'});h+='</div>';
@@ -492,4 +492,71 @@ if(Q.get('hot')==='1'){mode='hot';var g3=function(k){var a=(Q.get(k)||'0,0,0').s
 RT=Q.get('hot')==='1'?0:1;if(RT){FW=.78;HW=.12;ar.style.background='#0b0708 url(duel/bg.webp) center/cover';var bv=$('bg');bv.poster='duel/bg.webp';bv.src='duel/bg.mp4'}
 layout();try{dbInit()}catch(e){}rs();applyAll();updLZ();$('sel').style.display='none';tick();ember();if(Q.get('net')==='1'){netInit(Q.get('role')==='b'?'b':'a')}else setTimeout(function(){if(phase==='idle')start()},350);
 })();
-</script><style>#qxx{position:fixed;right:calc(3px + env(safe-area-inset-right,0px));top:calc(2px + env(safe-area-inset-top,0px));z-index:30;font:700 13px system-ui;min-width:26px;height:22px;padding:0 7px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.35);color:#e8dccf;opacity:.5;line-height:20px}#qxx.on{background:rgba(190,50,40,.85);opacity:1;font-size:12px}</style><script>(function(){if(window.parent===window||new URLSearchParams(location.search).get('mini')!=='1')return;var b=document.createElement('button'),t=0,tm;b.id='qxx';b.textContent='✕';b.onclick=function(){if(t){window.parent.postMessage({gl:'ship-exit'},'*');return}t=1;b.className='on';b.textContent='Выйти?';tm=setTimeout(function(){t=0;b.className='';b.textContent='✕'},2500)};document.body.appendChild(b)})();</script></body></html>
+</script><style>#qxx{position:fixed;right:calc(3px + env(safe-area-inset-right,0px));top:calc(2px + env(safe-area-inset-top,0px));z-index:30;font:700 13px system-ui;min-width:26px;height:22px;padding:0 7px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.35);color:#e8dccf;opacity:.5;line-height:20px}#qxx.on{background:rgba(190,50,40,.85);opacity:1;font-size:12px}</style><script>(function(){if(window.parent===window||new URLSearchParams(location.search).get('mini')!=='1')return;var b=document.createElement('button'),t=0,tm;b.id='qxx';b.textContent='✕';b.onclick=function(){if(t){window.parent.postMessage({gl:'ship-exit'},'*');return}t=1;b.className='on';b.textContent='Выйти?';tm=setTimeout(function(){t=0;b.className='';b.textContent='✕'},2500)};document.body.appendChild(b)})();</script><script type="module">
+// 3D-корабль «Рейд» в дуэли: канвас поверх спрайта; мачты и пушки отваливаются по мере потери прочности (только визуал)
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+(function(){
+var want=true;try{var Q3=new URLSearchParams(location.search);want=Q3.get('3d')!=null?Q3.get('3d')==='1':localStorage.getItem('rc_3d')!=='0'}catch(e){}
+if(!want)return;
+var cw=document.createElement('canvas');try{if(!(cw.getContext('webgl2')||cw.getContext('webgl')))return}catch(e){return}
+var SW=320,SH_=400,r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+r.setPixelRatio(1);r.setSize(SW,SH_,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.5;
+var sc=new T.Scene();sc.add(new T.HemisphereLight(0xffd7b0,0x2a3a6a,1.9));
+var k=new T.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);var f=new T.DirectionalLight(0x8fb4e8,1.4);f.position.set(-4,2,3);sc.add(f);
+var cam=new T.PerspectiveCamera(24,SW/SH_,.05,300),CT=0,DM=1,LY=-.12;
+var ships=[],SZ=null;
+function mkShip(root){
+ root.updateMatrixWorld(true);var byN={};root.traverse(function(o){if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
+ var md=new T.Group(),S={g:new T.Group(),cannons:[],masts:[],sails:[],t:[null,null,null,null,null,null,null]};S.g.add(md);
+ function mk(n,mode){var o=byN[n],bb=new T.Box3().setFromObject(o),c=bb.getCenter(new T.Vector3()),pv=c.clone();if(mode==='top')pv.y=bb.max.y;else if(mode==='base')pv.y=bb.min.y;
+  var gr=new T.Group();gr.position.copy(pv);o.removeFromParent();o.position.copy(pv).negate();o.rotation.set(0,0,0);o.scale.set(1,1,1);gr.add(o);md.add(gr);return{g:gr,c:c,p0:pv.clone()}}
+ mk(0,'c');[2,7].forEach(function(n){mk(n,'c')});
+ [3,4,5,6].forEach(function(n){var q=mk(n,'c');q.dir=q.c.z>=0?1:-1;S.cannons.push(q)});
+ [12,13,14].forEach(function(n){S.masts.push(mk(n,'base'))});S.masts.sort(function(a,b){return a.c.x-b.c.x});
+ [1,8,9,10,11].forEach(function(n){var q=mk(n,'top'),best=null,bd=9;S.masts.forEach(function(m){var d=Math.abs(m.c.x-q.c.x);if(d<bd){bd=d;best=m}});q.mast=best;S.sails.push(q)});
+ S.sails.forEach(function(q){var wp=q.g.position.clone();q.mast.g.add(q.g);q.g.position.copy(wp).sub(q.mast.g.position)});
+ // порядок потерь: пушка, мачта, пушка, мачта, пушка, мачта, пушка (борта чередуются)
+ var cl=S.cannons.filter(function(c){return c.dir<0}),cr=S.cannons.filter(function(c){return c.dir>0}),ca=[cl[0],cr[0],cl[1],cr[1]].filter(Boolean);
+ S.ord=[{c:ca[0]},{m:S.masts[1]},{c:ca[1]},{m:S.masts[0]},{c:ca[2]},{m:S.masts[2]},{c:ca[3]}].filter(function(o){return o.c||o.m});
+ return S}
+function reset(S){S.t=S.ord.map(function(){return null});S.ord.forEach(function(o){var p=o.c||o.m;p.g.visible=true;p.g.rotation.set(0,0,0);p.g.position.copy(p.p0)})}
+function parts(S,n,now,sd){
+ S.ord.forEach(function(o,i){
+  if(i<n&&S.t[i]==null)S.t[i]=now;else if(i>=n&&S.t[i]!=null){S.t[i]=null;var p0=o.c||o.m;p0.g.visible=true;p0.g.rotation.set(0,0,0);p0.g.position.copy(p0.p0)}
+  var t0=S.t[i];if(t0==null)return;var t=(now-t0)/1000;
+  if(o.m){var m=o.m,s=((i+sd)%2)?1:-1,a=t<.12?-.05*Math.sin(t/.12*Math.PI):Math.pow(Math.min((t-.12)/1.1,1),3)*1.45;
+   m.g.rotation.set(s*a,0,(((i*37)%10-5)/14)*Math.min(Math.max(a,0)*1.2,1)*.5);m.g.position.copy(m.p0);
+   if(t>1){var u=Math.min((t-1)/1.2,1);m.g.position.y=m.p0.y-u*u*u*.9}m.g.visible=t<2.4}
+  else{var c=o.c,u2=Math.min(t/1.3,1),kick=Math.sin(Math.min(t/.18,1)*Math.PI)*.07;
+   c.g.position.set(c.p0.x,c.p0.y+kick-u2*u2*1.05,c.p0.z+c.dir*(.1+.55*u2));c.g.rotation.set(c.dir*u2*2.4,u2*1.8,-c.dir*u2*.6);c.g.visible=t<1.3}})}
+function frame(now){
+ requestAnimationFrame(frame);
+ if(!SZ||!window.D3H)return;
+ var tt=now/1000;
+ [['pimg','raid_rear',0,'pl'],['eimg','raid_front',1,'en']].forEach(function(d){
+  var im=document.getElementById(d[0]),S=ships[d[2]],on=im&&im.src.indexOf(d[1])>=0;
+  if(!im||!S)return;
+  var cv=S.cv;
+  if(!on){if(cv&&cv.style.display!=='none'){cv.style.display='none';im.style.visibility='';if(S.rc){S.rc.style.display='none';var i2=document.getElementById('eimg2');if(i2)i2.style.visibility=''}}return}
+  if(!cv){cv=S.cv=document.createElement('canvas');cv.width=SW;cv.height=SH_;cv.style.cssText='position:absolute;left:50%;top:0;width:auto;height:100%;display:block;pointer-events:none;transform-origin:50% 100%;transform:translateX(-50%) scale('+(d[2]?1.15:1.7)+')';im.parentNode.style.position='relative';im.parentNode.insertBefore(cv,im);S.cx=cv.getContext('2d');
+   if(d[2]){var i3=document.getElementById('eimg2');if(i3){var rc=S.rc=document.createElement('canvas');rc.width=SW;rc.height=SH_;rc.style.cssText='display:block;height:100%;width:auto';i3.parentNode.insertBefore(rc,i3);S.rx=rc.getContext('2d')}}}
+  cv.style.display='block';im.style.visibility='hidden';if(S.rc){S.rc.style.display='block';var i4=document.getElementById('eimg2');if(i4)i4.style.visibility='hidden'}
+  var fr=Math.max(0,Math.min(1,window.D3H[d[2]])),n=Math.min(7,Math.floor((1-fr)*7+1e-6));
+  if(S.n!=null&&n<S.n&&n===0)reset(S);S.n=n;
+  parts(S,n,now,d[2]);
+  // слабая качка
+  S.g.rotation.y=(d[2]?Math.PI/2:-Math.PI/2);S.g.position.y=Math.sin(tt*1.4+d[2]*2)*.012;S.g.rotation.x=Math.sin(tt*.9+d[2])*.01;S.g.rotation.z=Math.sin(tt*1.1+d[2]*1.7)*.012;
+  ships.forEach(function(o){o.g.visible=(o===S)});
+  S.sails.forEach(function(q,qi){q.g.rotation.x=Math.sin(tt*1.6+qi*1.7+d[2])*.012});
+  r.render(sc,cam);S.cx.clearRect(0,0,SW,SH_);S.cx.drawImage(r.domElement,0,0);
+  if(S.rx){S.rx.clearRect(0,0,SW,SH_);S.rx.drawImage(S.cv,0,0)}})}
+new GLTFLoader().load('ships/raid_parts.glb',function(g){
+ g.scene.updateMatrixWorld(true);var b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3());SZ=b.getSize(new T.Vector3());
+ var cls=[g.scene,g.scene.clone(true)];[0,1].forEach(function(i){var cl=cls[i],S=mkShip(cl);S.g.children[0].position.sub(cc);sc.add(S.g);ships.push(S);reset(S)});
+ var R=Math.hypot(SZ.x,SZ.z)/2,d=Math.max(SZ.y*1.12/(2*Math.tan(12*Math.PI/180)),SZ.z*1.2/(2*Math.tan(12*Math.PI/180)*SW/SH_))*DM;
+ cam.position.set(0,Math.sin(.2)*d,Math.cos(.2)*d);cam.lookAt(0,SZ.y*LY,0);window.__d3={ships:ships,cam:cam,SZ:SZ,go:function(dm,ly){DM=dm;LY=ly;var d2=Math.max(SZ.y*1.12/(2*Math.tan(12*Math.PI/180)),SZ.z*1.2/(2*Math.tan(12*Math.PI/180)*SW/SH_))*DM;cam.position.set(0,Math.sin(.2)*d2,Math.cos(.2)*d2);cam.lookAt(0,SZ.y*LY,0)}};
+ requestAnimationFrame(frame)},undefined,function(e){0});
+})();
+</script>
+</body></html>
