@@ -356,7 +356,7 @@ var GT=Q.get('gt')==='1',GTW=false;
 function gtPost(ok){try{if(window.parent!==window)window.parent.postMessage({t:'gt',ok:!!ok},'*')}catch(e){}}
 var NB=EN?0:GT?1:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
 var STAT={spd:+Q.get('spd')||0,dod:+Q.get('dod')||0,pow:+Q.get('pow')||0};
-var HP0=+Q.get('hp')||50;
+var HP0=+Q.get('hp')||50;var SKM={raid:[750,70],shark:[500,40],renn:[650,40],neo:[650,30],donat:[550,60],destr:[550,50],love:[650,30],king:[600,40],wave:[650,30],dozor:[600,40],hunt:[650,50],base:[500,20]},MINI=!Q.has('spd')&&!Q.has('gt')&&!Q.has('live');var MYSID=(Q.get('ship')||'raid').replace(/[^a-z]/g,'');var KME=MINI&&SKM[MYSID]?SKM[MYSID][0]/650:1;function botShip(sh,used){var ids=Object.keys(SKM).filter(function(k){return used.indexOf(k)<0});if(!ids.length)ids=Object.keys(SKM);var id=ids[Math.floor(R()*ids.length)];used.push(id);sh.sid=id;sh.kf=SKM[id][0]/650;sh.hp=sh.mhp=SKM[id][1];sh.spr='../ships/'+id+'_rear.webp'}
 var LIVE=Q.has('live'),LP=null,LFIN={},LNET={last:0};
 if(LIVE){try{LP=JSON.parse(Q.get('lp'))}catch(e){LP=null}if(!LP||!LP.list)LIVE=false;else NB=Math.max(0,Math.min(3,LP.list.length-1))}
 var TRACK=+Q.get('len')||1800,ZMAX=62,P0=.68,HZR=.36;
@@ -469,7 +469,7 @@ function reset(){
   R=rng(SEED);obs=[];SCORE=0;genTrack();
   ships=[];
   if(LIVE){liveShips()}else{A=mkShip(0,true);A.x=.4;ships.push(A);
-  var lane=[.14,.62,.86];for(var b=1;b<=NB;b++){var sh=mkShip(b,false);sh.x=lane[b-1];sh.s=2+b*1.5;if(GT){sh.skill=1;sh.name=Q.get('gn')||'Хранитель';sh.hue=20}ships.push(sh)}}
+  var lane=[.14,.62,.86],BUSED=[];for(var b=1;b<=NB;b++){var sh=mkShip(b,false);sh.x=lane[b-1];sh.s=2+b*1.5;if(GT){sh.skill=1;sh.name=Q.get('gn')||'Хранитель';sh.hue=20}else if(!LIVE&&!EN){if(b===1)BUSED=[MYSID];botShip(sh,BUSED)}ships.push(sh)}}
   ships.forEach(function(sh){
     var d=document.createElement('div');d.className='sh'+(sh.me?' me':'');var im=document.createElement('img');im.src=sh.me?SPR.r:(sh.spr||SPR.g);if(!sh.me&&!sh.spr)im.style.filter='hue-rotate('+sh.hue+'deg) saturate(1.2)';d.appendChild(im);im.className='main';var rf=document.createElement('img');rf.className='refl';rf.src=im.src;rf.style.filter='blur(1.6px)'+(sh.me||sh.spr?'':' hue-rotate('+sh.hue+'deg) saturate(1.2)');d.appendChild(rf);
     if(!sh.me){var nm=document.createElement('i');nm.textContent=sh.name;d.appendChild(nm)}
@@ -554,7 +554,7 @@ function step(dt){
     if(sh.dead||sh.fin)return;
     if(sh.net){liveNet(sh,dt);return}
     var dir,turn,vmax;
-    if(sh.me){dir=dirNow();vmax=(21+13*sail)*(1+.06*STAT.spd)*diff;turn=(.95-.4*sail)*(1+.12*STAT.dod);
+    if(sh.me){dir=dirNow();vmax=(21+13*sail)*(1+.06*STAT.spd)*diff*KME;turn=(.95-.4*sail)*(1+.12*STAT.dod);
       if(EN){if(sh.fb>0){sh.fb-=dt;vmax*=1.4}if(sh.mag>0)sh.mag-=dt;
         if(sh.wb>0){sh.wb-=dt;vmax*=1.3}if(sh.wt>0){sh.wt-=dt;vmax*=.75}
         for(var bi2=0;bi2<obs.length;bi2++){var ob=obs[bi2];if(ob.t==='boss'&&!ob.dead){var bz=ob.s-sh.s;if(bz>0&&bz<ZMAX){vmax=Math.min(vmax,10);break}}}}}
@@ -565,7 +565,7 @@ function step(dt){
       cands.forEach(function(c){var d2=Math.abs(c-sh.x);if(d2<bd){bd=d2;best=c}});
       if(sh.ne<=0&&Math.random()<.003)sh.ne=1.2;
       if(sh.ne>0){sh.ne-=dt;best=sh.x}
-      sh.tx=best;dir=Math.max(-1,Math.min(1,(sh.tx-sh.x)*7))*Math.max(.5,Math.min(1,sh.skill+DLS[DL]));vmax=(GT?35.5:27*sh.spd0*DLM[DL])*diff;turn=.85;
+      sh.tx=best;dir=Math.max(-1,Math.min(1,(sh.tx-sh.x)*7))*Math.max(.5,Math.min(1,sh.skill+DLS[DL]));vmax=(GT?35.5:(sh.sid?34*sh.kf:27)*sh.spd0*DLM[DL])*diff;turn=.85;
     }
     var slow=1;if(sh.slow>0){sh.slow-=dt;slow=.5}
     sh.v+=(vmax*slow-sh.v)*Math.min(1,dt*1.6);
@@ -674,7 +674,7 @@ function g3Load(key){
     M.ready=true;ships.forEach(g3Attach);
   },undefined,function(){M.fail=true});
 }
-function g3Key(sh){var s=sh.me?SPR.r:(sh.net?(sh.spr||''):'raid_rear'),m=/(\w+)_rear/.exec(s);return m&&SM[m[1]]?m[1]:null}
+function g3Key(sh){var s=sh.me?SPR.r:((sh.net||sh.sid)?(sh.spr||''):'raid_rear'),m=/(\w+)_rear/.exec(s);return m&&SM[m[1]]?m[1]:null}
 function g3Ok(sh){if(!G3.ready||!sh.el)return false;var k=g3Key(sh);if(!k)return false;if(!G3.M[k]){g3Load(k);return false}return !!G3.M[k].ready}
 function g3Attach(sh){
   if(!g3Ok(sh)||sh.cv||!sh.el)return;
@@ -732,7 +732,7 @@ function g3Draw(sh,tt){
   if(sh.dead&&sh.dt0){sinkK=Math.min(1,Math.max(0,(age-.8)/2.2));sinkK=sinkK*sinkK*(3-2*sinkK);G3.bob.position.y-=sinkK*M.HH*2.1;G3.bob.rotation.z+=sinkK*.3}
   // подкраска ботов
   var col=sh.me?0xffffff:null;
-  M.mats.forEach(function(m){if(m.color){if(sh.me||sh.net)m.color.setRGB(1,1,1);else m.color.setHSL(sh.hue/360,.45,.78)}});
+  M.mats.forEach(function(m){if(m.color){if(sh.me||sh.net||sh.sid)m.color.setRGB(1,1,1);else m.color.setHSL(sh.hue/360,.45,.78)}});
   var th=pv.rotation.y+Math.PI/2,hw=(Math.abs(M.HL*Math.sin(th))+Math.abs(M.HW*Math.cos(th))+.05),tf=Math.tan(12*Math.PI/180);
   var d=Math.max(M.R*3.5,hw/tf*1.17)*G3.dm*M.dm;
   var el0=(FP.act&&!sh.me)?.07:.28;cam.position.set(0,Math.sin(el0)*d,Math.cos(el0)*d);cam.lookAt(0,M.R*(M.ly!=null?M.ly:G3.ly),0);cam.updateProjectionMatrix();
