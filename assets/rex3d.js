@@ -40,9 +40,9 @@ function load(){
 function draw(cv,now){
   if(!S||!S.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
-  const t=(now-T0)/1000+skip,ph=t*2.3,L=S.L;
+  if(S.t0==null)S.t0=now;const t=(now-S.t0)/1000+skip,ph=t*1.5,L=S.L;
   // поворот: из профиля (смотрит влево, как раньше) медленно к игроку и обратно
-  const q=.5+.5*Math.cos(t*2*Math.PI/38),e=q*q*(3-2*q);
+  const q=.5+.5*Math.cos(t*2*Math.PI/150),e=q*q*(3-2*q);
   S.root.rotation.y=-Math.PI/2*e+.0;
   const wk=.55+.45*e; // в профиле шаги шире
   L.legL.g.rotation.x=Math.sin(ph)*.32*wk;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.32*wk;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
@@ -50,7 +50,7 @@ function draw(cv,now){
   L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1*(1-e*.6);L.head.g.rotation.x=Math.sin(ph)*.025;
   S.body.position.y=-0+Math.abs(Math.sin(ph))*.018;S.body.rotation.z=Math.sin(ph)*.018;
   S.sh.material.uniforms.uT.value=t;
-  cam.aspect=w/h;const d=3.4,pitch=.2;cam.position.set(0,Math.sin(pitch)*d+.1,Math.cos(pitch)*d);cam.lookAt(0,-.1,0);cam.updateProjectionMatrix();
+  cam.aspect=w/h;const d=3.4,pitch=.2;cam.position.set(0,Math.sin(pitch)*d+.1,Math.cos(pitch)*d);cam.lookAt(0,.04,0);cam.updateProjectionMatrix();
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
   if(!cv.classList.contains('on')){cv.classList.add('on');const im=cv.parentNode&&cv.parentNode.querySelector('img');if(im)im.style.visibility='hidden'}
 }
