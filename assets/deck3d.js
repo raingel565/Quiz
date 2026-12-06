@@ -19,7 +19,7 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+3.7)+.15*n(p*4.3+9.1);}
 void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  float rr=pow(pow(abs(x/a),2.8)+pow(abs(z/b),2.),.5);
- float ring=smoothstep(.5,1.,rr)*(1.-smoothstep(1.,1.55+.3*uS,rr))*.8;
+ float ring=smoothstep(.5,1.,rr)*(1.-smoothstep(1.,1.55+.3*uS,rr))*.8*smoothstep(-.1,.2,x);
  float nz=fb(vec2(x*7.-uT*(.5+1.6*uS),z*7.+uT*.12));
  float foam=ring*smoothstep(.2,.8,nz+ring*.25)*(.45+.5*uS);
  float s=max(x-.55*a,0.);float L=.2+.85*uS;
