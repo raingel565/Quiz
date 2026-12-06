@@ -74,6 +74,14 @@ function frame(m,w,h,zk){zk=zk||1;
     put(d);const e=ext();m.FIT[key]={d,dx:(e[0]+e[1])/2,dy:(e[2]+e[3])/2-CY}}
   const f=m.FIT[key];put(f.d*zk);const P=cam.projectionMatrix.elements;P[8]+=f.dx;P[9]+=f.dy;
 }
+const PHYS=(()=>{try{const q=new URLSearchParams(location.search).get('phys');return q!=null?q==='1':localStorage.getItem('phys')!=='0'}catch(e){return true}})(); // откат физики вида: ?phys=0 или localStorage phys=0
+function dkPhys(m,u,now,yaw){
+  const dt=Math.min(.08,Math.max(.001,(now-(m.pt||now))/1000));m.pt=now;
+  if(!m.sp){m.sp={rz:0,rzv:0,pz:0,pzv:0,pu:u,yp:yaw,ys:0}}const s=m.sp;
+  const du=(u-s.pu)/dt;s.pu=u;const dy=(yaw-s.yp)/dt;s.yp=yaw;s.ys+=(dy-s.ys)*(1-Math.exp(-dt*6));
+  const tz=Math.max(-.12,Math.min(.12,s.ys*.1)),az=60*(tz-s.rz)-5*s.rzv;s.rzv+=az*dt;s.rz+=s.rzv*dt;   // крен на повороте: пружина с перерегулированием
+  const tp=Math.max(-.07,Math.min(.07,-du*.02)),ap=50*(tp-s.pz)-5*s.pzv;s.pzv+=ap*dt;s.pz+=s.pzv*dt;   // разгон/торможение — клевок
+  return s}
 function draw(cv,now){
   const id=cv.dataset.ship||'base',m=M[id];if(!m||!m.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
@@ -81,6 +89,7 @@ function draw(cv,now){
   const t=(now-D.t0)/1000;let yaw=0,u=.18;if(SAIL){const q=(now-SAIL.t0)/SAIL.dur;if(q>=1)SAIL=null;else{u=.18+.82*Math.pow(Math.sin(Math.PI*Math.max(0,q)),.6);const e=Math.min(1,Math.max(0,q)/.3);yaw=SAIL.yaw*e*e*(3-2*e)}} // при плавании к острову корабль разворачивается носом к цели
   const zk=1+Math.min(.8,Math.abs(yaw)*1.1);frame(m,w,h,zk);cv.style.scale=zk>1.001?zk.toFixed(3):''; // боком корабль длиннее кадра: камеру отодвигаем, холст растягиваем обратно
   m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;
+  if(PHYS){const s=dkPhys(m,u,now,yaw);m.pv.rotation.z+=s.rz;m.pv.rotation.x=s.pz+Math.sin(t*.7+1)*.012}else m.pv.rotation.x=0;
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
