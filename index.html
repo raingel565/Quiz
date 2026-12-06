@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Бездна</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="assets/deck3d.js?v=6"></script>
+<script type="module" src="assets/deck3d.js?v=6"></script><script type="module" src="assets/rex3d.js?v=1"></script>
 <script>window.GL_NOVOX=1;</script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
@@ -1560,7 +1560,7 @@ body.wvk #evfx,body.wvk #cardfx,body.wvk #toasts,body.wvk .dgplate{display:none!
 #deck .dkwave.b{opacity:.4;background-size:180px 34px;animation-duration:5.2s;animation-direction:reverse}
 @keyframes dkwv{to{background-position-x:120px}}
 @media (prefers-reduced-motion:reduce){#dkcine *,#deck .dkwave,#deck.dkdark::after{animation:none!important}}
-#deck .dkzun{animation:dkwalk 26s ease-in-out infinite alternate}#deck .dkzun img{width:100%;display:block;filter:brightness(.96);animation:dkzb 3.4s ease-in-out infinite}
+#deck .dkzun canvas.dkrex{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}#deck .dkzun canvas.dkrex.on{display:block}#deck .dkzun{animation:dkwalk 26s ease-in-out infinite alternate}#deck .dkzun img{width:100%;display:block;filter:brightness(.96);animation:dkzb 3.4s ease-in-out infinite}
 @keyframes dkwalk{from{transform:translateX(12px)}to{transform:translateX(-14px)}}@keyframes dkzb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px) rotate(-.6deg)}}
 #deck .dkflag{transform-origin:8% 50%;animation:dkwave 2.4s ease-in-out infinite}
 #deck .wx-storm~.dkflag{animation-duration:.9s}
@@ -1852,7 +1852,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N289</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N290</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=6"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -6324,7 +6324,7 @@ function dkRender(){
   h+=dkFx(wk,W,H,Yh,'back');
   if(DK.dark)h+='<i class="dkwave" style="top:'+(Yh+H*0.02).toFixed(0)+'px"></i><i class="dkwave b" style="top:'+(Yh+H*0.06).toFixed(0)+'px"></i>';
   // Рексус на горизонте как декорация
-  if(G.zun&&!neigh.includes('Z')&&p.loc!=='Z'&&dkSea('Z')===dkSea(p.loc)){const zw=Math.min(W*0.78,H*0.5);h+='<div class="dkzun" style="left:'+(W*0.26).toFixed(0)+'px;top:'+(Yh-zw*0.617*0.92).toFixed(0)+'px;width:'+zw.toFixed(0)+'px"><img src="assets/deck/zun.webp?v=2" alt=""></div>'}
+  if(G.zun&&!neigh.includes('Z')&&p.loc!=='Z'&&dkSea('Z')===dkSea(p.loc)){const zw=Math.min(W*0.78,H*0.5);h+='<div class="dkzun" style="left:'+(W*0.26).toFixed(0)+'px;top:'+(Yh-zw*0.617*0.92).toFixed(0)+'px;width:'+zw.toFixed(0)+'px"><img src="assets/deck/zun.webp?v=2" alt="">'+(!window.REX3DFAIL&&!ecoOn()?'<canvas class="dkrex" width="656" height="405"></canvas>':'')+'</div>'}
   // огненная стена Кинга: задняя дуга за островом, передняя перед ним
   let fwF='';
   if(G.fire){const o=isl.find(x=>x.id===G.fire.loc);if(o){const art=DK_ART[dkArt(o.id)]||DK_ART.base,ih0=o.w*art[1]/art[0],vid=!ecoOn(),rw=o.w*(vid?1.3:1.32),rh=vid?rw/2:rw*702/1135,fx=o.cx-(vid?0.5:0.44)*rw,fy=(o.y-ih0*0.30)-0.60*rh,st='left:'+fx.toFixed(0)+'px;top:'+fy.toFixed(0)+'px;width:'+rw.toFixed(0)+'px;height:'+rh.toFixed(0)+'px';
@@ -6414,7 +6414,7 @@ function dkRender(){
   DK.pos={};for(const o of isl)DK.pos[o.id]={cx:o.cx,ty:o.ty,w:o.w,ih:o.ih,y:o.y};DK.shp={x:W/2,y:shTop+shH*0.25,w:shW,h:shH};DK.fgp={x:-fw*0.54,y:Math.min(H*0.78,shTop+shH*0.9)-fh*0.85,w:fw,h:fh};DK.W=W;DK.H=H;DK.Yh=Yh;
   const oldBg=[...el.querySelectorAll('.dkz img.dkbg,.dksky img')];
   el.innerHTML=h;
-  if(window.DK3D&&el.querySelector('canvas.dk3d'))DK3D.mount();
+  if(window.DK3D&&el.querySelector('canvas.dk3d'))DK3D.mount();if(window.REX3D&&el.querySelector('canvas.dkrex'))REX3D.mount();
   // фон-картинку не пересоздаём (на iPhone это давало чёрную вспышку): переносим прежний узел, если картинка та же
   oldBg.forEach(o=>{const n=[...el.querySelectorAll('.dkz img.dkbg,.dksky img')].find(x=>x.getAttribute('src')===o.getAttribute('src')&&x.parentNode&&x.parentNode.className===o.parentNode.className);if(n&&o.complete){o.setAttribute('style',n.getAttribute('style'));n.replaceWith(o)}});
   if(window.DKSEA){const zz=el.querySelector('.dkz');if(zz&&!ecoOn()&&!SET.still&&!wv&&!kwOn)DKSEA.update({z:zz,before:zz.querySelector('.dkisl'),W,H,Yh,sy:shTop+shH*0.9,sx:.5,bg:'assets/deck/bg-'+wk+'.webp',hf});else DKSEA.off()}
