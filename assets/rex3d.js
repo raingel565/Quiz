@@ -63,5 +63,5 @@ function loop(now){
   if(!S)load();for(const cv of l)if(cv.isConnected)draw(cv,now)
 }
 window.addEventListener('error',e=>{if(e&&e.filename&&/rex3d|three/.test(e.filename))window.REX3DFAIL=1});
-window.REX3D={skip(v){skip=v},mount(){if(fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)}};
+window.REX3D={pending(){if(fail)return 0;if(!R)init();if(fail)return 0;if(!S)load();return S&&S.ready?0:1},skip(v){skip=v},mount(){if(fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)}};
 if(document.querySelector('canvas.dkrex'))REX3D.mount();

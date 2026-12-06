@@ -93,5 +93,5 @@ function loop(now){
   for(const cv of l){if(!cv.isConnected)continue;const id=cv.dataset.ship||'base';if(!M[id])load(id);draw(cv,now)}
 }
 window.addEventListener('error',e=>{if(e&&e.filename&&/deck3d|three/.test(e.filename))window.DK3DFAIL=1});
-window.DK3D={sail(ms,dx){SAIL={t0:performance.now(),dur:ms,yaw:Math.max(-.7,Math.min(.7,dx*1.8))}},on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)},_M:M,_F:FOAMV};
+window.DK3D={pending(){if(D.fail)return 0;if(!R)init();if(D.fail)return 0;let n=0;for(const cv of document.querySelectorAll('canvas.dk3d')){const id=cv.dataset.ship||'base';if(!M[id])load(id);const m=M[id];if(m&&!m.ready&&!m.fail)n++}return n},sail(ms,dx){SAIL={t0:performance.now(),dur:ms,yaw:Math.max(-.7,Math.min(.7,dx*1.8))}},on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)},_M:M,_F:FOAMV};
 if(document.querySelector('canvas.dk3d'))DK3D.mount();
