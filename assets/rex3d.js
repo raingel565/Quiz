@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 let R,sc,cam,LD,S=null,raf=0,last=0,fail=false,skip=0;const T0=performance.now();
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 // мягкая тень и круги на воде под лапами
-const FS='precision highp float;varying vec2 vP;uniform float uT;void main(){float r=length(vP/vec2(1.15,.75));float sh=(1.-smoothstep(.1,1.,r))*.28;float ring=smoothstep(.55,.85,r)*(1.-smoothstep(.85,1.15,r))*(.1+.05*sin(uT*1.7-r*6.));gl_FragColor=vec4(mix(vec3(.04,.05,.09),vec3(.85,.93,1.),step(.01,ring)),max(sh,ring));}';
+const FS='precision highp float;varying vec2 vP;uniform float uT;void main(){float r=length(vP/vec2(1.15,.75));float sh=(1.-smoothstep(.1,1.,r))*.28;float ring=smoothstep(.55,.85,r)*(1.-smoothstep(.85,1.15,r))*0.;gl_FragColor=vec4(mix(vec3(.04,.05,.09),vec3(.85,.93,1.),step(.01,ring)),max(sh,ring));}';
 function init(){
   try{
     R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;
@@ -27,7 +27,7 @@ function load(){
     const mk=(n,pf)=>{const o=byN[n],bb=new THREE.Box3().setFromObject(o),pv=pf(bb);const gr=new THREE.Group();gr.position.copy(pv);o.removeFromParent();o.position.copy(pv).negate();gr.add(o);body.add(gr);return{g:gr,p0:pv.clone()}};
     const top=bb=>new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.03,(bb.min.z+bb.max.z)/2);
     const L={legL:mk(0,top),legR:mk(3,top),arm:mk(2,top),
-      tail:mk(1,bb=>new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.05,bb.max.z)),
+      tail:mk(1,bb=>new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.06,bb.max.z-.16)),
       head:mk(5,bb=>new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.min.y+.12,bb.min.z+.02))};
     [4,6].forEach(n=>{const o=byN[n];o.removeFromParent();body.add(o)});
     body.position.sub(c);
@@ -46,7 +46,7 @@ function draw(cv,now){
   S.root.rotation.y=-Math.PI/2*e+.0;
   const wk=.55+.45*e; // в профиле шаги шире
   L.legL.g.rotation.x=Math.sin(ph)*.32*wk;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.32*wk;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
-  L.tail.g.rotation.y=Math.sin(ph*.5)*.22;L.tail.g.rotation.x=Math.sin(ph*.5+1)*.05;
+  L.tail.g.rotation.y=Math.sin(ph*.5)*.07;
   L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1*(1-e*.6);L.head.g.rotation.x=Math.sin(ph)*.025;
   S.body.position.y=-0+Math.abs(Math.sin(ph))*.018;S.body.rotation.z=Math.sin(ph)*.018;
   S.sh.material.uniforms.uT.value=t;
