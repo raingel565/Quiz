@@ -479,6 +479,36 @@ function laser(sh){if(sh.me)lasersnd(1);else if(Math.abs(sh.s-A.s)<30)lasersnd(.
   obs.forEach(function(o){if(o.dead||o.t==='barrel'||o.t==='coin'||o.t==='pu'||o.t==='wave')return;var dz=o.s-s0;if(dz<1.5||dz>LR)return;if(Math.abs(o.x-x0)<o.w/2+w){if(o.t==='boss'){bossHit(o,15,x0);return}o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,o.t==='rock')}});
   ships.forEach(function(t){if(t===sh||t.dead||t.fin)return;var dz=t.s-s0;if(dz<1.5||dz>LR)return;if(Math.abs(t.x-x0)<SW*.6+.03){hurt(t,10);t.slow=.8;boom(t.x,t.s-A.s)}});
   beam(sh)}
+// ---------- 3D-лазер (Meshy): луч со спиралью, кольца-волны и вспышка на дуле; без модели или без WebGL — старое видео луча ----------
+var LZ={st:0,r:null,sc:null,cam:null,pv:null,beam:null,rings:[],flare:null,mats:[]};
+function lzInit(){
+  if(LZ.st||!G3||!G3.ready||G3.fail)return;LZ.st=1;var T=G3.T;
+  try{var r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});r.setPixelRatio(1);r.setSize(480,852,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;LZ.r=r;
+    var sc=new T.Scene(),pv=new T.Group();sc.add(pv);pv.rotation.x=.22;LZ.sc=sc;LZ.pv=pv;
+    // кадр: основание луча (y=-.3) на 79% высоты холста, как у видео; луч длиной 1.25 = 0.79 высоты кадра
+    var H=1.58,W=H*480/852,yb=-.3;LZ.cam=new T.OrthographicCamera(-W/2,W/2,yb+.79*H,yb-.21*H,.1,20);LZ.cam.position.set(0,0,5);
+    var pending=2;function done(){if(--pending===0)LZ.st=2}
+    function prep(g){g.scene.traverse(function(o){if(!o.isMesh)return;var m=o.material,nm=new T.MeshBasicMaterial({map:m.map,transparent:true,blending:/laser3d_beam|part1/.test(o.name)||!/part[23]/.test(o.name)?T.NormalBlending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false,opacity:1});if(nm.map)nm.map.colorSpace=T.SRGBColorSpace;nm.color.setScalar(1.0);o.material=nm;LZ.mats.push(nm)})}
+    G3.LD.load('../ships/laser3d_beam.glb',function(g){prep(g);var by={};g.scene.traverse(function(o){if(o.isMesh)by[parseInt(o.name.replace(/\D/g,''))]=o});
+      LZ.beam=by[1];LZ.rings=[by[2],by[3]].filter(Boolean);
+      [LZ.beam].concat(LZ.rings).forEach(function(o){if(o){o.removeFromParent();pv.add(o)}});
+      // луч растёт от основания: сдвигаем начало координат в y=-.3
+      LZ.bg=new T.Group();pv.add(LZ.bg);if(LZ.beam){LZ.bg.add(LZ.beam);LZ.beam.position.y+=.3;LZ.bg.position.y=-.3}
+      done()},undefined,function(){LZ.st=-1});
+    G3.LD.load('../ships/laser3d_flare.glb',function(g){prep(g);g.scene.traverse(function(o){if(o.isMesh)LZ.flare=o});if(LZ.flare){LZ.flare.removeFromParent();LZ.fg=new T.Group();LZ.fg.add(LZ.flare);var bb=new T.Box3().setFromObject(LZ.flare),c=bb.getCenter(new T.Vector3());LZ.flare.position.set(-c.x,-bb.min.y,-c.z);LZ.fg.position.y=-.3;pv.add(LZ.fg)}done()},undefined,function(){LZ.st=-1});
+  }catch(e){LZ.st=-1}
+}
+function lzOk(){if(LZ.st===0)lzInit();return LZ.st===2}
+function lzDraw(b){
+  if(!b.on||!b.z3)return;var t=(performance.now()-b.t3)/1000,T=G3.T;
+  var gr=Math.min(1,t/.16),gk=1-Math.pow(1-gr,3);                               // выстрел: луч «вылетает» из основания
+  var fade=t<.78?1:Math.max(0,1-(t-.78)/.36);
+  if(LZ.beam){LZ.bg.scale.set(1+.25*(1-gr),Math.max(.04,gk),1+.25*(1-gr));LZ.beam.rotation.y=t*7;LZ.bg.visible=true}   // спираль силовых линий вращается
+  LZ.rings.forEach(function(o,i){var ph=((t*1.6+i*.5)%1),k=.3+ph*1.1;o.visible=gr>.3;o.scale.set(k,1,k);o.position.y=ph*.95*gk;o.material.opacity=Math.max(0,Math.sin(Math.PI*ph))*fade})   // волны бегут по лучу
+  if(LZ.fg){var fl=Math.min(1,t/.1),fo=Math.max(0,1-t/.5);LZ.fg.scale.setScalar(.35+fl*.9+t*.4);if(LZ.flare)LZ.flare.material.opacity=fo*fl;LZ.fg.visible=fo>0}
+  if(LZ.beam)LZ.beam.material.opacity=fade;
+  LZ.r.render(LZ.sc,LZ.cam);b.x.clearRect(0,0,b.c.width,b.c.height);b.x.drawImage(LZ.r.domElement,0,0);
+  if(t<1.3)requestAnimationFrame(function(){lzDraw(b)});else b.z3=0}
 var BV=[],BVi=0;
 function bvInit(){for(var i=0;i<4;i++){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.loop=false;v.controls=false;v.disablePictureInPicture=true;
   var s1=document.createElement('source');s1.src='../beam.mp4';s1.type='video/mp4';var s2=document.createElement('source');s2.src='../beam.webm';s2.type='video/webm';v.appendChild(s1);v.appendChild(s2);
@@ -486,9 +516,9 @@ function bvInit(){for(var i=0;i<4;i++){var v=document.createElement('video');v.m
   var c=document.createElement('canvas');c.width=480;c.height=852;c.style.cssText='position:absolute;max-width:none;opacity:0;transform-origin:50% 79%;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.55) 70%,transparent 79%);mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.55) 70%,transparent 79%)';$('fx').appendChild(c);BV.push({v:v,c:c,x:c.getContext('2d'),t:0,on:false})}}
 function bvDraw(b){if(!b.on)return;try{b.x.drawImage(b.v,0,0,b.c.width,b.c.height)}catch(e){}requestAnimationFrame(function(){bvDraw(b)})}
 function beam(sh){var z0=sh.s-A.s;if(z0<-6||z0>ZMAX)return;var p0=sh.me?P0:Math.min(proj(z0),P0+.05),p1=proj(Math.min(ZMAX,z0+LR)),h0=SHH*sc(p0)*3.1,x0=sx(p0,sh.x),y0=sy(p0)-h0*.46,h1=SHH*sc(p1)*3.1,x1=sx(p1,sh.x),y1=sy(p1)-h1*.2,
-  len=Math.hypot(x1-x0,y1-y0),ang=Math.atan2(x1-x0,y0-y1)*57.2958,IH=len*1.3/.79,IW=Math.max(IH*.56*3.4,440),b=BV[BVi++%BV.length],v=b.c;
+  len=Math.hypot(x1-x0,y1-y0),ang=Math.atan2(x1-x0,y0-y1)*57.2958,IH=len*1.3/.79,IW=lzOk()?IH*.56*1.6:Math.max(IH*.56*3.4,440),b=BV[BVi++%BV.length],v=b.c;
   v.style.width=IW+'px';v.style.height=IH+'px';v.style.left=(x0-IW/2)+'px';v.style.top=(y0-.79*IH)+'px';v.style.transform='rotate('+ang+'deg)';v.style.filter=sh.me?'':'hue-rotate('+(sh.hue-30)+'deg) saturate(1.3)';
-  v.style.transition='none';v.style.opacity=1;b.on=true;try{b.v.currentTime=0;var pr=b.v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}bvDraw(b);
+  v.style.transition='none';v.style.opacity=1;b.on=true;if(lzOk()){b.t3=performance.now();b.z3=1;var mk3='linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.6) 77%,transparent 80%)';v.style.webkitMaskImage=v.style.maskImage=mk3;v.style.filter=(sh.me?'':'hue-rotate('+(sh.hue-30)+'deg) saturate(1.3) ')+'brightness(1.18) saturate(1.15) drop-shadow(0 0 9px rgba(255,205,150,.95)) drop-shadow(0 0 24px rgba(120,195,255,.6))';lzDraw(b)}else{try{b.v.currentTime=0;var pr=b.v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}bvDraw(b)}
   var gl=document.createElement('div'),gw=h0*1.9;gl.style.cssText='position:absolute;pointer-events:none;border-radius:50%;left:'+(x0-gw/2)+'px;top:'+(sy(p0)-gw*.17)+'px;width:'+gw+'px;height:'+gw*.34+'px;background:radial-gradient(ellipse,rgba(255,190,120,.85),rgba(110,200,255,.45) 45%,rgba(0,0,0,0) 72%);opacity:0;animation:wg .7s ease-out forwards'+(sh.me?'':';filter:hue-rotate('+(sh.hue-30)+'deg)');$('fx').appendChild(gl);setTimeout(function(){gl.remove()},720);
   var pg2=document.createElement('div'),pl=len*.9;pg2.style.cssText='position:absolute;pointer-events:none;left:'+(x0-pl*.07)+'px;top:'+(y0-pl)+'px;width:'+pl*.14+'px;height:'+pl+'px;transform-origin:50% 100%;transform:rotate('+ang+'deg);background:linear-gradient(to top,rgba(255,200,140,.5),rgba(120,210,255,.25) 60%,transparent);filter:blur(10px);opacity:0;animation:wg .7s ease-out forwards';$('fx').appendChild(pg2);setTimeout(function(){pg2.remove()},720);
   if(sh.me&&ar.animate)ar.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(7px) scale(1.014)',offset:.18},{transform:'translateY(-2px) scale(1.004)',offset:.5},{transform:'none'}],{duration:340,easing:'ease-out'});
@@ -683,7 +713,7 @@ function g3Init(){
     var k=new T.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);var f=new T.DirectionalLight(0x8fb4e8,1.4);f.position.set(-4,2,3);sc.add(f);
     var pv=new T.Group(),bob=new T.Group();sc.add(pv);pv.add(bob);
     G3.r=r;G3.sc=sc;G3.cam=new T.PerspectiveCamera(24,1,.05,300);G3.pv=pv;G3.bob=bob;G3.M={};G3.ready=true;
-    ships.forEach(g3Attach);g3Txt();
+    ships.forEach(g3Attach);g3Txt();try{lzInit()}catch(e){}
   }).catch(function(){G3.fail=true;g3Txt()});
 }
 function g3Load(key){
@@ -796,6 +826,6 @@ $('rb').onclick=start;$('bGo').onclick=start;
 function marks(){var h='',hu=[190,95,300];for(var i=0;i<=NB;i++)h+='<i id="m'+i+'" class="'+(i?'b':'p')+'"'+(i?' style="background:hsl('+(hu[i-1]+20)+',85%,62%)"':'')+'></i>';$('pm').innerHTML=h}
 addEventListener('resize',layout);
 window.__race={snd:function(){return {ok:!!SND.ctx,buf:!!SND.buf,src:!!SND.src,g:SND.gain?SND.gain.gain.value:null,st:SND.ctx&&SND.ctx.state}},ships:function(){return ships},obs:function(){return obs},A:function(){return A},start:start,setSail:function(v){sailT=v},fire:fire,state:function(){return{phase:phase,s:A.s,hp:A.hp,place:A.place,v:A.v}}};
-mkWind();bvInit();marks();layout();$('qc1').onclick=toggleLvl;$('qc2').onclick=toggleLvl;lvlTxt();$('qb1').onclick=toggleSimple;$('qb2').onclick=toggleSimple;setSimple(SIMPLE_,false);reset();g3Init();window.__race={G3:G3,ships:function(){return ships},run:function(){phase='run';t0=performance.now()}};camX=A.x;requestAnimationFrame(loop);
+mkWind();bvInit();marks();layout();$('qc1').onclick=toggleLvl;$('qc2').onclick=toggleLvl;lvlTxt();$('qb1').onclick=toggleSimple;$('qb2').onclick=toggleSimple;setSimple(SIMPLE_,false);reset();g3Init();window.__race={G3:G3,LZ:LZ,laser:laser,lzDraw:lzDraw,ships:function(){return ships},run:function(){phase='run';t0=performance.now()}};camX=A.x;requestAnimationFrame(loop);
 })();
 </script><style>#qxx{position:fixed;right:calc(3px + env(safe-area-inset-right,0px));top:calc(2px + env(safe-area-inset-top,0px));z-index:30;font:700 13px system-ui;min-width:26px;height:22px;padding:0 7px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.35);color:#e8dccf;opacity:.5;line-height:20px}#qxx.on{background:rgba(190,50,40,.85);opacity:1;font-size:12px}</style><script>(function(){if(window.parent===window)return;var b=document.createElement('button'),t=0,tm;b.id='qxx';b.textContent='✕';b.onclick=function(){if(t){window.parent.postMessage({t:'race-exit'},'*');return}t=1;b.className='on';b.textContent='Выйти?';tm=setTimeout(function(){t=0;b.className='';b.textContent='✕'},2500)};document.body.appendChild(b)})();</script></body></html>
