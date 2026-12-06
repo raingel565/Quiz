@@ -527,6 +527,14 @@ select,input[type=text],input[type=number]{background:var(--sunk);color:var(--in
 #akvid video{display:block;width:100%;max-height:calc(100vh - 24px);background:#000}
 #akvid .avx,#akvid .avm{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(20,12,10,.78);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer;backdrop-filter:blur(4px)}
 #akvid .avm{right:auto;left:10px}
+#abfound{position:fixed;inset:0;z-index:99999;background:#000;animation:dfin .4s ease both}
+#abfound.out{animation:dfout .5s ease both}
+#abfound video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#abfound .abft{position:absolute;left:0;right:0;bottom:11%;text-align:center;color:#fff;font:800 clamp(26px,7vw,54px)/1.1 inherit;letter-spacing:.34em;text-indent:.34em;text-shadow:0 0 24px rgba(120,200,255,.8),0 2px 10px #000;opacity:0;animation:abfti 1.6s ease 1.2s both;pointer-events:none}
+#abfound .abft small{display:block;margin-top:10px;font-size:clamp(11px,3vw,16px);letter-spacing:.2em;font-weight:600;color:#cfe8ff}
+#abfound .avx,#abfound .avm{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:2;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(10,12,20,.7);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer}
+#abfound .avm{right:auto;left:10px}
+@keyframes abfti{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #akvid .avc{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#ffd0b8;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
 #akfx{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#7a1408 0,#2a0a06 45%,#050202 100%);cursor:pointer;animation:dfin .35s ease both;color:#fff}
 #akfx.out{animation:dfout .5s ease both}
@@ -1852,7 +1860,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N298</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N299</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=6"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -3398,7 +3406,7 @@ function doSearchEasy(){
   x=Math.max(70,Math.min(1518,x));
   G.laftel={x:Math.round(x),y:Math.round(MT[1]-20),anch:ids.slice()};
   for(const a of ids)link('L',a);
-  log('Первоисточники указали дорогу: Бездна Миров появилась возле '+ids.map(locName).join(' и ')+'!');
+  log('Первоисточники указали дорогу: Бездна Миров появилась возле '+ids.map(locName).join(' и ')+'!');fxAbyssFound();
   S.phase='done';
 }
 function doSearchRoll(){
@@ -3422,7 +3430,7 @@ function doSearchRoll(){
     const [x,y]=inter(E,W,N,Sx);
     G.laftel={x:Math.round(x),y:Math.round(y),anch:S.rolls.slice()};
     for(const a of S.rolls)link('L',a);
-    log('Нитки пересеклись: появилась Бездна Миров!');
+    log('Нитки пересеклись: появилась Бездна Миров!');fxAbyssFound();
     S.phase='done';
   }
 }
@@ -4435,6 +4443,23 @@ function fxGate(){
 function fxEvent(ev){if(window.__nor)return;FXQ.push(Object.assign({t:'e'},ev))}
 function fxGuard(g,A,U,who,sub){if(window.__nor)return;FXQ.push({t:'g',g,A,U,who,sub})}
 function fxAkainu(locn,hits,lines){if(window.__nor)return;FXQ.push({t:'k',loc:locn,hits:hits||[],lines:lines||[],adm:G.adm||'akainu'})}
+function fxAbyssFound(){if(window.__nor||G.abFoundShown)return;G.abFoundShown=true;FXQ.push({t:'abf'})}
+function abfFx(ev,done){
+  const fast=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.__nor||fast||ecoOn()||!document.body)return done();
+  const old=document.getElementById('abfound');if(old)old.remove();
+  const o=document.createElement('div');o.id='abfound';
+  o.innerHTML='<video playsinline preload="auto" poster="assets/splash-p0.webp" src="assets/splash-p.mp4?v=1"></video><div class="abft">БЕЗДНА НАЙДЕНА<small>Бездна между двух миров</small></div><button class="avx" aria-label="Пропустить">Пропустить ✕</button><button class="avm" hidden>🔇 Включить звук</button>';
+  document.body.appendChild(o);
+  const v=o.querySelector('video'),mb=o.querySelector('.avm');let fin=false;
+  const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}o.classList.add('out');setTimeout(()=>{o.remove();done()},520)};
+  o.querySelector('.avx').onclick=e=>{e.stopPropagation();end()};
+  v.onended=end;v.onerror=end;
+  mb.onclick=e=>{e.stopPropagation();v.muted=false;v.play().catch(()=>{});mb.hidden=true};
+  v.volume=.9;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().then(()=>{mb.hidden=false}).catch(end)});
+  setTimeout(()=>{if(!fin&&v.readyState<2&&v.currentTime===0)end()},6000);
+  setTimeout(end,STREAM.on?10500:13000);
+}
 const AKVID=k=>'assets/'+k+'.mp4'+SFXV;
 function akFx(ev,done){
   if(!ADMS[ev.adm||'akainu'].vid)return akScene(ev,done);
@@ -4749,6 +4774,7 @@ function flushFx(){
   if(FXQ[0].t==='d'||FXQ[0].t==='e'||FXQ[0].t==='c')fxBd(true);
   if(FXQ[0].t==='s'){SFX.play(FXQ.shift().n,0);next();return}
   if(FXQ[0].t==='kw'){kwFx(FXQ.shift(),next)}
+  else if(FXQ[0].t==='abf'){abfFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='k'){akFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='pn'){ponFx(FXQ.shift(),next)}
   else if(FXQ[0].t==='g'){grFx(FXQ.shift(),next)}
