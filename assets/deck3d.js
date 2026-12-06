@@ -19,9 +19,9 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+3.7)+.15*n(p*4.3+9.1);}
 void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  float rr=pow(pow(abs(x/a),2.8)+pow(abs(z/b),2.),.5);
- float ring=smoothstep(.9,1.,rr)*(1.-smoothstep(1.02,1.28+.3*uS,rr));
+ float ring=smoothstep(.5,1.,rr)*(1.-smoothstep(1.,1.55+.3*uS,rr))*.8;
  float nz=fb(vec2(x*7.-uT*(.5+1.6*uS),z*7.+uT*.12));
- float foam=ring*smoothstep(.28,.6,nz+ring*.3)*(.75+.5*uS);
+ float foam=ring*smoothstep(.2,.8,nz+ring*.25)*(.45+.5*uS);
  float s=max(x-.55*a,0.);float L=.2+.85*uS;
  float al=smoothstep(L,0.,s)*smoothstep(0.,.25,x-.55*a);
  float hw=b*(.95+.55*s);
@@ -30,7 +30,7 @@ void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  float n2=fb(vec2(x*5.-uT*(1.+3.2*uS),z*10.));
  foam+=(core*smoothstep(.34,.68,n2)*.95+arm*smoothstep(.3,.6,n2+.2))*(.3+.7*uS);
  foam=clamp(foam,0.,1.);
- gl_FragColor=vec4(vec3(.92,.97,1.),foam*.92);}`;
+ gl_FragColor=vec4(vec3(.8,.9,.97),foam*.6);}`;
 function init(){
   try{
     R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;
