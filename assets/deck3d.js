@@ -61,7 +61,7 @@ function points(m){ // выборка вершин модели в её позе
   m.pv.rotation.set(0,-Math.PI/2,0);m.pv.updateMatrixWorld(true);m.PTS=[];const v=new THREE.Vector3();
   m.model.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,st=Math.max(1,Math.floor(p.count/700));
     for(let i=0;i<p.count;i+=st){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);m.PTS.push(v.clone())}})}
-function frame(m,w,h){
+function frame(m,w,h,zk){zk=zk||1;
   const key=w+'x'+h;cam.aspect=w/h;const pitch=.2;
   if(!m.PTS)points(m);
   const put=d=>{cam.position.set(0,Math.sin(pitch)*d,Math.cos(pitch)*d);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);cam.updateProjectionMatrix()};
@@ -72,13 +72,14 @@ function frame(m,w,h){
     let d=3,lo=.6,hi=40;
     for(let it=0;it<18;it++){d=(lo+hi)/2;put(d);const e=ext();if(Math.max((e[1]-e[0])/BW,(e[3]-e[2])/BH)>.94)lo=d;else hi=d}
     put(d);const e=ext();m.FIT[key]={d,dx:(e[0]+e[1])/2,dy:(e[2]+e[3])/2-CY}}
-  const f=m.FIT[key];put(f.d);const P=cam.projectionMatrix.elements;P[8]+=f.dx;P[9]+=f.dy;
+  const f=m.FIT[key];put(f.d*zk);const P=cam.projectionMatrix.elements;P[8]+=f.dx;P[9]+=f.dy;
 }
 function draw(cv,now){
   const id=cv.dataset.ship||'base',m=M[id];if(!m||!m.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
   const col=COL[(+cv.dataset.col||0)%6];if(m.mat){m.mat.color.setRGB(col[0]*1.35,col[1]*1.35,col[2]*1.35);m.mat.emissive.setRGB(col[0]*.05,col[1]*.05,col[2]*.05)}
-  frame(m,w,h);const t=(now-D.t0)/1000;let yaw=0,u=.18;if(SAIL){const q=(now-SAIL.t0)/SAIL.dur;if(q>=1)SAIL=null;else{u=.18+.82*Math.pow(Math.sin(Math.PI*Math.max(0,q)),.6);const e=Math.min(1,Math.max(0,q)/.3);yaw=SAIL.yaw*e*e*(3-2*e)}} // при плавании к острову корабль разворачивается носом к цели
+  const t=(now-D.t0)/1000;let yaw=0,u=.18;if(SAIL){const q=(now-SAIL.t0)/SAIL.dur;if(q>=1)SAIL=null;else{u=.18+.82*Math.pow(Math.sin(Math.PI*Math.max(0,q)),.6);const e=Math.min(1,Math.max(0,q)/.3);yaw=SAIL.yaw*e*e*(3-2*e)}} // при плавании к острову корабль разворачивается носом к цели
+  const zk=1+Math.min(.8,Math.abs(yaw)*1.1);frame(m,w,h,zk);cv.style.scale=zk>1.001?zk.toFixed(3):''; // боком корабль длиннее кадра: камеру отодвигаем, холст растягиваем обратно
   m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
