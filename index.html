@@ -1852,7 +1852,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N282</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N283</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=6"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2363,7 +2363,9 @@ function isCombat(id){const t=G.type[id];return t==='dozor'||t==='battle'}
 // V9: новые базовые статы персонажей; старые онлайн-комнаты (без флага top) играют по прежним значениям, чтобы не рассинхронизироваться
 const CH_OLD={zoro:[4,2],kata:[4,7],luffy:[4,3],law:[5,3]};
 function baseStat(ch){const o=NET.on&&!(NET.meta&&NET.meta.top===1)&&CH_OLD[ch];return o?{A:o[0],U:o[1]}:CH[ch]}
-function stats(p){const b=baseStat(p.ch);return{A:b.A+p.bA+(p.tA|0),U:b.U+p.bU+(p.tU|0)}}
+const SHIP_AB={neo:{ap:1,t:'+1 ОД каждый ход'},raid:{A:2,t:'+2 к атаке в дуэлях'},destr:{A:1,fire:1,t:'+1 к атаке в дуэлях, проходит сквозь огненную стену Кинга'},shark:{sky:1,t:'раз в ход перелёт через один остров (1 ОД)'},love:{U:2,t:'+2 к уклонению в дуэлях'}}; // особые способности кораблей: действуют, пока корабль активен
+const shipAb=(p,k)=>{const s=p&&p.ship,a=s&&s.id&&SHIP_AB[s.id];return a&&a[k]||0};
+function stats(p){const b=baseStat(p.ch);return{A:b.A+p.bA+(p.tA|0)+shipAb(p,'A'),U:b.U+p.bU+(p.tU|0)+shipAb(p,'U')}}
 function newGame(cfg){
   try{SFX.stopVoice()}catch(e){}
   if(!NET.on&&!window.__nor&&!window.__rep)saveBegin(seedv,cfg);
@@ -2471,7 +2473,7 @@ function ask(type,data){
 }
 const optsOf=()=>G.pending.opts||[];
 function deadAt(l){return !!(G.dead&&G.dead[l])||!!(G.seas&&l&&l!=='L'&&l!=='Z'&&!G.seas.includes(l[0]))} // V142: в упрощённом режиме играют 2 моря
-function walled(loc,p){return deadAt(loc)||!!(G.fire&&G.fire.loc===loc&&G.fire.by!==p.i)}
+function walled(loc,p){return deadAt(loc)||!!(G.fire&&G.fire.loc===loc&&G.fire.by!==p.i&&!shipAb(p,'fire'))}
 function nbrsOf(p){
   let from=p.loc,base;
   if(from==='Z')base=(ADJ[G.zun.cell]||[]).slice();
@@ -2786,7 +2788,7 @@ function beginTurn(){
   const p=P();
   (G.marks=G.marks||[]).push({pi:p.i,n:G.logN||0,r:G.round,name:p.name});if(G.marks.length>80)G.marks.shift();
   if(p.dolph>0&&G.apMod<0&&p.ch!=='nami')log('🐬 '+p.name+': дельфины выводят корабль из Прорыва Бездны, ОД не теряются.');
-  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,G.apMod):G.apMod));G.apMax=G.ap;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
+  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,G.apMod):G.apMod)+shipAb(p,'ap'));G.apMax=G.ap;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
   G.stolen=false;G.cardBought=false;G.endAfter=false;
   {const ol=outOf(p);if(ol){p.berries+=OUT_INCOME;log(p.name+': форпост на '+locName(ol)+' приносит '+TKN(OUT_INCOME)+'.')}}
   if(G.fire&&G.fire.by===p.i){log('Огненная стена на '+locName(G.fire.loc)+' гаснет.');G.fire=null}
@@ -3132,8 +3134,8 @@ function giveLaser(p){p.laser=(p.laser|0)+1;log(p.name+' получает лаз
 function shipInfo(p){const s=shipOf(p);let t;
   if(s.id){const a=GLSHIPS.atLv(s.id,s.lv);t=shipName(s)+' · прочность '+s.hp+' · мощность '+a.pow+', скорость снаряда '+a.kmh+' км/ч, уклонение '+a.dod}
   else t=(s.pers?'Личный корабль':'Базовый корабль')+' · прочность '+s.hp+' · мощность '+s.lv.pow+', скорость снаряда '+[300,400,500,650][s.lv.spd]+' км/ч, уклонение '+s.lv.dod;
-  return t+(p.laser?' · лазеров: '+p.laser:'')}
-function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.atLv(id);return 'прочность '+a.hp+'→'+b.hp+', мощность '+a.pow+'→'+b.pow+', снаряд '+a.kmh+'→'+b.kmh+' км/ч, уклонение '+a.dod+'→'+b.dod}
+  return t+(SHIP_AB[s.id]?' · способность: '+SHIP_AB[s.id].t:'')+(p.laser?' · лазеров: '+p.laser:'')}
+function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.atLv(id);return (SHIP_AB[id]?'★ '+SHIP_AB[id].t+' · ':'')+'прочность '+a.hp+'→'+b.hp+', мощность '+a.pow+'→'+b.pow+', снаряд '+a.kmh+'→'+b.kmh+' км/ч, уклонение '+a.dod+'→'+b.dod}
 function dockOpen(p,disc,onDone){
   if(disc)return dockUp(p,disc,onDone); // Галеон: только улучшение со скидкой
   const s=shipOf(p),opts=[];
@@ -4190,7 +4192,7 @@ function actions(){
     }
     if(p.cpon&&p.cpon.length&&G.type[p.loc]==='dozor')add('task','⚓ Сдать первоисточник на Рубеж (1 ОД) · в хранилищах '+vaultCount()+'/3',()=>{G.ap-=1;smokerDeliver(p)},ap<1);
   }
-  if(p.ch==='sanji'&&p.loc!=='Z'&&p.loc!=='L'&&!(G.tm&&G.tm.sky)){
+  if((p.ch==='sanji'||shipAb(p,'sky'))&&p.loc!=='Z'&&p.loc!=='L'&&!(G.tm&&G.tm.sky)){
     const direct=new Set(nbrsOf(p)),seen=new Set(),sea0=seaOf(p.loc);
     for(const X of nbrsOf(p)){
       if(X==='Z'||X==='L')continue;
@@ -4198,9 +4200,9 @@ function actions(){
         if(Y==='Z'||Y==='L'||Y===p.loc||direct.has(Y)||seen.has(Y)||(G.zun&&Y===G.zun.cell)||seaOf(Y)!==sea0||walled(Y,p))continue;
         seen.add(Y);
         const dis=ap<1||(isCombat(Y)&&G.duels>=3);
-        A.push({g:'move',sky:true,label:'☁ Небесная походка: через '+locName(X)+' на '+locName(Y)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:'')+' (1 ОД)',loc:Y,dis,run:()=>{
+        A.push({g:'move',sky:true,label:(p.ch==='sanji'?'☁ Небесная походка: через ':'🌊 Подводный рывок: через ')+locName(X)+' на '+locName(Y)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:'')+' (1 ОД)',loc:Y,dis,run:()=>{
           G.ap-=1;p.cnt.moves++;G.tm.sky=1;
-          log(p.name+' взлетает (Небесная походка) над '+locName(X)+' и летит на '+locName(Y)+'.');
+          log(p.name+(p.ch==='sanji'?' взлетает (Небесная походка) над ':' ныряет (SharkMarine) под ')+locName(X)+(p.ch==='sanji'?' и летит на ':' и всплывает у ')+locName(Y)+'.');
           arrive(p,Y,{},null);
         }});
       }
