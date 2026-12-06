@@ -184,7 +184,7 @@ var me='r',foe='g';
 var $=function(i){return document.getElementById(i)};
 var ar=$('ar'),W=0,H=0,HZ=0,pw=118,ew=84,ph=0,eh=0,HW=.17,MAXR=6,FW=.42,RT=0,BOT=null,SEAOFF=false;
 var en=$('en'),erf=$('erf'),pl=$('pl'),xh=$('xh'),sl=$('sl'),se=$('se'),mk=$('mk'),red=$('red'),go=$('go'),gol=$('gol'),msg=$('msg');
-var hpMax=50,hpM=50,hpE=50,round=1,phase='idle',alive=true,t0=Date.now();
+var hpMax=50,hpM=50,hpE=50,round=1,phase='idle',alive=true,t0=Date.now();window.D3PH=function(){return phase};
 var kd=0,WA=0,WD=false,Lm=.5,vm=0,dirm=0,Le=.5,ve=0,dire=0,La=.5,sp=1.6,last=Date.now();
 var A,B; // параметры своего корабля и соперника
 var FIN=0,CUR=0,NX={on:false},LZ0=0,RESH=0,LVS=null,HPS=null,HPMX={},LZS={r:0,g:0},LZ0S={r:0,g:0},NAMES={r:'Игрок 1',g:'Игрок 2'},RESW=false,GLF=0,mode='bot',lvl=-1,hpEmax=50,HP={},HOT=null,HR=3;
@@ -535,7 +535,19 @@ function parts(S,n,now,sd){
    if(t>1){var u=Math.min((t-1)/1.2,1);m.g.position.y=m.p0.y-u*u*u*.9}m.g.visible=t<2.4}
   else{var c=o.c,u2=Math.min(t/1.3,1),kick=Math.sin(Math.min(t/.18,1)*Math.PI)*.07;
    c.g.position.set(c.p0.x,c.p0.y+kick-u2*u2*1.05,c.p0.z+c.dir*(.1+.55*u2));c.g.rotation.set(c.dir*u2*2.4,u2*1.8,-c.dir*u2*.6);c.g.visible=t<1.3}})}
-function frame(now){
+// экран загрузки: только если модели кораблей ещё не готовы (до начала боя)
+var LDG={el:null,since:0,gave:false};
+function ldgTick(now){
+  if(LDG.gave)return;var ph=window.D3PH?window.D3PH():null,tot=0,ok=0;
+  slots.forEach(function(d){var im=document.getElementById(d.id);if(!im||!im.src)return;var m=new RegExp('(\\w+)_'+d.kind).exec(im.src),key=m&&SM[m[1]]?m[1]:null;if(!key)return;tot++;if(!GL[key])load(key);if(GL[key].ready)ok++});
+  if(tot<=ok||(ph!=='idle'&&ph!=='brief')){LDG.since=0;if(LDG.el){LDG.el.remove();LDG.el=null}return}
+  if(!LDG.since)LDG.since=now;
+  if(now-LDG.since>14000){LDG.gave=true;if(LDG.el){LDG.el.remove();LDG.el=null}return}
+  if(now-LDG.since<350)return;
+  if(!LDG.el){var st=document.createElement('style');st.textContent='#ldg{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#12304a,#05101c);color:#dff1ff;font:700 15px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}#ldg .ldb{width:min(60vw,260px);height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}#ldg .ldb i{display:block;height:100%;width:8%;border-radius:9px;background:linear-gradient(90deg,#5ad1ff,#bff0ff);transition:width .35s ease}#ldg small{opacity:.6;font-size:11px;letter-spacing:.1em}';document.head.appendChild(st);
+    var e=document.createElement('div');e.id='ldg';e.innerHTML='<div>⚓ Готовим корабли…</div><div class="ldb"><i></i></div><small></small>';document.body.appendChild(e);LDG.el=e}
+  LDG.el.querySelector('i').style.width=Math.max(8,Math.round(ok/tot*100))+'%';LDG.el.querySelector('small').textContent=ok+' из '+tot}
+function frame(now){ldgTick(now);
  requestAnimationFrame(frame);
  if(!window.D3H)return;
  var tt=now/1000;
