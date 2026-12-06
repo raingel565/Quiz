@@ -40,6 +40,7 @@ function load(){
     sc.add(root);Object.assign(S,{ready:true,root,body,L,sh,y0:b.min.y-c.y});
   },undefined,()=>{S.fail=true})
 }
+const PHYS=(()=>{try{const q=new URLSearchParams(location.search).get('phys');return q!=null?q==='1':localStorage.getItem('phys')!=='0'}catch(e){return true}})(); // откат физики вида: ?phys=0 или localStorage phys=0
 function draw(cv,now){
   if(!S||!S.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
@@ -51,7 +52,10 @@ function draw(cv,now){
   L.legL.g.rotation.x=Math.sin(ph)*.32*wk;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.32*wk;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
   L.tail.g.rotation.y=Math.sin(ph*.5)*.07;
   L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1*(1-e*.6);L.head.g.rotation.x=Math.sin(ph)*.025;
-  S.body.position.y=-0+Math.abs(Math.sin(ph))*.018;S.body.rotation.z=Math.sin(ph)*.018;
+  if(PHYS){ // вес: корпус проседает, когда нога встала; хвост и голова запаздывают за корпусом; дыхание
+    S.body.position.y=-.004+Math.pow(Math.abs(Math.cos(ph)),1.6)*.016;S.body.rotation.z=Math.sin(ph)*.026;S.body.scale.y=1+Math.sin(t*1.3)*.006;
+    L.tail.g.rotation.y=Math.sin(ph*.5-.9)*.09;L.tail.g.rotation.x=Math.sin(ph-1.3)*.03;L.head.g.rotation.x=Math.sin(ph-.8)*.035;
+  }else{S.body.position.y=-0+Math.abs(Math.sin(ph))*.018;S.body.rotation.z=Math.sin(ph)*.018}
   S.sh.material.uniforms.uT.value=t;
   cam.aspect=w/h;const d=3.4,pitch=.2;cam.position.set(0,Math.sin(pitch)*d+.1,Math.cos(pitch)*d);cam.lookAt(0,.2,0);cam.updateProjectionMatrix();
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
