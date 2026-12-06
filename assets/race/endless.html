@@ -467,6 +467,25 @@ function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn
 function mkEl(c){var d=document.createElement('div');d.className=c;world.appendChild(d);return d}
 function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=1.7;shoot(A);$('fb').style.opacity=.5}
 var COI=null;function coinsnd(){try{if(localStorage.getItem('gl_snd')==='0')return;if(!COI){COI=new Audio('../sfx_coin.mp3?v=74');COI.preload='auto'}var a=COI.cloneNode();a.volume=.6;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+// ---------- звуки подбора (синтез WebAudio, без файлов): сразу ясно, что именно взял ----------
+var PKC=null,PKN=0,PKT=0;
+function pkCtx(){try{if(localStorage.getItem('gl_snd')==='0')return null}catch(e){}var c=(SND&&SND.ctx)||PKC;if(!c){try{c=PKC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}try{if(c.state==='suspended')c.resume()}catch(e){}return c}
+function pkTone(c,type,f0,f1,t0,dur,vol,lp){var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);var n=o;if(lp){var f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);n=f}n.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+function pkNoise(c,t0,dur,vol,f0,f1){var n=c.sampleRate*dur|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;var t=c.currentTime+t0;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  var g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.25);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t)}
+var COINA=null;
+function pick(k){
+  try{if(navigator.vibrate)navigator.vibrate(k==='coin'?8:18)}catch(e){}
+  if(k==='coin'){try{if(localStorage.getItem('gl_snd')==='0')return;var now=performance.now();PKN=now-PKT<900?Math.min(PKN+1,7):0;PKT=now;if(!COINA){COINA=new Audio('../sfx_coin.mp3?v=1');COINA.preload='auto'}var a=COINA.cloneNode();a.volume=.55;a.playbackRate=1+PKN*.06;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}return}
+  var c=pkCtx();if(!c)return;
+  if(k==='repair'){[523.25,659.25,783.99,1046.5].forEach(function(f,i){pkTone(c,'triangle',f,0,i*.07,.32,.2)});pkTone(c,'sine',130,0,0,.35,.18)}                     // ремонт: тёплый восходящий аккорд
+  else if(k==='shield'){pkTone(c,'sine',500,1500,0,.28,.16);pkTone(c,'triangle',1800,0,.12,.4,.1);pkTone(c,'sine',2400,0,.2,.35,.06)}                  // щит: стеклянный «динь» со свипом
+  else if(k==='magnet'){pkTone(c,'sawtooth',90,420,0,.5,.16,900);pkTone(c,'sine',180,840,0,.5,.1)}                                                      // магнит: низкий гул, уходящий вверх
+  else if(k==='boost'){pkNoise(c,0,.55,.3,300,3200);pkTone(c,'sawtooth',70,300,0,.5,.14,700);pkTone(c,'square',220,880,.05,.25,.05,1500)}               // форсаж: рёв и свист
+  else if(k==='laser'){pkTone(c,'square',260,1900,0,.2,.1,3000);pkTone(c,'sine',1900,0,.18,.25,.1);pkTone(c,'sine',2850,0,.22,.2,.05)}                // лазер: зарядка и «пик»
+  else if(k==='wave'){pkNoise(c,0,.5,.22,500,1800);pkTone(c,'sine',300,700,0,.4,.1)}                                                                   // попутная волна: мягкий всплеск
+  else if(k==='break'){pkNoise(c,0,.3,.3,2500,300);pkTone(c,'triangle',900,120,0,.25,.12)}}                                                               // щит разбит
 var CAN=null;function cannon(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!CAN){CAN=new Audio('../sfx_cannon.mp3?v=1');CAN.preload='auto'}var a=CAN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function shoot(sh){if(sh.kkv!=null)sh.kkv+=.9;var d=sh.me?0:Math.abs(sh.s-A.s);if(sh.me)cannon(1);else if(d<30)cannon(.25);shells.push({x:sh.x,s:sh.s+2,own:sh,el:mkEl('shell')})}
 var LR=62,LZN=3;
@@ -568,15 +587,15 @@ function step(dt){
     if(sh.dead||sh.fin)return;
     obs.forEach(function(o){if(o.dead)return;if(o.t==='coin'||o.t==='pu'){if(EN&&sh.me&&sh.mag>0&&o.t==='coin'){var mz=o.s-sh.s;if(mz>-1&&mz<16&&Math.abs(o.x-sh.x)<.3){o.x+=(sh.x-o.x)*Math.min(1,dt*7);o.s-=Math.min(1,dt*10)*mz*.5}}}
     if(Math.abs(o.s-sh.s)<(o.t==='boss'?3:1.4)&&Math.abs(o.x-sh.x)<(o.w+SW)/2){
-      if(o.t==='wave'){if(!o.hit&&sh.me){o.hit=1;if(o.k==='crest'){sh.wb=1.6;say('Попутная волна! Ускорение')}else{sh.wt=1.2;say('Водоворот! Замедляет')}}return}
-      if(o.t==='coin'){if(sh.me){o.dead=true;o.el.style.display='none';SCORE+=10;coinsnd();txt('+10',o.x,o.s-A.s)}return}
-      if(o.t==='pu'){if(sh.me){o.dead=true;o.el.style.display='none';
+      if(o.t==='wave'){if(!o.hit&&sh.me){o.hit=1;if(o.k==='crest'){pick('wave');sh.wb=1.6;say('Попутная волна! Ускорение')}else{sh.wt=1.2;say('Водоворот! Замедляет')}}return}
+      if(o.t==='coin'){if(sh.me){pick('coin');o.dead=true;o.el.style.display='none';SCORE+=10;coinsnd();txt('+10',o.x,o.s-A.s)}return}
+      if(o.t==='pu'){if(sh.me){pick(o.k==='shield'?'shield':o.k==='magnet'?'magnet':o.k==='boost'?'boost':'laser');o.dead=true;o.el.style.display='none';
         if(o.k==='shield'){sh.shield=1;say('Щит!')}else if(o.k==='magnet'){sh.mag=9;say('Магнит')}else if(o.k==='boost'){sh.fb=3.2;say('Форсаж: ломаем всё')}else{LZN++;say('+1 лазер')}
         SCORE+=20;txt('+20',o.x,o.s-A.s)}return}
       if(sh.me&&EN&&sh.fb>0&&o.t!=='barrel'){o.dead=o.t!=='boss'||true;o.el.style.display='none';boom(o.x,o.s-A.s,true);SCORE+=o.t==='boss'?100:5;return}
-      if(sh.me&&EN&&sh.shield&&o.t!=='barrel'){sh.shield=0;if(o.t==='boss'){o.dead=true;o.el.style.display='none'}else{o.dead=true;o.el.style.display='none'}boom(o.x,o.s-A.s,true);say('Щит разбит');return}
+      if(sh.me&&EN&&sh.shield&&o.t!=='barrel'){sh.shield=0;pick('break');if(o.t==='boss'){o.dead=true;o.el.style.display='none'}else{o.dead=true;o.el.style.display='none'}boom(o.x,o.s-A.s,true);say('Щит разбит');return}
       if(o.t==='boss'){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);sh.v*=.4;sh.slow=1;hurt(sh,30);return}
-      if(o.t==='barrel'){if(sh.me){o.dead=true;o.el.style.display='none';sh.hp=Math.min(sh.mhp,sh.hp+8);txt('+8',sh.x,0);setHud()}return}
+      if(o.t==='barrel'){if(sh.me){pick('repair');o.dead=true;o.el.style.display='none';sh.hp=Math.min(sh.mhp,sh.hp+8);txt('+8',sh.x,0);setHud()}return}
       if(o.t==='mine'){o.dead=true;o.el.style.display='none'}
       sh.slow=.9;sh.v*=.6;boom(o.x,o.s-A.s);hurt(sh,o.t==='rock'?8:6);
       if(!o.dead)sh.x+=(sh.x<o.x?-1:1)*.05;
@@ -826,6 +845,6 @@ $('rb').onclick=start;$('bGo').onclick=start;
 function marks(){var h='',hu=[190,95,300];for(var i=0;i<=NB;i++)h+='<i id="m'+i+'" class="'+(i?'b':'p')+'"'+(i?' style="background:hsl('+(hu[i-1]+20)+',85%,62%)"':'')+'></i>';$('pm').innerHTML=h}
 addEventListener('resize',layout);
 window.__race={snd:function(){return {ok:!!SND.ctx,buf:!!SND.buf,src:!!SND.src,g:SND.gain?SND.gain.gain.value:null,st:SND.ctx&&SND.ctx.state}},ships:function(){return ships},obs:function(){return obs},A:function(){return A},start:start,setSail:function(v){sailT=v},fire:fire,state:function(){return{phase:phase,s:A.s,hp:A.hp,place:A.place,v:A.v}}};
-mkWind();bvInit();marks();layout();$('qc1').onclick=toggleLvl;$('qc2').onclick=toggleLvl;lvlTxt();$('qb1').onclick=toggleSimple;$('qb2').onclick=toggleSimple;setSimple(SIMPLE_,false);reset();g3Init();window.__race={G3:G3,LZ:LZ,laser:laser,lzDraw:lzDraw,ships:function(){return ships},run:function(){phase='run';t0=performance.now()}};camX=A.x;requestAnimationFrame(loop);
+mkWind();bvInit();marks();layout();$('qc1').onclick=toggleLvl;$('qc2').onclick=toggleLvl;lvlTxt();$('qb1').onclick=toggleSimple;$('qb2').onclick=toggleSimple;setSimple(SIMPLE_,false);reset();g3Init();window.__race={G3:G3,LZ:LZ,laser:laser,pick:pick,lzDraw:lzDraw,ships:function(){return ships},run:function(){phase='run';t0=performance.now()}};camX=A.x;requestAnimationFrame(loop);
 })();
 </script><style>#qxx{position:fixed;right:calc(3px + env(safe-area-inset-right,0px));top:calc(2px + env(safe-area-inset-top,0px));z-index:30;font:700 13px system-ui;min-width:26px;height:22px;padding:0 7px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.35);color:#e8dccf;opacity:.5;line-height:20px}#qxx.on{background:rgba(190,50,40,.85);opacity:1;font-size:12px}</style><script>(function(){if(window.parent===window)return;var b=document.createElement('button'),t=0,tm;b.id='qxx';b.textContent='✕';b.onclick=function(){if(t){window.parent.postMessage({t:'race-exit'},'*');return}t=1;b.className='on';b.textContent='Выйти?';tm=setTimeout(function(){t=0;b.className='';b.textContent='✕'},2500)};document.body.appendChild(b)})();</script></body></html>
