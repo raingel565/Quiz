@@ -2,16 +2,16 @@
 // index.html кладёт в .dkzun <canvas class="dkrex">; без WebGL/модели остаётся картинка.
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-let R,sc,cam,LD,S=null,raf=0,last=0,fail=false,skip=0;const T0=performance.now();
+let R,sc,cam,LD,S=null,raf=0,last=0,fail=false,skip=0,WL=0;const T0=performance.now();
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 // мягкая тень и круги на воде под лапами
-const FS='precision highp float;varying vec2 vP;uniform float uT;void main(){float r=length(vP/vec2(1.15,.75));float sh=(1.-smoothstep(.1,1.,r))*.28;float ring=smoothstep(.55,.85,r)*(1.-smoothstep(.85,1.15,r))*0.;gl_FragColor=vec4(mix(vec3(.04,.05,.09),vec3(.85,.93,1.),step(.01,ring)),max(sh,ring));}';
+const FS='precision highp float;varying vec2 vP;uniform float uT;void main(){float r=length(vP/vec2(1.15,.75));float sh=(1.-smoothstep(.1,1.,r))*.28;float ring=smoothstep(.55,.85,r)*(1.-smoothstep(.85,1.15,r))*(.12+.05*sin(uT*1.7-r*6.));gl_FragColor=vec4(mix(vec3(.04,.05,.09),vec3(.85,.93,1.),step(.01,ring)),max(sh,ring));}';
 function init(){
   try{
     R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;
     R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.5;R.setClearColor(0,0);
-    sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffe2c4,0x4a5a7a,1.7));
-    const k=new THREE.DirectionalLight(0xffc08a,3);k.position.set(3,4,3);sc.add(k);
+    R.localClippingEnabled=true;sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xd8f4f2,0x2a4a5a,1.7));
+    const k=new THREE.DirectionalLight(0xbfeee4,3);k.position.set(3,4,3);sc.add(k);
     const f=new THREE.DirectionalLight(0x8fb4e8,1.1);f.position.set(-4,2,-2);sc.add(f);
     cam=new THREE.PerspectiveCamera(24,1.62,.1,100);LD=new GLTFLoader();
   }catch(e){fail=true}
@@ -31,9 +31,12 @@ function load(){
       head:mk(5,bb=>new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.min.y+.12,bb.min.z+.02))};
     [4,6].forEach(n=>{const o=byN[n];o.removeFromParent();body.add(o)});
     body.position.sub(c);
+    // бирюзовый оттенок и ноги под водой: всё ниже ватерлинии отсекаем плоскостью
+    WL=b.min.y-c.y+.2;S.clip=new THREE.Plane(new THREE.Vector3(0,1,0),-WL);
+    body.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.setRGB(.7,1.25,1.15);o.material.clippingPlanes=[S.clip];o.material.clipShadows=true}});
     // тень на воде: под лапами
     const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.7),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{uT:{value:0}}}));
-    sh.rotation.x=-Math.PI/2;sh.position.y=b.min.y-c.y+.02;root.add(sh);
+    sh.rotation.x=-Math.PI/2;sh.position.y=WL+.005;root.add(sh);
     sc.add(root);Object.assign(S,{ready:true,root,body,L,sh,y0:b.min.y-c.y});
   },undefined,()=>{S.fail=true})
 }
@@ -50,7 +53,7 @@ function draw(cv,now){
   L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1*(1-e*.6);L.head.g.rotation.x=Math.sin(ph)*.025;
   S.body.position.y=-0+Math.abs(Math.sin(ph))*.018;S.body.rotation.z=Math.sin(ph)*.018;
   S.sh.material.uniforms.uT.value=t;
-  cam.aspect=w/h;const d=3.4,pitch=.2;cam.position.set(0,Math.sin(pitch)*d+.1,Math.cos(pitch)*d);cam.lookAt(0,.04,0);cam.updateProjectionMatrix();
+  cam.aspect=w/h;const d=3.4,pitch=.2;cam.position.set(0,Math.sin(pitch)*d+.1,Math.cos(pitch)*d);cam.lookAt(0,.2,0);cam.updateProjectionMatrix();
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
   if(!cv.classList.contains('on')){cv.classList.add('on');const im=cv.parentNode&&cv.parentNode.querySelector('img');if(im)im.style.visibility='hidden'}
 }
