@@ -19,9 +19,9 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+3.7)+.15*n(p*4.3+9.1);}
 void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  float rr=pow(pow(abs(x/a),2.8)+pow(abs(z/b),2.),.5);
- float ring=smoothstep(.9,1.,rr)*(1.-smoothstep(1.02,1.28+.3*uS,rr));
+ float ring=smoothstep(.5,1.,rr)*(1.-smoothstep(1.,1.55+.3*uS,rr))*.8*smoothstep(-.1,.2,x);
  float nz=fb(vec2(x*7.-uT*(.5+1.6*uS),z*7.+uT*.12));
- float foam=ring*smoothstep(.28,.6,nz+ring*.3)*(.75+.5*uS);
+ float foam=ring*smoothstep(.2,.8,nz+ring*.25)*(.45+.5*uS);
  float s=max(x-.55*a,0.);float L=.2+.85*uS;
  float al=smoothstep(L,0.,s)*smoothstep(0.,.25,x-.55*a);
  float hw=b*(.95+.55*s);
@@ -30,7 +30,7 @@ void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  float n2=fb(vec2(x*5.-uT*(1.+3.2*uS),z*10.));
  foam+=(core*smoothstep(.34,.68,n2)*.95+arm*smoothstep(.3,.6,n2+.2))*(.3+.7*uS);
  foam=clamp(foam,0.,1.);
- gl_FragColor=vec4(vec3(.92,.97,1.),foam*.92);}`;
+ gl_FragColor=vec4(vec3(.8,.9,.97),foam*.6);}`;
 function init(){
   try{
     R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;
@@ -78,8 +78,8 @@ function draw(cv,now){
   const id=cv.dataset.ship||'base',m=M[id];if(!m||!m.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
   const col=COL[(+cv.dataset.col||0)%6];if(m.mat){m.mat.color.setRGB(col[0]*1.35,col[1]*1.35,col[2]*1.35);m.mat.emissive.setRGB(col[0]*.05,col[1]*.05,col[2]*.05)}
-  frame(m,w,h);const t=(now-D.t0)/1000;m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05;m.pv.rotation.z=Math.sin(t*.9)*.015;
-  let u=.18;if(SAIL){const q=(now-SAIL.t0)/SAIL.dur;if(q>=1)SAIL=null;else u=.18+.82*Math.pow(Math.sin(Math.PI*Math.max(0,q)),.6)}
+  frame(m,w,h);const t=(now-D.t0)/1000;let yaw=0,u=.18;if(SAIL){const q=(now-SAIL.t0)/SAIL.dur;if(q>=1)SAIL=null;else{u=.18+.82*Math.pow(Math.sin(Math.PI*Math.max(0,q)),.6);const e=Math.min(1,Math.max(0,q)/.3);yaw=SAIL.yaw*e*e*(3-2*e)}} // при плавании к острову корабль разворачивается носом к цели
+  m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
@@ -92,5 +92,5 @@ function loop(now){
   for(const cv of l){if(!cv.isConnected)continue;const id=cv.dataset.ship||'base';if(!M[id])load(id);draw(cv,now)}
 }
 window.addEventListener('error',e=>{if(e&&e.filename&&/deck3d|three/.test(e.filename))window.DK3DFAIL=1});
-window.DK3D={sail(ms){SAIL={t0:performance.now(),dur:ms}},on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)},_M:M,_F:FOAMV};
+window.DK3D={sail(ms,dx){SAIL={t0:performance.now(),dur:ms,yaw:Math.max(-.7,Math.min(.7,dx*1.8))}},on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)},_M:M,_F:FOAMV};
 if(document.querySelector('canvas.dk3d'))DK3D.mount();
