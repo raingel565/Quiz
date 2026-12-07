@@ -440,12 +440,12 @@ function liveShips(){
 function liveNet(sh,dt){var now=performance.now();
   if(!sh.got){if(now-sh.rt>9000&&!sh.gone)sh.gone=true;return}
   var age=Math.min(.4,(now-sh.rt)/1000);
-  sh.s+=(sh.rs+sh.rv*age-sh.s)*Math.min(1,dt*10);sh.x+=(sh.rx-sh.x)*Math.min(1,dt*10);sh.v=sh.rv;
+  sh.s+=(sh.rs+sh.rv*age-sh.s)*Math.min(1,dt*10);sh.x+=(sh.nx-sh.x)*Math.min(1,dt*10);sh.v=sh.rv;
   if(now-sh.rt>5000&&!sh.dead&&!sh.fin)sh.gone=true}
 function liveRecv(m){if(!LIVE)return;var sh=null;for(var i=0;i<ships.length;i++)if(ships[i].id===m.id)sh=ships[i];
   if(!sh||sh.me||!sh.net)return;
   if(!sh.got){sh.got=true;sh.s=m.s;sh.x=m.x}
-  sh.rs=m.s;sh.rx=m.x;sh.rv=m.v||0;sh.rt=performance.now();sh.gone=false;sh.hp=m.hp;
+  sh.rs=m.s;sh.nx=m.x;sh.rv=m.v||0;sh.rt=performance.now();sh.gone=false;sh.hp=m.hp;
   if(m.d&&!sh.dead){sh.dead=true;sh.dt0=performance.now();if(!sh.g3)sh.el.style.display='none'}
   if(m.f&&!sh.fin){sh.fin=true;sh.s=Math.max(sh.s,TRACK);if(order.indexOf(sh)<0)order.push(sh)}
   if(m.ft!=null)LFIN[sh.id]=m.ft;
@@ -508,6 +508,7 @@ $('lzb2').addEventListener('pointerdown',function(e){e.preventDefault();useLaser
 $('go').addEventListener('pointerdown',function(e){e.preventDefault();fire()});
 addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft')keys.l=1;else if(k==='ArrowRight')keys.r=1;else if(k==='ArrowUp'){sailT=1;e.preventDefault()}else if(k==='ArrowDown'){sailT=0;e.preventDefault()}else if(k===' '){fire();e.preventDefault()}else if(k==='l'||k==='L')useLaser();else if(k==='r'||k==='R')start()});
 addEventListener('keyup',function(e){if(e.key==='ArrowLeft')keys.l=0;if(e.key==='ArrowRight')keys.r=0});
+addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pad')return;if(d.dir!=null)dirIn=+d.dir||0;if(d.sail!=null)sailT=d.sail?1:0;if(d.fire)fire();if(d.laser)useLaser();if(d.start)start()});
 function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn}
 function mkEl(c){var d=document.createElement('div');d.className=c;world.appendChild(d);return d}
 function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=1.7;shoot(A);$('fb').style.opacity=.5}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бездна — вечеринка (2–4 геймпада)</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#060b16;color:#e8eef9;font:500 15px/1.35 -apple-system,system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#top{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(10,18,34,.9);border-bottom:1px solid rgba(255,255,255,.07);z-index:5}
+#top b{font-weight:650;letter-spacing:.2px}#top .sp{flex:1}
+button{font:inherit;color:inherit;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:7px 14px;cursor:pointer}
+button.pr{background:#2f7be5;border-color:#4b92f0;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+#join{position:fixed;inset:44px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+#join h2{margin:0;font-size:22px;font-weight:650}
+.sl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.slot{width:150px;height:92px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8da0bf;font-size:13px}
+.slot.on{border:1px solid #4b92f0;background:rgba(47,123,229,.14);color:#e8eef9}
+.slot i{font-style:normal;font-size:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.seg button.sel{background:#2f7be5;border-color:#4b92f0}
+.hint{color:#8da0bf;font-size:13px;text-align:center;max-width:560px}
+#arena{position:fixed;inset:44px 0 0 0;display:none;gap:4px;padding:4px}
+.pane{flex:1;position:relative;border-radius:10px;overflow:hidden;background:#000;border:2px solid var(--c)}
+.pane iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tag{position:absolute;left:8px;top:6px;z-index:3;font-size:12px;font-weight:650;padding:2px 8px;border-radius:8px;background:var(--c);color:#06101f}
+#res{position:fixed;inset:44px 0 0 0;display:none;align-items:center;justify-content:center;background:rgba(4,8,16,.82);z-index:6}
+#res .box{min-width:320px;padding:20px 24px;border-radius:16px;background:#0d1730;border:1px solid rgba(255,255,255,.12)}
+#res h3{margin:0 0 10px;font-size:18px}#res table{width:100%;border-collapse:collapse}#res td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+</style></head><body>
+<div id="top"><b>Бездна · вечеринка</b><span class="sp"></span><span id="st" class="hint"></span><button id="back">Выйти</button></div>
+
+<div id="join">
+  <h2>Кто играет?</h2>
+  <div class="hint">Каждый игрок нажимает ✕/A на своём геймпаде (или Enter на клавиатуре — для первого игрока).</div>
+  <div class="sl" id="slots"></div>
+  <div class="row seg" id="modes"><button data-m="race" class="sel">🏁 Гонка</button><button data-m="endless">🌊 Бесконечный заплыв</button></div>
+  <div class="row"><button class="pr" id="go" disabled>Старт (Start / S)</button></div>
+  <div class="hint" id="jh">С двумя и более игроками в гонке все едут по одной трассе и видят друг друга. Нужен хотя бы один игрок. Управление: левый стик — руль, стик вверх/вниз — паруса, ✕/A — выстрел, ○/B — лазер.</div>
+</div>
+
+<div id="arena"></div>
+<div id="res"><div class="box"><h3 id="rt">Итоги</h3><table id="rtab"></table><div class="row" style="margin-top:14px"><button class="pr" id="again">Ещё раз</button><button id="tojoin">К выбору</button></div></div></div>
+
+<script>
+(function(){
+  var COL=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],NAMES=['Игрок 1','Игрок 2','Игрок 3','Игрок 4'];
+  var $=function(i){return document.getElementById(i)};
+  var slots=[],mode='race',seed=0,panes=[],res=[],running=false,prev={};
+
+  function drawSlots(){
+    $('slots').innerHTML=[0,1,2,3].map(function(i){var s=slots[i];
+      return '<div class="slot'+(s?' on':'')+'" style="'+(s?'border-color:'+COL[i]:'')+'"><i>'+(s?(s.kb?'⌨️':'🎮'):'＋')+'</i>'+(s?NAMES[i]:'свободно')+'</div>'}).join('');
+    $('go').disabled=!slots.length;
+  }
+  function addSlot(o){
+    if(slots.length>=4)return;
+    if(slots.some(function(s){return o.kb?s.kb:(!s.kb&&s.pad===o.pad)}))return;
+    slots.push(o);drawSlots();
+  }
+  [].forEach.call(document.querySelectorAll('#modes button'),function(b){b.onclick=function(){mode=b.dataset.m;[].forEach.call(document.querySelectorAll('#modes button'),function(x){x.classList.toggle('sel',x===b)})}});
+
+  function startMatch(){
+    if(!slots.length)return;
+    seed=(Math.random()*1e9|0);res=[];running=true;panes=[];var at=Date.now()+5000;
+    var ar=$('arena');ar.innerHTML='';ar.style.display='flex';$('join').style.display='none';$('res').style.display='none';
+    slots.forEach(function(s,i){
+      var d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);
+      d.innerHTML='<div class="tag">'+NAMES[i]+'</div>';
+      var f=document.createElement('iframe');
+      var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1';
+      if(live){var lp={me:'p'+i,host:i===0,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
+      f.src=(mode==='race'?'race/index.html':'race/endless.html')+q;
+      d.appendChild(f);ar.appendChild(d);panes.push(f);
+    });
+    $('st').textContent=mode==='race'?'Гонка':'Заплыв';
+    // общий старт после загрузки
+    if(!(mode==='race'&&slots.length>=2))setTimeout(function(){panes.forEach(function(f){send(f,{start:1})})},1800);
+  }
+  function send(f,m){try{m.t='pad';f.contentWindow.postMessage(m,'*')}catch(e){}}
+
+  window.addEventListener('message',function(e){
+    var d=e.data;if(!d||!running)return;
+    var i=panes.findIndex(function(f){return f.contentWindow===e.source});if(i<0)return;
+    if(d.t==='rl-pos'){panes.forEach(function(f,j){if(j!==i)try{f.contentWindow.postMessage(Object.assign({t:'rl-pos'},d.me),'*')}catch(x){}});return}
+    if(d.t==='rl-end')d={t:'race',place:d.place,dead:d.dead,time:d.time};
+    if((d.t!=='race'&&d.t!=='swim')||res[i])return;
+    res[i]=d;
+    if(res.filter(Boolean).length>=panes.length)finish();
+  });
+  function finish(){
+    running=false;
+    var rows=panes.map(function(_,i){var r=res[i]||{};return{i:i,r:r}});
+    if(mode==='race')rows.sort(function(a,b){var x=a.r.dead?1e9:a.r.place*1000+(a.r.time||0),y=b.r.dead?1e9:b.r.place*1000+(b.r.time||0);return x-y});
+    else rows.sort(function(a,b){return (b.r.dist||0)-(a.r.dist||0)});
+    $('rt').textContent=mode==='race'?'Итоги гонки':'Итоги заплыва';
+    $('rtab').innerHTML=rows.map(function(o,k){
+      var v=mode==='race'?(o.r.dead?'выбыл':(o.r.place+' место · '+(o.r.time||0)+' с')):((o.r.dist||0)+' м');
+      return '<tr><td>'+(k===0?'🏆':(k+1))+'</td><td style="color:'+COL[o.i]+'">'+NAMES[o.i]+'</td><td style="text-align:right">'+v+'</td></tr>'}).join('');
+    $('res').style.display='flex';
+  }
+  $('go').onclick=startMatch;$('again').onclick=startMatch;
+  $('tojoin').onclick=function(){$('arena').style.display='none';$('arena').innerHTML='';$('res').style.display='none';$('join').style.display='flex';$('st').textContent=''};
+  $('back').onclick=function(){location.href=document.referrer&&/index|console/.test(document.referrer)?document.referrer:'../index.html'};
+
+  // ввод: геймпады → свой слот; клавиатура → слот с kb
+  var kbs={l:0,r:0,u:0,d:0};
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if($('join').style.display!=='none'){
+      if(k==='Enter'&&!slots.some(function(s){return s.kb})){addSlot({kb:1});e.preventDefault()}
+      else if(k==='s'||k==='S'){startMatch()}
+      return;
+    }
+    var si=slots.findIndex(function(s){return s.kb});if(si<0)return;
+    if(k==='ArrowLeft'){kbs.l=1;send(panes[si],{dir:kbs.r-kbs.l})}else if(k==='ArrowRight'){kbs.r=1;send(panes[si],{dir:kbs.r-kbs.l})}
+    else if(k==='ArrowUp'){send(panes[si],{sail:1});e.preventDefault()}else if(k==='ArrowDown'){send(panes[si],{sail:0});e.preventDefault()}
+    else if(k===' '){send(panes[si],{fire:1});e.preventDefault()}else if(k==='l'||k==='L')send(panes[si],{laser:1});
+  });
+  addEventListener('keyup',function(e){var si=slots.findIndex(function(s){return s.kb});if(si<0||!panes[si])return;
+    if(e.key==='ArrowLeft'){kbs.l=0;send(panes[si],{dir:kbs.r-kbs.l})}else if(e.key==='ArrowRight'){kbs.r=0;send(panes[si],{dir:kbs.r-kbs.l})}});
+
+  function poll(){
+    var gps=navigator.getGamepads?navigator.getGamepads():[];
+    for(var n=0;n<gps.length;n++){
+      var g=gps[n];if(!g)continue;
+      var p=prev[g.index]||(prev[g.index]={b:[],dir:0,sail:null}),B=g.buttons;
+      function pr(k){return B[k]&&B[k].pressed}
+      function edge(k){return pr(k)&&!p.b[k]}
+      var joining=$('join').style.display!=='none';
+      if(joining){
+        if(edge(0))addSlot({pad:g.index});
+        if(edge(9))startMatch();
+      }else{
+        var si=slots.findIndex(function(s){return !s.kb&&s.pad===g.index});
+        if(si>=0&&panes[si]){
+          var ax=g.axes[0]||0,ay=g.axes[1]||0,dir=pr(14)?-1:pr(15)?1:(Math.abs(ax)>.15?ax:0);
+          if(Math.abs(dir-p.dir)>.04){p.dir=dir;send(panes[si],{dir:dir})}
+          var sl=ay<-.5||pr(12)?1:(ay>.5||pr(13)?0:null);
+          if(sl!==null&&sl!==p.sail){p.sail=sl;send(panes[si],{sail:sl})}
+          if(edge(0))send(panes[si],{fire:1});
+          if(edge(1)||edge(2))send(panes[si],{laser:1});
+        }
+        if(!running&&$('res').style.display==='flex'&&edge(0))startMatch();
+      }
+      for(var k=0;k<B.length;k++)p.b[k]=pr(k);
+    }
+    requestAnimationFrame(poll);
+  }
+  requestAnimationFrame(poll);
+  drawSlots();
+  window.__party={slots:slots,start:startMatch,add:addSlot,panes:function(){return panes},res:function(){return res}};
+})();
+</script></body></html>
