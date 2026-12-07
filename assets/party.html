@@ -33,7 +33,7 @@ button:disabled{opacity:.4;cursor:default}
   <div class="sl" id="slots"></div>
   <div class="row seg" id="modes"><button data-m="race" class="sel">🏁 Гонка</button><button data-m="endless">🌊 Бесконечный заплыв</button></div>
   <div class="row"><button class="pr" id="go" disabled>Старт (Start / S)</button></div>
-  <div class="hint" id="jh">С двумя и более игроками в гонке все едут по одной трассе и видят друг друга. Нужен хотя бы один игрок. Управление: левый стик — руль, стик вверх/вниз — паруса, ✕/A — выстрел, ○/B — лазер.</div>
+  <div class="hint" id="jh">С двумя и более игроками в гонке все едут по одной трассе, видят друг друга и могут стрелять (✕/A — пушка, ○/B — лазер). Нужен хотя бы один игрок. Управление: левый стик — руль, стик вверх/вниз — паруса, ✕/A — выстрел, ○/B — лазер.</div>
 </div>
 
 <div id="arena"></div>
@@ -66,7 +66,7 @@ button:disabled{opacity:.4;cursor:default}
       d.innerHTML='<div class="tag">'+NAMES[i]+'</div>';
       var f=document.createElement('iframe');
       var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1';
-      if(live){var lp={me:'p'+i,host:i===0,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
+      if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
       f.src=(mode==='race'?'race/index.html':'race/endless.html')+q;
       d.appendChild(f);ar.appendChild(d);panes.push(f);
     });
@@ -80,6 +80,10 @@ button:disabled{opacity:.4;cursor:default}
     var d=e.data;if(!d||!running)return;
     var i=panes.findIndex(function(f){return f.contentWindow===e.source});if(i<0)return;
     if(d.t==='rl-pos'){panes.forEach(function(f,j){if(j!==i)try{f.contentWindow.postMessage(Object.assign({t:'rl-pos'},d.me),'*')}catch(x){}});return}
+    if(d.t==='rl-fx'){
+      if(d.k==='hit'){var j=panes.findIndex(function(_,k){return 'p'+k===d.to});if(j>=0)try{panes[j].contentWindow.postMessage({t:'rl-hit',d:d.d},'*')}catch(x){}}
+      else panes.forEach(function(f,j){if(j!==i)try{f.contentWindow.postMessage({t:'rl-fx',k:d.k,id:'p'+i,x:d.x,s:d.s},'*')}catch(x){}});
+      return}
     if(d.t==='rl-end')d={t:'race',place:d.place,dead:d.dead,time:d.time};
     if((d.t!=='race'&&d.t!=='swim')||res[i])return;
     res[i]=d;
