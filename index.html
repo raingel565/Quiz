@@ -1957,6 +1957,50 @@ body.lbn .mode .mt b{font-size:15px}
 body.lbn .modes{gap:10px}
 body.lbn .mneed{font-size:10.5px;line-height:1.25}
 body.tutor #deck .dklb.pk,body.tutor #deck .dkchip:not([disabled]),body.tutor .endfab:not([disabled]){animation:tutpl 1.1s ease-in-out infinite alternate}@keyframes tutpl{from{box-shadow:0 0 0 0 rgba(95,211,138,.0)}to{box-shadow:0 0 0 5px rgba(95,211,138,.55),0 0 16px rgba(95,211,138,.6)}}
+
+/* ===== N305: спокойный, компактный вид стартового экрана (в духе Apple) ===== */
+body.lbn .modal.lobby{max-width:560px;gap:10px;padding:10px 14px 28px}
+body.lbn .cyh{padding:10px 4px 2px}
+body.lbn .cyh h1{font-size:clamp(30px,9.5vw,46px) !important;letter-spacing:.16em !important;margin:30px -.16em 4px 0 !important;filter:none !important;font-weight:700 !important}
+body.lbn .cyh .cys{font-size:10px !important;letter-spacing:.22em !important;color:#6f8fb8 !important;font-weight:600}
+body.lbn .cyq{gap:6px;padding:0 54px 0 0}
+body.lbn .cyq button{padding:7px 8px !important;font-size:11.5px !important;font-weight:600 !important;border-radius:9px !important;box-shadow:none !important;background:rgba(255,255,255,.06) !important;border:0 !important;color:#dbe9fb !important;white-space:nowrap}
+body.lbn .cyh .onl{top:2px !important;right:0 !important;padding:6px 9px !important;border-radius:9px !important;background:rgba(255,255,255,.06) !important;border:0 !important;font-size:12px !important;gap:5px;min-width:0;width:auto;height:auto;box-shadow:none !important}
+body.lbn .lbcard,body.lbn .mode,body.lbn .seat,body.lbn .lbtut,body.lbn .botnote,body.lbn .lbq,body.lbn .lbtools button,body.lbn .lbtools a{background:rgba(255,255,255,.045) !important;border:1px solid rgba(255,255,255,.09) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+body.lbn .lbcard{border-radius:16px !important;padding:12px !important}
+body.lbn .lbh b{font-size:11px !important;letter-spacing:.14em !important;color:#8fa9cc !important;font-weight:600 !important}
+body.lbn .lbcnt{margin:0 0 8px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+body.lbn .lbcnt>span{font-size:13px;color:#c5d8f0;font-weight:500}
+body.lbn .seg{background:rgba(255,255,255,.07) !important;border-radius:9px !important;padding:2px !important;gap:2px}
+body.lbn .seg button{border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:7px !important;min-width:40px;padding:6px 0 !important;font-size:14px !important;font-weight:600;color:#b7cde8 !important}
+body.lbn .lbcnt .seg button{min-width:40px;padding:6px 0 !important;font-size:14px !important}
+body.lbn .seg button.on{background:rgba(120,190,255,.28) !important;color:#fff !important;box-shadow:none !important}
+body.lbn .seats{gap:6px}
+body.lbn .seats .seat{grid-template-columns:auto 1fr auto !important;gap:10px !important;padding:8px 10px !important;border-radius:12px !important}
+body.lbn .seats .seat:before{display:none !important}
+body.lbn .seats .seat .badge{width:30px !important;height:30px !important;font-size:13px !important;border-width:1px !important;border-radius:8px !important;box-shadow:none !important}
+body.lbn .seats .seat .nm{font-size:15px !important;font-weight:600 !important}
+body.lbn .seats .seat .sw{padding:5px 8px !important;border-radius:999px !important;font-size:12px !important;gap:6px !important;background:rgba(255,255,255,.07) !important;border:0 !important;color:#b7cde8 !important}
+body.lbn .seats .seat.isbot .sw{background:rgba(60,200,120,.18) !important;color:#7de6a4 !important}
+body.lbn .modes{gap:8px !important}
+body.lbn .mode{padding:22px 6px 10px !important;border-radius:14px !important}
+body.lbn .mode.on{background:rgba(110,185,255,.16) !important;border:1px solid rgba(130,200,255,.7) !important;box-shadow:none !important}
+body.lbn .mode .mt{gap:5px !important}
+body.lbn .mode .mt b{font-size:14px !important;font-weight:600 !important}
+body.lbn .mneed{font-size:10.5px !important;color:#7f9bc2 !important}
+body.lbn .gems{height:18px}
+body.lbn .gems i{width:16px;height:17px;filter:none !important}
+body.lbn .mode .qm,body.lbn .seat .lvl .qm{width:18px;height:18px;font-size:11px;background:rgba(255,255,255,.08);border:0;color:#9fb8d8}
+body.lbn .mode .qm{top:5px;right:5px}
+body.lbn .lbq{padding:11px 4px !important;border-radius:12px !important;font-size:12px !important;font-weight:600 !important;gap:6px}
+body.lbn .lbq .qi{font-size:16px}
+body.lbn .lbtools button,body.lbn .lbtools a{border-radius:12px !important;font-size:13px !important;padding:10px !important}
+body.lbn .lbgo{padding:15px 16px !important;border-radius:14px !important;font-size:14px !important;letter-spacing:.14em !important;font-weight:700 !important;background:linear-gradient(180deg,#3d9bf0,#2a73d6) !important;border:0 !important;color:#fff !important;box-shadow:0 4px 16px rgba(40,120,230,.35) !important;animation:none !important}
+body.lbn .lbgo:before,body.lbn .lbgo:after{font-size:20px !important;color:rgba(255,255,255,.7) !important;animation:none !important}
+body.lbn .lbgo:before{left:18px !important}body.lbn .lbgo:after{right:18px !important}
+body.lbn .modenote{font-size:11.5px;margin-top:8px;color:#7f9bc2}
+body.lbn .lbtools button,body.lbn .lbtools a{letter-spacing:.02em !important;text-transform:none !important;font-weight:600 !important;min-height:0 !important}
+body.lbn .cyh h1{text-shadow:none !important}
 </style>
 <div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
@@ -7112,7 +7156,7 @@ function renderSetup(){
   let h=S.step==='count'?'<div class="ov solid lb"><div class="modal lobby">':'<div class="ov solid"><div class="modal" style="max-width:900px">';
   if(S.step==='count'){
     const PC=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],md=S.mode||'std',NW=document.body.classList.contains('lbn');
-    h+='<header class="cyh"><div class="cyk">// БЕЗДНА · СИСТЕМА</div><h1>БЕЗДНА</h1><div class="cys">Найдите Бездну раньше остальных</div><nav class="cyq"><button data-qo="settings">Настройки</button><button data-rules>Об игре</button><button data-qo="hall">Зал славы</button></nav>'+presBadge()+'</header>';
+    h+='<header class="cyh"><div class="cyk">// БЕЗДНА · СИСТЕМА</div><h1>БЕЗДНА</h1><div class="cys">Мощь Бездны в твоих руках</div><nav class="cyq"><button data-qo="settings">Настройки</button><button data-rules>Об игре</button><button data-qo="hall">Зал славы</button></nav>'+presBadge()+'</header>';
     h+=resumeCardHtml();
     const BOTTIP='Простой: гуляет по карте, дерётся и покупает карты.\n\nСредний: ищет острова первоисточников, проходит испытания хранителей и Бездны.\n\nСложный: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.';
     const segN='<div class="seg" role="group" aria-label="Число игроков">'+[2,3,4].map(n=>'<button type="button" data-n="'+n+'" class="'+(S.n===n?'on':'')+'">'+n+(NW?'':' игрока')+'</button>').join('')+'</div>';
