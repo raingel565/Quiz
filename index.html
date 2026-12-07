@@ -1956,6 +1956,7 @@ body.lbn .modes .mode .mt{gap:9px}
 body.lbn .mode .mt b{font-size:15px}
 body.lbn .modes{gap:10px}
 body.lbn .mneed{font-size:10.5px;line-height:1.25}
+body.tutor #deck .dklb.pk,body.tutor #deck .dkchip:not([disabled]),body.tutor .endfab:not([disabled]){animation:tutpl 1.1s ease-in-out infinite alternate}@keyframes tutpl{from{box-shadow:0 0 0 0 rgba(95,211,138,.0)}to{box-shadow:0 0 0 5px rgba(95,211,138,.55),0 0 16px rgba(95,211,138,.6)}}
 </style>
 <div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
@@ -2771,7 +2772,7 @@ function gtOpen(box){ // заплыв или гонка: окно игры по�
 function guardMind(p,loc){ // хранитель-загадка: вместо дуэли мини-игра, победа сразу даёт первоисточник
   const pa=G.ponAt[loc],gd=GUARD[pa.g];
   if(G.tb>=3)p.gRound=G.round;
-  const done=ok=>{if(ok)guardTake(p,loc,gd,true);else{log(p.name+' не справился с испытанием хранителя '+gd.n+' и ничего не теряет.');guardMove(loc)}};
+  const done=ok=>{if(ok)guardTake(p,loc,gd,true);else if(G.tut){log('Не получилось — попробуй ещё раз, в обучении хранитель не уходит.');guardMind(p,loc)}else{log(p.name+' не справился с испытанием хранителя '+gd.n+' и ничего не теряет.');guardMove(loc)}};
   if(p.bot||window.__nor){done(rnd()<[.4,.55,.75][Math.max(0,Math.min(2,(p.lv||2)-1))]);return}
   ask('mind',{who:p.i,kind:'simon',gname:gd.n,title:'Испытание хранителя: '+gd.n,opts:[{label:'Пройдено',run:()=>done(true)},{label:'Не удалось',run:()=>done(false)}]});
 }
@@ -6277,7 +6278,7 @@ const DK_TC={start:'#5fd38a',event:'#f0b35a',market:'#f2c14e',battle:'#ff7b6b',j
 const DK_SEAN={N:'Север',W:'Запад',E:'Восток',S:'Юг'};
 const DK_WN={still:'',storm:'⛈️ Шторм',aqua:'🌊 Аквапояс',buster:'💥 Бомбардировка',belt:'🌫️ Прорыв Бездны · −1 ОД',tarai:'🌀 Длань Морей · +1 ОД'};
 const DK={sig:'',z:{s:1,x:0,y:0}};
-function dkOn(){if(!G||G.tut||G.coop||document.body.classList.contains('stream'))return false;try{return localStorage.getItem('nv_deck')!=='0'}catch(e){return true}}
+function dkOn(){if(!G||G.coop||document.body.classList.contains('stream'))return false;try{if(G.tut&&(/[?&]tutdeck=0\b/.test(location.search)||localStorage.getItem('tutdeck')==='0'))return false}catch(e){}try{return localStorage.getItem('nv_deck')!=='0'}catch(e){return true}}
 function dkFocus(){
   if(NET.on&&G.players[NET.me])return G.players[NET.me];
   const c=G.players[G.cur];if(c&&!c.bot)return c;
@@ -8132,7 +8133,7 @@ function startTutorial(){
   try{qoClose()}catch(e){}
   NET.on=false;UI.setup=null;
   newGame({players:[{name:'Вы',ch:'luffy',sea:'E'},{name:'Наоми (бот)',ch:'nami',sea:'W',bot:true,lv:1}],mode:'easy',tb:2,wseed:777});
-  G.tut={};G.seas=['E','W'];
+  G.tut={};G.seas=['E','W'];G.gal=null;G.pen=null;G.dol=null;G.cat=null;
   // остров первоисточника в 2 шагах от старта, промежуточный остров — обычная база
   const dist={'E1':0},prev={},q=['E1'];
   while(q.length){const c=q.shift();for(const n of (ADJ[c]||[]))if(n[0]==='E'&&dist[n]==null){dist[n]=dist[c]+1;prev[n]=c;q.push(n)}}
@@ -8145,13 +8146,13 @@ function startTutorial(){
 }
 function tutTarget(A,p){ // какое действие сейчас нужно новичку
   const X=G.tut.X,f=re=>A.findIndex(a=>!a.dis&&re.test(a.label));
-  if(G.laftel){const i=A.findIndex(a=>a.loc==='L');if(i>=0)return[i,'🌀 Бездна Миров появилась рядом! Нажми на него: с первоисточником в руках ты сразу победишь.'];
-    const st=bStepToward(p,['L'],{});if(st){const j=A.findIndex(a=>a.g==='move'&&a.loc===st.step);if(j>=0)return[j,'🏝 Плыви к Бездне: нажми на светящийся остров.']}}
+  if(G.laftel){const i=A.findIndex(a=>a.loc==='L');if(i>=0)return[i,'🌀 Бездна Миров появилась рядом! Нажми на него на палубе: с первоисточником в руках ты сразу победишь.'];
+    const st=bStepToward(p,['L'],{});if(st){const j=A.findIndex(a=>a.g==='move'&&a.loc===st.step);if(j>=0)return[j,'🏝 Плыви к Бездне: нажми на остров с зелёной рамкой.']}}
   if(p.pon.length){const i=A.findIndex(a=>a.g==='end');return[i,'🗿 Первоисточник твой! Теперь нажми «Закончить ход»: в конце хода первоисточник укажет путь к Бездне.']}
-  if(p.loc===X){const i=f(/Вызвать хранителя/);if(i>=0)return[i,'❗ Под фишкой нашёлся первоисточник, но его охраняет хранитель. Нажми «Вызвать хранителя» — начнётся бой (1 ОД).'];
-    const j=f(/Карта первоисточника/);if(j>=0)return[j,'Хранитель признал тебя. Возьми «Карту первоисточника».']}
+  if(p.loc===X){const i=f(/Вызвать хранителя/);if(i>=0)return[i,'❗ Под фишкой нашёлся первоисточник, но его охраняет хранитель. Нажми кнопку «⚔ Хранитель» внизу — начнётся бой (1 ОД).'];
+    const j=f(/Карта первоисточника/);if(j>=0)return[j,'Хранитель признал тебя. Нажми «🗿 Задание первоисточника» внизу.']}
   if(G.ap>0){const st=bStepToward(p,[X],{combat:true});if(st){const j=A.findIndex(a=>a.g==='move'&&a.loc===st.step&&!a.dis);
-    if(j>=0)return[j,p.loc==='E1'?'🚢 Твой корабль стоит на старте. Жёлтые кружки «ОД» в шапке — очки действий: каждый шаг по морю стоит 1 ОД. Нажми на светящийся остров на карте.':'👍 Отлично! Ещё один шаг: плыви к светящемуся острову — там что-то спрятано.']}}
+    if(j>=0)return[j,p.loc==='E1'?'🚢 Твой корабль стоит на старте. Жёлтые кружки «ОД» в шапке — очки действий: каждый шаг по морю стоит 1 ОД. Нажми на остров с зелёной рамкой на палубе.':'👍 Отлично! Ещё один шаг: плыви к острову с зелёной рамкой — там что-то спрятано.']}}
   const e=A.findIndex(a=>a.g==='end');
   return[e,'⏳ Очки действий закончились. Нажми «Закончить ход» — следующий ход начнётся с новыми ОД и бросок дохода принесёт токены.'];
 }
@@ -8170,6 +8171,7 @@ function tutCoach(){ // строка наставника вверху экра�
   else if(G.winner!=null)m='🎉 Победа!';
   else if(pe&&pe.type==='prep')m='⚔ Бой! Нажми на карты атаки, чтобы выложить их — каждая добавит силы. Потом нажми «Готово».';
   else if(pe&&pe.type==='duelResult')m='🎲 Идёт бой: твоя атака + кубик против защиты хранителя. Чтобы забрать первоисточник, выиграй раунд. Затем нажми «Продолжить».';
+  else if(pe&&pe.type==='mind')m='🧠 Испытание хранителя: запомни, в каком порядке вспыхивают руны, и повтори его нажатиями. Ошибся — в обучении можно попробовать снова. Победишь — первоисточник твой.';
   else if(pe&&pe.type==='consent')m='🧭 Первоисточник указывает путь! Нажми «Найти Бездну».';
   else if(pe)m='Сделай выбор в окне.';
   else if(p.bot)m='⏳ Ходит соперник. Подожди немного…';
