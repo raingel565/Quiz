@@ -440,12 +440,12 @@ function liveShips(){
 function liveNet(sh,dt){var now=performance.now();
   if(!sh.got){if(now-sh.rt>9000&&!sh.gone)sh.gone=true;return}
   var age=Math.min(.4,(now-sh.rt)/1000);
-  sh.s+=(sh.rs+sh.rv*age-sh.s)*Math.min(1,dt*10);sh.x+=(sh.rx-sh.x)*Math.min(1,dt*10);sh.v=sh.rv;
+  sh.s+=(sh.rs+sh.rv*age-sh.s)*Math.min(1,dt*10);sh.x+=(sh.nx-sh.x)*Math.min(1,dt*10);sh.v=sh.rv;
   if(now-sh.rt>5000&&!sh.dead&&!sh.fin)sh.gone=true}
 function liveRecv(m){if(!LIVE)return;var sh=null;for(var i=0;i<ships.length;i++)if(ships[i].id===m.id)sh=ships[i];
   if(!sh||sh.me||!sh.net)return;
   if(!sh.got){sh.got=true;sh.s=m.s;sh.x=m.x}
-  sh.rs=m.s;sh.rx=m.x;sh.rv=m.v||0;sh.rt=performance.now();sh.gone=false;sh.hp=m.hp;
+  sh.rs=m.s;sh.nx=m.x;sh.rv=m.v||0;sh.rt=performance.now();sh.gone=false;sh.hp=m.hp;
   if(m.d&&!sh.dead){sh.dead=true;sh.dt0=performance.now();if(!sh.g3)sh.el.style.display='none'}
   if(m.f&&!sh.fin){sh.fin=true;sh.s=Math.max(sh.s,TRACK);if(order.indexOf(sh)<0)order.push(sh)}
   if(m.ft!=null)LFIN[sh.id]=m.ft;
