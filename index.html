@@ -1940,10 +1940,10 @@ body.lbn .lbtools [data-qo="gallery"]{display:none !important}
 body.lbn .seats .seat:not(.isbot) .lvl{display:none !important}
 body.lbn .mneed{font-size:10.5px;white-space:nowrap;letter-spacing:-.01em}
 body.lbn .lbtools .coopt{grid-column:1/-1}
-body.lbn .gems i{width:24px;height:25px;background:url(assets/ui/cubeR.webp?v=1) center/contain no-repeat;filter:brightness(1.3) saturate(1.1) drop-shadow(0 0 5px rgba(255,190,90,.6));transform:none;box-shadow:none}
-body.lbn .gems{gap:1px;height:26px}
+body.lbn .gems i{width:20px;height:21px;background:url(assets/ui/cubeR.webp?v=1) center/contain no-repeat;filter:brightness(1.3) saturate(1.1) drop-shadow(0 0 5px rgba(255,190,90,.6));transform:none;box-shadow:none}
+body.lbn .gems{gap:1px;height:22px}
 body.lbn .modes{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
-body.lbn .mode{min-width:0;position:relative;padding:28px 4px 12px !important}
+body.lbn .mode{min-width:0;position:relative;padding:30px 10px 14px !important}
 body.lbn .mneed{white-space:normal;text-align:center}
 body.lbn .qm{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(110,200,255,.6);background:rgba(10,30,70,.85);color:#9fdcff;font:700 13px/1 Manrope,system-ui,sans-serif;cursor:pointer;flex:none}
 body.lbn .mode .qm{position:absolute;top:6px;right:6px}
@@ -1952,6 +1952,10 @@ body.lbn .seat .lvl .qm{flex:none;align-self:center}
 .tipov .tipc{max-width:340px;width:100%;padding:18px 18px 16px;border-radius:18px;background:rgba(6,16,44,.96);border:1px solid rgba(110,200,255,.6);box-shadow:0 0 28px rgba(60,150,255,.35);color:#e6f2ff;font:500 14px/1.5 Manrope,system-ui,sans-serif;white-space:pre-line}
 .tipov .tipc b{display:block;margin-bottom:8px;font:700 15px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9fdcff}
 .tipov .tipc small{display:block;margin-top:12px;color:#7ea6d6;font-size:12px;text-align:center}
+body.lbn .modes .mode .mt{gap:9px}
+body.lbn .mode .mt b{font-size:15px}
+body.lbn .modes{gap:10px}
+body.lbn .mneed{font-size:10.5px;line-height:1.25}
 </style>
 <div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
@@ -7121,7 +7125,7 @@ function renderSetup(){
     if(!NW&&S.bots.slice(0,S.n).some(Boolean))h+='<div class="botnote"><b>Простой</b>: гуляет по карте, дерётся и покупает карты. <b>Средний</b>: ищет острова первоисточников, проходит испытания хранителей и Бездны. <b>Сложный</b>: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.</div>';
     h+='</div>';
     if(!NW)h+='<button class="lbtut" data-tut="1"><span>🎓</span><span class="tt"><b>Обучение</b><small>Узнайте основы игры и условия победы</small></span><em>первая партия за 3 минуты</em></button>';
-    h+='<div class="lbcard"><div class="lbh">'+(NW?'':'<span class="num">2</span>')+'<b>'+(NW?'⚔️ ':'')+'Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'" data-need="'+m.need+'">'+(NW?'<span class="qm" role="button" tabindex="0" aria-label="Описание режима" data-ttl="'+esc(m.n)+'" data-tip="'+esc(m.d)+'">?</span>':'')+'<div class="mt">'+(NW?'<span class="gems">'+'<i></i>'.repeat(m.need)+'</span><b>'+esc(m.n)+'</b><span class="mneed">'+m.need+(m.need===1?' первоисточник':' первоисточника')+'</span>':esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span>')+'</div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div></div>';
+    h+='<div class="lbcard"><div class="lbh">'+(NW?'':'<span class="num">2</span>')+'<b>'+(NW?'⚔️ ':'')+'Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'" data-need="'+m.need+'">'+(NW?'<span class="qm" role="button" tabindex="0" aria-label="Описание режима" data-ttl="'+esc(m.n)+'" data-tip="'+esc(m.d)+'">?</span>':'')+'<div class="mt">'+(NW?'<span class="gems">'+'<i></i>'.repeat(m.need)+'</span><b>'+['Лёгкий','Средний','Сложный'][Object.keys(MODES).indexOf(k)]+'</b><span class="mneed">'+m.need+'<br>'+(m.need===1?'первоисточник':'первоисточника')+'</span>':esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span>')+'</div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div></div>';
     if(NW)h+='<div class="lbq3"><button class="lbq" data-tut="1"><span class="qi">📖</span>Обучение</button><button class="lbq" data-qo="mini"><span class="qi">🎮</span>Мини-игры</button><button class="lbq" data-qo="gallery"><span class="qi">🖼️</span>Галерея</button></div>';
     h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
     if(!NW)h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
