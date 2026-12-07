@@ -356,7 +356,7 @@ var GT=Q.get('gt')==='1',GTW=false;
 function gtPost(ok){try{if(window.parent!==window)window.parent.postMessage({t:'gt',ok:!!ok},'*')}catch(e){}}
 var NB=EN?0:GT?1:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
 var STAT={spd:+Q.get('spd')||0,dod:+Q.get('dod')||0,pow:+Q.get('pow')||0};
-var HP0=+Q.get('hp')||50;
+var HP0=+Q.get('hp')||50;var SKM={raid:[550,70],shark:[650,40],renn:[600,50],neo:[650,45],donat:[550,65],destr:[500,65],love:[680,40],king:[670,42],wave:[690,40],dozor:[670,45],hunt:[650,45],base:[500,35]},MYSID=(Q.get('ship')||'raid').replace(/[^a-z]/g,''),KME=!Q.has('spd')&&SKM[MYSID]?SKM[MYSID][0]/650:1;if(!Q.get('hp')&&!Q.has('spd')&&SKM[MYSID])HP0=SKM[MYSID][1];
 var TRACK=+Q.get('len')||1800,ZMAX=62,P0=.68,HZR=.36;
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var R=rng(SEED);
@@ -437,7 +437,7 @@ function reset(){
   });
   BU=[];for(var sd=0;sd<2;sd++)for(var j=0;j<18;j++){var u=document.createElement('div');u.className='bu';world.appendChild(u);BU.push({el:u,side:sd,j:j})}
   var fl=document.createElement('div');fl.id='fin';fl.innerHTML='<span>ФИНИШ</span>';world.appendChild(fl);
-  shells=[];LZN=+(Q.get('lz')==null?3:Q.get('lz'));sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
+  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
 }
 // ---------- перспектива ----------
 function proj(z){var p=P0*(1-z/ZMAX);if(p<0)p=0;if(p>1.15)p=1.15;return p}
@@ -558,7 +558,7 @@ function step(dt){
   ships.forEach(function(sh){
     if(sh.dead||sh.fin)return;
     var dir,turn,vmax;
-    if(sh.me){dir=dirNow();vmax=(21+13*sail)*(1+.06*STAT.spd)*diff;turn=(.95-.4*sail)*(1+.12*STAT.dod);
+    if(sh.me){dir=dirNow();vmax=(21+13*sail)*(1+.06*STAT.spd)*diff*KME;turn=(.95-.4*sail)*(1+.12*STAT.dod);
       if(EN){if(sh.fb>0){sh.fb-=dt;vmax*=1.4}if(sh.mag>0)sh.mag-=dt;
         if(sh.wb>0){sh.wb-=dt;vmax*=1.3}if(sh.wt>0){sh.wt-=dt;vmax*=.75}
         for(var bi2=0;bi2<obs.length;bi2++){var ob=obs[bi2];if(ob.t==='boss'&&!ob.dead){var bz=ob.s-sh.s;if(bz>0&&bz<ZMAX){vmax=Math.min(vmax,10);break}}}}}
