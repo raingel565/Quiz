@@ -91,6 +91,19 @@
     b.classList.toggle('wait',bindFor===i);b.classList.toggle('on',MAP[i]!=null&&bindFor!==i);
     b.textContent=bindFor===i?'Нажмите кнопку…':(MAP[i]!=null?'🎮 Геймпад '+(+MAP[i]+1)+' · сменить':'🎮 Привязать геймпад')})}
   setInterval(labels,500);
+  // игра в iframe (гонка, заплыв, дуэль): геймпад ходящего игрока управляет кораблём
+  function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr');return f&&f.contentWindow&&f.offsetParent!==null?f:null}
+  var gp={dir:0,sail:null};
+  function toGame(f,m){try{m.t='pad';f.contentWindow.postMessage(m,'*')}catch(e){}}
+  function padGame(f,g,p,pr,edge){
+    var ax=g.axes[0]||0,ay=g.axes[1]||0,dir=pr(14)?-1:pr(15)?1:(Math.abs(ax)>.15?ax:0);
+    if(Math.abs(dir-gp.dir)>.04){gp.dir=dir;toGame(f,{dir:dir})}
+    var sl=ay<-.5||pr(12)?1:(ay>.5||pr(13)?0:null);
+    if(sl!==null&&sl!==gp.sail){gp.sail=sl;toGame(f,{sail:sl})}
+    if(edge(0))toGame(f,{fire:1,start:1});
+    if(edge(1)||edge(2))toGame(f,{laser:1});
+    if(edge(8)||edge(9))toGame(f,{quit:1});
+  }
   function poll(){
     var gps=navigator.getGamepads?navigator.getGamepads():[];
     var now=performance.now();
@@ -106,6 +119,8 @@
         for(var q2=0;q2<B.length;q2++)p.b[q2]=pr(q2);continue}
       var tn=window.PADTURN?PADTURN():-1;
       if(tn>=0&&MAP[tn]!=null&&g.index!==MAP[tn]){for(var q3=0;q3<B.length;q3++)p.b[q3]=pr(q3);continue}
+      var gf=gameFrame();
+      if(gf){padGame(gf,g,p,pr,edge);for(var q4=0;q4<B.length;q4++)p.b[q4]=pr(q4);continue}
       function edge(k){var d=pr(k)&&!p.b[k];return d}
       var ax=g.axes[0]||0,ay=g.axes[1]||0,d=null;
       if(pr(14)||ax<-.55)d='left';else if(pr(15)||ax>.55)d='right';else if(pr(12)||ay<-.55)d='up';else if(pr(13)||ay>.55)d='down';
