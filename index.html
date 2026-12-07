@@ -1863,6 +1863,54 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .card.pr1,.card.pr1.go{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
+
+/* ===== N304: новый вид стартового экрана (макет от Максима). Откат: ?ui=old или localStorage.ui='old' ===== */
+body.lbn .ov.lb{background:linear-gradient(180deg,rgba(3,6,18,.35) 0,rgba(3,6,18,.15) 30%,rgba(3,6,18,.55) 70%,rgba(3,6,18,.8) 100%),url(assets/ui/lobby_bg.webp?v=1) center top/cover no-repeat fixed,#04081a !important}
+body.lbn .modal.lobby{max-width:720px;gap:14px;padding:14px 14px 34px}
+body.lbn .cyh{padding:18px 4px 8px}
+body.lbn .cyh .cyk{display:none}
+body.lbn .cyh h1{font:800 clamp(40px,13vw,76px)/1 Manrope,system-ui,sans-serif;letter-spacing:.22em;margin:34px -.22em 8px 0;background:linear-gradient(180deg,#d9f0ff 0,#74bdff 55%,#3b86e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(80,170,255,.55));animation:none}
+body.lbn .cyh .cys{font:600 11.5px/1.4 Manrope,system-ui,sans-serif;letter-spacing:.3em;color:#7ea6d6}
+body.lbn .cyq{margin-top:0;position:absolute;left:0;right:0;top:0;justify-content:space-between;flex-wrap:nowrap;padding:0 40px 0 0;gap:6px}
+body.lbn .cyq button{border-radius:10px !important;padding:9px 10px !important;font:600 12px/1 Manrope,system-ui,sans-serif !important;letter-spacing:.02em !important;text-transform:none !important;background:rgba(6,14,38,.62) !important;border:1px solid rgba(90,170,255,.45) !important;color:#e6f2ff !important;box-shadow:0 0 12px rgba(60,140,255,.18) !important;white-space:nowrap}
+body.lbn .cyq button[data-qo="settings"]:before{content:"⚙️ " !important}
+body.lbn .cyq button[data-rules]:before{content:"ℹ️ " !important}
+body.lbn .cyq button[data-qo="hall"]:before{content:"🏆 " !important}
+body.lbn .cyq button:before{position:static !important;background:none !important;width:auto !important;height:auto !important;display:inline !important;opacity:1 !important}
+body.lbn .cyh .onl{top:6px;right:0;background:rgba(6,14,38,.62);border:1px solid rgba(90,170,255,.45);border-radius:10px;padding:8px 10px;color:#e6f2ff}
+body.lbn .lbcard,body.lbn .mode,body.lbn .seat,body.lbn .lbtut,body.lbn .botnote{background:rgba(5,12,34,.66) !important;backdrop-filter:blur(10px) !important;-webkit-backdrop-filter:blur(10px) !important;border:1px solid rgba(90,170,255,.42) !important;border-radius:16px !important;box-shadow:0 0 18px rgba(50,120,255,.16),inset 0 0 22px rgba(60,140,255,.07) !important}
+body.lbn .lbcard:before,body.lbn .mode:before,body.lbn .seat:before,body.lbn .lbtut:before,body.lbn .lbtools button:before,body.lbn .lbtools a:before{content:none !important;background:none !important}
+body.lbn .lbcard{padding:14px}
+body.lbn .lbh .num{display:none}
+body.lbn .lbh b{color:#dbeeff !important;font:700 14px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:none !important}
+body.lbn .lbh b .hsub{display:block;margin-top:3px;font:500 11px/1.3 Manrope,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#7ea6d6}
+body.lbn .seg{border-radius:12px !important;gap:6px;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important}
+body.lbn .seg button{border-radius:10px !important;border:1px solid rgba(90,170,255,.35) !important;background:rgba(4,10,28,.7) !important;color:#cfe6ff !important;min-width:48px;font-weight:700}
+body.lbn .seg button.on{border-color:#6fd0ff !important;background:rgba(40,120,220,.28) !important;color:#fff !important;box-shadow:0 0 14px rgba(80,190,255,.55),inset 0 0 12px rgba(80,190,255,.25) !important}
+body.lbn .seat{border-radius:14px !important}
+body.lbn .seat .badge{border-radius:10px !important;box-shadow:0 0 10px var(--c)}
+body.lbn .seat .nm{color:#f2f8ff}
+body.lbn .mode{padding:14px 12px;text-align:center}
+body.lbn .mode.on{border-color:#6fd0ff !important;background:rgba(40,120,220,.22) !important;box-shadow:0 0 20px rgba(80,190,255,.5),inset 0 0 18px rgba(80,190,255,.2) !important}
+body.lbn .mode .mt{color:#f2f8ff !important;text-shadow:none !important;justify-content:center;flex-direction:column;gap:8px}
+body.lbn .mode small{color:#86abd8 !important}
+body.lbn .mode.on:after{display:none}
+body.lbn .lbtut{border-radius:14px !important;color:#e6f2ff}
+body.lbn .lbgo{border-radius:20px !important;padding:22px 20px !important;background:rgba(6,16,44,.78) !important;border:1.5px solid #5fc4ff !important;color:#cfe8ff !important;letter-spacing:.2em;text-transform:uppercase;font-weight:800;box-shadow:0 0 26px rgba(70,180,255,.55),inset 0 0 26px rgba(70,180,255,.22) !important;animation:none !important;display:flex;justify-content:center;align-items:center}
+body.lbn .lbgo .dice{display:none}
+body.lbn .lbgo:before,body.lbn .lbgo:after{position:absolute !important;top:50% !important;bottom:auto !important;transform:translateY(-52%);font:800 30px/1 Manrope,system-ui,sans-serif;color:#5fc4ff;letter-spacing:0;pointer-events:none;background:none !important;width:auto !important;height:auto !important;left:auto;animation:none !important}
+body.lbn .lbgo:before{content:"»" !important;left:24px !important;right:auto !important}
+body.lbn .lbgo:after{content:"«" !important;right:24px !important;left:auto !important}
+body.lbn .lbtools{gap:8px}
+body.lbn .lbtools button,body.lbn .lbtools a{clip-path:none !important;border-radius:14px !important;background:rgba(5,12,34,.66) !important;border:1px solid rgba(90,170,255,.4) !important;color:#d6eaff !important;box-shadow:0 0 14px rgba(50,120,255,.14) !important}
+body.lbn .lbtools a:after{display:none !important}
+body.lbn .lbtools .coopt i{background:rgba(80,190,255,.25);color:#9fdcff}
+
+.modenote{display:none}
+body.lbn .modes{grid-template-columns:repeat(3,1fr) !important;gap:8px}
+body.lbn .mode{padding:12px 6px}
+body.lbn .mode small{display:none}
+body.lbn .modenote{display:block;margin-top:10px;font:500 12px/1.45 Manrope,system-ui,sans-serif;color:#86abd8;text-align:center}
 </style>
 <div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
@@ -5037,6 +5085,7 @@ function mobHead(){ // V156: шапка партии на телефоне
   const dots=Array.from({length:Math.max(3,G.apMax||3)},(_,i)=>'<span class="dot'+(i<G.ap?'':' off')+'"></span>').join('');
   return '<div class="tp-m"><b class="tm-t">'+esc(t)+'</b><span class="tm-r">Раунд '+G.round+(G.mode&&G.mode!=='std'?' · '+esc(modeOf().n):'')+'</span>'+(()=>{try{const wn=G.winner==null&&DK_WN[dkWeather()];return wn?'<span class="pill tm-w">'+wn+'</span>':''}catch(e){return ''}})()+(G.winner==null?'<span class="pill tm-od">ОД '+dots+'</span>':'')+'</div>';
 }
+try{if(!(/[?&]ui=old\b/.test(location.search)||localStorage.getItem('ui')==='old'))document.body.classList.add('lbn')}catch(e){document.body.classList.add('lbn')}
 function topHtml(){
   const p=P(),me=(NET.on&&G.players[NET.me])?G.players[NET.me]:p;
   const dots=Array.from({length:Math.max(3,G.apMax||3)},(_,i)=>i).map(i=>'<span class="dot'+(i<G.ap?'':' off')+'" style="background:var(--accent)"></span>').join('');
@@ -7029,7 +7078,7 @@ function renderSetup(){
     if(S.bots.slice(0,S.n).some(Boolean))h+='<div class="botnote"><b>Простой</b>: гуляет по карте, дерётся и покупает карты. <b>Средний</b>: ищет острова первоисточников, проходит испытания хранителей и Бездны. <b>Сложный</b>: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.</div>';
     h+='</div>';
     h+='<button class="lbtut" data-tut="1"><span>🎓</span><span class="tt"><b>Обучение</b><small>Узнайте основы игры и условия победы</small></span><em>первая партия за 3 минуты</em></button>';
-    h+='<div class="lbcard"><div class="lbh"><span class="num">2</span><b>Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'"><div class="mt">'+esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span></div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div></div>';
+    h+='<div class="lbcard"><div class="lbh"><span class="num">2</span><b>Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'"><div class="mt">'+esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span></div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div><div class="modenote">'+esc((MODES[md]||MODES[Object.keys(MODES)[0]]).d)+'</div></div>';
     h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
     h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
     h+='<div class="lbtools bot"><button class="net" data-ui="net"><span class="ic"><img src="assets/ui/globe.webp?v=1" alt=""></span>Играть по сети</button><button data-ui="stream"><span class="ic"><img src="assets/ui/tv.webp?v=1" alt=""></span>Трансляция</button><button data-qo="gallery"><span class="ic"><img src="assets/ui/gallery.webp?v=1" alt=""></span>Галерея</button><button data-news data-qo="news"><span class="ic"><img src="assets/ui/news.webp?v=1" alt=""></span>Новости'+(newsSeen()!==NEWS[0].id?'<i class="ndot"></i>':'')+'</button><button data-qo="settings"><span class="ic"><img src="assets/ui/gear.webp?v=1" alt=""></span>Настройки</button><a class="coopt" href="grandline-coop.html"><span class="ic"><img src="assets/ui/anchor.webp?v=1" alt=""></span>Кооператив<i>бета</i></a></div>';
