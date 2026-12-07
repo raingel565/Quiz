@@ -1864,7 +1864,7 @@ section.dk,#mapwrap{border:1px solid rgba(150,228,255,.55);box-shadow:0 0 28px r
 .endfab{position:fixed!important;height:40px!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:12px!important}
 .endfab svg{width:19px!important;height:19px!important}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N304</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=6"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -5697,7 +5697,7 @@ function admOpen(){
           +cc.map(c=>c).join('')+'<div class="grp"><b>Игроки</b></div><div class="hall-list">'+(arr.length?arr.map(x=>'<div class="hall-r"><span class="hm">'+(x.dev==='m'?'📱':'💻')+'</span><span class="hn">'+(x.cc?flag(x.cc)+' ':'')+esc(x.mdl||(x.dev==='m'?'Телефон':'Компьютер'))+'</span><span class="hw" style="font-size:13px">'+fm(x.min)+'</span></div>').join(''):'<div class="small">Сейчас никого нет.</div>')+'</div>';
       };
       ADMREF=rdb.ref('adm/'+h);
-      ADMREF.on('value',sn=>{snap=sn;paint()},()=>{b.innerHTML='<div class="small">Доступ запрещён: неверный пароль (или в Firebase ещё не обновлены правила).</div><button class="btn" id="admretry" type="button" style="margin-top:8px">Ещё раз</button>';const r=b.querySelector('#admretry');if(r)r.onclick=admOpen});
+      ADMREF.on('value',sn=>{snap=sn;paint()},()=>{b.innerHTML='<div class="small">Доступ запрещён: неверный пароль или ваш аккаунт не в списке админов.<br>Ваш uid: <b style="user-select:all;word-break:break-all">'+esc(localUid())+'</b></div><button class="btn" id="admretry" type="button" style="margin-top:8px">Ещё раз</button>';const r=b.querySelector('#admretry');if(r)r.onclick=admOpen});
       ADMTM=setInterval(paint,15000);
     }catch(e){b.innerHTML='<div class="small">Нет связи с сервером.</div>'}
   };
@@ -7300,9 +7300,23 @@ function netErr(e,pref){NET.err=(pref||'Ошибка')+(e&&e.message?': '+e.mess
 const FBCFG={apiKey:"AIzaSyA16VBj4bMCLwPwPGxahLkT1bGZbt7MAM4",authDomain:"grand-line-54d48.firebaseapp.com",databaseURL:"https://grand-line-54d48-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"grand-line-54d48",storageBucket:"grand-line-54d48.firebasestorage.app",messagingSenderId:"739647385330",appId:"1:739647385330:web:2c4a8242d91edb6c4fea6b"};
 const FBV='10.12.2';
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('не удалось загрузить '+src));document.head.appendChild(s)})}
-async function fbLoad(){
+let FBP=null;
+function fbLoad(){return FBP||(FBP=fbLoad0().catch(e=>{FBP=null;throw e}))}
+async function fbLoad0(){
   if(!window.firebase){await loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-database-compat.js')}
   if(!firebase.apps.length)firebase.initializeApp(FBCFG);
+  // анонимный вход: у каждого игрока постоянный uid, правила базы разрешают писать только в «свои» записи.
+  // Отключить: ?auth=0 (или localStorage.fbauth=0) — вернётся старое поведение (нужны старые правила базы).
+  let off=false;try{off=/[?&]auth=0\b/.test(location.search)||localStorage.getItem('fbauth')==='0'}catch(e){}
+  if(!off){
+    try{
+      if(!firebase.auth)await loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-auth-compat.js');
+      const a=firebase.auth();
+      if(!a.currentUser){await Promise.race([a.authStateReady?a.authStateReady():Promise.resolve(),new Promise(r=>setTimeout(r,4000))])}
+      if(!a.currentUser)await a.signInAnonymously();
+      if(a.currentUser&&a.currentUser.uid)window.__uid=a.currentUser.uid;
+    }catch(e){try{console.warn('fb auth:',e&&e.message||e)}catch(_){}}
+  }
   return firebase.database();
 }
 function fbDb(rdb){
