@@ -1911,6 +1911,39 @@ body.lbn .modes{grid-template-columns:repeat(3,1fr) !important;gap:8px}
 body.lbn .mode{padding:12px 6px}
 body.lbn .mode small{display:none}
 body.lbn .modenote{display:block;margin-top:10px;font:500 12px/1.45 Manrope,system-ui,sans-serif;color:#86abd8;text-align:center}
+.lbq3{display:contents}
+body.lbn .lbcnt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;padding-bottom:12px;border-bottom:1px solid rgba(90,170,255,.22)}
+body.lbn .lbcnt>span{font:600 14px/1.2 Manrope,system-ui,sans-serif;color:#cfe6ff}
+body.lbn .lbcnt .seg button{min-width:52px;padding:11px 0 !important;font-size:17px !important}
+body.lbn .seats{gap:10px}
+body.lbn .seats .seat{display:grid !important;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;padding:10px 12px !important;min-height:0}
+body.lbn .seats .seat:before{content:"👤" !important;order:1;position:static !important;display:flex !important;align-items:center;justify-content:center;width:46px !important;height:46px !important;border-radius:50%;background:rgba(10,24,60,.85) !important;border:1px solid rgba(90,170,255,.4);font-size:22px;inset:auto !important;animation:none !important;opacity:1 !important}
+body.lbn .seats .seat.isbot:before{content:"🤖" !important}
+body.lbn .seats .seat .badge{order:0;width:42px;height:42px;font:800 18px/1 Manrope,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;background:rgba(4,10,28,.7);border:1.5px solid var(--c);color:var(--c)}
+body.lbn .seats .seat .nm{order:2;min-width:0;font:700 16px/1.2 Manrope,system-ui,sans-serif}
+body.lbn .seats .seat .sub{display:contents}
+body.lbn .seats .seat .sw{order:3;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(90,170,255,.4);background:rgba(4,10,28,.7);color:#cfe6ff;font:600 13px/1 Manrope,system-ui,sans-serif}
+body.lbn .seats .seat .sw .fr{display:none}
+body.lbn .seats .seat.isbot .sw{border-color:#37d46a;background:rgba(30,160,80,.2);color:#7dffa8}
+body.lbn .seats .seat .lvl{order:4;grid-column:1/-1;display:flex}
+body.lbn .seats .seat .lvl button{flex:1}
+body.lbn .modes .mode .mt{display:flex;flex-direction:column;align-items:center;gap:7px}
+body.lbn .mode .mt b{font:700 15px/1.15 Manrope,system-ui,sans-serif;color:#f2f8ff}
+body.lbn .gems{display:inline-flex;gap:5px;height:22px;align-items:center}
+body.lbn .gems i{width:13px;height:13px;transform:rotate(45deg);border-radius:3px;background:linear-gradient(135deg,#bff,#3aa0ff);color:#3aa0ff;box-shadow:0 0 9px currentColor}
+body.lbn .mode[data-need="1"] .gems i{background:linear-gradient(135deg,#c9ffd6,#25c25a);color:#37d46a}
+body.lbn .mode[data-need="3"] .gems i{background:linear-gradient(135deg,#ead0ff,#9a4dff);color:#a56bff}
+body.lbn .mode[data-need="4"] .gems i{background:linear-gradient(135deg,#ffe6a0,#f0901a);color:#ffb02e}
+body.lbn .mneed{font:500 11px/1.2 Manrope,system-ui,sans-serif;color:#86abd8}
+body.lbn .mode.on .mneed{color:#7fd4ff}
+body.lbn .lbq3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+body.lbn .lbq{display:flex;align-items:center;justify-content:center;gap:7px;padding:15px 6px;border-radius:14px;background:rgba(5,12,34,.66);border:1px solid rgba(90,170,255,.42);color:#e6f2ff;font:600 13px/1.1 Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px rgba(50,120,255,.14);backdrop-filter:blur(10px)}
+body.lbn .lbq .qi{font-size:20px;line-height:1}
+body.lbn .lbq:active{transform:translateY(1px)}
+body.lbn .lbtools [data-qo="gallery"]{display:none !important}
+body.lbn .seats .seat:not(.isbot) .lvl{display:none !important}
+body.lbn .mneed{font-size:10.5px;white-space:nowrap;letter-spacing:-.01em}
+body.lbn .lbtools .coopt{grid-column:1/-1}
 </style>
 <div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
@@ -7065,22 +7098,24 @@ function renderSetup(){
   const WP=S.wseed!=null?worldFor(S.wseed):null;
   let h=S.step==='count'?'<div class="ov solid lb"><div class="modal lobby">':'<div class="ov solid"><div class="modal" style="max-width:900px">';
   if(S.step==='count'){
-    const PC=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],md=S.mode||'std';
+    const PC=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],md=S.mode||'std',NW=document.body.classList.contains('lbn');
     h+='<header class="cyh"><div class="cyk">// БЕЗДНА · СИСТЕМА</div><h1>БЕЗДНА</h1><div class="cys">Найдите Бездну раньше остальных</div><nav class="cyq"><button data-qo="settings">Настройки</button><button data-rules>Об игре</button><button data-qo="hall">Зал славы</button></nav>'+presBadge()+'</header>';
     h+=resumeCardHtml();
-    h+='<div class="lbcard"><div class="lbh"><span class="num">1</span><b>Выберите кол-во игроков<small class="hsub">можно сыграть с ботом</small></b><span class="sp"></span><div class="seg" role="group" aria-label="Число игроков">'+[2,3,4].map(n=>'<button type="button" data-n="'+n+'" class="'+(S.n===n?'on':'')+'">'+n+' игрока</button>').join('')+'</div></div>';
+    const segN='<div class="seg" role="group" aria-label="Число игроков">'+[2,3,4].map(n=>'<button type="button" data-n="'+n+'" class="'+(S.n===n?'on':'')+'">'+n+(NW?'':' игрока')+'</button>').join('')+'</div>';
+    h+=NW?'<div class="lbcard"><div class="lbh"><b>👥 Участники</b></div><div class="lbcnt"><span>Количество игроков:</span>'+segN+'</div>':'<div class="lbcard"><div class="lbh"><span class="num">1</span><b>Выберите кол-во игроков<small class="hsub">можно сыграть с ботом</small></b><span class="sp"></span>'+segN+'</div>';
     h+='<div class="seats">'+[0,1,2,3].slice(0,S.n).map(i=>{
       const bot=!!S.bots[i],lv=(S.lv&&S.lv[i])||2;
-      return '<div class="seat'+(bot?' isbot':'')+'" style="--c:'+PC[i]+'"><div class="badge">'+(i+1)+'</div>'
-       +'<input class="nm" id="nm'+i+'" value="'+esc(S.bots[i]?'Бот '+(i+1):S.names[i])+'"'+(S.bots[i]?' readonly':'')+' maxlength="14" placeholder="Введите ваше имя" aria-label="Имя игрока '+(i+1)+'" autocomplete="off">'
+      return '<div class="seat'+(bot?' isbot':'')+'" style="--c:'+PC[i]+'"><div class="badge">'+(NW?'0':'')+(i+1)+'</div>'
+       +'<input class="nm" id="nm'+i+'" value="'+esc(S.bots[i]?'Бот '+(i+1):S.names[i])+'"'+(S.bots[i]?' readonly':'')+' maxlength="14" placeholder="'+(NW?'Ваше имя':'Введите ваше имя')+'" aria-label="Имя игрока '+(i+1)+'" autocomplete="off">'
        +'<div class="sub"><label class="sw"><input type="checkbox" id="bt'+i+'"'+(bot?' checked':'')+'><i></i><span class="botl"><img class="fr" src="assets/ui/franky.webp?v=1" alt="">Бот</span></label>'
        +'<input type="hidden" id="bl'+i+'" value="'+lv+'"><div class="seg sm lvl" role="group" aria-label="Уровень бота">'+[[1,'Простой'],[2,'Средний'],[3,'Сложный']].map(o=>'<button type="button" data-lv="'+i+':'+o[0]+'" class="'+(lv===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div></div>'}).join('')+'</div>';
     if(S.bots.slice(0,S.n).some(Boolean))h+='<div class="botnote"><b>Простой</b>: гуляет по карте, дерётся и покупает карты. <b>Средний</b>: ищет острова первоисточников, проходит испытания хранителей и Бездны. <b>Сложный</b>: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.</div>';
     h+='</div>';
-    h+='<button class="lbtut" data-tut="1"><span>🎓</span><span class="tt"><b>Обучение</b><small>Узнайте основы игры и условия победы</small></span><em>первая партия за 3 минуты</em></button>';
-    h+='<div class="lbcard"><div class="lbh"><span class="num">2</span><b>Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'"><div class="mt">'+esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span></div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div><div class="modenote">'+esc((MODES[md]||MODES[Object.keys(MODES)[0]]).d)+'</div></div>';
+    if(!NW)h+='<button class="lbtut" data-tut="1"><span>🎓</span><span class="tt"><b>Обучение</b><small>Узнайте основы игры и условия победы</small></span><em>первая партия за 3 минуты</em></button>';
+    h+='<div class="lbcard"><div class="lbh">'+(NW?'':'<span class="num">2</span>')+'<b>'+(NW?'⚔️ ':'')+'Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'" data-need="'+m.need+'"><div class="mt">'+(NW?'<span class="gems">'+'<i></i>'.repeat(m.need)+'</span><b>'+esc(m.n)+'</b><span class="mneed">'+m.need+(m.need===1?' первоисточник':' первоисточника')+'</span>':esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span>')+'</div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div><div class="modenote">'+esc((MODES[md]||MODES[Object.keys(MODES)[0]]).d)+'</div></div>';
+    if(NW)h+='<div class="lbq3"><button class="lbq" data-tut="1"><span class="qi">📖</span>Обучение</button><button class="lbq" data-qo="mini"><span class="qi">🎮</span>Мини-игры</button><button class="lbq" data-qo="gallery"><span class="qi">🖼️</span>Галерея</button></div>';
     h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
-    h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
+    if(!NW)h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
     h+='<div class="lbtools bot"><button class="net" data-ui="net"><span class="ic"><img src="assets/ui/globe.webp?v=1" alt=""></span>Играть по сети</button><button data-ui="stream"><span class="ic"><img src="assets/ui/tv.webp?v=1" alt=""></span>Трансляция</button><button data-qo="gallery"><span class="ic"><img src="assets/ui/gallery.webp?v=1" alt=""></span>Галерея</button><button data-news data-qo="news"><span class="ic"><img src="assets/ui/news.webp?v=1" alt=""></span>Новости'+(newsSeen()!==NEWS[0].id?'<i class="ndot"></i>':'')+'</button><button data-qo="settings"><span class="ic"><img src="assets/ui/gear.webp?v=1" alt=""></span>Настройки</button><a class="coopt" href="grandline-coop.html"><span class="ic"><img src="assets/ui/anchor.webp?v=1" alt=""></span>Кооператив<i>бета</i></a></div>';
   }else if(S.step==='roll'){
     h+='<h2>Очерёдность хода</h2><table class="t"><tr><th>Игрок</th><th>2d6</th></tr>'+S.order.map(o=>'<tr><td>'+esc(o.name)+'</td><td>'+o.r+'</td></tr>').join('')+'</table><div class="small">Больше сумма — раньше ход. Ничьи перебрасываются. Персонажей и море выбирают по порядку, и карту вы увидите заранее.</div><button class="btn primary" id="go2">Выбирать персонажей</button>';
