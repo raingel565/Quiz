@@ -7156,7 +7156,7 @@ function renderSetup(){
   let h=S.step==='count'?'<div class="ov solid lb"><div class="modal lobby">':'<div class="ov solid"><div class="modal" style="max-width:900px">';
   if(S.step==='count'){
     const PC=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],md=S.mode||'std',NW=document.body.classList.contains('lbn');
-    h+='<header class="cyh"><div class="cyk">// БЕЗДНА · СИСТЕМА</div><h1>БЕЗДНА</h1><div class="cys">Найдите Бездну раньше остальных</div><nav class="cyq"><button data-qo="settings">Настройки</button><button data-rules>Об игре</button><button data-qo="hall">Зал славы</button></nav>'+presBadge()+'</header>';
+    h+='<header class="cyh"><div class="cyk">// БЕЗДНА · СИСТЕМА</div><h1>БЕЗДНА</h1><div class="cys">Мощь Бездны в твоих руках</div><nav class="cyq"><button data-qo="settings">Настройки</button><button data-rules>Об игре</button><button data-qo="hall">Зал славы</button></nav>'+presBadge()+'</header>';
     h+=resumeCardHtml();
     const BOTTIP='Простой: гуляет по карте, дерётся и покупает карты.\n\nСредний: ищет острова первоисточников, проходит испытания хранителей и Бездны.\n\nСложный: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.';
     const segN='<div class="seg" role="group" aria-label="Число игроков">'+[2,3,4].map(n=>'<button type="button" data-n="'+n+'" class="'+(S.n===n?'on':'')+'">'+n+(NW?'':' игрока')+'</button>').join('')+'</div>';
