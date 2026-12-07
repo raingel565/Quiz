@@ -2001,6 +2001,54 @@ body.lbn .lbgo:before{left:18px !important}body.lbn .lbgo:after{right:18px !impo
 body.lbn .modenote{font-size:11.5px;margin-top:8px;color:#7f9bc2}
 body.lbn .lbtools button,body.lbn .lbtools a{letter-spacing:.02em !important;text-transform:none !important;font-weight:600 !important;min-height:0 !important}
 body.lbn .cyh h1{text-shadow:none !important}
+
+/* ===== Спокойный интерфейс остальной игры (в духе стартового экрана). Откат: ?ui=old или localStorage.ui='old' ===== */
+body.lbn{--lbk:rgba(255,255,255,.05);--lbl:rgba(255,255,255,.09);--lbb:#2a73d6}
+body.lbn #top,body.lbn #now,body.lbn .card,body.lbn #bnav,body.lbn .mpl,body.lbn .blk,body.lbn .chip,body.lbn .mgc,body.lbn .pill:not(.dkpill){border-radius:14px !important}
+body.lbn #top,body.lbn #now,body.lbn .card,body.lbn #bnav{background:rgba(10,20,46,.72) !important;border:1px solid var(--lbl) !important;box-shadow:none !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.lbn #now{border-left:1px solid var(--lbl) !important;padding:7px 12px}
+body.lbn .card,body.lbn .card.go,body.lbn .card.pr1.go{padding:12px !important;gap:10px !important}
+body.lbn .card h3.mh,body.lbn .card>h3,body.lbn .card>h2{font:600 11px/1.2 Manrope,system-ui,sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:#8fa9cc !important;text-align:left !important;justify-content:flex-start !important;margin:0 0 2px !important;text-shadow:none !important}
+body.lbn .btn{background:rgba(255,255,255,.07) !important;border:0 !important;border-radius:10px !important;box-shadow:none !important;color:#e3eefc;font-weight:600;font-size:13px}
+body.lbn .btn:active{background:rgba(255,255,255,.12) !important}
+body.lbn .btn.primary{background:linear-gradient(180deg,#3d9bf0,#2a73d6) !important;color:#fff !important;box-shadow:0 3px 12px rgba(40,120,230,.3) !important}
+body.lbn .btn[disabled],body.lbn .btn.dis{opacity:.45}
+body.lbn .btn.act{min-height:42px !important;padding:8px 12px !important;border-radius:12px !important}
+body.lbn .btn.act .ac{background:rgba(255,255,255,.08) !important;box-shadow:none !important;color:#9fd0ff !important;font-size:11px !important;padding:3px 8px !important}
+body.lbn .pr1 .mgrid .btn{border-left:0 !important;min-height:50px !important;border-radius:12px !important;position:relative}
+body.lbn .pr1 .mgrid .btn:before{content:"";position:absolute;left:10px;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:2px;background:#8b8f98;opacity:.8}
+body.lbn .pr1 .mgrid .k-flag:before{background:#3ddc84}body.lbn .pr1 .mgrid .k-duel:before{background:#e0463a}body.lbn .pr1 .mgrid .k-task:before{background:#43b7e7}body.lbn .pr1 .mgrid .k-cards:before,body.lbn .pr1 .mgrid .k-tre:before,body.lbn .pr1 .mgrid .k-market:before{background:#9a83e6}
+body.lbn .endfab{background:linear-gradient(180deg,#3d9bf0,#2a73d6) !important;border:0 !important;color:#fff !important;border-radius:12px !important;box-shadow:0 4px 14px rgba(40,120,230,.4) !important}
+body.lbn .endfab *{color:#fff !important}
+body.lbn .pill:not(.dkpill){background:rgba(255,255,255,.07) !important;border:0 !important;color:#e3eefc;font-size:12.5px}
+body.lbn .pill.gold{color:#ffd88a}
+body.lbn .chip,body.lbn .mgc{background:rgba(255,255,255,.05) !important;border:1px solid var(--lbl) !important;box-shadow:none !important}
+body.lbn .mpl{background:rgba(255,255,255,.04) !important;border:1px solid var(--lbl) !important;box-shadow:none !important}
+body.lbn #bnav{border-radius:20px !important;padding:6px !important}
+body.lbn #bnav button{border-radius:14px !important;font-size:10.5px}
+body.lbn #bnav button.on{background:rgba(110,185,255,.16) !important;box-shadow:none !important;color:#9fd4ff}
+/* окна */
+body.lbn .ov{background:rgba(3,8,22,.62) !important;backdrop-filter:blur(4px) !important;-webkit-backdrop-filter:blur(4px) !important}
+body.lbn .ov.solid{background:linear-gradient(180deg,#081437 0,#050c26 55%,#030818 100%) !important}
+body.lbn .modal:not(.lobby){background:#0c1a38 !important;border:1px solid var(--lbl) !important;border-radius:18px !important;box-shadow:0 20px 50px rgba(0,0,0,.5) !important;padding:16px !important;gap:10px !important}
+body.lbn .modal h2,body.lbn .ov.solid h2{font:600 19px/1.25 Manrope,system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:#f2f8ff !important;text-shadow:none !important}
+body.lbn .modal h3{font:600 13px/1.3 Manrope,system-ui,sans-serif !important;letter-spacing:.04em !important;color:#c5d8f0 !important}
+body.lbn .small,body.lbn .hsub{color:#7f9bc2 !important}
+/* выбор персонажа */
+body.lbn .chars .cc{border-radius:14px !important;border:1px solid var(--lbl) !important;box-shadow:none !important}
+body.lbn .chars .cc.sel{border-color:rgba(130,200,255,.75) !important;box-shadow:none !important}
+body.lbn .ccn{font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important}
+body.lbn .ccs{font-size:11px !important;letter-spacing:0 !important;color:#9db8d9 !important}
+body.lbn .ov.solid .btn,body.lbn .ov.solid button.go{border-radius:12px !important}
+body.lbn .ov.solid .modal:not(.lobby){background:none !important;border:0 !important;box-shadow:none !important;padding:12px 4px !important}
+body.lbn .ov.solid .lbcard,body.lbn .ov.solid [class*=pick],body.lbn .ov.solid .chsum,body.lbn .ov.solid .chpick{border-radius:14px !important}
+body.lbn .mnu{background:#0c1a38 !important;border:1px solid var(--lbl) !important;border-radius:14px !important;box-shadow:0 16px 40px rgba(0,0,0,.5) !important;padding:6px !important}
+body.lbn .mnui{border-radius:10px !important;font-size:14px !important;padding:10px 12px !important}
+body.lbn .mnui:active{background:rgba(255,255,255,.08) !important}
+body.lbn .btn.ico{border-radius:12px !important}
+body.lbn .ov button:before,body.lbn .ov button:after{border-radius:0}
+body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:#9fd0ff;color:#e3eefc}
+html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 </style>
 <div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N303</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
