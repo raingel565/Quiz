@@ -1,0 +1,109 @@
+/* Консольный режим «Бездны»: геймпад/клавиатура + рамка выбора.
+   Включается только через console.html (?console=1). Мобильную версию не трогает. */
+(function(){
+  var on=false;
+  try{on=/[?&]console(=1|&|$)/.test(location.search)}catch(e){}
+  if(!on)return;
+  document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('console')});
+  var css=document.createElement('style');
+  css.textContent='#padfr{position:fixed;z-index:2147483000;pointer-events:none;border:2px solid #7fd0ff;border-radius:12px;box-shadow:0 0 0 1px rgba(10,25,45,.55);transition:left .09s,top .09s,width .09s,height .09s;display:none}'
+   +'body.console{user-select:none}';
+  document.head.appendChild(css);
+  var fr=document.createElement('div');fr.id='padfr';
+  document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(fr)});
+
+  var SEL='button,a[href],input,select,textarea,[role=button],[data-dk],.dkhit.pk,[data-navopen],[data-dkmap],[tabindex]:not([tabindex="-1"])';
+  var cur=null,lastMove=0;
+
+  function vis(e){
+    if(!e.isConnected||e.disabled||e.id==='padfr')return false;
+    var r=e.getBoundingClientRect();
+    if(r.width<4||r.height<4||r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth)return false;
+    var s=getComputedStyle(e);
+    if(s.visibility==='hidden'||s.display==='none'||s.pointerEvents==='none'||+s.opacity<0.05)return false;
+    var cx=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),cy=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
+    var t=document.elementFromPoint(cx,cy);
+    return !!t&&(t===e||e.contains(t)||t.contains(e));
+  }
+  function cands(){return [].slice.call(document.querySelectorAll(SEL)).filter(vis)}
+
+  function show(e){
+    cur=e;
+    if(!e){fr.style.display='none';return}
+    var r=e.getBoundingClientRect(),p=3;
+    fr.style.display='block';
+    fr.style.left=(r.left-p)+'px';fr.style.top=(r.top-p)+'px';fr.style.width=(r.width+p*2)+'px';fr.style.height=(r.height+p*2)+'px';
+  }
+  function move(dir){
+    var list=cands();if(!list.length)return;
+    if(!cur||!list.includes(cur)){
+      // стартуем с ближайшего к центру экрана
+      var best=null,bd=1e9;list.forEach(function(e){var r=e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-innerWidth/2,r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=e}});
+      show(best);return;
+    }
+    var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9;
+    list.forEach(function(e){
+      if(e===cur)return;
+      var r=e.getBoundingClientRect(),dx=r.left+r.width/2-ax,dy=r.top+r.height/2-ay,main,side;
+      if(dir==='up'){main=-dy;side=Math.abs(dx)}else if(dir==='down'){main=dy;side=Math.abs(dx)}
+      else if(dir==='left'){main=-dx;side=Math.abs(dy)}else{main=dx;side=Math.abs(dy)}
+      if(main<=2)return;
+      var s=main+side*2;
+      if(s<bs){bs=s;best=e}
+    });
+    if(best)show(best);
+  }
+  function ok(){
+    if(skip())return;
+    if(!cur||!cur.isConnected){move('down');return}
+    if(cur.tagName==='INPUT'&&(cur.type==='text'||!cur.type)){cur.focus();return}
+    cur.click();
+    setTimeout(function(){if(!cur||!cur.isConnected||!vis(cur))show(null)},60);
+  }
+  // пропуск видео/заставки: крестик (ОК), если на экране есть кнопка пропуска
+  function skip(){
+    var b=[].slice.call(document.querySelectorAll('button,[role=button],.skip,#skip')).filter(function(e){
+      return /^(✕|×|Пропустить|Закрыть|✕ Закрыть)/.test((e.textContent||'').trim())&&vis(e)&&e.closest('#fxlayer,.fxo,[id$=fx],[id$=vid],.ov,#cine,.cine')});
+    if(b.length&&!cur){b[0].click();return true}
+    return false;
+  }
+  function back(){
+    var b=[].slice.call(document.querySelectorAll('button,[role=button]')).filter(function(e){
+      return /^(✕|×|Назад|Закрыть|Отмена|✕ Закрыть|Нет)/.test((e.textContent||'').trim())&&vis(e)});
+    if(b.length)b[b.length-1].click();
+  }
+
+  var KEY={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+  document.addEventListener('keydown',function(e){
+    if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key!=='Escape'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    if(KEY[e.key]){e.preventDefault();move(KEY[e.key])}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();ok()}
+    else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}
+  },true);
+
+  // геймпады: 0 крестик/A — ОК и пропуск, 1 B/круг — назад, d-pad 12-15, левый стик
+  var prev={},slots=[];
+  window.PAD={slots:slots,on:true,onMove:null};
+  function poll(){
+    var gps=navigator.getGamepads?navigator.getGamepads():[];
+    var now=performance.now();
+    for(var i=0;i<gps.length;i++){
+      var g=gps[i];if(!g)continue;
+      if(slots.indexOf(g.index)<0)slots.push(g.index);
+      var p=prev[g.index]||(prev[g.index]={b:[],ax:0,ay:0,t:0}),B=g.buttons;
+      function pr(k){return B[k]&&B[k].pressed}
+      function edge(k){var d=pr(k)&&!p.b[k];return d}
+      var ax=g.axes[0]||0,ay=g.axes[1]||0,d=null;
+      if(pr(14)||ax<-.55)d='left';else if(pr(15)||ax>.55)d='right';else if(pr(12)||ay<-.55)d='up';else if(pr(13)||ay>.55)d='down';
+      if(d){if(now-p.t>(p.held?150:340)){p.t=now;p.held=true;if(!PAD.onMove||PAD.onMove(g.index,d)!==true)move(d)}}else p.held=false;
+      if(edge(0))ok();
+      if(edge(1))back();
+      for(var k=0;k<B.length;k++)p.b[k]=pr(k);
+    }
+    requestAnimationFrame(poll);
+  }
+  requestAnimationFrame(poll);
+  window.addEventListener('gamepadconnected',function(e){if(slots.indexOf(e.gamepad.index)<0)slots.push(e.gamepad.index)});
+  window.addEventListener('resize',function(){if(cur)show(cur)});
+  setInterval(function(){if(cur){if(!cur.isConnected||!vis(cur))show(null);else show(cur)}},400);
+})();
