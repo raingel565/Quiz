@@ -7,7 +7,7 @@
   document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('console')});
   var css=document.createElement('style');
   css.textContent='#padfr{position:fixed;z-index:2147483000;pointer-events:none;border:2px solid #7fd0ff;border-radius:12px;box-shadow:0 0 0 1px rgba(10,25,45,.55);transition:left .09s,top .09s,width .09s,height .09s;display:none}'
-   +'body.console{user-select:none}';
+   +'body.console{user-select:none}.seat .padb{grid-column:1/-1;grid-row:2;justify-self:start;margin:2px 0 0;white-space:nowrap;font:600 12px/1 inherit;padding:7px 11px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cfe0ff;cursor:pointer}.seat .padb.on{border-color:#7fd0ff;color:#7fd0ff}.seat .padb.wait{border-color:#f2b84a;color:#f2b84a}.seat.isbot .padb{display:none}';
   document.head.appendChild(css);
   var fr=document.createElement('div');fr.id='padfr';
   document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(fr)});
@@ -83,7 +83,14 @@
 
   // геймпады: 0 крестик/A — ОК и пропуск, 1 B/круг — назад, d-pad 12-15, левый стик
   var prev={},slots=[];
-  window.PAD={slots:slots,on:true,onMove:null};
+  var MAP={};try{MAP=JSON.parse(sessionStorage.getItem('padmap')||'{}')}catch(e){}
+  var bindFor=null;
+  window.PAD={slots:slots,on:true,onMove:null,map:MAP};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-padb]');if(!b)return;bindFor=b.dataset.padb;labels()},true);
+  function labels(){[].forEach.call(document.querySelectorAll('[data-padb]'),function(b){var i=b.dataset.padb,seat=b.closest('.seat');if(seat&&seat.classList.contains('isbot')){b.textContent='';return}
+    b.classList.toggle('wait',bindFor===i);b.classList.toggle('on',MAP[i]!=null&&bindFor!==i);
+    b.textContent=bindFor===i?'Нажмите кнопку…':(MAP[i]!=null?'🎮 Геймпад '+(+MAP[i]+1)+' · сменить':'🎮 Привязать геймпад')})}
+  setInterval(labels,500);
   function poll(){
     var gps=navigator.getGamepads?navigator.getGamepads():[];
     var now=performance.now();
@@ -92,6 +99,13 @@
       if(slots.indexOf(g.index)<0)slots.push(g.index);
       var p=prev[g.index]||(prev[g.index]={b:[],ax:0,ay:0,t:0}),B=g.buttons;
       function pr(k){return B[k]&&B[k].pressed}
+      if(bindFor!==null){
+        var any=false;for(var q=0;q<B.length;q++)if(pr(q)&&!p.b[q])any=true;
+        if(any){var taken=Object.keys(MAP).some(function(k){return k!==bindFor&&MAP[k]===g.index});
+          if(!taken){MAP[bindFor]=g.index;try{sessionStorage.setItem('padmap',JSON.stringify(MAP))}catch(e){}bindFor=null;labels()}}
+        for(var q2=0;q2<B.length;q2++)p.b[q2]=pr(q2);continue}
+      var tn=window.PADTURN?PADTURN():-1;
+      if(tn>=0&&MAP[tn]!=null&&g.index!==MAP[tn]){for(var q3=0;q3<B.length;q3++)p.b[q3]=pr(q3);continue}
       function edge(k){var d=pr(k)&&!p.b[k];return d}
       var ax=g.axes[0]||0,ay=g.axes[1]||0,d=null;
       if(pr(14)||ax<-.55)d='left';else if(pr(15)||ax>.55)d='right';else if(pr(12)||ay<-.55)d='up';else if(pr(13)||ay>.55)d='down';
