@@ -6,20 +6,20 @@
 var BASE=(typeof document!=='undefined'&&document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'')+'ships/';
 var PCT=[.55,.70,.85,1];                       // доля от потолка на этапах 0..3
 var SHIPS=[
- {id:'raid',  n:'Галеон Рейд',      pow:7,dod:3,kmh:750,hp:70,price:90,art:1},
- {id:'shark', n:'SharkMarine',      pow:4,dod:5,kmh:500,hp:40,price:35,art:1},
- {id:'renn',  n:'Роннисанс',        pow:4,dod:7,kmh:650,hp:40,price:60,art:1},
- {id:'neo',   n:'Неошторм',         pow:3,dod:8,kmh:650,hp:30,price:50,art:1},
- {id:'donat', n:'Донат',            pow:6,dod:3,kmh:550,hp:60,price:60,art:1},
- {id:'destr', n:'Destroyer',        pow:7,dod:3,kmh:550,hp:50,price:60,art:1},
- {id:'love',  n:'Lovegate',         pow:4,dod:7,kmh:650,hp:30,price:50,art:1},
- {id:'king',  n:'Любовь короля',    pow:4,dod:7,kmh:600,hp:40,price:55,art:1},
- {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:650,hp:30,price:65,art:1},
+ {id:'raid',  n:'Галеон Рейд',      pow:7,dod:3,kmh:550,hp:70,price:90,art:1},
+ {id:'shark', n:'SharkMarine',      pow:4,dod:5,kmh:650,hp:40,price:35,art:1},
+ {id:'renn',  n:'Роннисанс',        pow:4,dod:7,kmh:600,hp:50,price:60,art:1},
+ {id:'neo',   n:'Неошторм',         pow:3,dod:8,kmh:650,hp:45,price:50,art:1},
+ {id:'donat', n:'Донат',            pow:6,dod:3,kmh:550,hp:65,price:60,art:1},
+ {id:'destr', n:'Destroyer',        lz:4,pow:7,dod:3,kmh:500,hp:65,price:60,art:1},
+ {id:'love',  n:'Lovegate',         pow:4,dod:7,kmh:680,hp:40,price:50,art:1},
+ {id:'king',  n:'Любовь короля',    pow:4,dod:7,kmh:670,hp:42,price:55,art:1},
+ {id:'wave',  n:'Летящий по волнам',pow:5,dod:8,kmh:690,hp:40,price:65,art:1},
  // базовый корабль: все стартуют на нём; не продаётся и не выбирается в списках; 6 цветов игрока (img с 3-м аргументом)
  // корабль Белого Охотника (hunt): выдаётся ему со старта (этап 0), качается как у всех; не продаётся и в списках выбора не показывается
- {id:'hunt',  n:'Белый Охотник',    pow:6,dod:5,kmh:650,hp:50,price:70,art:1,base:1},
- {id:'dozor', n:'Корабль Рубежа',   pow:5,dod:4,kmh:600,hp:40,price:55,art:1,base:1},
- {id:'base',  n:'Базовый корабль',  pow:3,dod:3,kmh:500,hp:20,price:0,art:1,base:1}
+ {id:'hunt',  n:'Белый Охотник',    pow:6,dod:5,kmh:650,hp:45,price:70,art:1,base:1},
+ {id:'dozor', n:'Корабль Рубежа',   pow:5,dod:4,kmh:670,hp:45,price:55,art:1,base:1},
+ {id:'base',  n:'Базовый корабль',  pow:3,dod:3,kmh:500,hp:35,price:0,art:1,base:1}
 ];
 function by(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i];return null}
 function rnd(v,s){return Math.round(v/s)*s}
