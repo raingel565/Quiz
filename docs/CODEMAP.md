@@ -102,7 +102,7 @@ backStep:8322, saveWrite:8489, saveClear:8490, saveBegin:8491, saveMove:8492, re
 - `assets/aspid3d.js` (59 стр.) init:8, load:18, draw:38, loop:51
 - `assets/col.html` (21 стр.) 
 - `assets/conlobby.js` (124 стр.) U:8, setU:9, mk:80, take:81, build:84, arrange:110, start:118
-- `assets/conmenu.js` (101 стр.) txt:35, acts:36, infos:44, items:50, pos:51, paint:55, can:72, openM:73, closeM:74
+- `assets/conmenu.js` (118 стр.) txt:36, esc:37, splitCost:38, acts:39, infos:47, islandActs:53, items:61, pos:67, paint:71, can:87, openM:88, closeM:89
 - `assets/deck3d.js` (107 стр.) init:34, load:44, points:60, frame:64, dkPhys:78, draw:85, loop:99
 - `assets/duel-scene.js` (1264 стр.) hitstop:58, frame:59, startClock:61, stopClock:62, run:65, lagAng:70, mix:94, solve:95, bone:112, circ:114, attachSword:155, el:164, burst:165, ring:167, flash:168, shake:169, hitFx:170, tdot:347, flyer:348, boom:354, cutAt:355, bolt:356, hearts:372, cloud:373, sphere:375, legFlame:377, stretchArm:381, rubberArms:386, zap:561, cloud2:563, bladeFollow:565, crackTo:567, groundRings:571, attachCrown:722, legFlameC:759, bodyFlame:764, shade:766, shadeIn:768, shadeOut:769, bodyAura:824
 - `assets/pad.js` (199 стр.) vis:19, cands:29, ocBuild:35, ocTick:45, ocOff:52, islandImg:53, show:58, move:69, ok:97, skip:105, back:111, kbOk:147, labels:148, gameFrame:153, toGame:155, padGame:156, poll:165, pr:172, edge:182
