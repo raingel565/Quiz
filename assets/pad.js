@@ -7,6 +7,12 @@
   document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('console')});
   var css=document.createElement('style');
   css.textContent='#padfr{position:fixed;z-index:2147483000;pointer-events:none;border:2px solid #7fd0ff;border-radius:12px;box-shadow:0 0 0 1px rgba(10,25,45,.55);transition:left .09s,top .09s,width .09s,height .09s;display:none}'
+   +'body.console{user-select:none}'
+   +'@media(min-width:1000px){body.console .modal.lobby{width:min(1180px,94vw)!important;max-width:none!important;display:grid!important;grid-template-columns:1fr 1fr;gap:14px 24px;align-content:center;margin:auto!important;max-height:96vh;overflow:auto}@media(min-width:1500px) and (min-height:820px){body.console .modal.lobby{zoom:1.3}}'
+   +'body.console .modal.lobby>*{margin:0;min-width:0}body.console .modal.lobby>header{grid-column:1/-1}'
+   +'body.console .modal.lobby>:nth-child(2){grid-column:1;grid-row:2}body.console .modal.lobby>:nth-child(4){grid-column:1;grid-row:3}'
+   +'body.console .modal.lobby>:nth-child(3){grid-column:2;grid-row:2}body.console .modal.lobby>:nth-child(5){grid-column:2;grid-row:3}body.console .modal.lobby>:nth-child(6){grid-column:2;grid-row:4}'
+   +'body.console .modal.lobby .seats{grid-template-columns:1fr 1fr}}'
    +'body.console{user-select:none}.seat .padb{grid-column:1/-1;grid-row:2;justify-self:start;margin:2px 0 0;white-space:nowrap;font:600 12px/1 inherit;padding:7px 11px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cfe0ff;cursor:pointer}.seat .padb.on{border-color:#7fd0ff;color:#7fd0ff}.seat .padb.wait{border-color:#f2b84a;color:#f2b84a}.seat.isbot .padb{display:none}';
   document.head.appendChild(css);
   var fr=document.createElement('div');fr.id='padfr';
@@ -75,21 +81,29 @@
 
   var KEY={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
   document.addEventListener('keydown',function(e){
+    if(bindFor!==null){if(e.key==='Escape'){bindFor=null;labels();return}if(!/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)){e.preventDefault();var tk=Object.keys(MAP).some(function(k){return k!==bindFor&&MAP[k]==='kb'});if(!tk){MAP[bindFor]='kb';try{sessionStorage.setItem('padmap',JSON.stringify(MAP))}catch(x){}bindFor=null;labels()}return}}
+    var gfr=gameFrame();
+    if(gfr&&kbOk()){var k=e.key;if(KEY[k]||k===' '||k==='Enter'||k==='l'||k==='L'||k==='Escape'){e.preventDefault();
+      if(k==='ArrowLeft')toGame(gfr,{dir:-1});else if(k==='ArrowRight')toGame(gfr,{dir:1});else if(k==='ArrowUp')toGame(gfr,{sail:1});else if(k==='ArrowDown')toGame(gfr,{sail:0});
+      else if(k===' '||k==='Enter')toGame(gfr,{fire:1,start:1});else if(k==='l'||k==='L')toGame(gfr,{laser:1});else if(k==='Escape')toGame(gfr,{quit:1})}return}
+    if(!kbOk())return;
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key!=='Escape'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
     if(KEY[e.key]){e.preventDefault();move(KEY[e.key])}
     else if(e.key==='Enter'||e.key===' '){e.preventDefault();ok()}
     else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}
   },true);
 
+  document.addEventListener('keyup',function(e){var gfr=gameFrame();if(gfr&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))toGame(gfr,{dir:0})},true);
   // геймпады: 0 крестик/A — ОК и пропуск, 1 B/круг — назад, d-pad 12-15, левый стик
   var prev={},slots=[];
   var MAP={};try{MAP=JSON.parse(sessionStorage.getItem('padmap')||'{}')}catch(e){}
   var bindFor=null;
   window.PAD={slots:slots,on:true,onMove:null,map:MAP};
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-padb]');if(!b)return;bindFor=b.dataset.padb;labels()},true);
+  function kbOk(){var tn=window.PADTURN?PADTURN():-1;if(tn<0||MAP[tn]==null)return true;return MAP[tn]==='kb'}
   function labels(){[].forEach.call(document.querySelectorAll('[data-padb]'),function(b){var i=b.dataset.padb,seat=b.closest('.seat');if(seat&&seat.classList.contains('isbot')){b.textContent='';return}
     b.classList.toggle('wait',bindFor===i);b.classList.toggle('on',MAP[i]!=null&&bindFor!==i);
-    b.textContent=bindFor===i?'Нажмите кнопку…':(MAP[i]!=null?'🎮 Геймпад '+(+MAP[i]+1)+' · сменить':'🎮 Привязать геймпад')})}
+    b.textContent=bindFor===i?'Нажмите кнопку или клавишу…':(MAP[i]==='kb'?'⌨️ Клавиатура · сменить':MAP[i]!=null?'🎮 Геймпад '+(+MAP[i]+1)+' · сменить':'🎮 / ⌨️ Привязать управление')})}
   setInterval(labels,500);
   // игра в iframe (гонка, заплыв, дуэль): геймпад ходящего игрока управляет кораблём
   function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr');return f&&f.contentWindow&&f.offsetParent!==null?f:null}
