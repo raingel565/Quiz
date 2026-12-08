@@ -9,20 +9,20 @@
     {d:'up',ic:'⏩',nm:'Ход',g:['end','move','duel','fire']},
     {d:'right',ic:'🃏',nm:'Купить',g:['cards','flag','task']},
     {d:'down',ic:'💰',nm:'Рынок',g:['market','tre']},
-    {d:'left',ic:'📖',nm:'Журнал и карта',info:1}
+    {d:'left',ic:'📖',nm:'Журнал',info:1}
   ];
   var css=document.createElement('style');
   css.textContent=[
     '#cmenu{position:fixed;z-index:2147482900;display:none;font:500 clamp(15px,.85vw,19px)/1.3 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#f2f7ff;user-select:none}',
-    '#cmenu .cx{position:relative;width:12.4em;height:12.4em;border-radius:50%;background:rgba(14,22,36,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16)}',
-    '#cmenu .ci{position:absolute;width:2.9em;height:2.9em;margin:-1.45em 0 0 -1.45em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);transition:background .1s,border-color .1s,transform .1s}',
-    '#cmenu .ci.sel{background:rgba(127,208,255,.28);border-color:#7fd0ff;transform:scale(1.08)}',
+    '#cmenu .cx{position:relative;width:15em;height:14.5em}',
+    '#cmenu .ci{position:absolute;width:3em;height:3em;margin:-1.5em 0 0 -1.5em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35em;background:#0f1722;border:1px solid #3a4f66;transition:background .1s,border-color .1s,transform .1s}',
+    '#cmenu .ci.sel{background:#16324a;border-color:#7fd0ff;transform:scale(1.1)}',
     '#cmenu .ci.off{opacity:.35}',
-    '#cmenu .cc{position:absolute;left:50%;top:50%;width:5em;margin:-1.3em 0 0 -2.5em;text-align:center;font-size:.92em;font-weight:600;line-height:1.2;color:#fff}',
-    '#cmenu .cl{position:absolute;left:13.2em;bottom:0;min-width:19em;max-width:26em;max-height:20em;overflow:auto;padding:.4em;border-radius:.8em;background:rgba(14,22,36,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16)}',
+    '#cmenu .cn{position:absolute;transform:translateX(-50%);padding:.25em .7em;border-radius:999px;background:#0f1722;border:1px solid #3a4f66;font-weight:600;font-size:.95em;white-space:nowrap;color:#fff}#cmenu .cn.sel{background:#16324a;border-color:#7fd0ff}#cmenu .cn.off,#cmenu .ci.off{opacity:.4}',
+    '#cmenu .cl{position:absolute;left:15.4em;bottom:0;min-width:19em;max-width:26em;max-height:20em;overflow:auto;padding:.4em;border-radius:.8em;background:#0f1722;border:1px solid #3a4f66}',
     '#cmenu .cr{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:.6em .8em;border-radius:.5em;border:1px solid transparent}',
     '#cmenu .cr .rc{color:#9fc4e6;font-size:.88em;white-space:nowrap}',
-    '#cmenu .cr.sel{background:rgba(127,208,255,.2);border-color:#7fd0ff}',
+    '#cmenu .cr.sel{background:#16324a;border-color:#7fd0ff}',
     '#cmenu .cr.off{opacity:.45}',
     '#cmenu .ce{padding:.6em .8em;color:#b4c3d8}',
     '#cmhint{position:fixed;z-index:2147482800;display:none;padding:.35em .8em;border-radius:999px;background:rgba(14,22,36,.78);border:1px solid rgba(255,255,255,.18);color:#e4eeff;font:500 clamp(13px,.75vw,16px)/1.2 -apple-system,system-ui,sans-serif;pointer-events:none}'
@@ -60,11 +60,10 @@
     var p=pos();box.style.display='block';box.style.left=p.x+'px';box.style.top=p.y+'px';box.style.transform='translateY(-100%)';
     var h='<div class="cx">';
     SECT.forEach(function(s,i){
-      var tot=items(s).length;
-      var xy={up:[50,14],right:[86,50],down:[50,86],left:[14,50]}[s.d];
-      h+='<div class="ci'+(i===si?' sel':'')+(tot?'':' off')+'" style="left:'+xy[0]+'%;top:'+xy[1]+'%">'+s.ic+'</div>';
+      var tot=items(s).length,xy={up:[50,13],right:[85,47],down:[50,76],left:[15,47]}[s.d],c=(tot?'':' off')+(i===si?' sel':'');
+      h+='<div class="ci'+c+'" style="left:'+xy[0]+'%;top:'+xy[1]+'%">'+s.ic+'</div><div class="cn'+c+'" style="left:'+xy[0]+'%;top:calc('+xy[1]+'% + 2.15em)">'+s.nm+'</div>';
     });
-    h+='<div class="cc">'+SECT[si].nm+'</div></div>';
+    h+='</div>';
     if(lvl===1){
       var it=items(SECT[si]);
       h+='<div class="cl">'+(it.length?it.map(function(x,i){var c=splitCost(x.label);return '<div class="cr'+(i===ri?' sel':'')+(x.dis?' off':'')+'"><span>'+esc(c[0])+'</span>'+(c[1]?'<span class="rc">'+esc(c[1])+'</span>':'')+'</div>'}).join(''):'<div class="ce">Сейчас нечего</div>')+'</div>';
