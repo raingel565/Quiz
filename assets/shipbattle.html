@@ -157,7 +157,7 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 #res button{width:100%;margin:0!important;border-radius:2px;padding:13px 14px;font:600 13px system-ui;letter-spacing:.12em;text-transform:uppercase;box-shadow:none;cursor:pointer}
 #res .qb{background:rgba(90,209,255,.05);color:#cfeeff;border:1px solid rgba(110,200,245,.45);font-weight:500;letter-spacing:.06em;text-transform:none;font-size:13px}
 #res .qb:active{background:rgba(90,209,255,.18)}
-html.wide #go,html.wide #fb{display:none!important}html.wide #wheelw,html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide,html.wide body{height:100%;margin:0}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}</style></head><script>try{if(/[?&]pad=1/.test(location.search)||(parent!==window&&/[?&]console=1/.test(parent.location.search)))document.documentElement.classList.add('wide')}catch(e){}</script><body><div id="wrap">
+html.wide #go,html.wide #fb{display:none!important}html.wide #lzb::after{content:'L · □';position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:600 12px system-ui;color:#cfe0ff;white-space:nowrap;text-shadow:0 1px 2px #000}html.wide #wheelw,html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide,html.wide body{height:100%;margin:0}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}</style></head><script>try{if(/[?&]pad=1/.test(location.search)||(parent!==window&&/[?&]console=1/.test(parent.location.search)))document.documentElement.classList.add('wide')}catch(e){}</script><body><div id="wrap">
 <div id="ar">
 <video id="bg" src="buster.mp4" autoplay muted loop playsinline></video>
 <div id="seaz" style="position:absolute;inset:0;pointer-events:none"></div><div id="dbl" style="position:absolute;inset:0;pointer-events:none;z-index:0"></div><div class="vig"></div><canvas id="em"></canvas>
@@ -329,7 +329,8 @@ function hotDodge(){var att=HOT.att,def=HOT.def;setView(def,att);phase='def';gol
 function hotNext(){HOT.vol++;if(HOT.vol>=HR*2||HP[me]<=0||HP[foe]<=0)hotEnd();else hotShoot()}
 function hotEnd(){var a=HP[me],b=HP[foe],note='',w;if(a!==b)w=a>b?me:foe;else if(HOT.hits[me]!==HOT.hits[foe]){w=HOT.hits[me]>HOT.hits[foe]?me:foe;note=' Прочность равна: победа по числу попаданий в центр.'}else{w=foe;note=' Полная ничья: побеждает защищавшийся последним.'}
  RESH=w===me?0:1;showEnd('ПОБЕДА: '+pn(w),'#7be0b0','Прочность: '+pn(me)+' '+Math.max(0,a)+', '+pn(foe)+' '+Math.max(0,b)+'.'+note)}
-$('lzb').addEventListener('pointerdown',function(e){e.preventDefault();if(LZN<=0)return;if(NX.on){netFire(true);return}if(phase==='aim'){LZN--;fire(true);updLZ()}else if(phase==='rec'&&HOT.shots.length<3){LZN--;hotTap(true);updLZ()}});
+function lzFire(){if(LZN<=0)return;if(NX.on){netFire(true);return}if(phase==='aim'){LZN--;fire(true);updLZ()}else if(phase==='rec'&&HOT.shots.length<3){LZN--;hotTap(true);updLZ()}}
+$('lzb').addEventListener('pointerdown',function(e){e.preventDefault();lzFire()});
 function act(){if(NX.on)return netFire(false);if(phase==='idle'){start();return 1}else if(phase==='aim'){fire();return 1}else if(phase==='rec'){hotTap();return 1}return 0}
 go.addEventListener('pointerdown',function(e){e.preventDefault();if(act()){$('fr').style.opacity=1;setTimeout(function(){$('fr').style.opacity=0},380)}});
 $('rb').addEventListener('click',function(){try{if(mode==='net')parent.postMessage({gl:'shipnet',w:NX.res.w,lzMine:NX.res.lzMine,lzOp:NX.res.lzOp,role:NX.role},'*');else if(mode==='hot')parent.postMessage({gl:'ship2',w:RESH,lz1:LZ0S.r-LZS.r,lz2:LZ0S.g-LZS.g},'*');else parent.postMessage({gl:'ship',win:!!RESW,lz:LZ0-LZN,hp:Math.max(0,hpM)},'*')}catch(e){}return;$('res').style.display='none';$('brief').style.display='none';HOT=null;phase='idle';$('sel').style.opacity=1;$('sel').style.pointerEvents='';gol.textContent='К бою';applyAll()});
@@ -341,7 +342,7 @@ function wend(e){if(e.pointerId===wid){WD=false;wid=null}}
 wh.addEventListener('pointerup',wend);wh.addEventListener('pointercancel',wend);
 document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')kd=-1;else if(e.key==='ArrowRight')kd=1;else if(e.key===' '){e.preventDefault();act()}});
 document.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight')kd=0});
-addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pad')return;if(d.dir!=null)kd=d.dir<-.2?-1:d.dir>.2?1:0;if(d.fire)act();if(d.start&&$('go2'))$('go2').click()});
+addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pad')return;if(d.dir!=null)kd=d.dir<-.2?-1:d.dir>.2?1:0;if(d.fire)act();if(d.laser)lzFire();if(d.start&&$('go2'))$('go2').click()});
 $('dbgb').addEventListener('click',function(){DBG=!DBG;$('dbgb').classList.toggle('on',DBG);$('lg').style.display=DBG?'block':'none';if(!DBG){$('hbm').style.display=$('hbe').style.display='none'}});
 var cv=$('em'),cx=cv.getContext('2d'),P=[];function rs(){cv.width=ar.clientWidth;cv.height=ar.clientHeight}
 function ember(){cx.clearRect(0,0,cv.width,cv.height);if(P.length<38&&Math.random()<.5)P.push({x:Math.random()*cv.width,y:cv.height+5,v:.6+Math.random()*1.6,r:.8+Math.random()*1.8,a:.5+Math.random()*.5,d:Math.random()*6});
