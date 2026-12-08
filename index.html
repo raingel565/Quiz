@@ -4,7 +4,7 @@
 <title>Бездна</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="assets/deck3d.js?v=8"></script><script type="module" src="assets/rex3d.js?v=6"></script><script type="module" src="assets/aspid3d.js?v=1"></script>
-<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=2"></script><script src="assets/conlobby.js?v=6"></script>
+<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=3"></script><script src="assets/conlobby.js?v=6"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -6707,15 +6707,15 @@ function dkFx(wk,W,H,Yh,layer){
   return h;
 }
 // зум двумя пальцами, перетаскивание при увеличении, двойной тап — сброс
-function dkZoomTo(t,sc){ // плавно приблизить палубу к элементу t
-  const el=document.getElementById('deck');if(!el||!t)return;const r=el.getBoundingClientRect(),b=t.getBoundingClientRect(),W=el.clientWidth,H=el.clientHeight,s0=DK.z.s||1;
+function dkZoomTo(t,sc){ // плавно приблизить палубу к элементу t (в консоли зума нет)
+  if(DK_CONS)return;const el=document.getElementById('deck');if(!el||!t)return;const r=el.getBoundingClientRect(),b=t.getBoundingClientRect(),W=el.clientWidth,H=el.clientHeight,s0=DK.z.s||1;
   const cx=((b.left+b.width/2-r.left)-DK.z.x)/s0,cy=((b.top+b.height/2-r.top)-DK.z.y)/s0,s=sc;
   DK.z={s,x:Math.min(0,Math.max(W-W*s,W/2-cx*s)),y:Math.min(0,Math.max(H-H*s,H/2-cy*s))};dkZoomApply();
 }
 function dkZoomApply(){const z=document.querySelector('#deck .dkz');if(z)z.style.transform=DK.z.s>1.01?'translate('+DK.z.x.toFixed(1)+'px,'+DK.z.y.toFixed(1)+'px) scale('+DK.z.s.toFixed(3)+')':''}
 (function(){const pts=new Map();let p0=null,lastTap=0,moved=false;
   const clamp=()=>{const el=document.getElementById('deck');if(!el)return;const W=el.clientWidth,H=el.clientHeight,s=DK.z.s;DK.z.x=Math.min(0,Math.max(W-W*s,DK.z.x));DK.z.y=Math.min(0,Math.max(H-H*s,DK.z.y))};
-  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('#deck');if(!el||e.target.closest('.dkui'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('#deck');if(DK_CONS||!el||e.target.closest('.dkui'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
     if(pts.size===2){const a=[...pts.values()],r=el.getBoundingClientRect();p0={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),s:DK.z.s,x:DK.z.x,y:DK.z.y,cx:(a[0].x+a[1].x)/2-r.left,cy:(a[0].y+a[1].y)/2-r.top}}
     else if(pts.size===1)p0={pan:1,x0:e.clientX,y0:e.clientY,x:DK.z.x,y:DK.z.y}},{passive:true});
   document.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!p0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -6726,7 +6726,7 @@ function dkZoomApply(){const z=document.querySelector('#deck .dkz');if(z)z.style
     if(moved)DK.drag=Date.now();p0=null}};
   document.addEventListener('pointerup',up,{passive:true});document.addEventListener('pointercancel',up,{passive:true});
   // колесо мыши на ПК: приближение палубы (под курсор); при масштабе 1 и прокрутке вниз страница листается как обычно
-  document.addEventListener('wheel',e=>{const el=e.target.closest&&e.target.closest('#deck');if(!el||e.target.closest('.dkui')||e.ctrlKey)return;
+  document.addEventListener('wheel',e=>{const el=e.target.closest&&e.target.closest('#deck');if(DK_CONS||!el||e.target.closest('.dkui')||e.ctrlKey)return;
     if(e.deltaY>0&&DK.z.s<=1.01)return;e.preventDefault();const r=el.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,s0=DK.z.s,s1=Math.min(3,Math.max(1,s0*Math.exp(-e.deltaY*0.002)));
     DK.z.x=cx-(cx-DK.z.x)*s1/s0;DK.z.y=cy-(cy-DK.z.y)*s1/s0;DK.z.s=s1;clamp();dkZoomApply()},{passive:false});
 })();
@@ -6807,9 +6807,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('[data-galopen]')){DK.galOpen=!DK.galOpen;DK.sig='';render();return}
   if(e.target.closest&&e.target.closest('.dkegght,[data-dolpick],[data-catpick],[data-penpick]'))dkHintHide();
   if(e.target.closest&&e.target.closest('.dkegght')){return}
-  if(e.target.closest&&e.target.closest('[data-dolpick]')){if(botTurnLock())return;if(!(DK.z.s>=1.5)){dkZoomTo(e.target.closest('[data-dolpick]'),2.4);return}const i=ACTS.findIndex(a=>/Дельфины/.test(a.label)&&!a.dis);if(i>=0)submit({t:'a',i});return}
-  if(e.target.closest&&e.target.closest('[data-catpick]')){if(botTurnLock())return;if(!(DK.z.s>=1.5)){dkZoomTo(e.target.closest('[data-catpick]'),2.4);return}const i=ACTS.findIndex(a=>/Кот:/.test(a.label)&&!a.dis);if(i>=0)submit({t:'a',i});return}
-  if(e.target.closest&&e.target.closest('[data-penpick]')){if(botTurnLock())return;if(!(DK.z.s>=1.5)){dkZoomTo(e.target.closest('[data-penpick]'),2.4);return}const i=ACTS.findIndex(a=>/Пингвины/.test(a.label)&&!a.dis);if(i>=0)submit({t:'a',i});return}
+  if(e.target.closest&&e.target.closest('[data-dolpick]')){if(botTurnLock())return;if(!DK_CONS&&!(DK.z.s>=1.5)){dkZoomTo(e.target.closest('[data-dolpick]'),2.4);return}const i=ACTS.findIndex(a=>/Дельфины/.test(a.label)&&!a.dis);if(i>=0)submit({t:'a',i});return}
+  if(e.target.closest&&e.target.closest('[data-catpick]')){if(botTurnLock())return;if(!DK_CONS&&!(DK.z.s>=1.5)){dkZoomTo(e.target.closest('[data-catpick]'),2.4);return}const i=ACTS.findIndex(a=>/Кот:/.test(a.label)&&!a.dis);if(i>=0)submit({t:'a',i});return}
+  if(e.target.closest&&e.target.closest('[data-penpick]')){if(botTurnLock())return;if(!DK_CONS&&!(DK.z.s>=1.5)){dkZoomTo(e.target.closest('[data-penpick]'),2.4);return}const i=ACTS.findIndex(a=>/Пингвины/.test(a.label)&&!a.dis);if(i>=0)submit({t:'a',i});return}
   if(e.target.closest&&e.target.closest('[data-galclose]')){DK.galOpen=false;DK.sig='';render();return}
   if(e.target.closest&&e.target.closest('[data-dkon]')){try{localStorage.setItem('nv_deck','1')}catch(_){}DK.sig='';render();return}
   const b=e.target.closest&&e.target.closest('#deck .dkhit.pk');if(!b||(DK.drag&&Date.now()-DK.drag<250))return;

@@ -42,16 +42,25 @@
       var best=null,bd=1e9;list.forEach(function(e){var r=e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-innerWidth/2,r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=e}});
       show(best);return;
     }
-    var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9;
+    var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9,fb=null,fs=1e9;
     list.forEach(function(e){
-      if(e===cur)return;
-      var r=e.getBoundingClientRect(),dx=r.left+r.width/2-ax,dy=r.top+r.height/2-ay,main,side;
-      if(dir==='up'){main=-dy;side=Math.abs(dx)}else if(dir==='down'){main=dy;side=Math.abs(dx)}
-      else if(dir==='left'){main=-dx;side=Math.abs(dy)}else{main=dx;side=Math.abs(dy)}
-      if(main<=2)return;
-      var s=main+side*2;
-      if(s<bs){bs=s;best=e}
+      if(e===cur||e.contains(cur)||cur.contains(e))return;
+      var r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,gap,side,ctr;
+      // gap — зазор вперёд по направлению; side — зазор вбок (0, если диапазоны перекрываются)
+      if(dir==='down'||dir==='up'){
+        if(dir==='down'?cy<=ay+2:cy>=ay-2)return;
+        gap=Math.max(0,dir==='down'?r.top-a.bottom:a.top-r.bottom);side=Math.max(0,Math.max(a.left,r.left)-Math.min(a.right,r.right))*-1;
+        side=Math.max(0,Math.max(a.left-r.right,r.left-a.right));ctr=Math.abs(cx-ax);
+      }else{
+        if(dir==='right'?cx<=ax+2:cx>=ax-2)return;
+        gap=Math.max(0,dir==='right'?r.left-a.right:a.left-r.right);
+        side=Math.max(0,Math.max(a.top-r.bottom,r.top-a.bottom));ctr=Math.abs(cy-ay);
+      }
+      var sc=gap+side*3+ctr*.25;
+      // в «конусе» (вбок не больше, чем вперёд) — основной выбор, остальное — запасной
+      if(side<=gap+12){if(sc<bs){bs=sc;best=e}}else if(sc<fs){fs=sc;fb=e}
     });
+    if(!best)best=fb;
     if(best)show(best);
   }
   function ok(){
@@ -93,7 +102,7 @@
   var prev={},slots=[];
   var MAP={};try{MAP=JSON.parse(sessionStorage.getItem('padmap')||'{}')}catch(e){}
   var bindFor=null;
-  window.PAD={slots:slots,on:true,onMove:null,map:MAP};
+  window.PAD={slots:slots,on:true,onMove:null,map:MAP,dbg:function(){return{cur:cur,list:cands()}}};
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-padb]');if(!b)return;bindFor=b.dataset.padb;labels()},true);
   function kbOk(){var tn=window.PADTURN?PADTURN():-1;if(tn<0||MAP[tn]==null)return true;return MAP[tn]==='kb'}
   function labels(){[].forEach.call(document.querySelectorAll('[data-padb]'),function(b){var i=b.dataset.padb,seat=b.closest('.seat');if(seat&&seat.classList.contains('isbot')){b.textContent='';return}
