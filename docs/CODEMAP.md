@@ -102,9 +102,10 @@ backStep:8322, saveWrite:8489, saveClear:8490, saveBegin:8491, saveMove:8492, re
 - `assets/aspid3d.js` (59 стр.) init:8, load:18, draw:38, loop:51
 - `assets/col.html` (21 стр.) 
 - `assets/conlobby.js` (124 стр.) U:8, setU:9, mk:80, take:81, build:84, arrange:110, start:118
+- `assets/conmenu.js` (101 стр.) txt:35, acts:36, infos:44, items:50, pos:51, paint:55, can:72, openM:73, closeM:74
 - `assets/deck3d.js` (107 стр.) init:34, load:44, points:60, frame:64, dkPhys:78, draw:85, loop:99
 - `assets/duel-scene.js` (1264 стр.) hitstop:58, frame:59, startClock:61, stopClock:62, run:65, lagAng:70, mix:94, solve:95, bone:112, circ:114, attachSword:155, el:164, burst:165, ring:167, flash:168, shake:169, hitFx:170, tdot:347, flyer:348, boom:354, cutAt:355, bolt:356, hearts:372, cloud:373, sphere:375, legFlame:377, stretchArm:381, rubberArms:386, zap:561, cloud2:563, bladeFollow:565, crackTo:567, groundRings:571, attachCrown:722, legFlameC:759, bodyFlame:764, shade:766, shadeIn:768, shadeOut:769, bodyAura:824
-- `assets/pad.js` (157 стр.) vis:19, cands:29, show:31, move:38, ok:66, skip:74, back:80, kbOk:107, labels:108, gameFrame:113, toGame:115, padGame:116, poll:125, pr:132, edge:142
+- `assets/pad.js` (199 стр.) vis:19, cands:29, ocBuild:35, ocTick:45, ocOff:52, islandImg:53, show:58, move:69, ok:97, skip:105, back:111, kbOk:147, labels:148, gameFrame:153, toGame:155, padGame:156, poll:165, pr:172, edge:182
 - `assets/party.html` (156 стр.) drawSlots:48, addSlot:53, startMatch:60, send:77, finish:92, poll:124, pr:129, edge:130
 - `assets/rex3d.js` (72 стр.) init:9, load:19, draw:44, loop:64
 - `assets/shipbattle.html` (602 стр.) pn:192, updLZ:194, lvOf:195, baseArt:198, stat:199, pS:200, mkBoss:201, nx:202, fxm:203, seaUp:204, lowfx:205, say:207, later:208, setHp:209, dots:210, drawSel:211, layout:223, applyAll:224, dmgOf:231, fl:233, fx:235, dbSvg:241, poly:242, dbInit:252, dbPlace:256, dbLayout:259, dbBreak:261, dbBeam:266, beam:267, mz:273, shake:274, hitFlash:275, flick:276, anim:277, hb:280, tick:281, aim:292, fire:294, defend:302, showEnd:307

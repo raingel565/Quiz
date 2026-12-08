@@ -57,6 +57,7 @@
   }
   function show(e){
     cur=e;
+    if(window.CMENU&&CMENU.isOpen()){fr.style.display='none';ocOff();return}
     if(!e){fr.style.display='none';ocOff();return}
     var im=islandImg(e);
     if(im){fr.style.display='none';ocImg=im;oc.style.display='block';ocKey='';if(!ocRaf)ocRaf=requestAnimationFrame(ocTick);return}
@@ -121,6 +122,15 @@
       if(k==='ArrowLeft')toGame(gfr,{dir:-1});else if(k==='ArrowRight')toGame(gfr,{dir:1});else if(k==='ArrowUp')toGame(gfr,{sail:1});else if(k==='ArrowDown')toGame(gfr,{sail:0});
       else if(k===' '||k==='Enter')toGame(gfr,{fire:1,start:1});else if(k==='l'||k==='L')toGame(gfr,{laser:1});else if(k==='Escape')toGame(gfr,{quit:1})}return}
     if(!kbOk())return;
+    var cm=window.CMENU;
+    if(cm&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))){
+      if(e.key==='Tab'||e.key==='q'||e.key==='Q'){e.preventDefault();cm.toggle();return}
+      if(cm.isOpen()){
+        if(KEY[e.key]){e.preventDefault();cm.dir(KEY[e.key])}
+        else if(e.key==='Enter'||e.key===' '){e.preventDefault();cm.ok()}
+        else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();cm.back()}
+        return}
+    }
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key!=='Escape'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
     if(KEY[e.key]){e.preventDefault();move(KEY[e.key])}
     else if(e.key==='Enter'||e.key===' '){e.preventDefault();ok()}
@@ -172,9 +182,11 @@
       function edge(k){var d=pr(k)&&!p.b[k];return d}
       var ax=g.axes[0]||0,ay=g.axes[1]||0,d=null;
       if(pr(14)||ax<-.55)d='left';else if(pr(15)||ax>.55)d='right';else if(pr(12)||ay<-.55)d='up';else if(pr(13)||ay>.55)d='down';
-      if(d){if(now-p.t>(p.held?150:340)){p.t=now;p.held=true;if(!PAD.onMove||PAD.onMove(g.index,d)!==true)move(d)}}else p.held=false;
-      if(edge(0))ok();
-      if(edge(1))back();
+      if(d){if(now-p.t>(p.held?150:340)){p.t=now;p.held=true;if(window.CMENU&&CMENU.isOpen())CMENU.dir(d);else if(!PAD.onMove||PAD.onMove(g.index,d)!==true)move(d)}}else p.held=false;
+      if(edge(3)&&window.CMENU)CMENU.toggle();
+      if(window.CMENU&&CMENU.isOpen()){if(edge(0))CMENU.ok();if(edge(1))CMENU.back()}
+      else{if(edge(0))ok();
+      if(edge(1))back()}
       for(var k=0;k<B.length;k++)p.b[k]=pr(k);
     }
     requestAnimationFrame(poll);
