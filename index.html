@@ -4775,7 +4775,7 @@ function kwFx(ev,done){
   setTimeout(()=>{if(!fin&&v.readyState<2&&v.currentTime===0)end(true)},4000);
   if(STREAM.on)setTimeout(()=>end(),6000);
 }
-const WXL={still:'assets/still-w.mp4'+SFXV,zunvid:'assets/zunesha-w.mp4'+SFXV,aqua:'assets/aqua-w.mp4'+SFXV}; // горизонтальные версии роликов погоды для консоли
+const WXL={still:'assets/still-w.mp4'+SFXV,zunvid:'assets/zunesha-w.mp4'+SFXV,aqua:'assets/aqua-w.mp4'+SFXV,storm:'assets/storm-w.mp4'+SFXV}; // горизонтальные версии роликов погоды для консоли
 const wxSrc=(k,w)=>(w&&WXL[k])||WXVID[k];
 const WXVID={aqua:'assets/aqua.mp4'+SFXV,tarai:'assets/tarai.mp4'+SFXV,storm:'assets/storm-v.mp4'+SFXV,buster:'assets/buster.mp4'+SFXV,seaking:'assets/seaking.mp4'+SFXV,zunvid:'assets/zunesha.mp4'+SFXV,still:'assets/still.mp4'+SFXV};
 function aquaFx(ev,done){ // видео-заставки Аквапояса и Длани Морей: звук берётся из самого видео
