@@ -4,7 +4,7 @@
 <title>Бездна</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="assets/deck3d.js?v=8"></script><script type="module" src="assets/rex3d.js?v=6"></script><script type="module" src="assets/aspid3d.js?v=1"></script>
-<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=6"></script><script src="assets/conlobby.js?v=6"></script><script src="assets/conmenu.js?v=7"></script>
+<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=6"></script><script src="assets/conlobby.js?v=6"></script><script src="assets/conmenu.js?v=8"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1530,6 +1530,7 @@ body.wvk #evfx,body.wvk #cardfx,body.wvk #toasts,body.wvk .dgplate{display:none!
 #deck .dkship .dkpeng{position:absolute;left:37%;top:50%;width:27%;height:auto;animation:none;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 
 /* торговый галеон */
+#deck .dkql{position:absolute;z-index:5;padding:0;border:0;background:none;cursor:pointer;animation:dkbob 7s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}#deck .dkql img{width:100%;display:block;opacity:.85}#deck .dkql .dkqm{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:1.9em;height:1.9em;border-radius:50%;background:#0f1722;border:1px solid #7fd0ff;color:#fff;font:600 15px/1.8em system-ui;text-align:center}#deck .dkql .dkqt{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:999px;background:#0f1722;border:1px solid #3a4f66;color:#fff;font:500 11px system-ui}
 #deck .dkgal{position:absolute;z-index:5;padding:0;border:0;background:none;cursor:pointer;animation:dkbob 6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #deck .dkgal img{width:100%;display:block;pointer-events:none}
 #deck .dkgalb{position:absolute;z-index:8;transform:translateX(-50%);padding:6px 12px;border-radius:99px;border:1px solid rgba(130,211,245,.7);background:rgba(20,26,34,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#93d8f6;font:700 12px/1 var(--f-body,inherit);white-space:nowrap;cursor:pointer;animation:dkgp 2s ease-in-out infinite}
@@ -2051,7 +2052,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N312</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N313</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2771,7 +2772,7 @@ function mgFinish(ok){
 }
 function mgDraw(box){
   const M=UI.mg;
-  if(M.kind==='swim'||M.kind==='race'){box.innerHTML='<div class="small" style="margin:8px 0">'+GT_INFO[M.kind]+'</div><button class="btn primary" id="gtgo">Начать испытание</button>';const g=box.querySelector('#gtgo');if(g)g.onclick=()=>gtOpen(box);return}
+  if(M.kind==='swim'||M.kind==='race'){box.innerHTML='<div class="small" style="margin:8px 0">'+((M.key&&M.key.info)||GT_INFO[M.kind])+'</div><button class="btn primary" id="gtgo">Начать испытание</button>';const g=box.querySelector('#gtgo');if(g)g.onclick=()=>gtOpen(box);return}
   if(M.kind==='puzzle'){
     let h='<div class="small">Соберите плиту первоисточника: нажмите на два куска, и они поменяются местами. Обменов: '+M.moves+' из 20.</div><div class="mgpz">';
     M.perm.forEach((v,i)=>{h+='<button class="mgp'+(M.sel===i?' sel':'')+(v===i?' ok':'')+'" data-mgp="'+i+'" style="background-position:'+(v%3*50)+'% '+(Math.floor(v/3)*50)+'%"></button>'});
@@ -2866,7 +2867,7 @@ function gtOpen(box){ // заплыв или гонка: окно игры по�
   const art=so.id&&window.GLSHIPS&&GLSHIPS.get(so.id)&&GLSHIPS.get(so.id).art?so.id:'base';
   const old=document.getElementById('gtfr');if(old)old.remove();
   const f=document.createElement('iframe');f.id='gtfr';
-  f.src='assets/race/'+(pe.kind==='swim'?'endless':'index')+'.html?seed='+(1+Math.floor(Math.random()*9e6))+'&ship='+art+'&gt=1&gn='+encodeURIComponent(pe.gname||'Хранитель')+'&lvl=easy&spd='+(so.lv.spd|0)+'&dod='+(so.lv.dod|0)+'&pow='+(so.lv.pow|0)+'&v='+Date.now();
+  f.src='assets/race/'+(pe.kind==='swim'?'endless':'index')+'.html?seed='+(1+Math.floor(Math.random()*9e6))+'&ship='+art+'&gt='+(pe.gt||1)+'&gn='+encodeURIComponent(pe.gname||'Хранитель')+'&lvl=easy&spd='+(so.lv.spd|0)+'&dod='+(so.lv.dod|0)+'&pow='+(so.lv.pow|0)+'&v='+Date.now();
   f.setAttribute('allow','autoplay');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100000;background:#000';
   document.body.appendChild(f);
 }
@@ -2876,6 +2877,24 @@ function guardMind(p,loc){ // хранитель-загадка: вместо д
   const done=ok=>{if(ok)guardTake(p,loc,gd,true);else if(G.tut){log('Не получилось — попробуй ещё раз, в обучении хранитель не уходит.');guardMind(p,loc)}else{log(p.name+' не справился с испытанием хранителя '+gd.n+' и ничего не теряет.');guardMove(loc)}};
   if(p.bot||window.__nor){done(rnd()<[.4,.55,.75][Math.max(0,Math.min(2,(p.lv||2)-1))]);return}
   ask('mind',{who:p.i,kind:'simon',gname:gd.n,title:'Испытание хранителя: '+gd.n,opts:[{label:'Пройдено',run:()=>done(true)},{label:'Не удалось',run:()=>done(false)}]});
+}
+// ❓ Загадочный остров: в каждом море одна доп. локация без номера. Вход 30 токенов (при проигрыше пропадают),
+// выбор: заплыв или гонка; ОД не нужны; раз за раунд на игрока; награда — токены и шанс на карту атаки. Откат: ?qloc=0 или localStorage.qloc=0
+const QL_COST=30,QL_WIN=60,QL_ITEM=.2;
+const QLOC_ON=!/[?&]qloc=0/.test(location.search)&&(()=>{try{return localStorage.getItem('qloc')!=='0'}catch(e){return true}})();
+function qlAvail(p){return QLOC_ON&&G&&!G.coop&&!G.tut&&p&&!p.bot&&p.loc&&p.loc!=='Z'&&p.loc!=='L'&&!(p.jail>0)&&p.qRound!==G.round}
+function qlStart(p){
+  ask('pick',{who:p.i,title:'❓ Загадочный остров',text:'Вход '+QL_COST+' токенов, при проигрыше они пропадают. Победа: '+QL_WIN+' токенов и шанс получить карту атаки. Один раз за раунд, очки действий не нужны.',opts:[
+    {label:'🌊 Заплыв',run:()=>qlGo(p,'swim')},{label:'🏁 Гонка',run:()=>qlGo(p,'race')}]});
+}
+function qlGo(p,kind){
+  pay(p,QL_COST);p.qRound=G.round;log(pname(p)+' отправляется на загадочный остров ('+(kind==='swim'?'заплыв':'гонка')+', вход '+QL_COST+' токенов).');
+  const info=kind==='swim'?'Заплыв: доплывите до первого босса (900 м) и собьёте его. Штурвал — поворот, кнопка — огонь.':'Гонка с тремя соперниками: нужно финишировать в первой двойке и не разбиться.';
+  ask('mind',{who:p.i,kind,gt:kind==='race'?2:1,info,gname:'Соперник',title:'❓ Загадочный остров',opts:[{label:'Победа',run:()=>qlWin(p)},{label:'Поражение',run:()=>{log(pname(p)+' проигрывает на загадочном острове: вход пропал.')}}]});
+}
+function qlWin(p){
+  p.berries+=QL_WIN;log(pname(p)+' побеждает на загадочном острове: +'+QL_WIN+' токенов.');
+  if(rnd()<QL_ITEM&&p.atk.length<10)drawFor(p,'atk',c=>{if(c){p.atk.push(c);fxCard(p,c);log(pname(p)+' находит на острове карту атаки.')}});
 }
 function kidDuel(p,loc){
   if(G.winner!=null||p.loc!==loc||p.jail>0||G.duels>=3)return;
@@ -4557,6 +4576,7 @@ function actions(){
   }
   add('end','Закончить ход',()=>{log(p.name+' завершает ход.');endTurn()});
   // V5: снять вето и заново спросить про поиск Бездны. Кнопка добавлена В КОНЕЦ списка, чтобы не сдвигать индексы действий в идущих онлайн-партиях.
+  if(qlAvail(p))add('qloc','❓ Загадочный остров: мини-игра ('+TKN(QL_COST)+')',()=>qlStart(p),p.berries<QL_COST);
   if(G.tut)tutRestrict(A,p);
   if(ponN(p)&&G.search&&G.search.veto!=null&&G.search.phase==='idle'&&!G.laftel)add('task','Предложить поиск Бездны заново (бесплатно)',()=>{G.search.veto=null;log(p.name+' предлагает снова запустить поиск Бездны.');searchStep(()=>{})});
   return A;
@@ -5274,7 +5294,7 @@ function sideHtml(){
   else if(botTurnLock()){h+='<div class="small">Сейчас ходит '+esc(pname(G.players[viewer]))+'. Ваши действия появятся, когда дойдёт очередь.</div>'}
   else if(G.pending&&G.pending.type!=='prep'){h+='<div class="small">Ожидается решение: '+esc(G.pending.title||'')+'</div>'}
   else{
-    const groups={move:'Перемещение (или нажмите на карту)',duel:'Дуэль',flag:'Флаги',fire:'Способность',task:'Задания и первоисточники',cards:'Карты',tre:'Сокровища',market:'Чёрный рынок',end:''};
+    const groups={move:'Перемещение (или нажмите на карту)',duel:'Дуэль',flag:'Флаги',fire:'Способность',task:'Задания и первоисточники',cards:'Карты',tre:'Сокровища',market:'Чёрный рынок',qloc:'Загадочный остров',end:''};
     if(isMob()){ // V156: «Действия» на телефоне — ходы лентой, остальное сеткой
       const all=ACTS.map((a,i)=>[a,i]).filter(([a])=>!a.far);
       const B=([a,i],cl)=>'<button class="btn act'+(cl||'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+actLbl(a.label)+'</button>';
@@ -6606,6 +6626,8 @@ function dkRender(){
     h+='<div class="dklb'+(a==='fin'?' wrap':'')+(o.far?' far':'')+(pk?' pk':'')+(G.monster&&G.monster.loc===o.id?' mon':'')+(si>=0?' nav':'')+'" style="left:'+o.cx.toFixed(0)+'px;top:'+(o.y+4).toFixed(0)+'px;max-width:'+Math.max(56,o.gap-3).toFixed(0)+'px">'+esc(L.top)+(L.sub?'<small style="color:'+L.c+'">'+esc(L.sub)+'</small>':'')+'</div>'}
   // корабль и текущий остров
   const shH=two?Math.min(H*0.28,W*0.55):Math.min(H*0.33,W*0.62),shW=shH*400/779,shTop=rowNear+H*0.068;
+  if(mine&&!bt&&qlAvail(p)&&p.berries>=QL_COST){const qw=Math.min(W*0.15,160),qh=qw*0.6,wl=shTop+shH*0.42;
+    h+='<button class="dkql" data-qlopen="1" style="left:'+(W*0.03).toFixed(0)+'px;top:'+(wl-qh*0.9).toFixed(0)+'px;width:'+qw.toFixed(0)+'px" aria-label="Загадочный остров: мини-игра"><img src="assets/deck/fog.webp?v=13" alt=""><span class="dkqm">?</span><span class="dkqt">Мини-игра · '+QL_COST+' т</span></button>'}
   if(G.gal&&G.gal.who===p.i&&!G.gal.done){const gw=Math.min(W*0.28,130),gh=gw*673/760,wl=shTop+shH*0.46,gx=W*0.97-gw;
     h+='<button class="dkgal" data-galopen="1" style="left:'+gx.toFixed(0)+'px;top:'+(wl-gh*0.93).toFixed(0)+'px;width:'+gw.toFixed(0)+'px" aria-label="Торговый галеон"><img src="assets/deck/galleon.webp" alt=""></button>'+(bt?'':'<button class="dkgalb" data-galopen="1" style="left:'+(gx+gw*0.5).toFixed(0)+'px;top:'+(wl+2).toFixed(0)+'px">⛵ Торговец</button>')}
   {const eg=(k,img,wMax,ar,right)=>{const w=Math.min(W*0.085,wMax),hh=w*ar,wl=shTop+shH*0.5,sh=(((G.turnNo|0)*37+(p.i|0)*11)%100)/100,x=right?W*0.58+sh*W*0.3:W*0.06+sh*W*0.26;
@@ -6804,6 +6826,7 @@ function dkSail(b,done){
 }
 document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('[data-dkmap]')){try{localStorage.setItem('nv_deck','0')}catch(_){}DK.sig='';render();return}
+  if(e.target.closest&&e.target.closest('[data-qlopen]')){if(botTurnLock())return;const i=ACTS.findIndex(a=>a.g==='qloc'&&!a.dis);if(i>=0)submit({t:'a',i});return}
   if(e.target.closest&&e.target.closest('[data-galopen]')){DK.galOpen=!DK.galOpen;DK.sig='';render();return}
   if(e.target.closest&&e.target.closest('.dkegght,[data-dolpick],[data-catpick],[data-penpick]'))dkHintHide();
   if(e.target.closest&&e.target.closest('.dkegght')){return}

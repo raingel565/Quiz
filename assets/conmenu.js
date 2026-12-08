@@ -8,7 +8,7 @@
   var SECT=[
     {d:'up',ic:'⏩',nm:'Ход',g:['end','move','duel','fire']},
     {d:'right',ic:'🃏',nm:'Купить',g:['cards','flag','task']},
-    {d:'down',ic:'💰',nm:'Рынок',g:['market','tre']},
+    {d:'down',ic:'💰',nm:'Рынок',g:['market','tre','qloc']},
     {d:'left',ic:'📖',nm:'Журнал',info:1}
   ];
   var css=document.createElement('style');
