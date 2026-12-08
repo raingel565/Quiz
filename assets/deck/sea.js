@@ -30,7 +30,7 @@ var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,S,CX,ZOOM,T,P0,
 'col*=1.-.3*smoothstep(.55,1.,v)*(1.-cone);\n'+
 'gl_FragColor=vec4(col,1.);}';
 var P0=.68,ZMAX=62,ZOOM=1.7,Q=.6,FPS=28;
-var cv=null,gl=null,U=null,ok=null,S0=0,T0=0,last=0,raf=0,SAIL=null,st={W:0,H:0,Yh:0,sy:0,sx:.5,on:0},cache={},cols={d:[.03,.07,.1],m:[.07,.17,.22],h:[.5,.3,.2]};
+var cv=null,gl=null,U=null,ok=null,S0=0,T0=0,last=0,raf=0,SAIL=null,st={W:0,H:0,Yh:0,sy:0,sx:.5,on:0,Z:ZOOM},cache={},cols={d:[.03,.07,.1],m:[.07,.17,.22],h:[.5,.3,.2]};
 function init(){
   if(ok!==null)return ok;
   try{cv=document.createElement('canvas');cv.className='dksea';
@@ -60,10 +60,10 @@ function draw(now){
   raf=requestAnimationFrame(draw);if(now-last<1000/FPS)return;var dt=Math.min(.1,(now-last)/1000);last=now;S0+=dt*1.6;T0+=dt;
   var k=Q,v=Math.max(.05,Math.min(1,(st.sy-st.Yh)/(st.H-st.Yh))),p=Math.pow(v,1/1.55),z=ZMAX*(1-p/P0);
   gl.uniform2f(U.R,cv.width,cv.height+st.Yh*k);gl.uniform1f(U.HZ,st.Yh*k);gl.uniform1f(U.YB,st.H*k);
-  gl.uniform1f(U.S,S0);gl.uniform1f(U.CX,.5);gl.uniform1f(U.ZOOM,ZOOM);gl.uniform1f(U.T,T0);gl.uniform1f(U.P0,P0);gl.uniform1f(U.ZMAX,ZMAX);
+  gl.uniform1f(U.S,S0);gl.uniform1f(U.CX,.5);gl.uniform1f(U.ZOOM,st.Z);gl.uniform1f(U.T,T0);gl.uniform1f(U.P0,P0);gl.uniform1f(U.ZMAX,ZMAX);
   var sx=st.sx,sy=st.sy,f=st.sy>0?.6:0;
   if(SAIL){var t=(performance.now()-SAIL.t0)/SAIL.dur;if(t>=1){SAIL=null}else{var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,py=SAIL.y0+(SAIL.y1-SAIL.y0)*e,px=SAIL.x0+(SAIL.x1-SAIL.x0)*e;
-    var vv=Math.max(.05,Math.min(1,(py-st.Yh)/(st.H-st.Yh))),pp=Math.pow(vv,1/1.55);sy=py;sx=.5+(px-st.W/2)/(st.W*ZOOM*(.28+.72*pp));f=Math.min(1,.6+t*3)}}
+    var vv=Math.max(.05,Math.min(1,(py-st.Yh)/(st.H-st.Yh))),pp=Math.pow(vv,1/1.55);sy=py;sx=.5+(px-st.W/2)/(st.W*st.Z*(.28+.72*pp));f=Math.min(1,.6+t*3)}}
   if(sy!==st.sy){var v2=Math.max(.05,Math.min(1,(sy-st.Yh)/(st.H-st.Yh))),p2=Math.pow(v2,1/1.55);z=ZMAX*(1-p2/P0)}
   gl.uniform3f(U.SH,sx,S0+z+.8,f);gl.uniform3fv(U.CD,cols.d);gl.uniform3fv(U.CM,cols.m);gl.uniform3fv(U.CH,cols.h);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
@@ -72,7 +72,7 @@ g.DKSEA={
   //    sy — y ватерлинии корабля игрока (px), sx — его x в долях ширины, bg — путь картинки фона, hf — доля горизонта на ней
   update:function(o){
     if(!init()||!o||!o.z)return false;
-    st.W=o.W;st.H=o.H;st.Yh=o.Yh+o.H*.035;st.sy=o.sy||0;st.sx=o.sx==null?.5:o.sx;
+    st.W=o.W;st.H=o.H;st.Z=ZOOM*(o.W/o.H>1?.5/(o.W/o.H):1);/* широкий экран (консоль): масштаб воды по высоте, как на телефоне, иначе рябь растягивается по горизонтали */st.Yh=o.Yh+o.H*.035;st.sy=o.sy||0;st.sx=o.sx==null?.5:o.sx;
     if(cv.parentNode!==o.z||(o.before&&cv.nextSibling!==o.before))o.z.insertBefore(cv,o.before||null);
     size();
     if(o.bg)sample(o.bg,o.hf||.4,function(c){cols.d=c.d;cols.m=c.m;cols.h=c.h});

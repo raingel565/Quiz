@@ -118,7 +118,7 @@ body.fp #wheelw{right:auto;left:50%;width:54%;bottom:-8%;transform:translateX(-5
 #lg{position:absolute;left:10px;bottom:calc(19.8% + 44px);font-size:10.5px;line-height:1.5;display:none;border-radius:10px;padding:6px 9px;z-index:4}
 #lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #res .t{font:800 40px system-ui}
-.gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}</style>
+.gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}</style>
 <style>
 #ar{background:#10090c}
 #bg{opacity:.0}
@@ -914,7 +914,7 @@ function loop(ts){var raw=(ts-lastT)/1000||0,dt=Math.min(.05,raw);lastT=ts;dtG=d
   if(phase==='run'&&!SIMPLE_&&SEAGL){QW+=raw;if(QW>2){fa+=raw;fn++;if(fn>=70){var avg=fa/fn*1000;if(avg>27&&QL<3){QL++;if(QL>=3)setSimple(true,false);else{SEAGL.setTier(QL);if(SKYGL)SKYGL.setTier(QL)}}fa=0;fn=0}}}else{QW=0;fa=0;fn=0}
   requestAnimationFrame(loop)}
 var WN=[];function mkWind(){var w=$('wind');w.innerHTML='';WN=[];for(var i=0;i<20;i++){var a=Math.random()*6.283;if(Math.abs(Math.cos(a))<.4)a+=1.1;var e=document.createElement('i');w.appendChild(e);WN.push({e:e,a:a,t:Math.random(),k:.6+Math.random()*.8})}}
-function layout(){W=ar.clientWidth;H=ar.clientHeight;HZ=H*HZR;YB=H*.98;SHH=H*.1;var bi=$('bgimg'),iw=W*1.14,ih=iw*2576/1438;bi.style.width=iw+'px';bi.style.height=ih+'px';bi.style.left=((W-iw)/2)+'px';bi.style.top=(HZ-.542*ih)+'px';if(SEAGL){if(!SEAGL.cv.parentNode){ar.insertBefore(SEAGL.cv,$('waves'));$('waves').style.display='none'}SEAGL.size(W,H,HZ,YB)}if(SKYGL){if(!SKYGL.cv.parentNode)ar.insertBefore(SKYGL.cv,$('bgimg'));SKYGL.size(W,H,HZ)}}
+function layout(){W=ar.clientWidth;H=ar.clientHeight;HZ=H*HZR;YB=H*.98;SHH=H*.1;var bi=$('bgimg'),WD=document.documentElement.classList.contains('wide'),iw=W*1.14,ih=WD?iw*1449/2576:iw*2576/1438,hzf=WD?.397:.542;if(WD&&HZ-hzf*ih+ih<H){ih=(H-HZ)/(1-hzf);iw=ih*2576/1449}bi.style.width=iw+'px';bi.style.height=ih+'px';bi.style.left=((W-iw)/2)+'px';bi.style.top=(HZ-hzf*ih)+'px';if(SEAGL){if(!SEAGL.cv.parentNode){ar.insertBefore(SEAGL.cv,$('waves'));$('waves').style.display='none'}SEAGL.size(W,H,HZ,YB)}if(SKYGL){if(!SKYGL.cv.parentNode)ar.insertBefore(SKYGL.cv,$('bgimg'));SKYGL.size(W,H,HZ)}}
 // ---------- экран загрузки моделей: появляется только если 3D-корабли ещё не готовы ----------
 var LD={el:null,since:0,gave:false,want:false};
 function ldStat(){if(!G3.want||SIMPLE_||G3.fail||LD.gave)return[0,0];var tot=0,ok=0;ships.forEach(function(sh){if(!sh.el||!g3Key(sh))return;tot++;g3Attach(sh);if(sh.g3)ok++});if(!G3.ready&&!tot)return[0,1];return[ok,Math.max(tot,1)]}
