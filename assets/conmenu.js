@@ -8,7 +8,7 @@
   var SECT=[
     {d:'up',ic:'⏩',nm:'Ход',g:['end','move','duel','fire']},
     {d:'right',ic:'🃏',nm:'Купить',g:['cards','flag','task']},
-    {d:'down',ic:'💰',nm:'Рынок',g:['market','tre']},
+    {d:'down',ic:'💰',nm:'Рынок',g:['market','tre','qloc']},
     {d:'left',ic:'📖',nm:'Журнал',info:1}
   ];
   var css=document.createElement('style');
@@ -112,6 +112,6 @@
     if(!can()||open){hint.style.display='none';if(open)paint();return}
     var has=document.querySelector('.blk .btn.act[data-a]');
     if(!has){hint.style.display='none';return}
-    var p=pos();hint.style.display='block';hint.style.left=p.x+'px';hint.style.top=(p.y+10)+'px';
+    var p=pos();hint.style.display='block';hint.style.left=p.x+'px';hint.style.top=(p.y-34)+'px';
   },500);
 })();

@@ -352,7 +352,7 @@ var ar=$('ar'),world=$('world'),W=0,H=0,HZ=0,YB=0;
 var Q=new URLSearchParams(location.search);
 var SEED=+Q.get('seed')||(Math.random()*1e9|0);
 var MODE=Q.get('mode')||window.GL_MODE||'race',EN=MODE==='endless',BOSSD=900,SCORE=0;
-var GT=Q.get('gt')==='1',GTW=false;
+var GT=Q.get('gt')==='1',GTM=Q.get('gt')==='2',GTW=false;
 function gtPost(ok){try{if(window.parent!==window)window.parent.postMessage({t:'gt',ok:!!ok},'*')}catch(e){}}
 var NB=EN?0:GT?1:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
 var STAT={spd:+Q.get('spd')||0,dod:+Q.get('dod')||0,pow:+Q.get('pow')||0};
@@ -890,8 +890,8 @@ function end(win,why){if(phase==='end')return;phase='end';
   if(LIVE){if(A.fin&&LFIN[A.id]==null)LFIN[A.id]=+tm.toFixed(2);liveBoard();liveSend();LNET.last=0;try{parent.postMessage({t:'rl-end',place:order.indexOf(A)+1,dead:!!A.dead,time:+tm.toFixed(2)},'*')}catch(e){}setTimeout(function(){$('res').style.display='flex'},A.dead?900:300);return}
   $('rp').textContent=(why?why+'. ':'')+'Зерно трассы: '+SEED+'. Время '+((performance.now()-t0)/1000).toFixed(1)+' с.';
   try{if(window.parent!==window)window.parent.postMessage({t:'race',seed:SEED,place:order.indexOf(A)+1,dead:!!A.dead,time:+tm.toFixed(2)},'*')}catch(e){}
-  if(GT){setTimeout(function(){gtPost(!A.dead&&order.indexOf(A)===0)},A.dead?900:1400)}
-  setTimeout(function(){$('res').style.display=GT?'none':'flex'},A.dead?900:300)}
+  if(GT||GTM){setTimeout(function(){gtPost(!A.dead&&order.indexOf(A)<(GTM?2:1))},A.dead?900:1400)}
+  setTimeout(function(){$('res').style.display=(GT||GTM)?'none':'flex'},A.dead?900:300)}
 (function(){if(window.parent===window)return;['qx1','qx2'].forEach(function(id){var e=$(id);if(!e)return;e.style.display='inline-block';e.onclick=function(){window.parent.postMessage({t:'race-exit'},'*')}})})();
 
 // ---------- звук хода корабля (бесшовный цикл, громкость и тон от скорости) ----------
