@@ -353,7 +353,7 @@ var Q=new URLSearchParams(location.search);
 var SEED=+Q.get('seed')||(Math.random()*1e9|0);
 var MODE=Q.get('mode')||window.GL_MODE||'race',EN=MODE==='endless',BOSSD=900,SCORE=0;
 var GT=Q.get('gt')==='1',GTW=false;
-function gtPost(ok){try{if(window.parent!==window)window.parent.postMessage({t:'gt',ok:!!ok},'*')}catch(e){}}
+var LZS0=0;function gtPost(ok){try{if(window.parent!==window)window.parent.postMessage({t:'gt',ok:!!ok,used:Math.max(0,LZS0-(+LZN||0))},'*')}catch(e){}}
 var NB=EN?0:GT?1:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
 var STAT={spd:+Q.get('spd')||0,dod:+Q.get('dod')||0,pow:+Q.get('pow')||0};
 var HP0=+Q.get('hp')||50;var SKM={raid:[550,70],shark:[650,40],renn:[600,50],neo:[650,45],donat:[550,65],destr:[500,65],love:[680,40],king:[670,42],wave:[690,40],dozor:[670,45],hunt:[650,45],base:[500,35]},MYSID=(Q.get('ship')||'raid').replace(/[^a-z]/g,''),KME=!Q.has('spd')&&SKM[MYSID]?SKM[MYSID][0]/650:1;if(!Q.get('hp')&&!Q.has('spd')&&SKM[MYSID])HP0=SKM[MYSID][1];
@@ -437,7 +437,7 @@ function reset(){
   });
   BU=[];for(var sd=0;sd<2;sd++)for(var j=0;j<18;j++){var u=document.createElement('div');u.className='bu';world.appendChild(u);BU.push({el:u,side:sd,j:j})}
   var fl=document.createElement('div');fl.id='fin';fl.innerHTML='<span>ФИНИШ</span>';world.appendChild(fl);
-  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
+  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
 }
 // ---------- перспектива ----------
 function proj(z){var p=P0*(1-z/ZMAX);if(p<0)p=0;if(p>1.15)p=1.15;return p}
