@@ -2889,7 +2889,7 @@ function gtOpen(box){ // заплыв или гонка: окно игры по�
   const art=so.id&&window.GLSHIPS&&GLSHIPS.get(so.id)&&GLSHIPS.get(so.id).art?so.id:'base';
   const old=document.getElementById('gtfr');if(old)old.remove();
   const f=document.createElement('iframe');f.id='gtfr';
-  f.src='assets/race/'+(pe.kind==='swim'?'endless':'index')+'.html?seed='+(1+Math.floor(Math.random()*9e6))+'&ship='+art+'&gt='+(pe.gt||1)+'&gn='+encodeURIComponent(pe.gname||'Хранитель')+'&lvl=easy&spd='+(so.lv.spd|0)+'&dod='+(so.lv.dod|0)+'&pow='+(so.lv.pow|0)+'&v='+Date.now();
+  f.src='assets/race/'+(pe.kind==='swim'?'endless':'index')+'.html?seed='+(1+Math.floor(Math.random()*9e6))+'&ship='+art+'&gt='+(pe.gt||1)+'&gn='+encodeURIComponent(pe.gname||'Хранитель')+'&lz='+(p?p.laser|0:0)+'&lvl=easy&spd='+(so.lv.spd|0)+'&dod='+(so.lv.dod|0)+'&pow='+(so.lv.pow|0)+'&v='+Date.now();
   f.setAttribute('allow','autoplay');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100000;background:#000';
   document.body.appendChild(f);
 }
@@ -6249,7 +6249,7 @@ async function raceSave(r){
   }catch(e){}
 }
 window.addEventListener('message',e=>{
-  {const gf=document.getElementById('gtfr');if(gf&&e.source===gf.contentWindow&&e.data){if(e.data.t==='gt'){gf.remove();mgFinish(!!e.data.ok);return}if(e.data.t==='race-exit'){gf.remove();return}if(e.data.t==='race'||e.data.t==='swim')return}}
+  {const gf=document.getElementById('gtfr');if(gf&&e.source===gf.contentWindow&&e.data){if(e.data.t==='gt'){gf.remove();try{const pl=G&&G.pending&&G.players[G.pending.who],u=+e.data.used||0;if(pl&&u>0)pl.laser=Math.max(0,(pl.laser|0)-u)}catch(_){}mgFinish(!!e.data.ok);return}if(e.data.t==='race-exit'){gf.remove();return}if(e.data.t==='race'||e.data.t==='swim')return}}
   const df=document.getElementById('duelfr');if(df&&e.source===df.contentWindow&&e.data&&e.data.gl==='ship'){duelDone(e.data,df);return}
   if(df&&e.source===df.contentWindow&&e.data&&e.data.gl==='ship-exit'){df.remove();qoOpen('duel');return}
   const f=document.getElementById('racefr');if(!f||e.source!==f.contentWindow||!e.data)return;
