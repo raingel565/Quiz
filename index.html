@@ -6428,7 +6428,7 @@ function smokerSees(){const sm=G.players.find(q=>q.ch==='smoker');if(!sm)return 
 // ---------- N: сцена «с палубы» — вид от лица игрока, карта по кнопке ----------
 const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,tarai:.3175};
 /* консоль (?console=1): горизонтальные фоны 2576×1449, hf — доля высоты, где горизонт */
-const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.3775};
+const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={belt:.375,still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.3775};
 function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=1':'assets/deck/bg-'+k+'.webp'}
 const DK_ART={start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353]};
 const DK_TN={start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',qloc:'Мини-игра',zun:'Рексус',dock:'Док'};
