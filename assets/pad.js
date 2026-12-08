@@ -16,10 +16,25 @@
   var SEL='button,a[href],input,select,textarea,[role=button],[data-dk],.dkhit.pk,[data-navopen],[data-dkmap],[tabindex]:not([tabindex="-1"])';
   var cur=null,lastMove=0;
 
+  // прокручиваемый предок (контейнер или страница); null, если элемент в fixed-оверлее (модалка, меню) — там прокрутки нет
+  function scrollAnc(e){
+    for(var n=e.parentElement;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){
+      var cs=getComputedStyle(n);
+      if(cs.position==='fixed')return null;
+      if((cs.overflowY==='auto'||cs.overflowY==='scroll')&&n.scrollHeight>n.clientHeight+4)return n;
+    }
+    var d=document.scrollingElement||document.documentElement;
+    return d.scrollHeight>innerHeight+4?d:null;
+  }
   function vis(e){
     if(!e.isConnected||e.disabled||e.id==='padfr')return false;
     var r=e.getBoundingClientRect();
-    if(r.width<4||r.height<4||r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth)return false;
+    if(r.width<4||r.height<4||r.right<0||r.left>innerWidth)return false;
+    if(r.bottom<0||r.top>innerHeight){ // за краем экрана: достижимо, если лежит в прокручиваемом контейнере или странице (экран 720p)
+      if(window.PADSCROLL===0)return false; // откат: window.PADSCROLL=0
+      if(!scrollAnc(e))return false;
+      var s0=getComputedStyle(e);return !(s0.visibility==='hidden'||s0.display==='none'||s0.pointerEvents==='none'||+s0.opacity<0.05);
+    }
     var s=getComputedStyle(e);
     if(s.visibility==='hidden'||s.display==='none'||s.pointerEvents==='none'||+s.opacity<0.05)return false;
     var cx=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),cy=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
@@ -62,6 +77,7 @@
     var im=islandImg(e);
     if(im){fr.style.display='none';ocImg=im;oc.style.display='block';ocKey='';if(!ocRaf)ocRaf=requestAnimationFrame(ocTick);return}
     ocOff();
+    var r0=e.getBoundingClientRect();if(r0.top<0||r0.bottom>innerHeight){try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}}
     var r=e.getBoundingClientRect(),p=3;
     fr.style.display='block';
     fr.style.left=(r.left-p)+'px';fr.style.top=(r.top-p)+'px';fr.style.width=(r.width+p*2)+'px';fr.style.height=(r.height+p*2)+'px';
@@ -192,6 +208,11 @@
     requestAnimationFrame(poll);
   }
   requestAnimationFrame(poll);
+  function relax(){gp.dir=0;gp.sail=null;var f=gameFrame();if(f)toGame(f,{dir:0});for(var k in prev)prev[k]={b:[],ax:0,ay:0,t:0}} // потеря фокуса: отпущенная вне окна клавиша не должна оставлять штурвал вывернутым
+  window.addEventListener('blur',relax);document.addEventListener('visibilitychange',function(){if(document.hidden)relax()});
+  // C: геймпад отключился — привязку снимаем, чтобы ход не завис; игрок может нажать любую кнопку/клавишу заново
+  function padToast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;background:#0f1722;color:#eaf4ff;border:1px solid #2a3a52;border-radius:10px;padding:8px 14px;font:600 13px system-ui';document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+  window.addEventListener('gamepaddisconnected',function(e){var i=slots.indexOf(e.gamepad.index);if(i>=0)slots.splice(i,1);delete prev[e.gamepad.index];relax();var had=false;Object.keys(MAP).forEach(function(k){if(MAP[k]===e.gamepad.index){delete MAP[k];had=true}});try{sessionStorage.setItem('padmap',JSON.stringify(MAP))}catch(x){}padToast('🎮 Геймпад '+(e.gamepad.index+1)+' отключён'+(had?' — привязка снята, нажмите кнопку на другом':''))});
   window.addEventListener('gamepadconnected',function(e){if(slots.indexOf(e.gamepad.index)<0)slots.push(e.gamepad.index)});
   window.addEventListener('resize',function(){if(cur)show(cur)});
   setInterval(function(){if(cur){if(!cur.isConnected||!vis(cur))show(null);else show(cur)}},400);
