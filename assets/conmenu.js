@@ -112,6 +112,6 @@
     if(!can()||open){hint.style.display='none';if(open)paint();return}
     var has=document.querySelector('.blk .btn.act[data-a]');
     if(!has){hint.style.display='none';return}
-    var p=pos();hint.style.display='block';hint.style.left=p.x+'px';hint.style.top=(p.y+10)+'px';
+    var p=pos();hint.style.display='block';hint.style.left=p.x+'px';hint.style.top=(p.y-34)+'px';
   },500);
 })();

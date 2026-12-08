@@ -4,7 +4,7 @@
 <title>Бездна</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="assets/deck3d.js?v=8"></script><script type="module" src="assets/rex3d.js?v=6"></script><script type="module" src="assets/aspid3d.js?v=1"></script>
-<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=6"></script><script src="assets/conlobby.js?v=6"></script><script src="assets/conmenu.js?v=8"></script>
+<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=6"></script><script src="assets/conlobby.js?v=6"></script><script src="assets/conmenu.js?v=10"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1530,7 +1530,6 @@ body.wvk #evfx,body.wvk #cardfx,body.wvk #toasts,body.wvk .dgplate{display:none!
 #deck .dkship .dkpeng{position:absolute;left:37%;top:50%;width:27%;height:auto;animation:none;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 
 /* торговый галеон */
-#deck .dkql{position:absolute;z-index:5;padding:0;border:0;background:none;cursor:pointer;animation:dkbob 7s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}#deck .dkql img{width:100%;display:block;opacity:.85}#deck .dkql .dkqm{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:1.9em;height:1.9em;border-radius:50%;background:#0f1722;border:1px solid #7fd0ff;color:#fff;font:600 15px/1.8em system-ui;text-align:center}#deck .dkql .dkqt{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:999px;background:#0f1722;border:1px solid #3a4f66;color:#fff;font:500 11px system-ui}
 #deck .dkgal{position:absolute;z-index:5;padding:0;border:0;background:none;cursor:pointer;animation:dkbob 6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #deck .dkgal img{width:100%;display:block;pointer-events:none}
 #deck .dkgalb{position:absolute;z-index:8;transform:translateX(-50%);padding:6px 12px;border-radius:99px;border:1px solid rgba(130,211,245,.7);background:rgba(20,26,34,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#93d8f6;font:700 12px/1 var(--f-body,inherit);white-space:nowrap;cursor:pointer;animation:dkgp 2s ease-in-out infinite}
@@ -2063,13 +2062,18 @@ html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.g
 const MAPD={"nodes": {"N6": [230, 246], "N1": [348, 244], "N4": [468, 261], "N5": [531, 175], "N8": [570, 268], "N3": [680, 265], "N12": [201, 367], "N2": [75, 395], "N7": [318, 405], "N11": [468, 390], "N9": [608, 366], "N10": [542, 450], "W10": [214, 665], "W6": [172, 749], "W4": [75, 716], "W1": [306, 702], "W5": [283, 795], "W7": [465, 698], "W12": [591, 708], "W2": [647, 640], "W9": [680, 778], "W3": [572, 850], "W11": [424, 888], "W8": [288, 905], "E10": [1031, 190], "E2": [1150, 217], "E5": [1333, 248], "E12": [1452, 242], "E1": [1233, 298], "E8": [1371, 334], "E3": [1500, 331], "E6": [984, 291], "E4": [905, 419], "E7": [1126, 443], "E11": [1265, 455], "E9": [1421, 431], "S2": [1044, 645], "S5": [1213, 675], "S9": [1472, 661], "S10": [1120, 717], "S7": [1359, 727], "S4": [936, 742], "S6": [1050, 821], "S12": [1500, 778], "S3": [1412, 872], "S11": [1290, 874], "S8": [1145, 892], "S1": [905, 905]}, "edges": [["N6", "N1"], ["N6", "N2"], ["N1", "N4"], ["N4", "N5"], ["N5", "N8"], ["N4", "N8"], ["N8", "N3"], ["N3", "N9"], ["N9", "N10"], ["N10", "N11"], ["N11", "N7"], ["N7", "N12"], ["N12", "N2"], ["W10", "W1"], ["W1", "W7"], ["W7", "W12"], ["W12", "W2"], ["W12", "W9"], ["W9", "W3"], ["W3", "W11"], ["W11", "W8"], ["W1", "W5"], ["W5", "W6"], ["W6", "W4"], ["W6", "W10"], ["E10", "E2"], ["E2", "E1"], ["E1", "E5"], ["E5", "E12"], ["E12", "E3"], ["E3", "E8"], ["E8", "E9"], ["E9", "E11"], ["E11", "E7"], ["E7", "E6"], ["E6", "E10"], ["E6", "E4"], ["S2", "S5"], ["S2", "S10"], ["S5", "S7"], ["S7", "S9"], ["S9", "S12"], ["S12", "S3"], ["S3", "S11"], ["S11", "S8"], ["S8", "S6"], ["S6", "S4"], ["S6", "S1"], ["S4", "S10"], ["S4", "S1"]], "mt": [794, 567]};
 const SEAS={N:'Север',W:'Запад',E:'Восток',S:'Юг'},SEAF=SEAS; // V151: понятные названия морей
 const SEAK=['N','W','E','S'];
+// ❓ Загадочный остров — 13-й остров каждого моря (без номера, тупик, без флага и дуэли): мини-игра заплыв/гонка.
+// Откат: ?qloc=0 или localStorage.qloc=0
+const QL_COST=30,QL_WIN=60,QL_ITEM=.2;
+const QLOC_ON=!/[?&]qloc=0/.test(location.search)&&(()=>{try{return localStorage.getItem('qloc')!=='0'}catch(e){return true}})();
+const isQ=id=>typeof id==='string'&&/^[NWES]13$/.test(id);
 const REDB={N:'N10',W:'W2',E:'E4',S:'S2'}; // исходные места проходов (позиции у Рэд Лайн)
 const REDS=Object.assign({},REDB); // номера проходов в текущей партии (случайные)
 const REDL=Object.values(REDS);
 const MT=MAPD.mt;
 const WAVES=[[369,239],[442,186],[112,436],[134,349],[634,191],[557,271],[76,206],[482,376],[109,285],[130,444],[472,192],[617,225],[266,460],[101,457],[637,365],[88,275],[85,447],[174,310],[467,235],[591,222],[622,319],[611,254],[143,937],[622,736],[419,689],[598,672],[615,670],[671,745],[546,912],[475,800],[514,872],[408,793],[292,732],[287,681],[626,793],[575,893],[389,869],[332,677],[158,902],[466,724],[388,717],[538,855],[78,679],[609,933],[1183,336],[1220,466],[1370,458],[1329,197],[957,300],[1347,195],[924,320],[1453,390],[1153,359],[1217,173],[1334,343],[1034,474],[981,414],[922,273],[1156,228],[1115,365],[1262,416],[944,247],[1321,367],[1424,304],[1002,382],[1425,304],[1287,823],[1251,758],[1016,682],[1042,717],[1099,759],[874,888],[1465,733],[1131,784],[866,714],[1291,913],[1240,929],[1188,704],[1389,667],[1329,926],[1263,843],[1270,841],[968,886],[1511,845],[925,737],[930,746],[1313,723],[974,814]];
 const COLORS=['#d94b3d','#2f6fdb','#e0a21a','#7a45c9','#1f9d8a','#d1569a'];
-const TYPES={start:{n:'Старт',c:'#c4e8cf'},event:{n:'Ивентовая (задания)',c:'#fbd7a0'},base:{n:'Базовая',c:'#ffffff'},dozor:{n:'Рубеж',c:'#bcd3f5'},battle:{n:'Поле битвы',c:'#f5b0a6'},jail:{n:'Тюрьма',c:'#d0d3da'},market:{n:'Чёрный рынок',c:'#3a3a44'}};
+const TYPES={start:{n:'Старт',c:'#c4e8cf'},event:{n:'Ивентовая (задания)',c:'#fbd7a0'},base:{n:'Базовая',c:'#ffffff'},dozor:{n:'Рубеж',c:'#bcd3f5'},battle:{n:'Поле битвы',c:'#f5b0a6'},jail:{n:'Тюрьма',c:'#d0d3da'},market:{n:'Чёрный рынок',c:'#3a3a44'},qloc:{n:'Загадочный остров',c:'#d9ccff'}};
 const CH={
  zoro:{n:'Рейд',A:7,U:5,d:'Две карты атаки в одном слоте. Антиплюс: последняя локация его хода, если фишка на ней скрыта, не вскрывается — она открывается только в начале его следующего хода'},
  kata:{n:'Кейран',A:5,U:6,d:'Самое высокое уклонение'},
@@ -2281,6 +2285,22 @@ function genWorld(wseed){
     const lab={};lab[red]=s+rnum;red2[s]=s+rnum;slots.filter(k=>k!==red).forEach((k,i)=>lab[k]=s+nums[i]);
     for(const k of slots)nodes[lab[k]]=pos[k];
     for(const e of E)edges.push([lab[e[0]],lab[e[1]]]);
+  }
+  if(QLOC_ON){
+    const rq=mulb((wseed|0)^0x2f6e2b1);
+    for(const s of SEAK){
+      const [x0,y0,w,h]=SEAZ[s],ids=Object.keys(nodes).filter(k=>k[0]===s&&!isQ(k));
+      const LB=s==='N'||s==='E'?[x0,y0,200,46]:s==='W'?[x0,y0+h-46,190,46]:[x0+w-190,y0+h-46,190,46];
+      const inLb=q=>q[0]>LB[0]-34&&q[0]<LB[0]+LB[2]+34&&q[1]>LB[1]-34&&q[1]<LB[1]+LB[3]+34;
+      let done=false;
+      for(let t=0;t<120&&!done;t++){
+        const q=[Math.round(x0+R+16+rq()*(w-2*R-32)),Math.round(y0+R+16+rq()*(h-2*R-32))];
+        if(inLb(q)||Math.min(...ids.map(k=>Math.hypot(nodes[k][0]-q[0],nodes[k][1]-q[1])))<92)continue;
+        const near=ids.filter(k=>Math.hypot(nodes[k][0]-q[0],nodes[k][1]-q[1])<=250&&!ids.some(o=>o!==k&&segDist(nodes[o],q,nodes[k])<54)&&!edges.some(e=>e[0]!==k&&e[1]!==k&&segX(q,nodes[k],nodes[e[0]],nodes[e[1]]))).sort((a,b)=>Math.hypot(nodes[a][0]-q[0],nodes[a][1]-q[1])-Math.hypot(nodes[b][0]-q[0],nodes[b][1]-q[1]));
+        if(!near.length)continue;
+        nodes[s+'13']=q;edges.push([s+'13',near[0]]);done=true;
+      }
+    }
   }
   return {seed:wseed|0,nodes,edges,pon,red:red2};
 }
@@ -2582,7 +2602,7 @@ function newGame(cfg){
   for(const k in ADJ){const i=ADJ[k].indexOf('L');if(i>=0)ADJ[k].splice(i,1)}
   delete ADJ.L;
   const type={},boxes={};
-  for(const s of SEAK){boxes[s]=shuffle(['event','event','event','base','base','base','base','dozor','battle','jail','market']);type[s+'1']='start'}
+  for(const s of SEAK){boxes[s]=shuffle(['event','event','event','base','base','base','base','dozor','battle','jail','market']);type[s+'1']='start';if(QLOC_ON&&ADJ[s+'13'])type[s+'13']='qloc'}
   G={players:[],cur:0,round:1,ap:3,duels:0,out:{},decks,discard:[],specials,bossD,type,boxes,flags:{},ponAt:{},zun:null,
      log:[],pending:null,winner:null,endAfter:false,roll:null,search:{phase:'idle',rolls:[],veto:null},laftel:null,mode:MODES[cfg.mode]?cfg.mode:'std',
      guest:['laxus','natsu','jinwoo'][d(3)-1],guestBought:false,tb:cfg.tb?Math.max(1,cfg.tb|0):0,apMod:0,lastWeather:null,stolen:false,over:false};
@@ -2685,6 +2705,7 @@ function nbrsOf(p){
 }
 function revealed(id){return id==='Z'||id==='L'||!!G.type[id]}
 function drawToken(loc){
+  if(isQ(loc)&&ADJ[loc]){G.type[loc]='qloc';return 'qloc'}
   if(G.type[loc])return G.type[loc];
   const s=seaOf(loc);
   let t;
@@ -2736,7 +2757,7 @@ function guardMove(loc){ // испытание проиграно: хранит�
   if(!guardPlace(pa.g,seaOf(loc),pa.ok)){G.ponAt[loc]=pa;return}
   log('Хранитель '+GUARD[pa.g].n+' уходит в другое море.')}
 function nodeNum(id){return id==='Z'?numOf(G.zun.cell):(id==='L'?0:numOf(id))}
-function locName(id){if(id==='Z')return'Рексус (Тираниум)';if(id==='L')return'Бездна Миров';return SEAS[seaOf(id)]+' '+numOf(id)}
+function locName(id){if(id==='Z')return'Рексус (Тираниум)';if(id==='L')return'Бездна Миров';if(isQ(id))return'Загадочный остров ('+SEAS[seaOf(id)]+')';return SEAS[seaOf(id)]+' '+numOf(id)}
 function flagCount(p){return 4-p.fl}
 function playersAt(id){return G.players.filter(q=>q.loc===id)}
 // ---------- arrival ----------
@@ -2878,11 +2899,8 @@ function guardMind(p,loc){ // хранитель-загадка: вместо д
   if(p.bot||window.__nor){done(rnd()<[.4,.55,.75][Math.max(0,Math.min(2,(p.lv||2)-1))]);return}
   ask('mind',{who:p.i,kind:'simon',gname:gd.n,title:'Испытание хранителя: '+gd.n,opts:[{label:'Пройдено',run:()=>done(true)},{label:'Не удалось',run:()=>done(false)}]});
 }
-// ❓ Загадочный остров: в каждом море одна доп. локация без номера. Вход 30 токенов (при проигрыше пропадают),
-// выбор: заплыв или гонка; ОД не нужны; раз за раунд на игрока; награда — токены и шанс на карту атаки. Откат: ?qloc=0 или localStorage.qloc=0
-const QL_COST=30,QL_WIN=60,QL_ITEM=.2;
-const QLOC_ON=!/[?&]qloc=0/.test(location.search)&&(()=>{try{return localStorage.getItem('qloc')!=='0'}catch(e){return true}})();
-function qlAvail(p){return QLOC_ON&&G&&!G.coop&&!G.tut&&p&&!p.bot&&p.loc&&p.loc!=='Z'&&p.loc!=='L'&&!(p.jail>0)&&p.qRound!==G.round}
+// ❓ Загадочный остров: логика мини-игры (вход 30 токенов, раз за раунд, награда токены и шанс карты)
+function qlAvail(p){return QLOC_ON&&G&&!G.coop&&!G.tut&&p&&!p.bot&&isQ(p.loc)&&!(p.jail>0)&&p.qRound!==G.round}
 function qlStart(p){
   ask('pick',{who:p.i,title:'❓ Загадочный остров',text:'Вход '+QL_COST+' токенов, при проигрыше они пропадают. Победа: '+QL_WIN+' токенов и шанс получить карту атаки. Один раз за раунд, очки действий не нужны.',opts:[
     {label:'🌊 Заплыв',run:()=>qlGo(p,'swim')},{label:'🏁 Гонка',run:()=>qlGo(p,'race')}]});
@@ -2897,7 +2915,7 @@ function qlWin(p){
   if(rnd()<QL_ITEM&&p.atk.length<10)drawFor(p,'atk',c=>{if(c){p.atk.push(c);fxCard(p,c);log(pname(p)+' находит на острове карту атаки.')}});
 }
 function kidDuel(p,loc){
-  if(G.winner!=null||p.loc!==loc||p.jail>0||G.duels>=3)return;
+  if(G.winner!=null||p.loc!==loc||p.jail>0||G.duels>=3||G.type[loc]==='qloc')return;
   let k,q;
   if(p.ch==='kid'){k=p;q=G.players.find(x=>x!==p&&x.loc===loc&&x.jail<=0)}
   else{k=G.players.find(x=>x.ch==='kid'&&x!==p&&x.loc===loc&&x.jail<=0);q=p}
@@ -2929,6 +2947,7 @@ function arrive(p,loc,o,cb){
   tokenFx(p,loc,t,cb);
 }
 function tokenFx(p,loc,t,cb){
+  if(t==='qloc'){log(pname(p)+' прибывает на загадочный остров.');cb&&cb();if(qlAvail(p)&&p.berries>=QL_COST&&p===G.players[G.cur]&&!G.pending)setTimeout(()=>{if(G.pending||!qlAvail(p)||G.players[G.cur]!==p||!isQ(p.loc))return;qlStart(p);render()},0);return}
   if(p.ch==='smoker'&&(t==='dozor'||t==='jail')){log(pname(p)+(t==='dozor'?' прибывает на свою Рубеж: бойцы Рубежа — союзники.':' заходит в Тюрьму: стража — свои, его не трогают.'));cb&&cb();return}
   if(p.cat>0&&(t==='dozor'||t==='battle'||t==='jail')){log('🐈 '+pname(p)+': кот сидит на корабле, '+(t==='dozor'?'бойцы Рубежа':t==='battle'?'боссы':'стража')+' не трогают. Бой пропущен.');cb&&cb();return}
   if((t==='dozor'||t==='battle')&&G.duels>=3){
@@ -4576,7 +4595,8 @@ function actions(){
   }
   add('end','Закончить ход',()=>{log(p.name+' завершает ход.');endTurn()});
   // V5: снять вето и заново спросить про поиск Бездны. Кнопка добавлена В КОНЕЦ списка, чтобы не сдвигать индексы действий в идущих онлайн-партиях.
-  if(qlAvail(p))add('qloc','❓ Загадочный остров: мини-игра ('+TKN(QL_COST)+')',()=>qlStart(p),p.berries<QL_COST);
+  if(G.type[p.loc]==='qloc'){for(let i=A.length-1;i>=0;i--)if(A[i].g==='duel'||A[i].g==='flag')A.splice(i,1)}
+  if(qlAvail(p))add('qloc','❓ Мини-игра: заплыв или гонка ('+TKN(QL_COST)+')',()=>qlStart(p),p.berries<QL_COST);
   if(G.tut)tutRestrict(A,p);
   if(ponN(p)&&G.search&&G.search.veto!=null&&G.search.phase==='idle'&&!G.laftel)add('task','Предложить поиск Бездны заново (бесплатно)',()=>{G.search.veto=null;log(p.name+' предлагает снова запустить поиск Бездны.');searchStep(()=>{})});
   return A;
@@ -6401,7 +6421,7 @@ const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,ta
 const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.3775};
 function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=1':'assets/deck/bg-'+k+'.webp'}
 const DK_ART={start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353]};
-const DK_TN={start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',zun:'Рексус',dock:'Док'};
+const DK_TN={start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',qloc:'Мини-игра',zun:'Рексус',dock:'Док'};
 const DK_TI={start:'⚑',event:'❗',market:'💰',battle:'⚔️',jail:'⛓️',dozor:'⚓',pon:'П',port:'⛰',fin:'★',fog:'?',zun:'🦖',dock:'🛠️'};
 const DK_TC={start:'#5fd38a',event:'#f0b35a',market:'#f2c14e',battle:'#ff7b6b',jail:'#c7ccd6',dozor:'#8fb6ff',pon:'#ff8f8f',port:'#b9a6ff',fin:'#f2c14e',fog:'#9fc7e8',zun:'#9fe0a8',dock:'#4fc3dd',base:'#d6dbe2'};
 const DK_SEAN={N:'Север',W:'Запад',E:'Восток',S:'Юг'};
@@ -6424,11 +6444,13 @@ function dkArt(id){
   const t=G.type[id];if(!t)return'fog';
   if(G.ponAt[id])return'pon';
   if(t==='base'&&isDock(id))return'dock';
+  if(t==='qloc')return'fog';
   return DK_ART[t]?t:'base';
 }
 function dkWeather(){const k=G.lastWeather&&G.lastWeather.k;return DK_BG[k]!=null?k:'still'}
 function dkNeigh(loc){let b=(loc==='Z'?(G.zun?ADJ[G.zun.cell]:[]):ADJ[loc])||[];if(loc!=='Z'&&G.zun)b=b.map(x=>x===G.zun.cell?'Z':x);return b.filter((x,i)=>x&&x!==loc&&b.indexOf(x)===i&&!(G.seas&&x!=='L'&&x!=='Z'&&!G.seas.includes(x[0])))}
 function dkLabel(id,far){
+  if(isQ(id)&&G.type[id]==='qloc')return {top:'❓ Мини-игра',sub:far?SEAS[seaOf(id)]:'вход '+QL_COST+' т',c:'#d9ccff'};
   const a=dkArt(id),num=id==='L'?'':id==='Z'?'':(far?SEAS[seaOf(id)]+' ':'')+numOf(id);
   let ic=DK_TI[a]||'';if(a==='port'||a==='fog'||a==='base')ic=a==='port'?'⛰':a==='fog'?'?':'';
   return {top:(ic?ic+' ':'')+(num||DK_TN[a]),sub:id==='Z'||id==='L'?'':DK_TN[a],c:DK_TC[a]||'#d6dbe2'};
@@ -6626,8 +6648,6 @@ function dkRender(){
     h+='<div class="dklb'+(a==='fin'?' wrap':'')+(o.far?' far':'')+(pk?' pk':'')+(G.monster&&G.monster.loc===o.id?' mon':'')+(si>=0?' nav':'')+'" style="left:'+o.cx.toFixed(0)+'px;top:'+(o.y+4).toFixed(0)+'px;max-width:'+Math.max(56,o.gap-3).toFixed(0)+'px">'+esc(L.top)+(L.sub?'<small style="color:'+L.c+'">'+esc(L.sub)+'</small>':'')+'</div>'}
   // корабль и текущий остров
   const shH=two?Math.min(H*0.28,W*0.55):Math.min(H*0.33,W*0.62),shW=shH*400/779,shTop=rowNear+H*0.068;
-  if(mine&&!bt&&qlAvail(p)&&p.berries>=QL_COST){const qw=Math.min(W*0.15,160),qh=qw*0.6,wl=shTop+shH*0.42;
-    h+='<button class="dkql" data-qlopen="1" style="left:'+(W*0.03).toFixed(0)+'px;top:'+(wl-qh*0.9).toFixed(0)+'px;width:'+qw.toFixed(0)+'px" aria-label="Загадочный остров: мини-игра"><img src="assets/deck/fog.webp?v=13" alt=""><span class="dkqm">?</span><span class="dkqt">Мини-игра · '+QL_COST+' т</span></button>'}
   if(G.gal&&G.gal.who===p.i&&!G.gal.done){const gw=Math.min(W*0.28,130),gh=gw*673/760,wl=shTop+shH*0.46,gx=W*0.97-gw;
     h+='<button class="dkgal" data-galopen="1" style="left:'+gx.toFixed(0)+'px;top:'+(wl-gh*0.93).toFixed(0)+'px;width:'+gw.toFixed(0)+'px" aria-label="Торговый галеон"><img src="assets/deck/galleon.webp" alt=""></button>'+(bt?'':'<button class="dkgalb" data-galopen="1" style="left:'+(gx+gw*0.5).toFixed(0)+'px;top:'+(wl+2).toFixed(0)+'px">⛵ Торговец</button>')}
   {const eg=(k,img,wMax,ar,right)=>{const w=Math.min(W*0.085,wMax),hh=w*ar,wl=shTop+shH*0.5,sh=(((G.turnNo|0)*37+(p.i|0)*11)%100)/100,x=right?W*0.58+sh*W*0.3:W*0.06+sh*W*0.26;
@@ -6656,10 +6676,10 @@ function dkRender(){
   if(plan||(UI.nav&&UI.nav.arrived&&UI.nav.arrived===p.loc)){let c='<div class="dkui tc"><div class="dkcourse">';
     if(!plan)c+='<b>✅ Вы прибыли: '+esc(navName(UI.nav.arrived))+'</b>';
     else if(plan.none)c+='<b>🧭 '+esc(navName(plan.to))+'</b><small>Туда сейчас не доплыть</small><button data-navclear aria-label="Сбросить курс">✕</button>';
-    else{const nn=x=>x==='L'?'Бездна Миров':x==='Z'?'Рексус':(seaOf(x)!==seaOf(p.loc)?SEAS[seaOf(x)][0]+'.':'')+numOf(x);c+='<b>🧭 '+esc(navName(plan.to))+' · '+plan.dist+' '+(plan.dist===1?'ход':plan.dist<5?'хода':'ходов')+'</b><button data-navclear aria-label="Сбросить курс">✕</button>';
+    else{const nn=x=>x==='L'?'Бездна Миров':x==='Z'?'Рексус':(seaOf(x)!==seaOf(p.loc)?SEAS[seaOf(x)][0]+'.':'')+(isQ(x)?'?':numOf(x));c+='<b>🧭 '+esc(navName(plan.to))+' · '+plan.dist+' '+(plan.dist===1?'ход':plan.dist<5?'хода':'ходов')+'</b><button data-navclear aria-label="Сбросить курс">✕</button>';
       plan.steps.slice(0,1).forEach((st,k)=>{c+='<small>'+st.path.map(nn).join(' → ')+(st.risk.length?' · <i class="risk">'+esc(st.risk.join(' '))+'</i>':'')+'</small>'})}
     /* плашка курса с экрана убрана: курс виден в окне навигатора */}
-  const cl=dkLabel(p.loc,false),cn=p.loc==='L'?'Бездна Миров':p.loc==='Z'?'Рексус':'№'+numOf(p.loc)+' — '+DK_TN[ca];
+  const cl=dkLabel(p.loc,false),cn=p.loc==='L'?'Бездна Миров':p.loc==='Z'?'Рексус':(isQ(p.loc)?'❓':'№'+numOf(p.loc))+' — '+DK_TN[ca];
   {if(G.gal&&G.gal.who===p.i&&!G.gal.done&&DK.galOpen&&!bt){const gi=re=>ACTS.findIndex(a=>re.test(a.label)),a1=gi(/Галеон: купить карту/),a2=gi(/Галеон: нанять гостя/);
     const opt=(i,ic,t)=>i<0?'':'<button class="dkgo'+(ACTS[i].dis?' dis':'')+'" data-a="'+i+'"'+(ACTS[i].dis?' disabled':'')+'><i>'+ic+'</i><span>'+esc(t)+'</span><b>'+(/\((\d+) токен/.exec(ACTS[i].label)||[])[1]+' ⓑ</b></button>';
     h+='<div class="dkgalp"><div class="dkgalh"><b>⛵ Торговый галеон</b><button class="dkgalx" data-galclose="1" aria-label="Закрыть">✕</button></div><small>Всё на 10 токенов дешевле, чем на рынке. Одна покупка за визит.</small><div class="dkgalo">'+opt(a1,'🃏','Карта сокровищ')+opt(a2,'🧑','Гостевой персонаж')+'</div></div>'}}
@@ -6826,7 +6846,6 @@ function dkSail(b,done){
 }
 document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('[data-dkmap]')){try{localStorage.setItem('nv_deck','0')}catch(_){}DK.sig='';render();return}
-  if(e.target.closest&&e.target.closest('[data-qlopen]')){if(botTurnLock())return;const i=ACTS.findIndex(a=>a.g==='qloc'&&!a.dis);if(i>=0)submit({t:'a',i});return}
   if(e.target.closest&&e.target.closest('[data-galopen]')){DK.galOpen=!DK.galOpen;DK.sig='';render();return}
   if(e.target.closest&&e.target.closest('.dkegght,[data-dolpick],[data-catpick],[data-penpick]'))dkHintHide();
   if(e.target.closest&&e.target.closest('.dkegght')){return}
@@ -6846,7 +6865,7 @@ function dkReveal(loc,t){
   window.DKHOLD=Date.now()+2300;FXHOLD=Math.max(FXHOLD,window.DKHOLD);
   const a=G.ponAt[loc]?'pon':(DK_ART[t]?t:'base');
   setTimeout(()=>{let o=document.getElementById('dkrev');if(o)o.remove();o=document.createElement('div');o.id='dkrev';
-    o.innerHTML='<div class="dkrc"><img src="assets/deck/'+dkImg(loc,a)+'.webp?v=13" alt=""></div><b>Остров '+numOf(loc)+' — '+esc(DK_TN[a])+'</b>';
+    o.innerHTML='<div class="dkrc"><img src="assets/deck/'+dkImg(loc,a)+'.webp?v=13" alt=""></div><b>'+(isQ(loc)?'Загадочный остров':'Остров '+numOf(loc))+' — '+esc(DK_TN[a])+'</b>';
     document.body.appendChild(o);setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),500)},1700)},250);
 }
 // ---------- N: навигатор курса для вида с палубы ----------
@@ -6876,7 +6895,7 @@ function navDanger(id){
   const t=G.type[id];if(t==='battle')return'⚔️';if(t==='dozor')return'⚓';return'';
 }
 function navRisk(id){return navDanger(id)?1:0}
-function navName(id){return id==='L'?'Бездна Миров':id==='Z'?'Рексус':SEAS[seaOf(id)]+' '+numOf(id)}
+function navName(id){return id==='L'?'Бездна Миров':id==='Z'?'Рексус':isQ(id)?'❓ '+SEAS[seaOf(id)]+':':SEAS[seaOf(id)]+' '+numOf(id)}
 function navQuick(p){
   const d=navBfs(p.loc),near=f=>Object.keys(d).filter(x=>x!==p.loc&&f(x)).sort((a,b)=>d[a]-d[b]||nodeNum(a)-nodeNum(b))[0]||null;
   const own=Object.keys(G.ponAt).filter(k=>G.ponAt[k].owner==null&&k!=='Z');
@@ -6904,7 +6923,7 @@ function navOpen(sea){
   for(const k of ids){const [x,y]=MAPD.nodes[k],t=G.type[k],red=REDL.includes(k),dead=deadAt(k);
     const fill=dead?'#3a2a24':t?TYPES[t].c:red?'#cdbdee':'#fff';
     svg+='<g data-navto="'+k+'" style="cursor:'+(d[k]!=null&&k!==p.loc?'pointer':'default')+'"><circle cx="'+x+'" cy="'+y+'" r="46" fill="'+fill+'" stroke="'+(k===to?'#f2c14e':k===p.loc?'#2ee86e':'#5a3b1f')+'" stroke-width="'+(k===to||k===p.loc?10:4)+'"/>'
-      +'<text x="'+x+'" y="'+(y+15)+'" text-anchor="middle" font-size="44" font-weight="800" fill="'+(t==='market'?'#fff':'#3a2614')+'">'+numOf(k)+'</text>'
+      +'<text x="'+x+'" y="'+(y+15)+'" text-anchor="middle" font-size="44" font-weight="800" fill="'+(t==='market'?'#fff':'#3a2614')+'">'+(isQ(k)?'?':numOf(k))+'</text>'
       +(bdgK(t,k)&&BADGE[bdgK(t,k)]?'<text x="'+(x+34)+'" y="'+(y-26)+'" text-anchor="middle" font-size="34">'+BADGE[bdgK(t,k)].i+'</text>':'')
       +(red?'<text x="'+(x+34)+'" y="'+(y-26)+'" text-anchor="middle" font-size="34">⛰</text>':'')
       +(G.out&&G.out[k]?'<text x="'+(x-34)+'" y="'+(y-26)+'" text-anchor="middle" font-size="34">🏰</text>':'')
@@ -6967,7 +6986,7 @@ function renderMap(){let PTOP=''; // первоисточник-метки ри�
     s+='<g data-id="'+id+'"'+(rvl?' class="rv"':'')+' style="cursor:'+(pickable.has(id)?'pointer':'default')+'">';
     s+='<circle cx="'+x+'" cy="'+y+'" r="'+(R+4)+'" fill="none" stroke="'+(t?TYPES[t].c:(isRed?'#cdbdee':'none'))+'" stroke-width="7"/><circle cx="'+x+'" cy="'+y+'" r="'+(R+7.5)+'" fill="none" stroke="'+BR+'" stroke-width="1" opacity="'+(t||isRed?'.5':'0')+'"/><circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(t?TYPES[t].c:(isRed?'#e6defa':'#ebe1ca'))+'" stroke="'+(isRed?'#5b3f99':BR)+'" stroke-width="3" filter="url(#sh)"/>'+'<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="none" stroke="'+(isRed?'#5b3f99':BR)+'" stroke-width="3" pointer-events="none"/>';
     const bk=bdgK(t,id);if(bk&&BADGE[bk]){const B=BADGE[bk],bx=x+R-9,by=y+R-9;PTOP+='<g pointer-events="none"><circle cx="'+bx+'" cy="'+(by+2)+'" r="23" fill="rgba(0,0,0,.28)"/><circle cx="'+bx+'" cy="'+by+'" r="22" fill="'+B.c+'" stroke="#fff" stroke-width="4"/><text x="'+bx+'" y="'+(by+9)+'" text-anchor="middle" font-size="26" fill="#fff">'+B.i+'</text></g>'}
-    s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="42" font-weight="800" fill="'+(t==='market'?'#fff':BR)+'" stroke="'+(t==='market'?'#111':'#fff6df')+'" stroke-width="5" paint-order="stroke" stroke-linejoin="round" pointer-events="none">'+numOf(id)+'</text>';
+    s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="42" font-weight="800" fill="'+(t==='market'?'#fff':BR)+'" stroke="'+(t==='market'?'#111':'#fff6df')+'" stroke-width="5" paint-order="stroke" stroke-linejoin="round" pointer-events="none">'+(isQ(id)?'?':numOf(id))+'</text>';
     if(!t&&G.fixT&&G.fixT[id]==='dozor'&&smokerSees())PTOP+='<g pointer-events="none" opacity=".85"><circle cx="'+(x+R-9)+'" cy="'+(y+R-9)+'" r="20" fill="'+BADGE.dozor.c+'" stroke="#fff" stroke-width="3" stroke-dasharray="5 3"/><text x="'+(x+R-9)+'" y="'+(y+R-1)+'" text-anchor="middle" font-size="22" fill="#fff">'+BADGE.dozor.i+'</text></g>';
     if(!t)s+='<text x="'+x+'" y="'+(y+(isRed?29:27))+'" text-anchor="middle" font-size="'+(isRed?24:22)+'" font-weight="700" fill="'+(isRed?'#5b3f99':BR)+'" stroke="#fff6df" stroke-width="4" paint-order="stroke" opacity="'+(isRed?'.95':'.7')+'" pointer-events="none">'+(isRed?'⛰':'?')+'</text>';
     if(pickable.has(id))s+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(R+8)+'" fill="none" stroke="#12a05a" stroke-width="6"/>';
@@ -7054,7 +7073,7 @@ function worldPreviewHtml(W,o){
       const lbl=tk?(tk[0]==='#'?'закрыто':tk.slice(0,7)):'';
       s+='<text x="'+x+'" y="'+(y+26)+'" text-anchor="middle" font-size="'+(tk?15:20)+'" font-weight="800" fill="'+(tk?'#a63a28':BR)+'" stroke="#fff6df" stroke-width="4" paint-order="stroke" stroke-linejoin="round">⚑'+(lbl?' '+esc(lbl):'')+'</text>';
     }
-    s+='<text x="'+x+'" y="'+(y+(isStart?-4:10))+'" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="'+(isStart?30:34)+'" font-weight="800" fill="'+BR+'" stroke="#fff6df" stroke-width="5" paint-order="stroke" stroke-linejoin="round">'+numOf(id)+'</text>';
+    s+='<text x="'+x+'" y="'+(y+(isStart?-4:10))+'" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="'+(isStart?30:34)+'" font-weight="800" fill="'+BR+'" stroke="#fff6df" stroke-width="5" paint-order="stroke" stroke-linejoin="round">'+(isQ(id)?'?':numOf(id))+'</text>';
     if(pon){const px=x+R-2,py=y-R+2;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(R+6)+'" fill="none" stroke="#d9a21b" stroke-width="3" stroke-dasharray="5 4"/><rect x="'+(px-15)+'" y="'+(py-15)+'" width="30" height="30" rx="4" transform="rotate(45 '+px+' '+py+')" fill="#d9a21b" stroke="#2a2118" stroke-width="2.5"/><text x="'+px+'" y="'+(py+7)+'" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="20" font-weight="800" fill="#2a2118">П</text>'}
     s+='</g>';
   }
