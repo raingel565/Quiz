@@ -4,7 +4,7 @@
 <title>Бездна</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="assets/deck3d.js?v=8"></script><script type="module" src="assets/rex3d.js?v=6"></script><script type="module" src="assets/aspid3d.js?v=1"></script>
-<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=3"></script><script src="assets/conlobby.js?v=6"></script>
+<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=5"></script><script src="assets/conlobby.js?v=6"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -6570,7 +6570,7 @@ function dkRender(){
   // острова
   h+='<div class="dkisl wx-'+wk+'">';
   for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a],fk=a==='fin'?1:1,iw=o.w*fk,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(a==='fin'?0.97:a==='dock'?0.8:0.9);o.ih=ih;o.ty=ty;o.iw=iw;
-    h+='<img class="dki'+(G.monster&&G.monster.loc===o.id?' mk':'')+(G.dead&&G.dead[o.id]?' dead':'')+(a==='fin'&&DK.lrise?' lrise':'')+'" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px">';
+    h+='<img data-i="'+o.id+'" class="dki'+(G.monster&&G.monster.loc===o.id?' mk':'')+(G.dead&&G.dead[o.id]?' dead':'')+(a==='fin'&&DK.lrise?' lrise':'')+'" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px">';
     if(a!=='fin')h+='<img class="dki rf" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+(o.y-ih*0.1-2).toFixed(1)+'px;width:'+o.w.toFixed(1)+'px;height:'+(ih*0.45).toFixed(1)+'px">';
     {const fw=o.w*1.12,fh=Math.max(14,o.w*0.2);h+='<i class="dkfoam" style="left:'+(o.cx-fw/2).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.55).toFixed(1)+'px;width:'+fw.toFixed(1)+'px;height:'+fh.toFixed(1)+'px;animation-delay:-'+(o.cx%3).toFixed(1)+'s"></i><i class="dkfoam b" style="left:'+(o.cx-fw*0.42).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.1).toFixed(1)+'px;width:'+(fw*0.84).toFixed(1)+'px;height:'+(fh*0.8).toFixed(1)+'px;animation-delay:-'+(o.cx%2+0.7).toFixed(1)+'s"></i>'}}
   h+='</div>'+fwF;

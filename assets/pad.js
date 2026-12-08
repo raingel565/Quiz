@@ -28,9 +28,39 @@
   }
   function cands(){return [].slice.call(document.querySelectorAll(SEL)).filter(vis)}
 
+  // контур острова: рамка по альфа-каналу спрайта (канвас-кольцо), следует за покачиванием острова
+  var oc=document.createElement('canvas');oc.id='padoc';oc.style.cssText='position:fixed;z-index:2147482999;pointer-events:none;display:none;filter:drop-shadow(0 0 2px rgba(127,208,255,.8))';
+  document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(oc)});
+  var ocImg=null,ocKey='',ocRaf=0;
+  function ocBuild(img,w,h){
+    var k=img.currentSrc+'|'+w+'x'+h;if(k===ocKey)return;ocKey=k;
+    var P=3,cw=Math.round(w+P*4),ch=Math.round(h+P*4);oc.width=cw;oc.height=ch;
+    var t=document.createElement('canvas');t.width=Math.max(1,Math.round(w));t.height=Math.max(1,Math.round(h));var tc=t.getContext('2d');tc.drawImage(img,0,0,t.width,t.height);
+    var id=tc.getImageData(0,0,t.width,t.height),d=id.data;for(var j=3;j<d.length;j+=4)d[j]=d[j]>110?255:0;tc.putImageData(id,0,0); // порог по альфе: чёткий силуэт без мягкого ореола
+    var c=oc.getContext('2d');c.clearRect(0,0,cw,ch);
+    for(var i=0;i<16;i++){var a=i/16*Math.PI*2;c.drawImage(t,P*2+Math.cos(a)*P,P*2+Math.sin(a)*P)}
+    c.globalCompositeOperation='source-in';c.fillStyle='#7fd0ff';c.fillRect(0,0,cw,ch);
+    c.globalCompositeOperation='destination-out';c.drawImage(t,P*2,P*2);c.globalCompositeOperation='source-over';
+  }
+  function ocTick(){
+    ocRaf=0;if(!ocImg||!ocImg.isConnected||oc.style.display==='none')return;
+    var r=ocImg.getBoundingClientRect(),P=3;
+    try{ocBuild(ocImg,r.width,r.height)}catch(x){}
+    oc.style.left=(r.left-P*2)+'px';oc.style.top=(r.top-P*2)+'px';oc.style.width=(r.width+P*4)+'px';oc.style.height=(r.height+P*4)+'px';
+    ocRaf=requestAnimationFrame(ocTick);
+  }
+  function ocOff(){oc.style.display='none';ocImg=null}
+  function islandImg(e){
+    if(!e||!e.matches||!e.matches('#deck .dkhit'))return null;
+    var i=document.querySelector('#deck .dki[data-i="'+e.getAttribute('data-dk')+'"]:not(.rf)');
+    return i&&i.complete&&i.naturalWidth?i:null;
+  }
   function show(e){
     cur=e;
-    if(!e){fr.style.display='none';return}
+    if(!e){fr.style.display='none';ocOff();return}
+    var im=islandImg(e);
+    if(im){fr.style.display='none';ocImg=im;oc.style.display='block';ocKey='';if(!ocRaf)ocRaf=requestAnimationFrame(ocTick);return}
+    ocOff();
     var r=e.getBoundingClientRect(),p=3;
     fr.style.display='block';
     fr.style.left=(r.left-p)+'px';fr.style.top=(r.top-p)+'px';fr.style.width=(r.width+p*2)+'px';fr.style.height=(r.height+p*2)+'px';
