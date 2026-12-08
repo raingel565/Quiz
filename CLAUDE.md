@@ -5,6 +5,9 @@
 `assets/race/index.html` (гонка), `assets/race/endless.html` (бесконечный заплыв), `assets/shipbattle.html` (морская дуэль),
 `assets/deck3d.js` (3D-корабль на палубе), `assets/rex3d.js` (Рексус), `assets/ships/*.glb` (модели Meshy).
 
+## Карта кода (читать первой!)
+`docs/CODEMAP.md` — разделы, функции с номерами строк, тяжёлые строки (base64), правила экономии лимита. Не читай index.html целиком. Обновление: `python3 tools/codemap.py`.
+
 ## Рабочий процесс
 - Каждая задача — своя ветка от свежего `main` (`feat/...`, `chore/...`) и свой PR. Не складывать несвязанное в один PR.
 - Мёрджить только когда Максим скажет («Мерджь», «Да», «Смерджи»). Метод — squash через `gh api -X PUT repos/raingel565/Quiz/pulls/N/merge -f merge_method=squash`.
