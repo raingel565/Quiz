@@ -669,8 +669,10 @@ function step(dt){
 }
 // ---------- отрисовка ----------
 var SPR_=[];
-function spray(dt,sp){if(phase!=='run'||sp<.12||SIMPLE_)return;var n=sp*dt*55,c=Math.floor(n)+(Math.random()<n%1?1:0),h=SHH*sc(P0)*3.1,cxp=sx(P0,A.x),cyp=sy(P0)+h*.08;
-  while(c-->0&&SPR_.length<40){var e=document.createElement('i');e.className='spr';world.appendChild(e);var side=Math.random()<.5?-1:1;SPR_.push({e:e,x:cxp+side*h*(.2+Math.random()*.1),y:cyp+(Math.random()-.5)*h*.2,vx:side*(30+Math.random()*130),vy:-(120+Math.random()*220),l:0,m:.5+Math.random()*.35})}}
+function spray(dt,sp){if(phase!=='run'||sp<.12||SIMPLE_)return;var n=sp*dt*55,c=Math.floor(n)+(Math.random()<n%1?1:0),h=SHH*sc(P0)*3.1,cxp=sx(P0,A.x),cyp=sy(P0)+h*.08,fp=FP&&FP.act&&window.FPSPR!==0;
+  while(c-->0&&SPR_.length<40){var e=document.createElement('i');e.className='spr';world.appendChild(e);var side=Math.random()<.5?-1:1;
+    if(fp)SPR_.push({e:e,x:W*.5+side*W*(.09+Math.random()*.07),y:H*.76+(Math.random()-.5)*H*.012,vx:side*(14+Math.random()*50),vy:-(30+Math.random()*80),l:0,m:.3+Math.random()*.25}); // вид от первого лица: брызги идут от бортов носа, а не от позиции корабля в 3-м лице (иначе они летят впереди корпуса)
+    else SPR_.push({e:e,x:cxp+side*h*(.2+Math.random()*.1),y:cyp+(Math.random()-.5)*h*.2,vx:side*(30+Math.random()*130),vy:-(120+Math.random()*220),l:0,m:.5+Math.random()*.35})}}
 function sprayStep(dt){for(var i=SPR_.length-1;i>=0;i--){var p=SPR_[i];p.l+=dt;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;var a=1-p.l/p.m;if(a<=0){p.e.remove();SPR_.splice(i,1);continue}p.e.style.left=p.x+'px';p.e.style.top=p.y+'px';p.e.style.opacity=a*.9;var z=1+2*a;p.e.style.width=p.e.style.height=z+'px'}}
 function drawEdges(){var tb=performance.now()/1000;
   BU.forEach(function(u){u.el.style.display='none'});
