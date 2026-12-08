@@ -50,7 +50,20 @@
     var m=document.querySelector('.btn.ico,#mnubtn');if(m&&m.offsetParent!==null)out.push({el:m,label:'☰ Меню',dis:false});
     return out;
   }
-  function items(s){return s.info?infos():acts(s.g)}
+  function islandActs(){ // варианты хода на остров, на котором стоит рамка (обычный, через соседа и т.п.)
+    try{
+      var c=window.PAD&&PAD.dbg().cur,id=c&&c.getAttribute&&c.getAttribute('data-dk');
+      if(!id||!window.__acts||!window.__g)return [];
+      var out=[];__acts().forEach(function(a,i){if(a.g==='move'&&a.loc===id)out.push({el:null,label:'⛵ Плыть: '+a.label,dis:!!a.dis,a:String(i),isl:1})});
+      return out;
+    }catch(e){return []}
+  }
+  function items(s){
+    if(s.info)return infos();
+    var l=acts(s.g);
+    if(s.d==='up'){var m=islandActs();if(m.length){l=m.concat(l.filter(function(x){return !m.some(function(y){return y.a===x.a})}))}}
+    return l;
+  }
   function pos(){
     var d=document.getElementById('deck'),r=d?d.getBoundingClientRect():{left:20,bottom:innerHeight-20};
     return {x:Math.max(8,r.left+16),y:Math.min(innerHeight-8,r.bottom-64)};
@@ -87,7 +100,9 @@
       if(!open)return;
       if(lvl===0){lvl=1;ri=0;var it=items(SECT[si]);while(ri<it.length-1&&it[ri].dis)ri++;paint();return}
       var x=items(SECT[si])[ri];if(!x||x.dis)return;
-      closeM();var el=x.a!=null?document.querySelector('.btn.act[data-a="'+x.a+'"]')||x.el:x.el;
+      closeM();
+      if(x.isl){try{__g.submit({t:'a',i:+x.a})}catch(e){}return}
+      var el=x.a!=null?document.querySelector('.btn.act[data-a="'+x.a+'"]')||x.el:x.el;
       if(el&&el.isConnected&&!el.disabled)el.click();
     },
     back:function(){if(!open)return;if(lvl===1){lvl=0;paint()}else closeM()}
