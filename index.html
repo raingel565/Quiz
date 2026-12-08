@@ -523,7 +523,7 @@ select,input[type=text],input[type=number]{background:var(--sunk);color:var(--in
 #akvid{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92);animation:dfin .25s ease both;padding:12px}
 #kwfx{position:fixed;inset:0;z-index:99998;pointer-events:none;animation:dfin .2s ease both}#kwfx.out{animation:dfout .3s ease both}#kwfx svg{position:absolute;inset:0}.kwtint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,40,40,.35),rgba(20,0,10,.55));opacity:0}.kwtint.hit{animation:kwh .42s ease-out}@keyframes kwh{0%{opacity:.45}100%{opacity:0}}
 #akvid.out{animation:dfout .26s ease both}
-#akvid .avbox{position:relative;width:min(100%,960px);max-height:100%;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px rgba(255,110,60,.7),0 0 60px rgba(255,70,20,.45)}
+#akvid .avbox{position:relative;width:min(100%,960px);max-height:100%;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px rgba(255,110,60,.7),0 0 60px rgba(255,70,20,.45)}body.console #akvid .avbox{width:min(100%,calc(100vh*1.7778))}
 #akvid video{display:block;width:100%;max-height:calc(100vh - 24px);background:#000}
 #akvid .avx,#akvid .avm{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:99px;padding:9px 16px;font:700 14px/1 inherit;color:#fff;background:rgba(20,12,10,.78);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer;backdrop-filter:blur(4px)}
 #akvid .avm{right:auto;left:10px}
@@ -4775,7 +4775,7 @@ function kwFx(ev,done){
   setTimeout(()=>{if(!fin&&v.readyState<2&&v.currentTime===0)end(true)},4000);
   if(STREAM.on)setTimeout(()=>end(),6000);
 }
-const WXL={still:'assets/still-w.mp4'+SFXV}; // горизонтальные версии роликов погоды для консоли
+const WXL={still:'assets/still-w.mp4'+SFXV,zunvid:'assets/zunesha-w.mp4'+SFXV}; // горизонтальные версии роликов погоды для консоли
 const wxSrc=(k,w)=>(w&&WXL[k])||WXVID[k];
 const WXVID={aqua:'assets/aqua.mp4'+SFXV,tarai:'assets/tarai.mp4'+SFXV,storm:'assets/storm-v.mp4'+SFXV,buster:'assets/buster.mp4'+SFXV,seaking:'assets/seaking.mp4'+SFXV,zunvid:'assets/zunesha.mp4'+SFXV,still:'assets/still.mp4'+SFXV};
 function aquaFx(ev,done){ // видео-заставки Аквапояса и Длани Морей: звук берётся из самого видео
