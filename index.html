@@ -2055,7 +2055,7 @@ html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.g
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
-<script src="assets/deck/sea.js?v=1"></script>
+<script src="assets/deck/sea.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -6377,6 +6377,9 @@ addEventListener('resize',()=>{clearTimeout(window.__vrt);window.__vrt=setTimeou
 function smokerSees(){const sm=G.players.find(q=>q.ch==='smoker');if(!sm)return false;if(NET.on)return NET.me===sm.i;const hum=G.players.filter(q=>!q.bot);if(hum.length===1)return hum[0]===sm;return UI.viewer===sm.i}
 // ---------- N: сцена «с палубы» — вид от лица игрока, карта по кнопке ----------
 const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,tarai:.3175};
+/* консоль (?console=1): горизонтальные фоны 2576×1449, hf — доля высоты, где горизонт */
+const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.3775};
+function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=1':'assets/deck/bg-'+k+'.webp'}
 const DK_ART={start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353]};
 const DK_TN={start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',zun:'Рексус',dock:'Док'};
 const DK_TI={start:'⚑',event:'❗',market:'💰',battle:'⚔️',jail:'⛓️',dozor:'⚓',pon:'П',port:'⛰',fin:'★',fog:'?',zun:'🦖',dock:'🛠️'};
@@ -6542,7 +6545,7 @@ function dkRender(){
   if(sig===DK.sig)return;
   const fresh=DK.sig.split('#')[0]!==p.loc;DK.sig=sig;
   // геометрия
-  const hf=DK_BG[kwOn?'kw':wk],bs=Math.max(W/1080,H/1935),bw=1080*bs,bh=1935*bs;
+  const wk2=kwOn?'kw':wk,wide=DK_CONS&&!kwOn&&DK_WIDE[wk]?1:0,hf=wide?DK_WIDE[wk]:DK_BG[wk2],iw0=wide?2576:1080,ih0=wide?1449:1935,bs=Math.max(W/iw0,H/ih0),bw=iw0*bs,bh=ih0*bs;
   let Yh=H*0.40;let top=Yh-hf*bh;top=Math.min(0,Math.max(H-bh,top));Yh=top+hf*bh;
   const two=far.length>0;
   const rowNear=two?Yh+H*0.15:Yh+H*0.012,rowFar=Yh+H*0.004;
@@ -6551,8 +6554,9 @@ function dkRender(){
   place(far,rowFar,Math.min(W*0.28,H*0.3),0.62);
   place(near,rowNear,two?Math.min(W*0.36,H*0.36):Math.min(W*0.42,H*0.42),1);
   const bgst='left:'+((W-bw)/2).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+bw.toFixed(1)+'px;height:'+bh.toFixed(1)+'px';
-  let h='<div class="dkz">'+(wv&&!ecoOn()?'<img class="dkbg" src="assets/deck/bg-'+wk+'.webp" alt="" style="'+bgst+'"><video class="dkbg wv" src="'+WXVID[wv.wk]+'" playsinline preload="auto" style="'+bgst+'"></video>':kwOn&&!ecoOn()?'<video class="dkbg dkvid" src="assets/deck/bg-kw.mp4" poster="assets/deck/bg-kw.webp" autoplay muted loop playsinline preload="auto" style="'+bgst+'"></video>':'<img class="dkbg" src="assets/deck/bg-'+wk+'.webp" alt="" style="'+bgst+'">');
-  if(!wv&&(wk==='still'||wk==='tarai'||wk==='storm'||wk==='buster'))h+='<div class="dksky" style="height:'+(Yh+4).toFixed(0)+'px"><img src="assets/deck/bg-'+wk+'.webp" alt="" style="left:'+((W-bw)/2-8).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+(bw+16).toFixed(1)+'px;height:'+(bh).toFixed(1)+'px"></div>';
+  const bgstV=wide?(()=>{const b=Math.max(W/1080,H/1935),w=1080*b,hh=1935*b,t=Math.min(0,Math.max(H-hh,Yh-DK_BG[wk]*hh));return 'left:'+((W-w)/2).toFixed(1)+'px;top:'+t.toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+hh.toFixed(1)+'px'})():bgst;
+  let h='<div class="dkz">'+(wv&&!ecoOn()?'<img class="dkbg" src="'+dkBgSrc(wk)+'" alt="" style="'+bgst+'"><video class="dkbg wv" src="'+WXVID[wv.wk]+'" playsinline preload="auto" style="'+bgstV+'"></video>':kwOn&&!ecoOn()?'<video class="dkbg dkvid" src="assets/deck/bg-kw.mp4" poster="assets/deck/bg-kw.webp" autoplay muted loop playsinline preload="auto" style="'+bgst+'"></video>':'<img class="dkbg" src="'+dkBgSrc(wk)+'" alt="" style="'+bgst+'">');
+  if(!wv&&(wk==='still'||wk==='tarai'||wk==='storm'||wk==='buster'))h+='<div class="dksky" style="height:'+(Yh+4).toFixed(0)+'px"><img src="'+dkBgSrc(wk)+'" alt="" style="left:'+((W-bw)/2-8).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+(bw+16).toFixed(1)+'px;height:'+(bh).toFixed(1)+'px"></div>';
   h+=dkFx(wk,W,H,Yh,'back');
   if(DK.dark)h+='<i class="dkwave" style="top:'+(Yh+H*0.02).toFixed(0)+'px"></i><i class="dkwave b" style="top:'+(Yh+H*0.06).toFixed(0)+'px"></i>';
   // Рексус на горизонте как декорация
@@ -6667,7 +6671,7 @@ function dkHintHide(){DK.hu=0;clearTimeout(DK.hT);const e=document.querySelector
 let DKPRE=false;
 function dkPreload(){ // прогреваем и декодируем фоны погод и пасхалки заранее, чтобы при смене не было чёрных вспышек и задержек
   if(DKPRE)return;DKPRE=true;
-  const go=()=>{['still','storm','aqua','buster','tarai','belt'].map(k=>'assets/deck/bg-'+k+'.webp').concat(['penguins','dolphins','catboat','galleon'].map(k=>'assets/deck/'+k+'.webp')).forEach(u=>{const i=new Image();i.src=u;if(i.decode)i.decode().catch(()=>{})})};
+  const go=()=>{['still','storm','aqua','buster','tarai','belt'].map(dkBgSrc).concat(['penguins','dolphins','catboat','galleon'].map(k=>'assets/deck/'+k+'.webp')).forEach(u=>{const i=new Image();i.src=u;if(i.decode)i.decode().catch(()=>{})})};
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1200);
 }
 function dkWv(el,wv){ // фоновое видео погоды: узел переживает перерисовки, звук из самого ролика
