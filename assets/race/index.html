@@ -119,6 +119,7 @@ body.fp #wheelw{right:auto;left:50%;width:54%;bottom:-8%;transform:translateX(-5
 #lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #res .t{font:800 40px system-ui}
 .gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}.shell.red{filter:hue-rotate(155deg) saturate(1.4) drop-shadow(0 0 6px rgba(255,60,50,.95))}
+.gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}#qb1,#qd1,#q31,#qc1{display:none!important} /* настройки перенесены на экран мини-игр в основном меню; в интро остаются гайд, старт и «назад» */
 </style>
 <style>
 #ar{background:#10090c}
@@ -481,7 +482,7 @@ function reset(){
   BU=[];for(var sd=0;sd<2;sd++)for(var j=0;j<18;j++){var u=document.createElement('div');u.className='bu';world.appendChild(u);BU.push({el:u,side:sd,j:j})}
   var sg=document.createElementNS('http://www.w3.org/2000/svg','svg');sg.id='eln';sg.setAttribute('style','position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none');sg.innerHTML='<polyline id="elnL" fill="none" stroke="#ff3b30" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #ff3b30)"/><polyline id="elnR" fill="none" stroke="#2fe36b" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #2fe36b)"/>';world.appendChild(sg);
   var fl=document.createElement('div');fl.id='fin';fl.innerHTML='<span>ФИНИШ</span>';world.appendChild(fl);
-  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
+  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;try{updLZ()}catch(e){}sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
 }
 // ---------- перспектива ----------
 function proj(z){var p=P0*(1-z/ZMAX);if(p<0)p=0;if(p>1.15)p=1.15;return p}
