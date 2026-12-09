@@ -67,7 +67,7 @@ button:disabled{opacity:.4;cursor:default}
       var f=document.createElement('iframe');
       var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1';
       if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
-      f.src=(mode==='race'?'race/index.html':'race/endless.html')+q;
+      f.src=(mode==='race'?'race/index.html':'race/endless.html')+q+'&v='+Date.now();
       d.appendChild(f);ar.appendChild(d);panes.push(f);
     });
     $('st').textContent=mode==='race'?'Гонка':'Заплыв';

@@ -513,6 +513,8 @@ $('go').addEventListener('pointerdown',function(e){e.preventDefault();fire()});
 addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft')keys.l=1;else if(k==='ArrowRight')keys.r=1;else if(k==='ArrowUp'){sailT=1;e.preventDefault()}else if(k==='ArrowDown'){sailT=0;e.preventDefault()}else if(k===' '){fire();e.preventDefault()}else if(k==='l'||k==='L')useLaser();else if(k==='r'||k==='R')start()});
 addEventListener('keyup',function(e){if(e.key==='ArrowLeft')keys.l=0;if(e.key==='ArrowRight')keys.r=0});
 addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pad')return;if(d.dir!=null)dirIn=+d.dir||0;if(d.sail!=null)sailT=d.sail?1:0;if(d.fire)fire();if(d.laser)useLaser();if(d.start)start();if(d.quit){try{parent.postMessage({t:'race-exit'},'*')}catch(x){}}});
+function SSM(){try{var m=/[?&]ss=([\d.]+)/.exec(location.search)||[0,localStorage.rc_ss];var v=+m[1];if(v>0)return Math.min(6,v)}catch(e){}return document.documentElement.classList.contains('wide')?4:1}
+function TURNK(){try{var m=/[?&]tk=([\d.]+)/.exec(location.search)||[0,localStorage.rc_tk];var v=+m[1];if(v>0)return Math.min(2,v)}catch(e){}return document.documentElement.classList.contains('wide')?.65:1}
 function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn}
 function mkEl(c){var d=document.createElement('div');d.className=c;world.appendChild(d);return d}
 function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=1.7;shoot(A);$('fb').style.opacity=.5}
@@ -609,7 +611,7 @@ function step(dt){
     if(sh.dead||sh.fin)return;
     if(sh.net){liveNet(sh,dt);return}
     var dir,turn,vmax;
-    if(sh.me){dir=dirNow();vmax=(21+13*sail)*(1+.06*STAT.spd)*diff*KME;turn=(.95-.4*sail)*(1+.12*STAT.dod);
+    if(sh.me){dir=dirNow();vmax=(21+13*sail)*(1+.06*STAT.spd)*diff*KME;turn=(.95-.4*sail)*(1+.12*STAT.dod)*TURNK();
       if(EN){if(sh.fb>0){sh.fb-=dt;vmax*=1.4}if(sh.mag>0)sh.mag-=dt;
         if(sh.wb>0){sh.wb-=dt;vmax*=1.3}if(sh.wt>0){sh.wt-=dt;vmax*=.75}
         for(var bi2=0;bi2<obs.length;bi2++){var ob=obs[bi2];if(ob.t==='boss'&&!ob.dead){var bz=ob.s-sh.s;if(bz>0&&bz<ZMAX){vmax=Math.min(vmax,10);break}}}}}
@@ -918,7 +920,7 @@ function loop(ts){var raw=(ts-lastT)/1000||0,dt=Math.min(.05,raw);lastT=ts;dtG=d
   if(phase==='run'&&!SIMPLE_&&SEAGL){QW+=raw;if(QW>2){fa+=raw;fn++;if(fn>=70){var avg=fa/fn*1000;if(avg>27&&QL<3){QL++;if(QL>=3)setSimple(true,false);else{SEAGL.setTier(QL);if(SKYGL)SKYGL.setTier(QL)}}fa=0;fn=0}}}else{QW=0;fa=0;fn=0}
   requestAnimationFrame(loop)}
 var WN=[];function mkWind(){var w=$('wind');w.innerHTML='';WN=[];for(var i=0;i<20;i++){var a=Math.random()*6.283;if(Math.abs(Math.cos(a))<.4)a+=1.1;var e=document.createElement('i');w.appendChild(e);WN.push({e:e,a:a,t:Math.random(),k:.6+Math.random()*.8})}}
-function layout(){W=ar.clientWidth;H=ar.clientHeight;HZ=H*HZR;YB=H*.98;SHH=H*.1;var bi=$('bgimg'),WD=document.documentElement.classList.contains('wide'),iw=W*1.14,ih=WD?iw*1449/2576:iw*2576/1438,hzf=WD?.397:.542;if(WD&&HZ-hzf*ih+ih<H){ih=(H-HZ)/(1-hzf);iw=ih*2576/1449}bi.style.width=iw+'px';bi.style.height=ih+'px';bi.style.left=((W-iw)/2)+'px';bi.style.top=(HZ-hzf*ih)+'px';if(SEAGL){if(!SEAGL.cv.parentNode){ar.insertBefore(SEAGL.cv,$('waves'));$('waves').style.display='none'}SEAGL.size(W,H,HZ,YB)}if(SKYGL){if(!SKYGL.cv.parentNode)ar.insertBefore(SKYGL.cv,$('bgimg'));SKYGL.size(W,H,HZ)}}
+function layout(){W=ar.clientWidth;H=ar.clientHeight;HZ=H*HZR;YB=H*.98;SHH=H*.1*SSM();var bi=$('bgimg'),WD=document.documentElement.classList.contains('wide'),iw=W*1.14,ih=WD?iw*1449/2576:iw*2576/1438,hzf=WD?.397:.542;if(WD&&HZ-hzf*ih+ih<H){ih=(H-HZ)/(1-hzf);iw=ih*2576/1449}bi.style.width=iw+'px';bi.style.height=ih+'px';bi.style.left=((W-iw)/2)+'px';bi.style.top=(HZ-hzf*ih)+'px';if(SEAGL){if(!SEAGL.cv.parentNode){ar.insertBefore(SEAGL.cv,$('waves'));$('waves').style.display='none'}SEAGL.size(W,H,HZ,YB)}if(SKYGL){if(!SKYGL.cv.parentNode)ar.insertBefore(SKYGL.cv,$('bgimg'));SKYGL.size(W,H,HZ)}}
 // ---------- экран загрузки моделей: появляется только если 3D-корабли ещё не готовы ----------
 var LD={el:null,since:0,gave:false,want:false};
 function ldStat(){if(!G3.want||SIMPLE_||G3.fail||LD.gave)return[0,0];var tot=0,ok=0;ships.forEach(function(sh){if(!sh.el||!g3Key(sh))return;tot++;g3Attach(sh);if(sh.g3)ok++});if(!G3.ready&&!tot)return[0,1];return[ok,Math.max(tot,1)]}
