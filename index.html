@@ -4754,7 +4754,7 @@ function akFx(ev,done){
   if(STREAM.on)setTimeout(end,14000); // на трансляции ролик не держит очередь событий дольше 14 секунд
 }
 // V132: «Воля Владыки» — ролик (если файл есть) и красно-чёрные молнии по островам моря
-const KWVID=(/[?&]console(=1|&|$)/.test(location.search)?'assets/kingwill-w.mp4?v=1':'assets/kingwill.mp4')+SFXV; // консоль — горизонтальный ролик Рейна
+const KWVID=(/[?&]console(=1|&|$)/.test(location.search)?'assets/kingwill-w.mp4?v=1':'assets/kingwill-p.mp4?v=1')+SFXV; // консоль — горизонтальный ролик Рейна, телефон — вертикальный (старый kingwill.mp4 оставлен для отката)
 function kwFx(ev,done){
   const fast=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(window.__nor||!document.body){done&&done();return}
