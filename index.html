@@ -2177,7 +2177,7 @@ const TRE={
  underground:{n:'Подпольный рынок',d:'Чтобы получить: победить Филина (А5 / У5). Покупать карты сокровищ можно где угодно со скидкой 10',ap:null,cond:{n:'Филин',a:5,u:5},c:2},
 };
 const SPECIAL_PAY={dozor:{4:['dandan']},pirate:{}};
-const activeC=c=>!(TRE[c.key].cond||TRE[c.key].tamer||TRE[c.key].dom)||c.active;
+const activeC=c=>!(TRE[c.key].cond||TRE[c.key].tamer||TRE[c.key].dom)||c.active||(c.key==='gojo'&&!!G&&!!G.coop); // кооператив: Годжо — сразу пассивка
 const BOSS={
  dozor:[[1,'Солдат Рубежа',4,2,3],[2,'Капитан Рубежа',5,3,2],[3,'Страж Рубежа',5,5,2],[4,'Гончая Рубежа',7,5,2],[5,'Герой Рубежа',8,5,1]],
  pirate:[[1,'Простой пират',4,2,3],[2,'Капитан пиратов',5,3,2],[3,'Райдер',5,5,2],[4,'Панк-корсар',4,8,2],[5,'Смотритель Бездны',9,3,1]]
@@ -2605,7 +2605,9 @@ function baseStat(ch){const o=NET.on&&!(NET.meta&&NET.meta.top===1)&&CH_OLD[ch];
 const SHIP_AB={neo:{ap:1,t:'+1 ОД каждый ход'},raid:{A:2,t:'+2 к атаке в дуэлях'},destr:{A:1,fire:1,t:'+1 к атаке в дуэлях, проходит сквозь огненную стену Кинга'},shark:{sky:1,t:'раз в ход перелёт через один остров (1 ОД)'},love:{U:2,t:'+2 к уклонению в дуэлях'}}; // особые способности кораблей: действуют, пока корабль активен
 const shipAb=(p,k)=>{const s=p&&p.ship,a=s&&s.id&&SHIP_AB[s.id];return a&&a[k]||0};
 function stats(p){const b=baseStat(p.ch);return{A:b.A+p.bA+(p.tA|0)+shipAb(p,'A'),U:b.U+p.bU+(p.tU|0)+shipAb(p,'U')}}
+const GOJO_D0=TRE.gojo.d;
 function newGame(cfg){
+  TRE.gojo.d=cfg&&cfg.coop?'Гость. 3-я пассивка: +15 к атаке во всех раундах дуэли, после этой дуэли сбрасывается. Из сброса её не достать':GOJO_D0;
   try{SFX.stopVoice()}catch(e){}
   if(!NET.on&&!window.__nor&&!window.__rep)saveBegin(seedv,cfg);
   CID=1;
@@ -3978,7 +3980,7 @@ function runDuel(S1,S2,full){
     let keys=s.pas.map(c=>c.key);
     if(opp.ch==='hancock'&&s.p)keys=[];
     const has=k=>keys.includes(k);
-    let tA=0,tU=0;for(const c of s.pas)if(TRE[c.key]&&TRE[c.key].pas&&keys.includes(c.key)){tA+=TRE[c.key].pas.a;tU+=TRE[c.key].pas.u}
+    let tA=0,tU=0;for(const c of s.pas)if(TRE[c.key]&&TRE[c.key].pas&&keys.includes(c.key)){tA+=(c.key==='gojo'&&G&&G.coop?15:TRE[c.key].pas.a);tU+=TRE[c.key].pas.u}
     return{s,keys,has,tA,tU,carry:0,annul:false,marco:false,rumble:false,wins:0,placed:keys.slice()};
   });
   for(const x of st){if(x.has('rumble')&&x.s.p&&x.s.p.berries>=5){x.rumble=true}}
