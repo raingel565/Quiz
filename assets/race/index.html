@@ -118,7 +118,8 @@ body.fp #wheelw{right:auto;left:50%;width:54%;bottom:-8%;transform:translateX(-5
 #lg{position:absolute;left:10px;bottom:calc(19.8% + 44px);font-size:10.5px;line-height:1.5;display:none;border-radius:10px;padding:6px 9px;z-index:4}
 #lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #res .t{font:800 40px system-ui}
-.gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}</style>
+.gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}.shell.red{filter:hue-rotate(155deg) saturate(1.4) drop-shadow(0 0 6px rgba(255,60,50,.95))}
+</style>
 <style>
 #ar{background:#10090c}
 #bg{opacity:.0}
@@ -534,7 +535,7 @@ function pick(k){
   else if(k==='wave'){pkNoise(c,0,.5,.22,500,1800);pkTone(c,'sine',300,700,0,.4,.1)}                                                                   // попутная волна: мягкий всплеск
   else if(k==='break'){pkNoise(c,0,.3,.3,2500,300);pkTone(c,'triangle',900,120,0,.25,.12)}}                                                               // щит разбит
 var CAN=null;function cannon(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!CAN){CAN=new Audio('../sfx_cannon.mp3?v=1');CAN.preload='auto'}var a=CAN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-function shoot(sh){if(sh.kkv!=null)sh.kkv+=.9;var d=sh.me?0:Math.abs(sh.s-A.s);if(sh.me)cannon(1);else if(d<30)cannon(.25);shells.push({x:sh.x,s:sh.s+2,own:sh,vis:!!sh.net,el:mkEl('shell')});if(sh.me)liveFx({k:'shot',x:sh.x,s:sh.s})}
+function shoot(sh){if(sh.kkv!=null)sh.kkv+=.9;var d=sh.me?0:Math.abs(sh.s-A.s);if(sh.me)cannon(1);else if(d<30)cannon(.25);var se=mkEl('shell');if(sh.me&&MYSID==='raid')se.classList.add('red');shells.push({x:sh.x,s:sh.s+2,own:sh,el:se,vis:!!sh.net});if(sh.me)liveFx({k:'shot',x:sh.x,s:sh.s})}
 var LR=62,LZN=3;
 function useLaser(){if(phase!=='run'||A.dead||LZN<=0)return;LZN--;laser(A);updLZ()}
 function updLZ(){var e=$('lzb2');e.classList.toggle('off',LZN<=0||phase!=='run');$('lzn2').textContent=LZN}
@@ -660,7 +661,7 @@ function step(dt){
   }
   for(var q=shells.length-1;q>=0;q--){var sh2=shells[q];sh2.s+=70*dt;var gone=false;
     for(var k2=0;k2<obs.length&&!gone;k2++){var o2=obs[k2];if(o2.dead||o2.t==='barrel'||o2.t==='coin'||o2.t==='pu'||o2.t==='wave')continue;
-      if(Math.abs(o2.s-sh2.s)<(o2.t==='boss'?3:2)&&Math.abs(o2.x-sh2.x)<o2.w/2+.03){gone=true;if(o2.t==='mine'){o2.dead=true;o2.el.style.display='none'}if(o2.t==='boss')bossHit(o2,5,sh2.x);else boom(o2.x,o2.s-A.s)}}
+      if(Math.abs(o2.s-sh2.s)<(o2.t==='boss'?3:2)&&Math.abs(o2.x-sh2.x)<o2.w/2+.03){gone=true;var brk=o2.t==='rock'&&sh2.own&&sh2.own.me&&MYSID==='raid'; /* Галеон Рейд крушит скалы обычными снарядами */if(o2.t==='mine'||brk){o2.dead=true;o2.el.style.display='none'}if(o2.t==='boss')bossHit(o2,5,sh2.x);else boom(o2.x,o2.s-A.s,brk)}}
     for(var k3=0;k3<((LIVE&&!LP.combat)||sh2.vis?0:ships.length)&&!gone;k3++){var s3=ships[k3];if(s3===sh2.own||s3.dead||s3.fin)continue;
       if(Math.abs(s3.s-sh2.s)<2.5&&Math.abs(s3.x-sh2.x)<SW*.6){gone=true;boom(s3.x,s3.s-A.s);if(s3.net)liveFx({k:'hit',to:s3.id,d:5});else if(!LIVE){hurt(s3,5);s3.slow=.5}}}
     if(gone||sh2.s-A.s>ZMAX||sh2.s<A.s-12){sh2.el.remove();shells.splice(q,1)}}
