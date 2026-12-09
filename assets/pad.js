@@ -111,6 +111,7 @@
     if(best)show(best);
   }
   function ok(){
+    var sp=document.getElementById('splash');if(sp&&sp.classList.contains('ab')&&vis(sp)){sp.click();return} // заставка: A запускает игру
     if(skip())return;
     if(!cur||!cur.isConnected){move('down');return}
     if(cur.tagName==='INPUT'&&(cur.type==='text'||!cur.type)){cur.focus();return}
