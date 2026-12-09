@@ -3110,7 +3110,7 @@ const ADMS={
  fujitora:{n:'Багиро (всадник)',short:'Багиро',img:'assets/npc/bagiro.webp',lv:5,a:8,u:5,col:'#6b4aa0',vid:true,title:'ВСАДНИК БАГИРО',sub:'«ГРАВИТАЦИЯ»',
   desc:'В пределах одного моря <b>попадает на любую локацию</b>, где стоит игрок; между морями идёт пешком (два острова за ход). Проигравший придавлен гравитацией и пропустит 2 хода.',pill:'внутри моря попадает на любую локацию; между морями идёт пешком',lt:'⬇ ГРАВИТАЦИЯ',lr:'— игрок, вошедший сюда, пропустит ход'},
  cold:{n:'Фулбастер (всадник)',short:'Фулбастер',sa:'Фулбастера',sd:'Фулбастеру',img:'assets/npc/fulbaster.webp',lv:5,a:8,u:5,col:'#4a9fd4',title:'ВСАДНИК ФУЛБАСТЕР',sub:'«ВЕЧНАЯ МЕРЗЛОТА»',
-  desc:'Идёт к ближайшему игроку (два острова за ход). <b>При его появлении на 2 хода замерзают все проходы между морями.</b> Проигравший скован льдом и пропустит 2 хода.',pill:'идёт к ближайшему игроку, проходя два острова за ход',lt:'',lr:''}
+  desc:'Идёт к ближайшему игроку (два острова за ход). <b>При его появлении на 2 хода замерзают все проходы между морями (для игроков, всадники проходят).</b> Проигравший скован льдом и пропустит 2 хода.',pill:'идёт к ближайшему игроку, проходя два острова за ход',lt:'',lr:''}
 };
 const ADMK=['akainu','kizaru','fujitora'];
 const ridersAll=()=>G.coop&&G.riders&&G.riders.length?G.riders:(G.akainu?[G.akainu]:[]);
@@ -3121,7 +3121,7 @@ function plocOf(q){return q.loc==='Z'&&G.zun?G.zun.cell:q.loc}
 function akPath(from,to){ // кратчайший путь по карте (без Рексуса)
   if(from===to)return[];
   const prev={},seen=new Set([from]);let fr=[from];
-  while(fr.length){const nx=[];for(const a of fr)for(const b of (ADJ[a]||[])){if(seen.has(b)||deadAt(b)||(G.fire&&G.fire.loc===b)||iceEdge(a,b))continue;seen.add(b);prev[b]=a;if(b===to){const path=[];let c=b;while(c!==from){path.unshift(c);c=prev[c]}return path}nx.push(b)}fr=nx}
+  while(fr.length){const nx=[];for(const a of fr)for(const b of (ADJ[a]||[])){if(seen.has(b)||deadAt(b)||(G.fire&&G.fire.loc===b))continue;seen.add(b);prev[b]=a;if(b===to){const path=[];let c=b;while(c!==from){path.unshift(c);c=prev[c]}return path}nx.push(b)}fr=nx}
   return null;
 }
 function hardJail(p,n,who){n=n||3;who=who||'Адской гончей';
@@ -3238,7 +3238,7 @@ function akainuPhase(cb){
     let hits=[],lines=null;
     if(type==='kizaru')lines=kizaruBlind();else if(type==='fujitora')lines=fujiMarks();else if(type==='akainu')hits=lavaRain();
     fxAkainu(locName(loc),hits,lines);
-    if(type==='cold'){G.iceUntil=G.round+1;log('❄ Фулбастер сковывает льдом проходы между морями на 2 хода.');fxEvent({banner:true,tone:'bad',icon:'❄',title:'Проходы между морями замёрзли',desc:'2 хода переплыть в другое море нельзя',auto:3200})}
+    if(type==='cold'){G.iceUntil=G.round+1;log('❄ Фулбастер сковывает льдом проходы между морями на 2 хода.');fxEvent({banner:true,tone:'bad',icon:'❄',title:'Проходы между морями замёрзли',desc:'Игроки 2 хода не могут переплыть в другое море',auto:3200})}
   }
   const list=G.riders.filter(r=>r!==fresh);let i=0;
   (function nx(){
