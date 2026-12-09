@@ -3589,21 +3589,55 @@ function finShip(p){
   for(let h=1;h<=f.hp;h++)for(let k=0;k<=L;k++)opts.push({label:'Победа, прочность '+h+(k?' (лазеров: '+k+')':''),run:()=>done(true,k,h)});
   ask('ship',{who:p.i,fin:f.s+1,boss:bi,flag:0,title:'Последнее испытание: '+B.n,gname:B.n,rew:0,L,hp:so.hp,cur:f.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'',opts});
 }
-const imuAllies=p=>G.coop?G.players.filter(q=>q!==p&&q.loc==='L'&&q.jail<=0):[]; // кооператив: все, кто в Бездне, бьются с Мергером вместе
 function imuFight(p){
+  if(G.coop)return imuTeam(p);
   G.duels++;
-  const al=imuAllies(p),bonA=al.length*2,bonU=al.length;
-  if(al.length)log('Мергера бьют вместе: '+p.name+' и '+al.map(q=>q.name).join(', ')+'. Команда получает +'+bonA+' к атаке и +'+bonU+' к уклонению.');
-  reqPrep(p,'Мергер (А'+IMU.a+' / У'+IMU.u+')'+(al.length?' · команда +'+bonA+'А +'+bonU+'У':''),{name:IMU.n,npc:true,A:IMU.a,U:IMU.u},pp=>{
-    const a=sideFromPrep(p,pp);a.A+=bonA;a.U+=bonU;const bs={p:null,A:IMU.a,U:IMU.u,slots:[],pas:[],ch:'npc',name:IMU.n};
+  reqPrep(p,'Мергер (А'+IMU.a+' / У'+IMU.u+')',{name:IMU.n,npc:true,A:IMU.a,U:IMU.u},pp=>{
+    const a=sideFromPrep(p,pp),bs={p:null,A:IMU.a,U:IMU.u,slots:[],pas:[],ch:'npc',name:IMU.n};
     const res=runDuel(a,bs);applyDuelCards(res);const w=res.winner;
     log('Дуэль '+p.name+' vs Мергер: '+res.w[0]+':'+res.w[1]+'.');
     ask('duelResult',{who:p.i,res,names:[p.name,IMU.n],title:'Итог дуэли с Мергером',opts:[{label:'Продолжить',run:()=>{
-      if(w===0){if(al.length)log('Мергер повержен общими усилиями: '+[p].concat(al).map(q=>q.name).join(', ')+'.');win(p,'победил Мергера в Бездне');return}
+      if(w===0){win(p,'победил Мергера в Бездне');return}
       if(w===1){p.jail=2;G.endAfter=true;log(p.name+' проиграл Мергеру и отправлен в тюрьму на 2 хода. Победы над кораблями Рубежа сохраняются.');return}
       log('Ничья с Мергером: дуэль можно повторить.');
     }}]});
   });
+}
+// Кооператив: Мергер растёт с числом игроков (2 → А20/У10, 3 → А25/У15, … шаг +5); все, кто в Бездне, дерутся вместе: показатели суммируются, раунды ведут по очереди
+const imuCoop=()=>{const e=5*Math.max(0,G.players.length-2);return{a:20+e,u:10+e}};
+function imuTeam(p){
+  G.duels++;
+  const M=imuCoop(),parts=G.players.filter(q=>q.loc==='L'&&q.jail<=0&&q.fin&&q.fin.s>=3);
+  parts.sort((a,b)=>(a===p?-1:0)-(b===p?-1:0));
+  log('Бой с Мергером (А'+M.a+' / У'+M.u+'): '+parts.map(q=>q.name).join(', ')+'.');
+  const preps=[];
+  (function nx(i){
+    if(i<parts.length)return reqPrep(parts[i],'Мергер (А'+M.a+' / У'+M.u+')'+(parts.length>1?' · выставляет '+parts[i].name:''),{name:IMU.n,npc:false,A:M.a,U:M.u},pp=>{preps.push(pp);nx(i+1)});
+    const sides=parts.map((q,k)=>sideFromPrep(q,preps[k])),k=sides.length;
+    const team=k===1?sides[0]:{p:null,A:sides.reduce((x,y)=>x+y.A,0),U:sides.reduce((x,y)=>x+y.U,0),slots:[0,1,2].map(r=>sides[r%k].slots[r]||[]),pas:[].concat(...sides.map(y=>y.pas)),ch:'team',name:'Команда',tap:null};
+    const bs={p:null,A:M.a,U:M.u,slots:[],pas:[],ch:'npc',name:IMU.n};
+    const res=runDuel(team,bs);
+    if(k===1)applyDuelCards(res);else{
+      for(const c of res.used[0]){const o=parts.find(q=>q.atk.includes(c));if(o)discardCard(o,c)}
+      for(const c of team.pas){const o=parts.find(q=>q.pas.includes(c)||q.tre.includes(c));if(!o)continue;if(c.kind==='pas'||(TRE[c.key]&&TRE[c.key].once))discardCard(o,c)}
+    }
+    const w=res.winner;
+    log('Дуэль '+team.name+' vs Мергер: '+res.w[0]+':'+res.w[1]+' (команда А'+team.A+' / У'+team.U+').');
+    ask('duelResult',{who:p.i,res,names:[k===1?p.name:'Команда',IMU.n],title:'Итог дуэли с Мергером',opts:[{label:'Продолжить',run:()=>{
+      if(w===0){if(k>1)log('Мергер повержен общими усилиями: '+parts.map(q=>q.name).join(', ')+'.');win(p,'победил Мергера в Бездне');return}
+      if(w===1){parts.forEach(q=>{q.jail=2});G.endAfter=true;log(parts.map(q=>q.name).join(', ')+' проиграли Мергеру и отправлены в тюрьму на 2 хода.');return}
+      log('Ничья с Мергером: дуэль можно повторить.');
+    }}]});
+  })(0);
+}
+// Кооператив: игрок, не успевающий к Бездне, передаёт свои карты атаки и пассивки тому, кто уже там
+function passCards(p,tgt){
+  const go=q=>{let a=0,b=0;
+    while(p.atk.length&&q.atk.length<10){q.atk.push(p.atk.shift());a++}
+    while(p.pas.length&&q.pas.length<10){q.pas.push(p.pas.shift());b++}
+    log(p.name+' передаёт '+q.name+' в Бездну: карт атаки '+a+', пассивок '+b+'.')};
+  if(tgt.length===1)return go(tgt[0]);
+  ask('pick',{who:p.i,title:'Кому передать карты?',opts:tgt.map(q=>({label:q.name,run:()=>go(q)}))});
 }
 // ---------- Операция «Рубеж»: бой кораблей с кораблём Рубежа вместо мгновенной тюрьмы ----------
 const BC_BOSS=[{n:'Солдат Рубежа',rew:5,odd:.7},{n:'Капитан Рубежа',rew:10,odd:.5},{n:'Страж Рубежа',rew:15,odd:.3},{n:'Гончая Рубежа',rew:25,odd:.15}];
@@ -4610,6 +4644,7 @@ function actions(){
     }else add('task','👑 Дуэль с Мергером (А9 / У6, 1 ОД)',()=>imuFight(p),ap<1||G.duels>=3);
   }
   // draw cards
+  if(G.coop&&p.loc!=='L'){const tg=G.players.filter(q=>q!==p&&q.loc==='L'&&q.jail<=0);if(tg.length&&(p.atk.length||p.pas.length))add('cards','🎁 Передать карты атаки и пассивки в Бездну',()=>passCards(p,tg),false)}
   add('cards','Купить карту атаки ('+TKN(CARD_PRICE)+')',()=>{pay(p,CARD_PRICE);G.cardBought=(G.cardBought|0)+1;G.tm.buy++;drawFor(p,'atk',c=>{if(c){p.atk.push(c);fxCard(p,c);log(p.name+' покупает карту атаки.')}})},p.berries<CARD_PRICE||p.atk.length>=10||(G.cardBought|0)>=(hasTre(p,'rearm')?2:1));
   add('cards','Купить пассивную способность ('+TKN(CARD_PRICE)+')',()=>{pay(p,CARD_PRICE);G.cardBought=(G.cardBought|0)+1;G.tm.buy++;drawFor(p,'pas',c=>{if(c){p.pas.push(c);fxCard(p,c);log(p.name+' покупает пассивную способность.')}})},p.berries<CARD_PRICE||p.pas.length>=10||(G.cardBought|0)>=(hasTre(p,'rearm')?2:1));
   // treasure
