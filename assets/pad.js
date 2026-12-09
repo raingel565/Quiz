@@ -197,6 +197,7 @@
         for(var q2=0;q2<B.length;q2++)p.b[q2]=pr(q2);continue}
       var tn=window.PADTURN?PADTURN():-1;
       if(tn>=0&&MAP[tn]!=null&&g.index!==MAP[tn]){for(var q3=0;q3<B.length;q3++)p.b[q3]=pr(q3);continue}
+      if(pr(7)&&!p.b[7])document.dispatchEvent(new Event('padskip')); // R2: пропуск заставок и всплывашек
       var gf=gameFrame();
       if(gf){padGame(gf,g,p,pr,edge);for(var q4=0;q4<B.length;q4++)p.b[q4]=pr(q4);continue}
       function edge(k){var d=pr(k)&&!p.b[k];return d}
