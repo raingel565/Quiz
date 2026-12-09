@@ -120,6 +120,7 @@ body.fp #wheelw{right:auto;left:50%;width:54%;bottom:-8%;transform:translateX(-5
 #res .t{font:800 40px system-ui}
 .gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}.shell.sred{filter:hue-rotate(155deg) saturate(1.4) drop-shadow(0 0 6px rgba(255,60,50,.95))}
 .gl #dbgb,.gl #lg,.gl #sel,.nolz #lzb{display:none!important}html.wide,html.wide body{height:100%;margin:0}html.wide #go,html.wide #wheelw,html.wide #fb{display:none!important}html.wide #bgimg{background-image:url(bg-wide.jpg)}html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}#qb1,#qd1,#q31,#qc1{display:none!important} /* настройки перенесены на экран мини-игр в основном меню; в интро остаются гайд, старт и «назад» */
+#res .qb:not(#qx2),#res br{display:none!important}#res #qx2{margin-top:10px}
 </style>
 <style>
 #ar{background:#10090c}
@@ -894,7 +895,7 @@ function end(win,why){if(phase==='end')return;phase='end';
   $('rt').textContent=A.dead?'КОРАБЛЬ РАЗБИТ':win?'ПОБЕДА':'ФИНИШ: '+(order.indexOf(A)+1)+' место';$('rt').style.color=A.dead?'#ff6a3d':win?'#7be0b0':'#9fe3ff';
   var tm=(performance.now()-t0)/1000;
   if(LIVE){if(A.fin&&LFIN[A.id]==null)LFIN[A.id]=+tm.toFixed(2);liveBoard();liveSend();LNET.last=0;try{parent.postMessage({t:'rl-end',place:order.indexOf(A)+1,dead:!!A.dead,time:+tm.toFixed(2)},'*')}catch(e){}setTimeout(function(){$('res').style.display='flex'},A.dead?900:300);return}
-  $('rp').textContent=(why?why+'. ':'')+'Зерно трассы: '+SEED+'. Время '+((performance.now()-t0)/1000).toFixed(1)+' с.';
+  $('rp').textContent=(why?why+'. ':'')+'Время '+((performance.now()-t0)/1000).toFixed(1)+' с.';
   try{if(window.parent!==window)window.parent.postMessage({t:'race',seed:SEED,place:order.indexOf(A)+1,dead:!!A.dead,time:+tm.toFixed(2)},'*')}catch(e){}
   if(GT||GTM){setTimeout(function(){gtPost(!A.dead&&order.indexOf(A)<(GTM?2:1))},A.dead?900:1400)}
   setTimeout(function(){$('res').style.display=(GT||GTM)?'none':'flex'},A.dead?900:300)}
