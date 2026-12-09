@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N341</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N342</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -3633,6 +3633,24 @@ function imuTeam(p){
     }}]});
   })(0);
 }
+// Кооператив: передача предметов любому игроку (карты атаки, пассивки, сокровища, токены)
+const tkOk=c=>!(c.kind==='tre'&&TRE[c.key]&&(TRE[c.key].guest||c.key==='tamer'));
+function passItems(p,q,what){
+  if(what==='atk'){const n=Math.min(p.atk.length,10-q.atk.length);for(let i=0;i<n;i++)q.atk.push(p.atk.shift());log(p.name+' передаёт '+q.name+' карты атаки: '+n+'.')}
+  else if(what==='pas'){const n=Math.min(p.pas.length,10-q.pas.length);for(let i=0;i<n;i++)q.pas.push(p.pas.shift());log(p.name+' передаёт '+q.name+' пассивки: '+n+'.')}
+  else if(what==='tre'){let n=0;for(const c of p.tre.slice()){if(q.tre.length>=3||!tkOk(c))continue;p.tre.splice(p.tre.indexOf(c),1);q.tre.push(c);n++}log(p.name+' передаёт '+q.name+' сокровища: '+n+'.')}
+  else{const t=what==='all'?p.berries:Math.min(p.berries,+what);p.berries-=t;q.berries+=t;log(p.name+' передаёт '+q.name+' '+TKN(t)+'.')}
+}
+function passMenu(p){
+  const others=G.players.filter(q=>q!==p);
+  const pick=q=>ask('pick',{who:p.i,title:'Что передать: '+q.name+'?',opts:[
+    {label:'Карты атаки ('+p.atk.length+')',run:()=>passItems(p,q,'atk')},
+    {label:'Пассивки ('+p.pas.length+')',run:()=>passItems(p,q,'pas')},
+    {label:'Сокровища ('+p.tre.filter(tkOk).length+')',run:()=>passItems(p,q,'tre')},
+    {label:'10 токенов',run:()=>passItems(p,q,'10')},{label:'30 токенов',run:()=>passItems(p,q,'30')},{label:'Все токены ('+p.berries+')',run:()=>passItems(p,q,'all')}]});
+  if(others.length===1)return pick(others[0]);
+  ask('pick',{who:p.i,title:'Кому передать?',opts:others.map(q=>({label:q.name,run:()=>pick(q)}))});
+}
 // Кооператив: игрок, не успевающий к Бездне, передаёт свои карты атаки и пассивки тому, кто уже там
 function passCards(p,tgt){
   const go=q=>{let a=0,b=0;
@@ -4650,6 +4668,7 @@ function actions(){
     }else add('task','👑 Дуэль с Мергером (А9 / У6, 1 ОД)',()=>imuFight(p),ap<1||G.duels>=3);
   }
   // draw cards
+  if(G.coop&&G.players.length>1)add('cards','🎁 Передать другому игроку: карты, сокровища, токены',()=>passMenu(p),!(p.atk.length||p.pas.length||p.tre.length||p.berries>0));
   if(G.coop&&p.loc!=='L'){const tg=G.players.filter(q=>q!==p&&q.loc==='L'&&q.jail<=0);if(tg.length&&(p.atk.length||p.pas.length))add('cards','🎁 Передать карты атаки и пассивки в Бездну',()=>passCards(p,tg),false)}
   add('cards','Купить карту атаки ('+TKN(CARD_PRICE)+')',()=>{pay(p,CARD_PRICE);G.cardBought=(G.cardBought|0)+1;G.tm.buy++;drawFor(p,'atk',c=>{if(c){p.atk.push(c);fxCard(p,c);log(p.name+' покупает карту атаки.')}})},p.berries<CARD_PRICE||p.atk.length>=10||(G.cardBought|0)>=(hasTre(p,'rearm')?2:1));
   add('cards','Купить пассивную способность ('+TKN(CARD_PRICE)+')',()=>{pay(p,CARD_PRICE);G.cardBought=(G.cardBought|0)+1;G.tm.buy++;drawFor(p,'pas',c=>{if(c){p.pas.push(c);fxCard(p,c);log(p.name+' покупает пассивную способность.')}})},p.berries<CARD_PRICE||p.pas.length>=10||(G.cardBought|0)>=(hasTre(p,'rearm')?2:1));
