@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N328</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N329</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2081,6 +2081,7 @@ const SEAS={N:'Север',W:'Запад',E:'Восток',S:'Юг'},SEAF=SEAS; 
 const SEAK=['N','W','E','S'];
 // ❓ Загадочный остров — 13-й остров каждого моря (без номера, тупик, без флага и дуэли): мини-игра заплыв/гонка.
 // Откат: ?qloc=0 или localStorage.qloc=0
+const QLOC_ART=!/[?&]qlart=0/.test(location.search)&&(()=>{try{return localStorage.getItem('qlart')!=='0'}catch(e){return true}})();
 const QL_COST=30,QL_WIN=60,QL_ITEM=.2;
 const QLOC_ON=!/[?&]qloc=0/.test(location.search)&&(()=>{try{return localStorage.getItem('qloc')!=='0'}catch(e){return true}})();
 const isQ=id=>typeof id==='string'&&/^[NWES]13$/.test(id);
@@ -6482,10 +6483,10 @@ const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,ta
 /* консоль (?console=1): горизонтальные фоны 2576×1449, hf — доля высоты, где горизонт */
 const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={belt:.378,still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.6294};
 function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=3':'assets/deck/bg-'+k+'.webp'}
-const DK_ART={start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353]};
+const DK_ART={start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353],qloc:[560,499]};
 const DK_TN={start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',qloc:'Мини-игра',zun:'Рексус',dock:'Док'};
-const DK_TI={start:'⚑',event:'❗',market:'💰',battle:'⚔️',jail:'⛓️',dozor:'⚓',pon:'П',port:'⛰',fin:'★',fog:'?',zun:'🦖',dock:'🛠️'};
-const DK_TC={start:'#5fd38a',event:'#f0b35a',market:'#f2c14e',battle:'#ff7b6b',jail:'#c7ccd6',dozor:'#8fb6ff',pon:'#ff8f8f',port:'#b9a6ff',fin:'#f2c14e',fog:'#9fc7e8',zun:'#9fe0a8',dock:'#4fc3dd',base:'#d6dbe2'};
+const DK_TI={start:'⚑',event:'❗',market:'💰',battle:'⚔️',jail:'⛓️',dozor:'⚓',pon:'П',port:'⛰',fin:'★',fog:'?',qloc:'❓',zun:'🦖',dock:'🛠️'};
+const DK_TC={start:'#5fd38a',event:'#f0b35a',market:'#f2c14e',battle:'#ff7b6b',jail:'#c7ccd6',dozor:'#8fb6ff',pon:'#ff8f8f',port:'#b9a6ff',fin:'#f2c14e',fog:'#9fc7e8',qloc:'#d9ccff',zun:'#9fe0a8',dock:'#4fc3dd',base:'#d6dbe2'};
 const DK_SEAN={N:'Север',W:'Запад',E:'Восток',S:'Юг'};
 const DK_WN={still:'',storm:'⛈️ Шторм',aqua:'🌊 Аквапояс',buster:'💥 Бомбардировка',belt:'🌫️ Прорыв Бездны · −1 ОД',tarai:'🌀 Длань Морей · +1 ОД'};
 const DK={sig:'',z:{s:1,x:0,y:0}};
@@ -6498,7 +6499,7 @@ function dkFocus(){
   return G.players.find(q=>!q.bot)||c;
 }
 function dkSea(id){return id==='Z'?(G.zun?seaOf(G.zun.cell):'N'):id==='L'?'L':seaOf(id)}
-function dkImg(id,a){if(a==='dock')return ecoOn()?'dock':'dock_a'; // док анимирован (в экономном режиме — кадр)
+function dkImg(id,a){if(a==='qloc')return ecoOn()?'qloc':'qloc_a';if(a==='dock')return ecoOn()?'dock':'dock_a'; // док анимирован (в экономном режиме — кадр)
   const P=a==='pon'&&G.ponAt&&G.ponAt[id];return P&&P.g?(P.owner!=null?'pon2':'pon')+'_'+P.g:a}
 function dkArt(id){
   if(id==='L')return'fin';if(id==='Z')return'zun';
@@ -6506,7 +6507,7 @@ function dkArt(id){
   const t=G.type[id];if(!t)return'fog';
   if(G.ponAt[id])return'pon';
   if(t==='base'&&isDock(id))return'dock';
-  if(t==='qloc')return'fog';
+  if(t==='qloc')return QLOC_ART?'qloc':'fog'; // откат: ?qlart=0 или localStorage.qlart=0
   return DK_ART[t]?t:'base';
 }
 function dkWeather(){const k=G.lastWeather&&G.lastWeather.k;return DK_BG[k]!=null?k:'still'}
