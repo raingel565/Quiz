@@ -438,7 +438,7 @@ function reset(){
   });
   BU=[];for(var sd=0;sd<2;sd++)for(var j=0;j<18;j++){var u=document.createElement('div');u.className='bu';world.appendChild(u);BU.push({el:u,side:sd,j:j})}
   var fl=document.createElement('div');fl.id='fin';fl.innerHTML='<span>ФИНИШ</span>';world.appendChild(fl);
-  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
+  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;try{updLZ()}catch(e){}sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
 }
 // ---------- перспектива ----------
 function proj(z){var p=P0*(1-z/ZMAX);if(p<0)p=0;if(p>1.15)p=1.15;return p}
