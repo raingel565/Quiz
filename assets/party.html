@@ -11,9 +11,9 @@ button:disabled{opacity:.4;cursor:default}
 #join{position:fixed;inset:44px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
 #join h2{margin:0;font-size:22px;font-weight:650}
 .sl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.slot{width:150px;height:92px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8da0bf;font-size:13px}
+.slot{width:170px;height:150px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8da0bf;font-size:13px}
 .slot.on{border:1px solid #4b92f0;background:rgba(47,123,229,.14);color:#e8eef9}
-.slot i{font-style:normal;font-size:22px}
+.slot i{font-style:normal;font-size:22px}.slot img{width:100px;height:62px;object-fit:contain}.slot .sn{font-size:12px;color:#e8eef9}.slot .sw{font-size:11px;color:#8da0bf}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
 .seg button.sel{background:#2f7be5;border-color:#4b92f0}
 .hint{color:#8da0bf;font-size:13px;text-align:center;max-width:560px}
@@ -29,7 +29,7 @@ button:disabled{opacity:.4;cursor:default}
 
 <div id="join">
   <h2>Кто играет?</h2>
-  <div class="hint">Каждый игрок нажимает ✕/A на своём геймпаде (или Enter на клавиатуре — для первого игрока).</div>
+  <div class="hint">Каждый игрок нажимает ✕/A на своём геймпаде (или Enter на клавиатуре — для первого игрока). ◀ ▶ на геймпаде (или стрелки) — выбор корабля.</div>
   <div class="sl" id="slots"></div>
   <div class="row seg" id="modes"><button data-m="race" class="sel">🏁 Гонка</button><button data-m="endless">🌊 Бесконечный заплыв</button></div>
   <div class="row"><button class="pr" id="go" disabled>Старт (Start / S)</button></div>
@@ -39,21 +39,26 @@ button:disabled{opacity:.4;cursor:default}
 <div id="arena"></div>
 <div id="res"><div class="box"><h3 id="rt">Итоги</h3><table id="rtab"></table><div class="row" style="margin-top:14px"><button class="pr" id="again">Ещё раз</button><button id="tojoin">К выбору</button></div></div></div>
 
+<script src="ships.js?v=1"></script>
 <script>
 (function(){
   var COL=['#f2b84a','#4fb3b8','#c78bff','#ff7a4d'],NAMES=['Игрок 1','Игрок 2','Игрок 3','Игрок 4'];
   var $=function(i){return document.getElementById(i)};
+  var SL=(window.GLSHIPS?GLSHIPS.list.filter(function(x){return !x.base}):[{id:'raid',n:'Галеон Рейд'}]);
+  function shipIdx(o){var k=SL.findIndex(function(x){return x.id===o.ship});return k<0?0:k}
+  function shipStep(si,d){var o=slots[si];if(!o)return;o.ship=SL[(shipIdx(o)+d+SL.length)%SL.length].id;drawSlots()}
   var slots=[],mode='race',seed=0,panes=[],res=[],running=false,prev={};
 
   function drawSlots(){
     $('slots').innerHTML=[0,1,2,3].map(function(i){var s=slots[i];
-      return '<div class="slot'+(s?' on':'')+'" style="'+(s?'border-color:'+COL[i]:'')+'"><i>'+(s?(s.kb?'⌨️':'🎮'):'＋')+'</i>'+(s?NAMES[i]:'свободно')+'</div>'}).join('');
+      var sh=s&&SL[shipIdx(s)];
+      return '<div class="slot'+(s?' on':'')+'" style="'+(s?'border-color:'+COL[i]:'')+'"><i>'+(s?(s.kb?'⌨️':'🎮'):'＋')+'</i>'+(s?NAMES[i]+'<img alt="" src="ships/'+sh.id+'_rear.webp"><span class="sn">◀ '+sh.n+' ▶</span>':'свободно')+'</div>'}).join('');
     $('go').disabled=!slots.length;
   }
   function addSlot(o){
     if(slots.length>=4)return;
     if(slots.some(function(s){return o.kb?s.kb:(!s.kb&&s.pad===o.pad)}))return;
-    slots.push(o);drawSlots();
+    o.ship=o.ship||'raid';slots.push(o);drawSlots();
   }
   [].forEach.call(document.querySelectorAll('#modes button'),function(b){b.onclick=function(){mode=b.dataset.m;[].forEach.call(document.querySelectorAll('#modes button'),function(x){x.classList.toggle('sel',x===b)})}});
 
@@ -65,8 +70,8 @@ button:disabled{opacity:.4;cursor:default}
       var d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);
       d.innerHTML='<div class="tag">'+NAMES[i]+'</div>';
       var f=document.createElement('iframe');
-      var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1';
-      if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
+      var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1&ship='+encodeURIComponent(slots[i].ship||'raid');
+      if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:slots[k].ship||'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
       f.src=(mode==='race'?'race/index.html':'race/endless.html')+q+'&v='+Date.now();
       d.appendChild(f);ar.appendChild(d);panes.push(f);
     });
@@ -111,6 +116,7 @@ button:disabled{opacity:.4;cursor:default}
     if($('join').style.display!=='none'){
       if(k==='Enter'&&!slots.some(function(s){return s.kb})){addSlot({kb:1});e.preventDefault()}
       else if(k==='s'||k==='S'){startMatch()}
+      else if(k==='ArrowLeft'||k==='ArrowRight'){var ki=slots.findIndex(function(x){return x.kb});if(ki>=0){shipStep(ki,k==='ArrowRight'?1:-1);e.preventDefault()}}
       return;
     }
     var si=slots.findIndex(function(s){return s.kb});if(si<0)return;
@@ -132,6 +138,8 @@ button:disabled{opacity:.4;cursor:default}
       if(joining){
         if(edge(0))addSlot({pad:g.index});
         if(edge(9))startMatch();
+        var js=slots.findIndex(function(x){return !x.kb&&x.pad===g.index});
+        if(js>=0){var jx=g.axes[0]||0,jd=pr(14)||jx<-.55?-1:pr(15)||jx>.55?1:0;if(jd&&!p.jd)shipStep(js,jd);p.jd=jd}
       }else{
         var si=slots.findIndex(function(s){return !s.kb&&s.pad===g.index});
         if(si>=0&&panes[si]){
