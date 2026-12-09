@@ -135,6 +135,7 @@
     if(bindFor!==null){if(e.key==='Escape'){bindFor=null;labels();return}if(!/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)){e.preventDefault();var tk=Object.keys(MAP).some(function(k){return k!==bindFor&&MAP[k]==='kb'});if(!tk){MAP[bindFor]='kb';try{sessionStorage.setItem('padmap',JSON.stringify(MAP))}catch(x){}bindFor=null;labels()}return}}
     var gfr=gameFrame();
     if(gfr&&kbOk()){var k=e.key;if(KEY[k]||k===' '||k==='Enter'||k==='l'||k==='L'||k==='Escape'){e.preventDefault();
+      if(!e.repeat&&KEY[k])toGame(gfr,{nav:{ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[k]});
       if(k==='ArrowLeft')toGame(gfr,{dir:-1});else if(k==='ArrowRight')toGame(gfr,{dir:1});else if(k==='ArrowUp')toGame(gfr,{sail:1});else if(k==='ArrowDown')toGame(gfr,{sail:0});
       else if(k===' '||k==='Enter')toGame(gfr,{fire:1,start:1});else if(k==='l'||k==='L')toGame(gfr,{laser:1});else if(k==='Escape')toGame(gfr,{quit:1})}return}
     if(!kbOk())return;
@@ -167,7 +168,7 @@
   setInterval(labels,500);
   // игра в iframe (гонка, заплыв, дуэль): геймпад ходящего игрока управляет кораблём
   function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr');return f&&f.contentWindow&&f.offsetParent!==null?f:null}
-  var gp={dir:0,sail:null};
+  var gp={dir:0,sail:null,nv:{}};
   function toGame(f,m){try{m.t='pad';f.contentWindow.postMessage(m,'*')}catch(e){}}
   function padGame(f,g,p,pr,edge){
     var ax=g.axes[0]||0,ay=g.axes[1]||0,dir=pr(14)?-1:pr(15)?1:(Math.abs(ax)>.15?ax:0);
@@ -176,7 +177,10 @@
     if(sl!==null&&sl!==gp.sail){gp.sail=sl;toGame(f,{sail:sl})}
     if(edge(0))toGame(f,{fire:1,start:1});
     if(edge(1)||edge(2))toGame(f,{laser:1});
+    if(edge(3))toGame(f,{back:1});
     if(edge(8)||edge(9))toGame(f,{quit:1});
+    var cur={l:dir<-.5,r:dir>.5,u:sl===1,d:ay>.5||pr(13)};
+    for(var k in cur){if(cur[k]&&!gp.nv[k])toGame(f,{nav:k});gp.nv[k]=cur[k]}
   }
   function poll(){
     var gps=navigator.getGamepads?navigator.getGamepads():[];
