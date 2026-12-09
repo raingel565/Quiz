@@ -167,7 +167,7 @@
     b.textContent=bindFor===i?'Нажмите кнопку или клавишу…':(MAP[i]==='kb'?'⌨️ Клавиатура · сменить':MAP[i]!=null?'🎮 Геймпад '+(+MAP[i]+1)+' · сменить':'🎮 / ⌨️ Привязать управление')})}
   setInterval(labels,500);
   // игра в iframe (гонка, заплыв, дуэль): геймпад ходящего игрока управляет кораблём
-  function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr');return f&&f.contentWindow&&f.offsetParent!==null?f:null}
+  function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr');return f&&f.contentWindow&&f.getClientRects().length>0?f:null}
   var gp={dir:0,sail:null,nv:{}};
   function toGame(f,m){try{m.t='pad';f.contentWindow.postMessage(m,'*')}catch(e){}}
   function padGame(f,g,p,pr,edge){
