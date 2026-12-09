@@ -84,7 +84,10 @@
   }
   function move(dir){
     var list=cands();if(!list.length)return;
-    if(!cur||!list.includes(cur)){
+    if(cur&&cur.isConnected&&!list.includes(cur)&&list.length){ // рамка стоит на временно закрытом элементе: идём от неё, а не от центра экрана
+      var r1=cur.getBoundingClientRect();list=list.concat([cur]);
+    }
+    if(!cur||!cur.isConnected){
       // стартуем с ближайшего к центру экрана
       var best=null,bd=1e9;list.forEach(function(e){var r=e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-innerWidth/2,r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=e}});
       show(best);return;
@@ -203,8 +206,18 @@
       if(gf){padGame(gf,g,p,pr,edge);for(var q4=0;q4<B.length;q4++)p.b[q4]=pr(q4);continue}
       function edge(k){var d=pr(k)&&!p.b[k];return d}
       var ax=g.axes[0]||0,ay=g.axes[1]||0,d=null;
-      if(pr(14)||ax<-.55)d='left';else if(pr(15)||ax>.55)d='right';else if(pr(12)||ay<-.55)d='up';else if(pr(13)||ay>.55)d='down';
-      if(d){if(now-p.t>(p.held?150:340)){p.t=now;p.held=true;if(window.CMENU&&CMENU.isOpen())CMENU.dir(d);else if(!PAD.onMove||PAD.onMove(g.index,d)!==true)move(d)}}else p.held=false;
+      // стик: порог входа .6, выхода .35 (гистерезис), берём доминирующую ось; крестовина важнее стика
+      var th=p.held?.35:.6;
+      if(pr(14))d='left';else if(pr(15))d='right';else if(pr(12))d='up';else if(pr(13))d='down';
+      else if(Math.abs(ax)>=Math.abs(ay)){if(ax<-th)d='left';else if(ax>th)d='right'}else{if(ay<-th)d='up';else if(ay>th)d='down'}
+      if(d&&d!==p.ld){p.held=false}                                  // смена направления = новое нажатие
+      if(d){
+        var fire=false;
+        if(!p.held){if(now-p.t>110){fire=true;p.held=true;p.rep=now+420}else p.held=true}   // первое нажатие; пауза до автоповтора
+        else if(now>=p.rep){fire=true;p.rep=now+260}
+        if(fire){p.t=now;if(window.CMENU&&CMENU.isOpen())CMENU.dir(d);else if(!PAD.onMove||PAD.onMove(g.index,d)!==true)move(d)}
+      }else p.held=false;
+      p.ld=d;
       if(edge(3)&&window.CMENU)CMENU.toggle();
       if(window.CMENU&&CMENU.isOpen()){if(edge(0))CMENU.ok();if(edge(1))CMENU.back()}
       else{if(edge(0))ok();
@@ -221,5 +234,5 @@
   window.addEventListener('gamepaddisconnected',function(e){var i=slots.indexOf(e.gamepad.index);if(i>=0)slots.splice(i,1);delete prev[e.gamepad.index];relax();var had=false;Object.keys(MAP).forEach(function(k){if(MAP[k]===e.gamepad.index){delete MAP[k];had=true}});try{sessionStorage.setItem('padmap',JSON.stringify(MAP))}catch(x){}padToast('🎮 Геймпад '+(e.gamepad.index+1)+' отключён'+(had?' — привязка снята, нажмите кнопку на другом':''))});
   window.addEventListener('gamepadconnected',function(e){if(slots.indexOf(e.gamepad.index)<0)slots.push(e.gamepad.index)});
   window.addEventListener('resize',function(){if(cur)show(cur)});
-  setInterval(function(){if(cur){if(!cur.isConnected||!vis(cur))show(null);else show(cur)}},400);
+  setInterval(function(){if(cur){if(!cur.isConnected)show(null);else if(vis(cur))show(cur)}},400); // пока элемент в DOM, рамку не сбрасываем (иначе следующий ход стартовал бы от центра экрана)
 })();
