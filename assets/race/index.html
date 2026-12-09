@@ -480,7 +480,7 @@ function reset(){
   BU=[];for(var sd=0;sd<2;sd++)for(var j=0;j<18;j++){var u=document.createElement('div');u.className='bu';world.appendChild(u);BU.push({el:u,side:sd,j:j})}
   var sg=document.createElementNS('http://www.w3.org/2000/svg','svg');sg.id='eln';sg.setAttribute('style','position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none');sg.innerHTML='<polyline id="elnL" fill="none" stroke="#ff3b30" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #ff3b30)"/><polyline id="elnR" fill="none" stroke="#2fe36b" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #2fe36b)"/>';world.appendChild(sg);
   var fl=document.createElement('div');fl.id='fin';fl.innerHTML='<span>ФИНИШ</span>';world.appendChild(fl);
-  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
+  shells=[];LZN=+(Q.get('lz')==null?(MYSID==='destr'?4:3):Q.get('lz'));LZS0=LZN;try{updLZ()}catch(e){}sail=1;sailT=1;reload=0;order=[];phase='ready';$('res').style.display='none';setHud();
 }
 // ---------- перспектива ----------
 function proj(z){var p=P0*(1-z/ZMAX);if(p<0)p=0;if(p>1.15)p=1.15;return p}
