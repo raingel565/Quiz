@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N344</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N347</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2959,7 +2959,7 @@ function qlWin(p){
   if(rnd()<QL_ITEM&&p.atk.length<10)drawFor(p,'atk',c=>{if(c){p.atk.push(c);fxCard(p,c);log(pname(p)+' находит на острове карту атаки.')}});
 }
 function kidDuel(p,loc){
-  if(G.winner!=null||p.loc!==loc||p.jail>0||G.duels>=3||G.type[loc]==='qloc')return;
+  if(G.winner!=null||G.coop||p.loc!==loc||p.jail>0||G.duels>=3||G.type[loc]==='qloc')return; // кооператив: игроки не дерутся друг с другом
   let k,q;
   if(p.ch==='kid'){k=p;q=G.players.find(x=>x!==p&&x.loc===loc&&x.jail<=0)}
   else{k=G.players.find(x=>x.ch==='kid'&&x!==p&&x.loc===loc&&x.jail<=0);q=p}
@@ -3624,7 +3624,7 @@ function imuTeam(p){
   const M=imuCoop(),parts=G.players.filter(q=>q.loc==='L'&&q.jail<=0);
   parts.sort((a,b)=>(a===p?-1:0)-(b===p?-1:0));
   log('Бой с Мергером (А'+M.a+' / У'+M.u+'): '+parts.map(q=>q.name).join(', ')+'.');
-  teamPreps(parts,'Мергер (А'+M.a+' / У'+M.u+')',{name:IMU.n,npc:false,A:M.a,U:M.u},preps=>{
+  teamPreps(parts,'Мергер (А'+M.a+' / У'+M.u+')',{name:IMU.n,npc:true,team:true,A:M.a,U:M.u},preps=>{
     const team=teamSide(parts,preps),k=parts.length;
     const bs={p:null,A:M.a,U:M.u,slots:[],pas:[],ch:'npc',name:IMU.n};
     const res=runDuel(team,bs);
@@ -3633,7 +3633,7 @@ function imuTeam(p){
     log('Дуэль '+(k===1?p.name:'Команда')+' vs Мергер: '+res.w[0]+':'+res.w[1]+' (команда А'+team.A+' / У'+team.U+').');
     ask('duelResult',{who:p.i,res,names:[k===1?p.name:'Команда',IMU.n],title:'Итог дуэли с Мергером',opts:[{label:'Продолжить',run:()=>{
       if(w===0){if(k>1)log('Мергер повержен общими усилиями: '+parts.map(q=>q.name).join(', ')+'.');win(p,'победил Мергера в Бездне');return}
-      if(w===1){G.imuTries=(G.imuTries|0)+1;const left=3-G.imuTries;
+      if(w===1){G.imuTries=(G.imuTries|0)+1;G.imuRound=G.round;const left=3-G.imuTries;
         if(left<=0){coopLose('Три попытки победить Мергера провалены.');return}
         log(parts.map(q=>q.name).join(', ')+' проиграли Мергеру. Попыток осталось: '+left+'. Можно прокачаться и купить карты — время не ограничено.');
         fxEvent({banner:true,tone:'bad',icon:'👑',title:'Мергер устоял',desc:'Попыток осталось: '+left,auto:3200});return}
@@ -4048,7 +4048,7 @@ function duelChoice(canManual){return new Promise(res=>{
   o.innerHTML='<div class="b"><h3>Как провести бой?</h3><button data-c="auto">Авто-бой<small>Исход считается сразу</small></button><button data-c="manual"'+(canManual?'':' disabled')+'>Ручной бой<small>'+(canManual?'Тапы по шкале удара':'Пока только против NPC')+'</small></button></div>';
   document.body.appendChild(o);
   o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;o.remove();res(b.dataset.c)})});}
-function manualOk(pe,p){return !!(pe&&pe.type==='prep'&&pe.opp&&pe.opp.npc&&window.DuelScene&&p&&!p.bot&&!window.__nor&&!window.__rep&&!UI.mdBusy)}
+function manualOk(pe,p){return !!(pe&&pe.type==='prep'&&pe.opp&&pe.opp.npc&&!pe.opp.team&&window.DuelScene&&p&&!p.bot&&!window.__nor&&!window.__rep&&!UI.mdBusy)}
 function duelProbe(pe,pr){const P={};window.__PROBE=P;const sv=seedv;try{pe.cb(Object.assign({},pr))}catch(e){if(e!==P)throw e}finally{window.__PROBE=null;seedv=sv}return P.cap||null}
 function duelDry(cap,tap){const S1=Object.assign({},cap[0],{tap:{a:tap.a.slice(),e:tap.e.slice(),n:tap.n}});const sv=seedv;try{return runDuel(S1,cap[1],cap[2])}finally{seedv=sv}}
 function mdClose(){const o=document.getElementById('md');if(o)o.remove();try{DuelScene.close()}catch(e){}document.removeEventListener('keydown',mdKey,true);MD.tap=null}
@@ -4418,7 +4418,7 @@ function riderTeamFight(p,mates,type,cb){ // кооператив: всадни�
   const b=ADMS[type],parts=[p].concat(mates);G.duels++;
   if(G.akPhase)mates.forEach(m=>{m._skipRd=1});
   log(b.short+' нападает на остров, где стоят '+parts.map(q=>q.name).join(', ')+': они дерутся вместе.');
-  teamPreps(parts,'Бой: '+b.n+' (А'+b.a+' / У'+b.u+')',{name:b.n,npc:false,A:b.a,U:b.u},preps=>{
+  teamPreps(parts,'Бой: '+b.n+' (А'+b.a+' / У'+b.u+')',{name:b.n,npc:true,team:true,A:b.a,U:b.u},preps=>{
     const team=teamSide(parts,preps),bs={p:null,A:b.a,U:b.u,slots:[],pas:[],ch:type,name:b.n};
     const res=runDuel(team,bs);teamApply(res,parts,team);const w=res.winner;
     log('Бой Команды vs '+b.n+': '+res.w[0]+':'+res.w[1]+' (команда А'+team.A+' / У'+team.U+').');
@@ -4655,7 +4655,7 @@ function actions(){
     }
   }
   // duel
-  for(const q of G.players)if(q!==p&&q.loc===p.loc&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('duel','Вызвать на дуэль: '+pname(q)+(evT(p)&&evT(p).def.k==='bribe'?' (отменит задание)':''),()=>{G.ap-=1;G.tm.pvp++;if(evT(p)&&evT(p).def.k==='bribe')cancelTask(p,'дуэль с игроком');log(p.name+' вызывает '+q.name+' на дуэль.');startPvp(p.i,q.i)},ap<1||G.duels>=3);
+  if(!G.coop)for(const q of G.players)if(q!==p&&q.loc===p.loc&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('duel','Вызвать на дуэль: '+pname(q)+(evT(p)&&evT(p).def.k==='bribe'?' (отменит задание)':''),()=>{G.ap-=1;G.tm.pvp++;if(evT(p)&&evT(p).def.k==='bribe')cancelTask(p,'дуэль с игроком');log(p.name+' вызывает '+q.name+' на дуэль.');startPvp(p.i,q.i)},ap<1||G.duels>=3);
   // flags
   const loc=p.loc;
   const here=loc!=='Z'&&loc!=='L';
@@ -4682,7 +4682,7 @@ function actions(){
   // laftel: финал — три корабля Рубежа и дуэль с Мергером
   if(p.loc==='L'&&G.coop){ // кооператив: сразу к Мергеру, без боёв с кораблями Рубежа; три попытки
     const left=3-(G.imuTries|0);
-    add('task','👑 Бой с Мергером · попыток осталось: '+left+' (1 ОД)',()=>imuFight(p),ap<1||G.duels>=3);
+    add('task','👑 Бой с Мергером · попыток осталось: '+left+(G.imuRound===G.round?' · следующая в новом раунде':' (1 ОД)'),()=>imuFight(p),ap<1||G.duels>=3||G.imuRound===G.round);
   }else if(p.loc==='L'){
     const f=p.fin;
     if(!f)add('task','👑 Последнее испытание: три корабля Рубежа и Мергер (2 ОД)',()=>{G.ap-=2;p.fin={s:0,hp:shipOf(p).hp,wreck:false};log(p.name+' начинает последнее испытание в Бездне: впереди три корабля Рубежа и Мергер.');try{fxEvent({banner:true,tone:'good',icon:'👑',title:'Последнее испытание',desc:p.name+': три корабля Рубежа, затем Мергер',auto:3000})}catch(e){}},ap<2||ponN(p)<1);
@@ -4701,7 +4701,7 @@ function actions(){
     const T=TRE[c.key];
     if(['vivre','ancient'].includes(c.key))add('tre','Сыграть: '+T.n,()=>useTre(p,c),!G.zun||ap<(T.ap||0));
     if(c.key==='laxus')add('tre','Сыграть: Лаксус — громовой дождь',()=>useTre(p,c));
-    if(c.key==='gojo'&&!c.active&&!c.dom){for(const q of G.players)if(q!==p&&q.loc!=='Z'&&q.loc!=='L'&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('tre','Годжо: расширение пространства — вызвать на дуэль '+pname(q)+' (1 ОД)',()=>{G.ap-=1;G.tm.pvp++;c.dom=1;log(p.name+' раскрывает расширение пространства (Годжо) и вызывает '+q.name+' на дуэль в любом море.');startPvp(p.i,q.i)},ap<1||G.duels>=3)}
+    if(c.key==='gojo'&&!c.active&&!c.dom&&!G.coop){for(const q of G.players)if(q!==p&&q.loc!=='Z'&&q.loc!=='L'&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('tre','Годжо: расширение пространства — вызвать на дуэль '+pname(q)+' (1 ОД)',()=>{G.ap-=1;G.tm.pvp++;c.dom=1;log(p.name+' раскрывает расширение пространства (Годжо) и вызывает '+q.name+' на дуэль в любом море.');startPvp(p.i,q.i)},ap<1||G.duels>=3)}
     if(['dandan','scav','key','kingwill'].includes(c.key)&&activeC(c))add('tre','Сыграть: '+T.n+(T.ap?' ('+T.ap+' ОД)':''),()=>useTre(p,c),ap<(T.ap||0)||(c.key==='kingwill'&&(p.loc==='Z'||p.loc==='L'))||(c.key==='key'&&!Object.keys(G.type).some(l=>G.type[l]==='jail'&&l!==p.loc)));
     if(T.cond&&!c.active)add('tre','Сразиться за карту «'+T.n+'»: '+T.cond.n+' (А'+T.cond.a+' / У'+T.cond.u+')',()=>uniqueFight(p,c),G.duels>=3);
     if(c.key==='poseidon'&&!c.used&&c.active)add('tre','Сыграть: '+T.n+' (раз за игру)',()=>useTre(p,c));
@@ -8184,7 +8184,7 @@ function bGoal(p){
   const oth=G.players.filter(q=>q!==p);
   const tk=p.task||p.etask;
   const res=(nodes,why,o)=>({nodes,why,opt:o||{}});
-  if(G.laftel&&p.pon.length>=1)return res(['L'],'laftel');
+  if(G.laftel&&(p.pon.length>=1||G.coop))return res(['L'],'laftel');
   if(tk&&tk.cat==='pon'){
     const k=tk.def.k;
     if(k==='conquer'&&!tk.armed)return res(oth.filter(q=>q.loc!=='L').map(q=>q.loc),'conquer',{combat:true});
@@ -8374,7 +8374,7 @@ function bTurn(p,A){
   if(bL(p)>=2){const lead=G.players.filter(q=>q!==p&&q.pon.length>=2).sort((a,b)=>b.pon.length-a.pon.length)[0];if(lead&&p.berries>=huntPrice(lead)+60){const j=A.findIndex(a=>!a.dis&&a.label.indexOf('Нанять охотника за головами на '+lead.name+' (')>=0);if(j>=0)return j}}
   // 1. завершение заданий Бездны
   // 2. финал в Бездне
-  if(p.loc==='L'){const i=find(/Последнее испытание|Бой с кораблём Рубежа|Починить корабль|Дуэль с Мергером/);if(i>=0)return i}
+  if(p.loc==='L'){const i=find(/Последнее испытание|Бой с кораблём Рубежа|Починить корабль|Дуэль с Мергером|Бой с Мергером/);if(i>=0)return i}
   // 3. закончить свободные завершения заданий
   let i=find(/Заплатить \d+ токен\S*: «/);
   if(i>=0&&p.task&&p.task.cat==='pon')return i;
