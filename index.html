@@ -2052,7 +2052,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N321</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N322</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2153,13 +2153,14 @@ const TRE={
  poseidon:{n:'Укротитель Моря',d:'Чтобы получить: победить Короля Морей (А6 / У0), при проигрыше карта в сброс. Раз за игру поменять местами две открытые фишки локаций',ap:0,cond:{n:'Король Морей',a:6,u:0},lossObt:1,c:1},
  laxus:{n:'Лаксус Дреяр',d:'Гость. 3-я пассивка: +10 к атаке во всех раундах, после этой дуэли сбрасывается. Вне дуэли: громовой дождь, все игроки уходят на стартовые локации (карта сбрасывается). Из сброса её не достать',ap:0,guest:1,once:1,pas:{a:10,u:0}},
  natsu:{n:'Нацу Драгнил',d:'Гость. 3-я пассивка, сбрасывается после дуэли, из сброса её не достать. Раз за дуэль «съедает огонь»: +20 к атаке в раунде, который иначе проигран или сведён вничью',ap:null,guest:1,once:1,pas:{a:0,u:0}},
+ gojo:{n:'Сатору Годжо',d:'Гость. 3-я пассивка. Первое применение: «Расширение пространства» — вызвать на дуэль любого игрока в любом море (1 ОД). После этой дуэли карта остаётся: второе применение — пассивка +10 к атаке во всех раундах дуэли, после чего карта сбрасывается. Из сброса её не достать',ap:1,guest:1,once:1,dom:1,pas:{a:10,u:0}},
  jinwoo:{n:'Сон Джин Ву',d:'Гость. 3-я пассивка, сбрасывается после дуэли, из сброса её не достать. В дуэли вместо 1d12 вы бросаете особый кубик 1d20',ap:null,guest:1,once:1,pas:{a:0,u:0}},
  rearm:{n:'Перевооружение',d:'Постоянная. За ход можно купить две карты вместо одной: две атаки, атаку и пассивку или две пассивки',ap:null,c:0,own:true,guest:true},
  kingwill:{n:'Воля Владыки',d:'Чтобы получить: победить Хранителя Бездны Рейн (А9 / У6), при проигрыше карта в сброс. 1 ОД, один раз: все остальные игроки в вашем море и всадник, если он там, пропускают один ход',ap:1,cond:{n:'Хранитель Бездны Рейн',a:9,u:6},lossObt:1,c:1},
  underground:{n:'Подпольный рынок',d:'Чтобы получить: победить Филина (А5 / У5). Покупать карты сокровищ можно где угодно со скидкой 10',ap:null,cond:{n:'Филин',a:5,u:5},c:2},
 };
 const SPECIAL_PAY={dozor:{4:['dandan']},pirate:{}};
-const activeC=c=>!(TRE[c.key].cond||TRE[c.key].tamer)||c.active;
+const activeC=c=>!(TRE[c.key].cond||TRE[c.key].tamer||TRE[c.key].dom)||c.active;
 const BOSS={
  dozor:[[1,'Солдат Рубежа',4,2,3],[2,'Капитан Рубежа',5,3,2],[3,'Страж Рубежа',5,5,2],[4,'Гончая Рубежа',7,5,2],[5,'Герой Рубежа',8,5,1]],
  pirate:[[1,'Простой пират',4,2,3],[2,'Капитан пиратов',5,3,2],[3,'Райдер',5,5,2],[4,'Панк-корсар',4,8,2],[5,'Смотритель Бездны',9,3,1]]
@@ -2606,7 +2607,7 @@ function newGame(cfg){
   for(const s of SEAK){boxes[s]=shuffle(['event','event','event','base','base','base','base','dozor','battle','jail','market']);type[s+'1']='start';if(QLOC_ON&&ADJ[s+'13'])type[s+'13']='qloc'}
   G={players:[],cur:0,round:1,ap:3,duels:0,out:{},decks,discard:[],specials,bossD,type,boxes,flags:{},ponAt:{},zun:null,
      log:[],pending:null,winner:null,endAfter:false,roll:null,search:{phase:'idle',rolls:[],veto:null},laftel:null,mode:MODES[cfg.mode]?cfg.mode:'std',
-     guest:['laxus','natsu','jinwoo'][d(3)-1],guestBought:false,tb:cfg.tb?Math.max(1,cfg.tb|0):0,apMod:0,lastWeather:null,stolen:false,over:false};
+     guest:(()=>{let g=['laxus','natsu','jinwoo'];try{if(localStorage.gojo!=='0')g.push('gojo')}catch(e){g.push('gojo')}return g[d(g.length)-1]})(),guestBought:false,tb:cfg.tb?Math.max(1,cfg.tb|0):0,apMod:0,lastWeather:null,stolen:false,over:false};
   const WW=cfg.wseed!=null?worldFor(cfg.wseed):worldFor(1+Math.floor(rnd()*2e9));G.wseed=WW.seed;G.adm=window.__adm||ADMK[(Math.imul((WW.seed|0)^0x2545F491,2654435761)>>>0)%3];G.grav={};
   { // хранители выходят по очереди: Айрис, СтоунСоул, Райчи, FireFly (на карте один, следующий после победы)
    G.gq=['bigmom','stonesoul','raichi','firefly'];
@@ -4031,6 +4032,7 @@ function startPvp(ch,df){
 }
 function afterPvp(p,q,res){
   const w=res.winner;
+  for(const x of [p,q])for(const c of x.tre)if(c.key==='gojo'&&c.dom===1){c.dom=2;c.active=true;log(x.name+': Годжо готов к пассивке (+10 к атаке в следующей дуэли).')}
   taskEvent(p,'pvpInit',{rounds:res.w[0]});
   if(w===-1){
     log('Ничья: '+p.name+' уходит на соседнюю локацию.');
@@ -4526,6 +4528,7 @@ function actions(){
     const T=TRE[c.key];
     if(['vivre','ancient'].includes(c.key))add('tre','Сыграть: '+T.n,()=>useTre(p,c),!G.zun||ap<(T.ap||0));
     if(c.key==='laxus')add('tre','Сыграть: Лаксус — громовой дождь',()=>useTre(p,c));
+    if(c.key==='gojo'&&!c.active&&!c.dom){for(const q of G.players)if(q!==p&&q.loc!=='Z'&&q.loc!=='L'&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('tre','Годжо: расширение пространства — вызвать на дуэль '+pname(q)+' (1 ОД)',()=>{G.ap-=1;G.tm.pvp++;c.dom=1;log(p.name+' раскрывает расширение пространства (Годжо) и вызывает '+q.name+' на дуэль в любом море.');startPvp(p.i,q.i)},ap<1||G.duels>=3)}
     if(['dandan','scav','key','kingwill'].includes(c.key)&&activeC(c))add('tre','Сыграть: '+T.n+(T.ap?' ('+T.ap+' ОД)':''),()=>useTre(p,c),ap<(T.ap||0)||(c.key==='kingwill'&&(p.loc==='Z'||p.loc==='L'))||(c.key==='key'&&!Object.keys(G.type).some(l=>G.type[l]==='jail'&&l!==p.loc)));
     if(T.cond&&!c.active)add('tre','Сразиться за карту «'+T.n+'»: '+T.cond.n+' (А'+T.cond.a+' / У'+T.cond.u+')',()=>uniqueFight(p,c),G.duels>=3);
     if(c.key==='poseidon'&&!c.used&&c.active)add('tre','Сыграть: '+T.n+' (раз за игру)',()=>useTre(p,c));
@@ -4927,6 +4930,10 @@ function eventFx(ev,done){
   let fin=false;const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done()},280)};
   o.onclick=end;setTimeout(end,ev.auto||(pre?2800:8000));
 }
+let GOJOA=null;
+function gojoSnd(){
+  try{if(GOJOA){GOJOA.pause()}const a=new Audio('assets/sfx_gojo.mp3'+SFXV);a.volume=.85;GOJOA=a;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{const t=()=>{try{a.play()}catch(e){}};document.addEventListener('pointerdown',t,{once:true})})}catch(e){}
+}
 function fxCard(p,c){if(window.__nor||(p.bot&&c.kind!=='task'))return;FXQ.push({t:'c',who:p.i,name:p.name,c:{kind:c.kind,v:c.v,key:c.key,def:c.def}})}
 const GK={atk:['#c8402b','КАРТА АТАКИ'],pas:['#1f7a8c','ПАССИВНАЯ СПОСОБНОСТЬ'],tre:['#b08a4e','КАРТА СОКРОВИЩ'],task:['#3b6fb6','ЗАДАНИЕ']};
 function cardInfo(c){
@@ -4943,13 +4950,14 @@ function cardFace(c){
     const nm=c.kind==='pas'?PAS[c.key].n:c.kind==='task'?c.def.t:TRE[c.key].n;
     let ds=c.kind==='pas'?PAS[c.key].d:c.kind==='task'?c.def.d:TRE[c.key].d;
     if(c.kind==='tre'&&TRE[c.key].guest)ds=ds.replace(/^Гость\.\s*/,'');
-    const ic=(c.kind==='tre'&&(c.key==='vivre'||c.key==='ancient'))?'<img class="zimg" alt="" src="'+ZUN_IMG+'">':c.kind==='pas'?'<svg viewBox="0 0 24 24"><path d="M3 3h18v10c0 5-5 7-9 9-4-2-9-4-9-9z" fill="#fff" stroke="'+I.ac+'" stroke-width="1.6"/><path d="M8 12l4 4 4-6" fill="none" stroke="'+I.ac+'" stroke-width="1.8"/></svg>':c.kind==='task'?'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#fff" stroke="'+I.ac+'" stroke-width="1.6"/><path d="M8 9h8M8 13h8M8 17h5" stroke="'+I.ac+'" stroke-width="1.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9l4-5h10l4 5-9 12z" fill="#fff" stroke="'+I.ac+'" stroke-width="1.6"/><path d="M3 9h18M9 4l-2 5 5 12 5-12-2-5" fill="none" stroke="'+I.ac+'" stroke-width="1.1"/></svg>';
+    const ic=(c.kind==='tre'&&c.key==='gojo')?'<img class="zimg" alt="" style="border-radius:50%;width:24cqw;aspect-ratio:1;object-fit:cover" src="assets/guests/gojo.webp?v=1">':(c.kind==='tre'&&(c.key==='vivre'||c.key==='ancient'))?'<img class="zimg" alt="" src="'+ZUN_IMG+'">':c.kind==='pas'?'<svg viewBox="0 0 24 24"><path d="M3 3h18v10c0 5-5 7-9 9-4-2-9-4-9-9z" fill="#fff" stroke="'+I.ac+'" stroke-width="1.6"/><path d="M8 12l4 4 4-6" fill="none" stroke="'+I.ac+'" stroke-width="1.8"/></svg>':c.kind==='task'?'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#fff" stroke="'+I.ac+'" stroke-width="1.6"/><path d="M8 9h8M8 13h8M8 17h5" stroke="'+I.ac+'" stroke-width="1.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9l4-5h10l4 5-9 12z" fill="#fff" stroke="'+I.ac+'" stroke-width="1.6"/><path d="M3 9h18M9 4l-2 5 5 12 5-12-2-5" fill="none" stroke="'+I.ac+'" stroke-width="1.1"/></svg>';
     const rw=c.kind==='task'&&c.def.rt?c.def.rt:'';const dl=ds.length+(rw?Math.round(rw.length*.8)+30:0);
     inner='<div class="gic">'+ic+'</div><div class="gnm'+(nm.length>20?' sm':'')+'">'+esc(nm)+'</div><hr><div class="gds'+(dl>150?' xs':dl>95?' sm':'')+'">'+esc(ds)+'</div>'+(rw?'<div class="grw"><span>НАГРАДА</span><b>'+esc(rw)+'</b></div>':'');
   }
   return '<div class="gk" style="--ac:'+I.ac+'"><div class="gkl">'+I.lab+'</div>'+inner+'</div>';
 }
 function cardFx(rows,done){
+  try{if(!window.__nor&&SFX.on&&rows.some(r=>r.c.key==='gojo'))gojoSnd()}catch(e){}
   const fast=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(window.__nor||fast||!document.body||!Element.prototype.animate){done&&done();return}
   const old=document.getElementById('cardfx');if(old)old.remove();
@@ -5614,7 +5622,7 @@ function helpHtml(){
   +'<li>Погода: Аквапояс ×6, Операция «Рубеж» ×4, Затишье ×6, Рексус ×4 (по морю), Прорыв Бездны ×5 (−1 ОД всем на раунд), Шторм Бездны ×6 (все уходят на случайную безопасную соседнюю локацию), Длань Морей ×6 (+1 ОД всем на раунд). Наоми защищена от негативных эффектов погоды. Эффект на ОД действует в раунде после карты. При бомбардировке «Рубеж» игроки на острове сражаются с кораблём Рубежа (солдат, капитан, страж или гончая; награда 5/10/15/25 токенов): поражение — тюрьма на 2 хода и сгоревший флаг.</li>'
   +'<li>Пожиратель Миров один на всю игру: его получает первый, кто победил Гончую Рубежа (4 ур.); после использования карта уходит из игры. Остальные особые карты сокровищ покупаются как обычные, но неактивны, пока вы не победите в дуэли персонажа, указанного на карте (его А/У напечатаны на карте): действие «Сразиться за карту» из руки, 0 ОД, считается в лимит 3 дуэлей. Для карт с пометкой проигрыш — карта уходит в сброс.</li>'
   +'<li>Выложенные пассивные карты и открытые карты атаки после дуэли уходят в сброс; невскрытые карты атаки возвращаются в руку. Карты сокровищ с характеристиками остаются, если в тексте не сказано иное. Карты сокровищ с характеристиками (А/У) работают как 3-я пассивка; суммы по картам: Ловушка 15, Расписка 10, подпольный рынок −10.</li>'
-  +'<li>Гости: в партию выкладывается один из трёх (Лаксус, Нацу, Сон Джин Ву), покупается за 80 токенов как карта сокровищ (3-я пассивка). Гостевая карта слишком сильна, поэтому после первого использования (одной дуэли или громового дождя Лаксуса) она уходит в сброс навсегда: достать её оттуда, в том числе Мусорщиками, нельзя. Реверс: −3 к итогу соперника и +3 к вашей следующей карте. Контур уклонения: +2 к уклонению. Контур усиления: 5 токенов один раз за дуэль, +3 к атаке в каждом раунде.</li>'
+  +'<li>Гости: в партию выкладывается один из четырёх (Лаксус, Нацу, Сон Джин Ву, Сатору Годжо), покупается за 80 токенов как карта сокровищ (3-я пассивка). Гостевая карта слишком сильна, поэтому после первого использования (одной дуэли или громового дождя Лаксуса) она уходит в сброс навсегда: достать её оттуда, в том числе Мусорщиками, нельзя. Реверс: −3 к итогу соперника и +3 к вашей следующей карте. Контур уклонения: +2 к уклонению. Контур усиления: 5 токенов один раз за дуэль, +3 к атаке в каждом раунде. Годжо можно применить дважды: сначала «расширение пространства» (вызов на дуэль любого игрока в любом море, 1 ОД), потом как пассивку +10 к атаке; после дуэли с пассивкой карта в сбросе навсегда.</li>'
   +'<li>Рексус стоит на клетке и блокирует её; игроки с этой клетки переезжают на нём (отдельный узел «Рексус»), там же лежит 4-й первоисточник.</li>'
   +'<li>Бездна появляется на пересечении линий Ист–Вест и Норт–Саус; вход только с 4 опорных локаций. Победа также при первоисточниках у одного игрока (Роби: достаточно 3).</li>'
   +'<li>В тюрьму после ареста вы не переноситесь: остаётесь на месте и пропускаете 2 хода (или платите 15 / играете «Побег»). Игроков за столом до 4 (по одному на море).</li>'
