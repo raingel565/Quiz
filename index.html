@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N342</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N343</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2754,6 +2754,7 @@ function guardPlace(g,avoidSea,ok){
   if(!G.type[id]){G.gsp=1;try{drawToken(id)}finally{G.gsp=0}}
   else{log('Хранитель '+gn+' появился: '+SEAS[sk]+' '+numOf(id)+'.');fxGuard(g,null,null,null,'Появился: '+SEAS[sk]+' '+numOf(id))}
   return true}
+const GINT=()=>G&&G.coop?3:5; // как часто выходит новый первоисточник: в кооперативе чаще, чтобы успеть до всадников
 function guardSpawn(){
   if(!(G.gq&&G.gq.length))return;
   if(G.zun&&!G.ponAt.Z&&!G.zgDone){ // Рексус уже стоит на карте: следующий хранитель появляется на нём (один раз за партию)
@@ -2763,12 +2764,12 @@ function guardSpawn(){
 const guardOpen=()=>Object.values(G.ponAt).some(x=>x.owner==null);
 function guardDueNow(){ // новый первоисточник выходит раз в 5 раундов (1, 6, 11, …), на карте он один
   if(!(G.gdue&&G.gq&&G.gq.length)||guardOpen())return;
-  G.gdue=0;log('Прошло 5 лет (раундов): в мире появился новый первоисточник.');guardSpawn()}
+  G.gdue=0;log('Прошло '+GINT()+' '+(GINT()===3?'года':'лет')+' (раундов): в мире появился новый первоисточник.');guardSpawn()}
 function guardNext(){ // после победы над хранителем следующий выйдет в начале ближайшего раунда 6, 11, 16…
   ponRestore();
   if(!(G.gq&&G.gq.length)||guardOpen())return;
   guardDueNow();
-  if(!G.gdue&&!G.tut){const nr=(Math.floor((G.round-1)/5)+1)*5+1;log('Следующий первоисточник появится в раунде '+nr+'.')}}
+  if(!G.gdue&&!G.tut){const nr=(Math.floor((G.round-1)/GINT())+1)*GINT()+1;log('Следующий первоисточник появится в раунде '+nr+'.')}}
 function guardMove(loc){ // испытание проиграно: хранитель переезжает в другое море
   if(loc==='Z'){ // хранитель Рексуса уезжает вместе с ним: Рексус встаёт на случайную локацию другого моря
     const pa=G.ponAt.Z;if(!pa||pa.owner!=null||!G.zun)return;
@@ -3154,7 +3155,8 @@ function hardJail(p,n,who){n=n||3;who=who||'Адской гончей';
 }
 function akainuDuels(list,cb){
   const q=list.shift();
-  if(!q||!G.akainu||G.winner!=null)return cb&&cb();
+  if(!q||!G.akainu||G.winner!=null){G.players.forEach(x=>{delete x._skipRd});return cb&&cb()}
+  if(q._skipRd){delete q._skipRd;return akainuDuels(list,cb)}
   if((q.jail>0&&q.ch!=='kid')||q.imm||q.ch==='smoker'||G.akainu.stun>0||(G.tb&&q.loc!==G.akainu.loc))return akainuDuels(list,cb);
   const AD=adm();
   log(AD.short+' вызывает на дуэль: '+pname(q)+'.');fxSnd('enemy');
@@ -3261,8 +3263,8 @@ function akainuPhase(cb){
   if(G.winner!=null)return cb();
   if(!G.riders)G.riders=[];
   const ORD=['akainu','kizaru','fujitora','cold'];let fresh=null;
-  if(G.round>6&&G.riders.length<ORD.length&&G.riders.length<G.round-6){
-    const type=ORD[G.riders.length],loc=REDL[d(REDL.length)-1];
+  if(G.round>6&&G.riders.length<Math.min(ORD.length,G.players.length)&&G.riders.length<G.round-6){ // всадников столько же, сколько игроков, типы случайные
+    const left=ORD.filter(t=>!G.riders.some(r=>r.adm===t)),type=left[d(left.length)-1],loc=REDL[d(REDL.length)-1];
     fresh={adm:type,loc,stun:0};G.riders.push(fresh);G.akainu=fresh;G.adm=type;
     const AD=adm();
     log('☠ На карту выходит всадник '+AD.short+' (атака '+AD.a+', уклонение '+AD.u+') и появляется на '+locName(loc)+'!');
@@ -3413,7 +3415,7 @@ function endRound(cb){
     if(!G.abyEnd){G.abyEnd=G.round+2;log('Бездна открыта! У команды три раунда, чтобы добраться до неё.');fxEvent({banner:true,tone:'bad',icon:'⏳',title:'Бездна открыта',desc:'Три раунда, чтобы добраться до Бездны',auto:3200})}
     else if(G.round>G.abyEnd&&!G.players.some(q=>q.loc==='L'))coopLose();
   }
-  if(G.round>1&&(G.round-1)%5===0&&G.gq&&G.gq.length)G.gdue=1;
+  if(G.round>1&&(G.round-1)%GINT()===0&&G.gq&&G.gq.length)G.gdue=1;
   guardDueNow();
   // weather
   if(!G.decks.weather.length){G.decks.weather=shuffle(G.weatherDiscard||[]);G.weatherDiscard=[]}
@@ -3604,25 +3606,31 @@ function imuFight(p){
   });
 }
 // Кооператив: Мергер растёт с числом игроков (2 → А20/У10, 3 → А25/У15, … шаг +5); все, кто в Бездне, дерутся вместе: показатели суммируются, раунды ведут по очереди
+// командная сторона: показатели суммируются, раунд r ведёт игрок r mod k, пассивки общие
+function teamSide(parts,preps){
+  const sides=parts.map((q,k)=>sideFromPrep(q,preps[k])),k=sides.length;
+  if(k===1)return sides[0];
+  return{p:null,A:sides.reduce((x,y)=>x+y.A,0),U:sides.reduce((x,y)=>x+y.U,0),slots:[0,1,2].map(r=>sides[r%k].slots[r]||[]),pas:[].concat(...sides.map(y=>y.pas)),ch:'team',name:'Команда',tap:null,team:1};
+}
+function teamApply(res,parts,team){
+  if(!team.team)return applyDuelCards(res);
+  for(const c of res.used[0]){const o=parts.find(q=>q.atk.includes(c));if(o)discardCard(o,c)}
+  for(const c of team.pas){const o=parts.find(q=>q.pas.includes(c)||q.tre.includes(c));if(!o)continue;if(c.kind==='pas'||(TRE[c.key]&&TRE[c.key].once))discardCard(o,c)}
+}
+function teamPreps(parts,title,opp,cb){const preps=[];(function nx(i){if(i<parts.length)return reqPrep(parts[i],title+(parts.length>1?' · выставляет '+parts[i].name:''),opp,pp=>{preps.push(pp);nx(i+1)});cb(preps)})(0)}
 const imuCoop=()=>{const e=5*Math.max(0,G.players.length-2);return{a:20+e,u:10+e}};
 function imuTeam(p){
   G.duels++;
   const M=imuCoop(),parts=G.players.filter(q=>q.loc==='L'&&q.jail<=0);
   parts.sort((a,b)=>(a===p?-1:0)-(b===p?-1:0));
   log('Бой с Мергером (А'+M.a+' / У'+M.u+'): '+parts.map(q=>q.name).join(', ')+'.');
-  const preps=[];
-  (function nx(i){
-    if(i<parts.length)return reqPrep(parts[i],'Мергер (А'+M.a+' / У'+M.u+')'+(parts.length>1?' · выставляет '+parts[i].name:''),{name:IMU.n,npc:false,A:M.a,U:M.u},pp=>{preps.push(pp);nx(i+1)});
-    const sides=parts.map((q,k)=>sideFromPrep(q,preps[k])),k=sides.length;
-    const team=k===1?sides[0]:{p:null,A:sides.reduce((x,y)=>x+y.A,0),U:sides.reduce((x,y)=>x+y.U,0),slots:[0,1,2].map(r=>sides[r%k].slots[r]||[]),pas:[].concat(...sides.map(y=>y.pas)),ch:'team',name:'Команда',tap:null};
+  teamPreps(parts,'Мергер (А'+M.a+' / У'+M.u+')',{name:IMU.n,npc:false,A:M.a,U:M.u},preps=>{
+    const team=teamSide(parts,preps),k=parts.length;
     const bs={p:null,A:M.a,U:M.u,slots:[],pas:[],ch:'npc',name:IMU.n};
     const res=runDuel(team,bs);
-    if(k===1)applyDuelCards(res);else{
-      for(const c of res.used[0]){const o=parts.find(q=>q.atk.includes(c));if(o)discardCard(o,c)}
-      for(const c of team.pas){const o=parts.find(q=>q.pas.includes(c)||q.tre.includes(c));if(!o)continue;if(c.kind==='pas'||(TRE[c.key]&&TRE[c.key].once))discardCard(o,c)}
-    }
+    teamApply(res,parts,team);
     const w=res.winner;
-    log('Дуэль '+team.name+' vs Мергер: '+res.w[0]+':'+res.w[1]+' (команда А'+team.A+' / У'+team.U+').');
+    log('Дуэль '+(k===1?p.name:'Команда')+' vs Мергер: '+res.w[0]+':'+res.w[1]+' (команда А'+team.A+' / У'+team.U+').');
     ask('duelResult',{who:p.i,res,names:[k===1?p.name:'Команда',IMU.n],title:'Итог дуэли с Мергером',opts:[{label:'Продолжить',run:()=>{
       if(w===0){if(k>1)log('Мергер повержен общими усилиями: '+parts.map(q=>q.name).join(', ')+'.');win(p,'победил Мергера в Бездне');return}
       if(w===1){G.imuTries=(G.imuTries|0)+1;const left=3-G.imuTries;
@@ -3631,7 +3639,7 @@ function imuTeam(p){
         fxEvent({banner:true,tone:'bad',icon:'👑',title:'Мергер устоял',desc:'Попыток осталось: '+left,auto:3200});return}
       log('Ничья с Мергером: дуэль можно повторить.');
     }}]});
-  })(0);
+  });
 }
 // Кооператив: передача предметов любому игроку (карты атаки, пассивки, сокровища, токены)
 const tkOk=c=>!(c.kind==='tre'&&TRE[c.key]&&(TRE[c.key].guest||c.key==='tamer'));
@@ -4406,7 +4414,23 @@ function retreat(p,cb){
   }}));
   ask('retreat',{who:p.i,title:'Отступление: '+p.name,text:'Выберите соседнюю локацию.',opts:o,pick:good});
 }
+function riderTeamFight(p,mates,type,cb){ // кооператив: всадник напал на остров, где несколько игроков — дерутся вместе
+  const b=ADMS[type],parts=[p].concat(mates);G.duels++;
+  if(G.akPhase)mates.forEach(m=>{m._skipRd=1});
+  log(b.short+' нападает на остров, где стоят '+parts.map(q=>q.name).join(', ')+': они дерутся вместе.');
+  teamPreps(parts,'Бой: '+b.n+' (А'+b.a+' / У'+b.u+')',{name:b.n,npc:false,A:b.a,U:b.u},preps=>{
+    const team=teamSide(parts,preps),bs={p:null,A:b.a,U:b.u,slots:[],pas:[],ch:type,name:b.n};
+    const res=runDuel(team,bs);teamApply(res,parts,team);const w=res.winner;
+    log('Бой Команды vs '+b.n+': '+res.w[0]+':'+res.w[1]+' (команда А'+team.A+' / У'+team.U+').');
+    ask('duelResult',{who:p.i,res,names:['Команда',b.n],title:'Итог боя',opts:[{label:'Продолжить',run:()=>{
+      if(w===0){parts.forEach(q=>{q.berries+=50;q.cnt.winAny++});G.akainu.stun=G.akPhase?1:2;log('Команда побеждает '+(b.sa||b.short)+' (+50 токенов каждому).');fxEvent({banner:true,tone:'good',icon:'🏆',title:'Победа над '+b.short+'!',desc:'Команда: +50 токенов каждому',auto:3000})}
+      else if(w===1)parts.forEach(q=>admDefeat(q,type));
+      else log('Ничья с '+b.short+'.');
+      cb&&cb()}}]});
+  });
+}
 function startNpcFight(p,type,cb,fromJail){
+  if(G.coop&&ADMS[type]&&!fromJail){const mates=G.players.filter(q=>q!==p&&q.loc===p.loc&&p.loc!=='L'&&q.jail<=0&&!q.imm&&q.ch!=='smoker');if(mates.length&&p.jail<=0)return riderTeamFight(p,mates,type,cb)}
   let b;
   if(ADMS[type])b=ADMS[type];else{const deck=G.bossD[type];b=deck.shift();deck.push(b)}
   const npcOpp={ch:'npc',name:b.n};
