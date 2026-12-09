@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N339</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N340</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -3589,14 +3589,17 @@ function finShip(p){
   for(let h=1;h<=f.hp;h++)for(let k=0;k<=L;k++)opts.push({label:'Победа, прочность '+h+(k?' (лазеров: '+k+')':''),run:()=>done(true,k,h)});
   ask('ship',{who:p.i,fin:f.s+1,boss:bi,flag:0,title:'Последнее испытание: '+B.n,gname:B.n,rew:0,L,hp:so.hp,cur:f.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'',opts});
 }
+const imuAllies=p=>G.coop?G.players.filter(q=>q!==p&&q.loc==='L'&&q.jail<=0):[]; // кооператив: все, кто в Бездне, бьются с Мергером вместе
 function imuFight(p){
   G.duels++;
-  reqPrep(p,'Мергер (А'+IMU.a+' / У'+IMU.u+')',{name:IMU.n,npc:true,A:IMU.a,U:IMU.u},pp=>{
-    const a=sideFromPrep(p,pp),bs={p:null,A:IMU.a,U:IMU.u,slots:[],pas:[],ch:'npc',name:IMU.n};
+  const al=imuAllies(p),bonA=al.length*2,bonU=al.length;
+  if(al.length)log('Мергера бьют вместе: '+p.name+' и '+al.map(q=>q.name).join(', ')+'. Команда получает +'+bonA+' к атаке и +'+bonU+' к уклонению.');
+  reqPrep(p,'Мергер (А'+IMU.a+' / У'+IMU.u+')'+(al.length?' · команда +'+bonA+'А +'+bonU+'У':''),{name:IMU.n,npc:true,A:IMU.a,U:IMU.u},pp=>{
+    const a=sideFromPrep(p,pp);a.A+=bonA;a.U+=bonU;const bs={p:null,A:IMU.a,U:IMU.u,slots:[],pas:[],ch:'npc',name:IMU.n};
     const res=runDuel(a,bs);applyDuelCards(res);const w=res.winner;
     log('Дуэль '+p.name+' vs Мергер: '+res.w[0]+':'+res.w[1]+'.');
     ask('duelResult',{who:p.i,res,names:[p.name,IMU.n],title:'Итог дуэли с Мергером',opts:[{label:'Продолжить',run:()=>{
-      if(w===0){win(p,'победил Мергера в Бездне');return}
+      if(w===0){if(al.length)log('Мергер повержен общими усилиями: '+[p].concat(al).map(q=>q.name).join(', ')+'.');win(p,'победил Мергера в Бездне');return}
       if(w===1){p.jail=2;G.endAfter=true;log(p.name+' проиграл Мергеру и отправлен в тюрьму на 2 хода. Победы над кораблями Рубежа сохраняются.');return}
       log('Ничья с Мергером: дуэль можно повторить.');
     }}]});
