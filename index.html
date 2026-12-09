@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N343</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N344</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2715,7 +2715,7 @@ function ask(type,data){
 const optsOf=()=>G.pending.opts||[];
 function deadAt(l){return !!(G.dead&&G.dead[l])||!!(G.seas&&l&&l!=='L'&&l!=='Z'&&!G.seas.includes(l[0]))} // V142: в упрощённом режиме играют 2 моря
 const iceOn=()=>!!(G&&G.iceUntil!=null&&G.round<=G.iceUntil);
-const iceEdge=(a,b)=>iceOn()&&(a===G.iceLoc||b===G.iceLoc)&&REDL.includes(a)&&REDL.includes(b)&&seaOf(a)!==seaOf(b);
+const iceEdge=(a,b)=>iceOn()&&((G.iceLocs||[]).includes(a)||(G.iceLocs||[]).includes(b))&&REDL.includes(a)&&REDL.includes(b)&&seaOf(a)!==seaOf(b);
 function walled(loc,p){return deadAt(loc)||!!(G.fire&&G.fire.loc===loc&&G.fire.by!==p.i&&!shipAb(p,'fire'))}
 function nbrsOf(p){
   let from=p.loc,base;
@@ -3195,7 +3195,7 @@ function lavaRain(){
       log(q.name+' накрыт градом лавы на '+locName(pick)+' и отправлен в тюрьму на 3 хода.');
     }
     hits.push(h);
-    if(G.coop)break;
+    if(G.coop&&hits.length>=2)break;
   }
   log('Град лавы навсегда уничтожает: '+(hits.length?hits.map(h=>h.name).join(', '):'ничего')+'. Эти острова больше непроходимы.');
   return hits;
@@ -3214,7 +3214,7 @@ function kizaruBlind(){
     const t=G.type[id];
     delete G.type[id];G.boxes[sea].push(t);shuffle(G.boxes[sea]);
     out.push(locName(id));
-    if(G.coop)break;
+    if(G.coop&&out.length>=2)break;
   }
   log('Ослепление Оверлайта: снова скрыты под знаком вопроса '+(out.length?out.join(', '):'никакие локации')+'.');
   return out;
@@ -3231,7 +3231,7 @@ function fujiMarks(){
     const id=list[d(list.length)-1];
     if(G.coop&&G.ponAt[id])guardRelocate(id);
     G.grav[id]=1;out.push(locName(id));
-    if(G.coop)break;
+    if(G.coop&&out.length>=2)break;
   }
   log('Гравитация Багиро давит на: '+(out.length?out.join(', '):'ничего')+'. Игрок, вошедший сюда, пропустит следующий ход.');
   return out;
@@ -3271,7 +3271,7 @@ function akainuPhase(cb){
     let hits=[],lines=null;
     if(type==='kizaru')lines=kizaruBlind();else if(type==='fujitora')lines=fujiMarks();else if(type==='akainu')hits=lavaRain();
     fxAkainu(locName(loc),hits,lines);
-    if(type==='cold'){G.iceUntil=G.round+1;G.iceLoc=REDL[d(REDL.length)-1];log('❄ Фулбастер сковывает льдом проход '+locName(G.iceLoc)+' на 2 хода: игроки не могут через него переплыть в другое море.');fxEvent({banner:true,tone:'bad',icon:'❄',title:'Проход заморожен',desc:locName(G.iceLoc)+' · 2 хода',auto:3200})}
+    if(type==='cold'){G.iceUntil=G.round+1;{const pl=REDL.slice();G.iceLocs=[];for(let i=0;i<2&&pl.length;i++)G.iceLocs.push(pl.splice(d(pl.length)-1,1)[0]);const nm=G.iceLocs.map(locName).join(' и ');log('❄ Фулбастер сковывает льдом проходы '+nm+' на 2 хода: игроки не могут через них переплыть в другое море.');fxEvent({banner:true,tone:'bad',icon:'❄',title:'Проходы заморожены',desc:nm+' · 2 хода',auto:3200})}}
   }
   const list=G.riders.filter(r=>r!==fresh);let i=0;
   (function nx(){
@@ -5494,7 +5494,7 @@ function topHtml(){
     +'</div></span>';
   const st='<span class="pill pl-me"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span><span class="tx">'+esc(pname(p))+'</span></span>'+turnPill()
     +'<span class="pill">ОД '+dots+(G.ap>0?'':'<b>0</b>')+'</span><span class="pill gold"><i class="coin"></i>'+me.berries+' Б</span>'
-    +(iceOn()?'<span class="pill">❄ Проход заморожен: '+esc(locName(G.iceLoc))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('')+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')
+    +(iceOn()?'<span class="pill">❄ Заморожено: '+esc((G.iceLocs||[]).map(locName).join(', '))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('')+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')
     +(G.lastWeather?'<span class="pill" title="'+esc(G.lastWeather.n)+'">Погода: '+esc(G.lastWeather.n.split(':')[0])+'</span>':'')
     +(NET.on&&NET.code?'<span class="pill">Комната '+NET.code+(NET.me>=0?' · вы: '+esc(G.players[NET.me].name):' · наблюдатель')+'</span>':'');
   return mobHead()+'<div class="tp-l"><span class="title">Бездна</span><span class="pill rnd">Раунд '+G.round+'</span>'+(G.mode&&G.mode!=='std'?'<span class="pill" title="'+esc(modeOf().d)+'">'+esc(modeOf().n)+'</span>':'')+'</div>'
@@ -6685,7 +6685,7 @@ function dkImg(id,a){if(a==='qloc')return ecoOn()?'qloc':'qloc_a';if(a==='dock')
   const P=a==='pon'&&G.ponAt&&G.ponAt[id];return P&&P.g?(P.owner!=null?'pon2':'pon')+'_'+P.g:a}
 function dkArt(id){
   if(id==='L')return'fin';if(id==='Z')return'zun';
-  if(REDL.includes(id))return iceOn()&&id===G.iceLoc?'portice':'port';
+  if(REDL.includes(id))return iceOn()&&(G.iceLocs||[]).includes(id)?'portice':'port';
   if(G.dead&&G.dead[id])return'portlava';
   if(G.grav&&G.grav[id]&&G.type[id])return'portgrav';
   const t=G.type[id];if(!t)return'fog';
@@ -7705,7 +7705,7 @@ function startOnline(meta){
 function streamTop(){
   const p=P();
   const tvb='<button class="pill tvbtn" data-tv="1">'+(STREAM.view==='map'?'🚢 Палубы':'🗺 Карта')+'</button>';
-  const adm=(iceOn()?'<span class="pill">❄ Проход заморожен: '+esc(locName(G.iceLoc))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('');
+  const adm=(iceOn()?'<span class="pill">❄ Заморожено: '+esc((G.iceLocs||[]).map(locName).join(', '))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('');
   return '<span class="title">Бездна</span><div class="sttop"><span class="pill">📺 Комната <span class="code">'+esc(NET.code||'')+'</span></span><span class="pill">Раунд '+G.round+'</span>'
     +(G.winner==null&&p?'<span class="pill" style="box-shadow:0 0 0 2px '+p.color+'"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span> Ход: '+esc(p.name)+' · ОД '+G.ap+'</span>':'')
     +tvb+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')+adm+'</div>';
