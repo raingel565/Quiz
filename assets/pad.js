@@ -41,7 +41,7 @@
     var t=document.elementFromPoint(cx,cy);
     return !!t&&(t===e||e.contains(t)||t.contains(e));
   }
-  function cands(){return [].slice.call(document.querySelectorAll(SEL)).filter(vis)}
+  function cands(){return [].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.classList.contains('dmore')}).filter(vis)} // «Показать больше» у описаний курсором не выбираем
 
   // контур острова: рамка по альфа-каналу спрайта (канвас-кольцо), следует за покачиванием острова
   var oc=document.createElement('canvas');oc.id='padoc';oc.style.cssText='position:fixed;z-index:2147482999;pointer-events:none;display:none;filter:drop-shadow(0 0 2px rgba(127,208,255,.8))';
