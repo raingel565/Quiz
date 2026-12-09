@@ -2068,7 +2068,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N338</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N339</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2715,7 +2715,7 @@ function ask(type,data){
 const optsOf=()=>G.pending.opts||[];
 function deadAt(l){return !!(G.dead&&G.dead[l])||!!(G.seas&&l&&l!=='L'&&l!=='Z'&&!G.seas.includes(l[0]))} // V142: в упрощённом режиме играют 2 моря
 const iceOn=()=>!!(G&&G.iceUntil!=null&&G.round<=G.iceUntil);
-const iceEdge=(a,b)=>iceOn()&&REDL.includes(a)&&REDL.includes(b)&&seaOf(a)!==seaOf(b);
+const iceEdge=(a,b)=>iceOn()&&(a===G.iceLoc||b===G.iceLoc)&&REDL.includes(a)&&REDL.includes(b)&&seaOf(a)!==seaOf(b);
 function walled(loc,p){return deadAt(loc)||!!(G.fire&&G.fire.loc===loc&&G.fire.by!==p.i&&!shipAb(p,'fire'))}
 function nbrsOf(p){
   let from=p.loc,base;
@@ -2765,6 +2765,7 @@ function guardDueNow(){ // новый первоисточник выходит 
   if(!(G.gdue&&G.gq&&G.gq.length)||guardOpen())return;
   G.gdue=0;log('Прошло 5 лет (раундов): в мире появился новый первоисточник.');guardSpawn()}
 function guardNext(){ // после победы над хранителем следующий выйдет в начале ближайшего раунда 6, 11, 16…
+  ponRestore();
   if(!(G.gq&&G.gq.length)||guardOpen())return;
   guardDueNow();
   if(!G.gdue&&!G.tut){const nr=(Math.floor((G.round-1)/5)+1)*5+1;log('Следующий первоисточник появится в раунде '+nr+'.')}}
@@ -2778,6 +2779,26 @@ function guardMove(loc){ // испытание проиграно: хранит�
   delete G.ponAt[loc];
   if(!guardPlace(pa.g,seaOf(loc),pa.ok)){G.ponAt[loc]=pa;return}
   log('Хранитель '+GUARD[pa.g].n+' уходит в другое море.')}
+function ponRestore(){ // хранитель ушёл с острова: возвращается его прежняя функция (тюрьма и т.п.)
+  if(!G.ptype)return;
+  for(const id of Object.keys(G.ptype)){if(!G.ponAt[id]){if(G.type[id]==='base')G.type[id]=G.ptype[id];delete G.ptype[id]}}
+}
+function guardRelocate(loc){ // кооператив: на острове под ударом всадника хранитель переезжает на другой случайный остров и отключает его
+  const pa=G.ponAt[loc];if(!pa||pa.owner!=null)return false;
+  const cand=[];
+  for(const sk of (G.seas||SEAK))for(let n=2;n<=12;n++){const id=sk+n;
+    if(id===loc||!ADJ[id]||deadAt(id)||G.ponAt[id]||G.flags[id]!=null||REDL.includes(id)||(G.dock&&G.dock[sk]===id)||(G.fixT&&G.fixT[id])||(G.zun&&G.zun.cell===id)||RD(id)||G.players.some(q=>q.loc===id)||G.type[id]==='qloc')continue;
+    cand.push(id)}
+  if(!cand.length)return false;
+  const id=cand[d(cand.length)-1];
+  delete G.ponAt[loc];ponRestore();
+  G.ponAt[id]={owner:null,g:pa.g,ok:pa.ok||[]};
+  const old=G.type[id];
+  if(old&&old!=='base'){G.ptype=G.ptype||{};G.ptype[id]=old;G.type[id]='base'}
+  const gn=GUARD[pa.g].n;
+  log('Хранитель '+gn+' уходит от удара всадника и занимает '+locName(id)+(old&&old!=='base'?': пока он там, '+(TYPES[old]?TYPES[old].n:'локация')+' не работает.':'.'));
+  fxGuard(pa.g,null,null,null,'Переехал: '+locName(id));
+  return true}
 function nodeNum(id){return id==='Z'?numOf(G.zun.cell):(id==='L'?0:numOf(id))}
 function locName(id){if(id==='Z')return'Рексус (Тираниум)';if(id==='L')return'Бездна Миров';if(isQ(id))return'Загадочный остров ('+SEAS[seaOf(id)]+')';return SEAS[seaOf(id)]+' '+numOf(id)}
 function flagCount(p){return 4-p.fl}
@@ -3141,6 +3162,7 @@ function akainuDuels(list,cb){
   startNpcFight(q,G.adm||'akainu',()=>akainuDuels(list,cb));
 }
 // ---------- град лавы при появлении Адской гончей ----------
+const riderSeas=()=>{const a=(G.seas||SEAK).slice();if(!G.coop)return a;for(let i=a.length-1;i>0;i--){const j=d(i+1)-1;[a[i],a[j]]=[a[j],a[i]]}return a}; // кооператив: хватит одного острова в случайном море
 function lavaRain(){
   G.dead=G.dead||{};
   const safe=new Set(['L'].concat(G.laftel?G.laftel.anch:[]));
@@ -3152,11 +3174,12 @@ function lavaRain(){
     return c};
   const big=(skip)=>{const seen=new Set();let m=0;for(const a of Object.keys(ADJ)){if(seen.has(a)||deadAt(a)||a===skip)continue;let n=0;const st=[a];seen.add(a);while(st.length){const x=st.pop();n++;for(const y of (ADJ[x]||[])){if(seen.has(y)||deadAt(y)||y===skip)continue;seen.add(y);st.push(y)}}if(n>m)m=n}return m};
   const hits=[];
-  for(const sea of SEAK){
-    const list=[];for(let n=1;n<=12;n++){const id=sea+n;if(safe.has(id)||deadAt(id)||!ADJ[id])continue;if(['jail','start','base'].includes(G.type[id]))continue;list.push(id)}
+  for(const sea of riderSeas()){
+    const list=[];for(let n=1;n<=12;n++){const id=sea+n;if(safe.has(id)||deadAt(id)||!ADJ[id])continue;if(['jail','start'].includes(G.type[id])||(G.type[id]==='base'&&!(G.coop&&G.ponAt[id]&&G.ponAt[id].owner==null)))continue;list.push(id)}
     const c0=comps(null),b0=G.tb?big(null):0;let pick=null;
     while(list.length&&!pick){const i=d(list.length)-1;const id=list.splice(i,1)[0];if(comps(id)<=c0&&(!G.tb||big(id)===b0-1))pick=id}
     if(!pick)continue;
+    if(G.coop&&G.ponAt[pick])guardRelocate(pick);
     G.dead[pick]=1;
     const h={name:locName(pick),jailed:[],flag:null};
     const ow=G.flags[pick];
@@ -3170,6 +3193,7 @@ function lavaRain(){
       log(q.name+' накрыт градом лавы на '+locName(pick)+' и отправлен в тюрьму на 3 хода.');
     }
     hits.push(h);
+    if(G.coop)break;
   }
   log('Град лавы навсегда уничтожает: '+(hits.length?hits.map(h=>h.name).join(', '):'ничего')+'. Эти острова больше непроходимы.');
   return hits;
@@ -3177,15 +3201,18 @@ function lavaRain(){
 // Оверлайт: после появления по одной открытой локации в каждом море снова прячется под фишку
 function kizaruBlind(){
   const out=[];
-  for(const sea of SEAK){
+  for(const sea of riderSeas()){
     const list=[];
     for(let n=1;n<=12;n++){const id=sea+n;
-      if(!ADJ[id]||deadAt(id)||!G.type[id]||['start','jail'].includes(G.type[id])||G.ponAt[id]||G.flags[id]!=null||G.players.some(q=>q.loc===id)||RD(id))continue;
+      if(!ADJ[id]||deadAt(id)||!G.type[id]||['start','jail'].includes(G.type[id])||(G.ponAt[id]&&!(G.coop&&G.ponAt[id].owner==null))||G.flags[id]!=null||G.players.some(q=>q.loc===id)||RD(id))continue;
       list.push(id)}
     if(!list.length)continue;
-    const id=list[d(list.length)-1],t=G.type[id];
+    const id=list[d(list.length)-1];
+    if(G.coop&&G.ponAt[id])guardRelocate(id);
+    const t=G.type[id];
     delete G.type[id];G.boxes[sea].push(t);shuffle(G.boxes[sea]);
     out.push(locName(id));
+    if(G.coop)break;
   }
   log('Ослепление Оверлайта: снова скрыты под знаком вопроса '+(out.length?out.join(', '):'никакие локации')+'.');
   return out;
@@ -3193,13 +3220,16 @@ function kizaruBlind(){
 // Багиро: в каждом море одна локация гравитации, вошедший на неё пропускает следующий ход
 function fujiMarks(){
   G.grav=G.grav||{};const out=[];
-  for(const sea of SEAK){
+  for(const sea of riderSeas()){
     const list=[];
     for(let n=1;n<=12;n++){const id=sea+n;
       if(!ADJ[id]||deadAt(id)||G.grav[id]||['start','jail'].includes(G.type[id])||(G.zun&&G.zun.cell===id)||RD(id))continue;
       list.push(id)}
     if(!list.length)continue;
-    const id=list[d(list.length)-1];G.grav[id]=1;out.push(locName(id));
+    const id=list[d(list.length)-1];
+    if(G.coop&&G.ponAt[id])guardRelocate(id);
+    G.grav[id]=1;out.push(locName(id));
+    if(G.coop)break;
   }
   log('Гравитация Багиро давит на: '+(out.length?out.join(', '):'ничего')+'. Игрок, вошедший сюда, пропустит следующий ход.');
   return out;
@@ -3227,6 +3257,7 @@ function admDefeat(p,type){
 }
 function akainuPhase(cb){
   if(!G.coop)return akainuPhaseOne(cb);
+  ponRestore();
   if(G.winner!=null)return cb();
   if(!G.riders)G.riders=[];
   const ORD=['akainu','kizaru','fujitora','cold'];let fresh=null;
@@ -3238,7 +3269,7 @@ function akainuPhase(cb){
     let hits=[],lines=null;
     if(type==='kizaru')lines=kizaruBlind();else if(type==='fujitora')lines=fujiMarks();else if(type==='akainu')hits=lavaRain();
     fxAkainu(locName(loc),hits,lines);
-    if(type==='cold'){G.iceUntil=G.round+1;log('❄ Фулбастер сковывает льдом проходы между морями на 2 хода.');fxEvent({banner:true,tone:'bad',icon:'❄',title:'Проходы между морями замёрзли',desc:'Игроки 2 хода не могут переплыть в другое море',auto:3200})}
+    if(type==='cold'){G.iceUntil=G.round+1;G.iceLoc=REDL[d(REDL.length)-1];log('❄ Фулбастер сковывает льдом проход '+locName(G.iceLoc)+' на 2 хода: игроки не могут через него переплыть в другое море.');fxEvent({banner:true,tone:'bad',icon:'❄',title:'Проход заморожен',desc:locName(G.iceLoc)+' · 2 хода',auto:3200})}
   }
   const list=G.riders.filter(r=>r!==fresh);let i=0;
   (function nx(){
@@ -5376,7 +5407,7 @@ function topHtml(){
     +'</div></span>';
   const st='<span class="pill pl-me"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span><span class="tx">'+esc(pname(p))+'</span></span>'+turnPill()
     +'<span class="pill">ОД '+dots+(G.ap>0?'':'<b>0</b>')+'</span><span class="pill gold"><i class="coin"></i>'+me.berries+' Б</span>'
-    +(iceOn()?'<span class="pill">❄ Проходы заморожены</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('')+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')
+    +(iceOn()?'<span class="pill">❄ Проход заморожен: '+esc(locName(G.iceLoc))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('')+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')
     +(G.lastWeather?'<span class="pill" title="'+esc(G.lastWeather.n)+'">Погода: '+esc(G.lastWeather.n.split(':')[0])+'</span>':'')
     +(NET.on&&NET.code?'<span class="pill">Комната '+NET.code+(NET.me>=0?' · вы: '+esc(G.players[NET.me].name):' · наблюдатель')+'</span>':'');
   return mobHead()+'<div class="tp-l"><span class="title">Бездна</span><span class="pill rnd">Раунд '+G.round+'</span>'+(G.mode&&G.mode!=='std'?'<span class="pill" title="'+esc(modeOf().d)+'">'+esc(modeOf().n)+'</span>':'')+'</div>'
@@ -6567,7 +6598,7 @@ function dkImg(id,a){if(a==='qloc')return ecoOn()?'qloc':'qloc_a';if(a==='dock')
   const P=a==='pon'&&G.ponAt&&G.ponAt[id];return P&&P.g?(P.owner!=null?'pon2':'pon')+'_'+P.g:a}
 function dkArt(id){
   if(id==='L')return'fin';if(id==='Z')return'zun';
-  if(REDL.includes(id))return iceOn()?'portice':'port';
+  if(REDL.includes(id))return iceOn()&&id===G.iceLoc?'portice':'port';
   if(G.dead&&G.dead[id])return'portlava';
   if(G.grav&&G.grav[id]&&G.type[id])return'portgrav';
   const t=G.type[id];if(!t)return'fog';
@@ -7587,7 +7618,7 @@ function startOnline(meta){
 function streamTop(){
   const p=P();
   const tvb='<button class="pill tvbtn" data-tv="1">'+(STREAM.view==='map'?'🚢 Палубы':'🗺 Карта')+'</button>';
-  const adm=(iceOn()?'<span class="pill">❄ Проходы заморожены</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('');
+  const adm=(iceOn()?'<span class="pill">❄ Проход заморожен: '+esc(locName(G.iceLoc))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('');
   return '<span class="title">Бездна</span><div class="sttop"><span class="pill">📺 Комната <span class="code">'+esc(NET.code||'')+'</span></span><span class="pill">Раунд '+G.round+'</span>'
     +(G.winner==null&&p?'<span class="pill" style="box-shadow:0 0 0 2px '+p.color+'"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span> Ход: '+esc(p.name)+' · ОД '+G.ap+'</span>':'')
     +tvb+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')+adm+'</div>';
