@@ -10,7 +10,7 @@ const TINT={base:1};
 const FOAMV={base:[.27,-.46]},FRAC={hunt:.42,dozor:.42};
 const D={fail:false,t0:performance.now()};
 const M={};                    // id -> {ready,model,pv,foam,mat,PTS,FIT}
-let R,sc,cam,LD,SAIL=null;
+let R,sc,cam,LD,SAIL=null,FXR={p:0,s:0};
 
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const FS=`precision highp float;varying vec2 vP;uniform float uT,uS,uB;
@@ -90,6 +90,7 @@ function draw(cv,now){
   const zk=1+Math.min(.8,Math.abs(yaw)*1.1);frame(m,w,h,zk);cv.style.scale=zk>1.001?zk.toFixed(3):''; // боком корабль длиннее кадра: камеру отодвигаем, холст растягиваем обратно
   m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;
   if(PHYS){const s=dkPhys(m,u,now,yaw);m.pv.rotation.z+=s.rz;m.pv.rotation.x=s.pz+Math.sin(t*.7+1)*.012}else m.pv.rotation.x=0;
+  if(FXR.p||FXR.s){const q=FXR.s,wob=Math.sin(now*.047)*.6+Math.sin(now*.083)*.4;m.pv.rotation.x+=FXR.p+q*Math.sin(now*.061)*.5;m.pv.rotation.z+=q*wob;cv.style.translate=(q*wob*160).toFixed(1)+'px '+(q*Math.sin(now*.071)*110).toFixed(1)+'px'}else if(cv.style.translate)cv.style.translate='';
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
@@ -102,5 +103,5 @@ function loop(now){
   for(const cv of l){if(!cv.isConnected)continue;const id=cv.dataset.ship||'base';if(!M[id])load(id);draw(cv,now)}
 }
 window.addEventListener('error',e=>{if(e&&e.filename&&/deck3d|three/.test(e.filename))window.DK3DFAIL=1});
-window.DK3D={pending(){if(D.fail)return 0;if(!R)init();if(D.fail)return 0;let n=0;for(const cv of document.querySelectorAll('canvas.dk3d')){const id=cv.dataset.ship||'base';if(!M[id])load(id);const m=M[id];if(m&&!m.ready&&!m.fail)n++}return n},sail(ms,dx){SAIL={t0:performance.now(),dur:ms,yaw:Math.max(-.7,Math.min(.7,dx*1.8))}},on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)},_M:M,_F:FOAMV};
+window.DK3D={fx(p,s){FXR.p=p||0;FXR.s=s||0},pending(){if(D.fail)return 0;if(!R)init();if(D.fail)return 0;let n=0;for(const cv of document.querySelectorAll('canvas.dk3d')){const id=cv.dataset.ship||'base';if(!M[id])load(id);const m=M[id];if(m&&!m.ready&&!m.fail)n++}return n},sail(ms,dx){SAIL={t0:performance.now(),dur:ms,yaw:Math.max(-.7,Math.min(.7,dx*1.8))}},on(){return !D.fail},mount(){if(D.fail)return;if(!R)init();if(!raf)raf=requestAnimationFrame(loop)},_M:M,_F:FOAMV};
 if(document.querySelector('canvas.dk3d'))DK3D.mount();
