@@ -34,10 +34,10 @@ void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
 function init(){
   try{
     R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;
-    R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.5;R.setClearColor(0,0);
-    sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xfff0dc,0x4a5a7a,1.5));
+    R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.9;R.setClearColor(0,0);
+    sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffe8d0,0x5a6a9a,2.2));
     const k=new THREE.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);
-    const f=new THREE.DirectionalLight(0x8fb4e8,1.2);f.position.set(-4,2,3);sc.add(f);
+    const f=new THREE.DirectionalLight(0x8fb4e8,1.2);f.position.set(-4,2,3);sc.add(f);const cf=new THREE.DirectionalLight(0xfff0e0,2);cf.position.set(0,3,6);sc.add(cf);
     cam=new THREE.PerspectiveCamera(24,400/779,.1,100);LD=new GLTFLoader();
   }catch(e){D.fail=true;window.DK3DFAIL=1}
 }
