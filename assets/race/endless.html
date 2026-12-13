@@ -500,6 +500,7 @@ function shoot(sh){if(sh.kkv!=null)sh.kkv+=.9;var d=sh.me?0:Math.abs(sh.s-A.s);i
 var LR=62,LZN=3;
 function useLaser(){if(phase!=='run'||A.dead||LZN<=0)return;LZN--;laser(A);updLZ()}
 function updLZ(){var e=$('lzb2');e.classList.toggle('off',LZN<=0||phase!=='run');$('lzn2').textContent=LZN}
+function bossRam(o){BOSSK++;SCORE+=100;say('Босс повержен! +100');if(GT&&!GTW){GTW=true;setTimeout(function(){if(phase!=='end')end(true,'')},1800)}}
 function bossHit(o,d,x){if(o.dead)return;o.hp-=d;o.hf=.18;boom(x,o.s-A.s,false);txt('−'+d,x,o.s-A.s);
   if(o.hp<=0){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);SCORE+=100;BOSSK++;if(GT&&!GTW){GTW=true;setTimeout(function(){if(phase!=='end')end(true,'')},1800)}say('Босс повержен! +100');addO({s:o.s+6,x:.5,t:'barrel',w:.07});addO({s:o.s+10,x:.35,t:'pu',k:PUK[(Math.random()*4)|0],w:.07});addO({s:o.s+10,x:.65,t:'coin',w:.05})}}
 var LSN=null;function lasersnd(v){try{if(localStorage.getItem('gl_snd')==='0')return;if(!LSN){LSN=new Audio('../sfx_laser.mp3?v=1');LSN.preload='auto'}var a=LSN.cloneNode();a.volume=v;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
@@ -602,8 +603,8 @@ function step(dt){
         if(o.k==='shield'){sh.shield=1;say('Щит!')}else if(o.k==='magnet'){sh.mag=9;say('Магнит')}else if(o.k==='boost'){sh.fb=3.2;say('Форсаж: ломаем всё')}else{LZN++;say('+1 лазер')}
         SCORE+=20;txt('+20',o.x,o.s-A.s)}return}
       if(sh.me&&EN&&sh.fb>0&&o.t!=='barrel'){o.dead=o.t!=='boss'||true;o.el.style.display='none';boom(o.x,o.s-A.s,true);SCORE+=o.t==='boss'?100:5;return}
-      if(sh.me&&EN&&sh.shield&&o.t!=='barrel'){sh.shield=0;pick('break');if(o.t==='boss'){o.dead=true;o.el.style.display='none'}else{o.dead=true;o.el.style.display='none'}boom(o.x,o.s-A.s,true);say('Щит разбит');return}
-      if(o.t==='boss'){o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);sh.v*=.4;sh.slow=1;hurt(sh,30);return}
+      if(sh.me&&EN&&sh.shield&&o.t!=='barrel'){sh.shield=0;pick('break');if(o.t==='boss')bossRam(o);o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);say('Щит разбит');return}
+      if(o.t==='boss'){if(sh.me)bossRam(o);o.dead=true;o.el.style.display='none';boom(o.x,o.s-A.s,true);sh.v*=.4;sh.slow=1;hurt(sh,30);return}
       if(o.t==='barrel'){if(sh.me){pick('repair');o.dead=true;o.el.style.display='none';sh.hp=Math.min(sh.mhp,sh.hp+8);txt('+8',sh.x,0);setHud()}return}
       if(o.t==='mine'){o.dead=true;o.el.style.display='none'}
       sh.slow=.9;sh.v*=.6;boom(o.x,o.s-A.s);hurt(sh,o.t==='rock'?8:6);
