@@ -2101,7 +2101,7 @@ body.lbn,html[data-theme="light"] body.lbn{--ink:#e3eefc;--muted:#8fa9cc;--gold:
 html[data-theme="light"] body.lbn .bal,html[data-theme="light"] body.lbn .pill.gold{color:#ffd88a}
 #deck .dkmon canvas.dkasp{position:absolute;left:50%;bottom:-12%;width:128%;aspect-ratio:1;transform:translateX(-50%);display:none;pointer-events:none;z-index:1}#deck .dkmon canvas.dkasp.on{display:block}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N359</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N360</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2379,7 +2379,7 @@ let LOGCAP=null;
 // ---------- звуки (синтез WebAudio, без файлов; на ход игры не влияют) ----------
 const MAPV='?v=5'; // менять при замене assets/map.webp
 const SBV='&sb=172'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
-const SFXV='?v=83'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
+const SFXV='?v=84'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
 const ENEMY_MP3='assets/sfx_enemy.mp3'+SFXV;
 const WTF_MP3='assets/sfx_wtf.mp3'+SFXV;
 const ZORO_MP3='assets/sfx_zoro.mp3'+SFXV;
@@ -6682,7 +6682,7 @@ function vertify(sv){
 addEventListener('resize',()=>{clearTimeout(window.__vrt);window.__vrt=setTimeout(()=>{try{if(G&&document.getElementById('map')&&(mapVert()!==!!UI.vert||isMob()!==!!UI.mob))render()}catch(e){}},200)});
 function smokerSees(){const sm=G.players.find(q=>q.ch==='smoker');if(!sm)return false;if(NET.on)return NET.me===sm.i;const hum=G.players.filter(q=>!q.bot);if(hum.length===1)return hum[0]===sm;return UI.viewer===sm.i}
 // ---------- N: сцена «с палубы» — вид от лица игрока, карта по кнопке ----------
-const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,tarai:.3175};
+const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,tarai:.698};
 /* консоль (?console=1): горизонтальные фоны 2576×1449, hf — доля высоты, где горизонт */
 const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={belt:.378,still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.6294};
 // консоль: правая колонка сама подбирает масштаб, чтобы влезть в экран без прокрутки (откат: ?sidefit=0 или localStorage.sidefit=0)
@@ -6700,7 +6700,7 @@ if(DK_CONS&&!/[?&]sidefit=0/.test(location.search)&&(()=>{try{return localStorag
   const hook=()=>{const sd=document.getElementById('side');if(sd){new MutationObserver(q).observe(sd,{childList:true,subtree:true,characterData:true});q()}else setTimeout(hook,300)};
   hook();
 }
-function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=3':'assets/deck/bg-'+k+'.webp'}
+function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=3':'assets/deck/bg-'+k+'.webp'+(k==='tarai'?'?v=2':'')}
 const DK_ART={start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353],qloc:[560,499],portice:[1100,498],portlava:[1100,672],portgrav:[1100,666]};
 const DK_TN={start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',qloc:'Мини-игра',zun:'Рексус',dock:'Док'};
 const DK_TI={start:'⚑',event:'❗',market:'💰',battle:'⚔️',jail:'⛓️',dozor:'⚓',pon:'П',port:'⛰',fin:'★',fog:'?',qloc:'❓',zun:'🦖',dock:'🛠️'};
@@ -7026,13 +7026,13 @@ document.addEventListener('pointerup',e=>{if(!DK.wv||!DK.wvEl||!DK.wvFin||!e.tar
 function dkFx(wk,W,H,Yh,layer){
   let h='',s=(W*7+H*3)|0;const r=()=>(s=(s*9301+49297)%233280)/233280;
   if(layer==='back'){
-    if(wk==='still'||wk==='tarai'){for(let i=0;i<Math.round(W/12);i++){const x=W*0.35+Math.pow(r(),.6)*W*0.62,y=Yh+H*0.02+r()*H*0.2;h+='<i class="dkspark" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;animation-delay:-'+(r()*3.2).toFixed(2)+'s;animation-duration:'+(2.4+r()*2).toFixed(1)+'s"></i>'}
+    if(wk==='still'){for(let i=0;i<Math.round(W/12);i++){const x=W*0.35+Math.pow(r(),.6)*W*0.62,y=Yh+H*0.02+r()*H*0.2;h+='<i class="dkspark" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;animation-delay:-'+(r()*3.2).toFixed(2)+'s;animation-duration:'+(2.4+r()*2).toFixed(1)+'s"></i>'}
       for(const g of [[0.13,19,0],[0.15,23,-4],[0.08,30,-14]])h+='<svg class="dkgull" viewBox="0 0 14 6" style="top:'+(H*g[0]).toFixed(0)+'px;animation-duration:'+g[1]+'s;animation-delay:'+g[2]+'s;--w:'+(W+60)+'px"><path d="M1 5 Q4 0 7 4 Q10 0 13 5"/></svg>'}
     if(wk==='buster'){h+='<i class="dkzar" style="top:'+(Yh-H*0.12).toFixed(0)+'px;height:'+(H*0.2).toFixed(0)+'px"></i>';
       for(let i=0;i<6;i++)h+='<i class="dkboom" style="left:'+(W*(0.05+i*0.17+r()*0.05)-20).toFixed(0)+'px;top:'+(Yh-13).toFixed(0)+'px;animation-delay:-'+(r()*4).toFixed(1)+'s;animation-duration:'+(3.4+r()*1.5).toFixed(1)+'s"></i>';
       for(let i=0;i<4;i++){const x0=W*(0.1+r()*0.3),x1=W*(0.55+r()*0.35),cy=Yh-H*(0.15+r()*0.1);const d=r()<.5?'M '+x0.toFixed(0)+' '+Yh.toFixed(0)+' Q '+((x0+x1)/2).toFixed(0)+' '+cy.toFixed(0)+' '+x1.toFixed(0)+' '+Yh.toFixed(0):'M '+x1.toFixed(0)+' '+Yh.toFixed(0)+' Q '+((x0+x1)/2).toFixed(0)+' '+cy.toFixed(0)+' '+x0.toFixed(0)+' '+Yh.toFixed(0);h+='<i class="dkshell" style="offset-path:path(\''+d+'\');animation-duration:'+(3.2+r()*1.4).toFixed(1)+'s;animation-delay:-'+(r()*3).toFixed(1)+'s"></i>'}}
     if(wk==='aqua')for(let i=0;i<22;i++)h+='<i class="dkspray" style="left:'+(W*(0.42+r()*0.55)).toFixed(0)+'px;top:'+(Yh-H*(0.2+r()*0.1)).toFixed(0)+'px;animation-delay:-'+(r()*2.4).toFixed(2)+'s"></i>';
-    if(wk==='tarai'){const path='M '+(W*0.52).toFixed(0)+' '+H+' C '+(W*0.3).toFixed(0)+' '+(H*0.78).toFixed(0)+', '+(W*0.82).toFixed(0)+' '+(H*0.66).toFixed(0)+', '+(W*0.57).toFixed(0)+' '+(H*0.56).toFixed(0)+' S '+(W*0.42).toFixed(0)+' '+(Yh+H*0.08).toFixed(0)+', '+(W*0.51).toFixed(0)+' '+(Yh+4).toFixed(0);
+    if(wk==='tarai'&&0){const path='M '+(W*0.52).toFixed(0)+' '+H+' C '+(W*0.3).toFixed(0)+' '+(H*0.78).toFixed(0)+', '+(W*0.82).toFixed(0)+' '+(H*0.66).toFixed(0)+', '+(W*0.57).toFixed(0)+' '+(H*0.56).toFixed(0)+' S '+(W*0.42).toFixed(0)+' '+(Yh+H*0.08).toFixed(0)+', '+(W*0.51).toFixed(0)+' '+(Yh+4).toFixed(0);
       for(let i=0;i<20;i++)h+='<i class="dkflow" style="left:'+(r()*W*0.2-W*0.1).toFixed(0)+'px;offset-path:path(\''+path+'\');animation-duration:'+(2.6+r()*1.6).toFixed(1)+'s;animation-delay:-'+(r()*4).toFixed(2)+'s"></i>'}
   }else{
     if(wk==='storm')h+='<i class="dkrain b"></i><i class="dkrain"></i><i class="dkflash"></i>';
@@ -7773,7 +7773,7 @@ function tvScene(q,W,H){
   place(far,rowFar,Math.min(W*0.28,H*0.3),0.62);
   place(near,rowNear,two?Math.min(W*0.36,H*0.36):Math.min(W*0.42,H*0.42),1);
   const bgst='left:'+((W-bw)/2).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+bw.toFixed(1)+'px;height:'+bh.toFixed(1)+'px';
-  let h='<div class="dkz"><img class="dkbg" src="assets/deck/bg-'+wk+'.webp" alt="" style="'+bgst+'">';
+  let h='<div class="dkz"><img class="dkbg" src="assets/deck/bg-'+wk+'.webp'+(wk==='tarai'?'?v=2':'')+'" alt="" style="'+bgst+'">';
   if(wk==='still'||wk==='tarai'||wk==='storm'||wk==='buster')h+='<div class="dksky" style="height:'+(Yh+4).toFixed(0)+'px"><img src="assets/deck/bg-'+wk+'.webp" alt="" style="left:'+((W-bw)/2-8).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+(bw+16).toFixed(1)+'px;height:'+bh.toFixed(1)+'px"></div>';
   h+=dkFx(wk,W,H,Yh,'back')+'<div class="dkisl wx-'+wk+'">';
   for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a]||DK_ART.base,iw=o.w,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(a==='fin'?0.97:0.9);
