@@ -2,7 +2,7 @@
 // Открытие: window.SHIPVIEW.open(id, название). Модели — assets/ships/<id>_parts.glb. Не влияет на игру.
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const LT={raid:1.3,king:1.56,wave:.22,donat:.66,destr:1.9,shark:1.02,neo:.31,renn:.35,hunt:1.13,dozor:1.9,base:.55,love:1.33};
+const LT={raid:.96,king:1.11,wave:.15,donat:.5,destr:1.38,shark:.62,neo:.23,renn:.25,hunt:.7,dozor:1.27,base:.45,love:.96};
 let ov=null,st=null;
 function css(){if(document.getElementById('svcss'))return;const s=document.createElement('style');s.id='svcss';
  s.textContent='#sv{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(8,12,20,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:svin .18s ease-out}'
@@ -28,6 +28,9 @@ function open(id,name){
  const k=new THREE.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);
  const f=new THREE.DirectionalLight(0x8fb4e8,1.4);f.position.set(-4,2,3);sc.add(f);
  const cf=new THREE.DirectionalLight(0xfff0e0,2.2);cf.position.set(0,3,6);sc.add(cf);
+ try{const es=new THREE.Scene(),em=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 sky=mix(vec3(.6,.45,.35),vec3(.2,.26,.4),smoothstep(0.,.8,y));vec3 sea=mix(vec3(.45,.3,.2),vec3(.03,.05,.09),smoothstep(0.,-.5,y));vec3 c=y>0.?sky:sea;c+=vec3(1.,.6,.3)*exp(-abs(y)*9.)*1.2;float s=pow(max(dot(vD,normalize(vec3(.4,.35,-.85))),0.),60.);c+=vec3(1.,.7,.4)*s*4.;gl_FragColor=vec4(c,1.);}'});
+ es.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),em));const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(es,.03).texture;sc.environmentIntensity=.9;pm.dispose();
+ sc.children[0].intensity=1.7;const wb=new THREE.DirectionalLight(0x5a8aaa,1.1);wb.position.set(0,-3,2);sc.add(wb)}catch(e){}
  const cam=new THREE.PerspectiveCamera(30,1,.05,200);
  st={r,sc,cam,yaw:.6,pitch:.35,dist:3,dmin:1,dmax:8,auto:true,raf:0,key:e=>{if(e.key==='Escape')close()}};
  document.addEventListener('keydown',st.key);

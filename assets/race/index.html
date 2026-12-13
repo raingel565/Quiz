@@ -714,13 +714,17 @@ function g3Init(){
     r.setPixelRatio(1);r.setSize(G3.S,G3.S,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.9;
     var sc=new T.Scene();sc.add(new T.HemisphereLight(0xffe4c8,0x5a6a9a,2.5));
     var k=new T.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);var f=new T.DirectionalLight(0x8fb4e8,1.4);f.position.set(-4,2,3);sc.add(f);var cf=new T.DirectionalLight(0xfff0e0,2.2);cf.position.set(0,3,6);sc.add(cf);
+    /* реалистичный свет (N358): карта окружения день/ночь + отсвет воды. Откат: ?lit=0 */
+    if(!/[?&]lit=0/.test(location.search)){try{var es=new T.Scene(),em=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{n:{value:NIGHT?1:0}},vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float n;varying vec3 vD;void main(){float y=vD.y;vec3 top=mix(vec3(.3,.5,.85),vec3(.03,.05,.14),n),hor=mix(vec3(.85,.9,.95),vec3(.1,.14,.26),n),sea=mix(vec3(.1,.28,.34),vec3(.01,.02,.05),n);vec3 c=y>0.?mix(hor,top,smoothstep(0.,.7,y)):mix(hor*.6,sea,smoothstep(0.,-.4,y));vec3 sd=mix(vec3(.4,.5,-.8),vec3(-.5,.6,-.7),n);float s=pow(max(dot(vD,normalize(sd)),0.),mix(50.,90.,n));c+=mix(vec3(1.,.9,.7)*4.,vec3(.6,.7,1.)*2.2,n)*s;gl_FragColor=vec4(c,1.);}'});
+    es.add(new T.Mesh(new T.SphereGeometry(50,32,16),em));var pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(es,.03).texture;sc.environmentIntensity=NIGHT?.6:.9;pm.dispose();
+    sc.children[0].intensity=NIGHT?1.2:1.7;var wb=new T.DirectionalLight(NIGHT?0x3a5a8a:0x5a9aaa,NIGHT?.7:1.1);wb.position.set(0,-3,2);sc.add(wb)}catch(e){}}
     var pv=new T.Group(),bob=new T.Group();sc.add(pv);pv.add(bob);
     G3.r=r;G3.sc=sc;G3.cam=new T.PerspectiveCamera(24,1,.05,300);G3.pv=pv;G3.bob=bob;G3.M={};G3.ready=true;
     ships.forEach(g3Attach);g3Txt();try{lzInit()}catch(e){}
   }).catch(function(){G3.fail=true;g3Txt()});
 }
 function g3Load(key){
-  if(G3.M[key])return;var M=G3.M[key]={ready:false,lt:({raid:1.3,king:1.56,wave:.22,donat:.66,destr:1.9,shark:1.02,neo:.31,renn:.35,hunt:1.13,dozor:1.9,base:.55,love:1.33})[key]||1},sp=SM[key],T=G3.T;
+  if(G3.M[key])return;var M=G3.M[key]={ready:false,lt:({raid:.96,king:1.11,wave:.15,donat:.5,destr:1.38,shark:.62,neo:.23,renn:.25,hunt:.7,dozor:1.27,base:.45,love:.96})[key]||1},sp=SM[key],T=G3.T;
   G3.LD.load('../ships/'+sp.glb,function(g){
     g.scene.updateMatrixWorld(true);var b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     var md=new T.Group(),byN={};g.scene.traverse(function(o){if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
@@ -765,7 +769,7 @@ function fpDraw(){
   FP.cam.position.set(.5,.02+Math.sin(tt*1.9)*.004*(.5+spf),0);FP.cam.rotation.set(-.2,Math.PI/2,-A.vx*.05+Math.sin(tt*1.3)*.01*(.5+spf),'YXZ');
   var P=M.P,hid=[],fh=(SM.base.fph||[]).map(function(n){return M.byG&&M.byG[n]}).filter(Boolean);P.masts.concat(P.sails,fh.map(function(g){return{g:g}})).forEach(function(q){hid.push(q.g.visible);q.g.visible=false});
   var vs={},py=G3.pv.rotation.y;for(var k0 in G3.M)if(G3.M[k0].md){vs[k0]=G3.M[k0].md.visible;G3.M[k0].md.visible=(G3.M[k0]===M)}G3.pv.rotation.y=0;G3.bob.rotation.set(0,0,0);G3.bob.position.set(0,0,0);
-  FP.r.toneMappingExposure=1.9*(M.lt||1);  FP.r.render(G3.sc,FP.cam);
+  FP.r.toneMappingExposure=1.9*(M.lt||1);  var ev0=G3.sc.environment;G3.sc.environment=null;FP.r.render(G3.sc,FP.cam);G3.sc.environment=ev0;
   for(var k1 in vs)G3.M[k1].md.visible=vs[k1];G3.pv.rotation.y=py;P.masts.concat(P.sails,fh.map(function(g){return{g:g}})).forEach(function(q,i){q.g.visible=hid[i]});
 }
 var G3REAR=-Math.PI/2;
