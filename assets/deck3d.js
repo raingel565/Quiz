@@ -90,7 +90,7 @@ function draw(cv,now){
   const zk=1+Math.min(.8,Math.abs(yaw)*1.1);frame(m,w,h,zk);cv.style.scale=zk>1.001?zk.toFixed(3):''; // боком корабль длиннее кадра: камеру отодвигаем, холст растягиваем обратно
   m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;
   if(PHYS){const s=dkPhys(m,u,now,yaw);m.pv.rotation.z+=s.rz;m.pv.rotation.x=s.pz+Math.sin(t*.7+1)*.012}else m.pv.rotation.x=0;
-  if(FXR.p||FXR.s){const q=FXR.s,wob=Math.sin(now*.047)*.6+Math.sin(now*.083)*.4;m.pv.rotation.x+=FXR.p+q*Math.sin(now*.061)*.5;m.pv.rotation.z+=q*wob;cv.style.translate=(q*wob*160).toFixed(1)+'px '+(q*Math.sin(now*.071)*110).toFixed(1)+'px'}else if(cv.style.translate)cv.style.translate='';
+  if(FXR.p||FXR.s){const q=FXR.s,wob=Math.sin(now*.0026)*.7+Math.sin(now*.0041)*.3;m.pv.rotation.x+=FXR.p+q*Math.sin(now*.0033)*.4;m.pv.rotation.z+=q*wob*1.4;cv.style.translate=(q*wob*40).toFixed(1)+'px '+(q*Math.sin(now*.0029)*50).toFixed(1)+'px'}else if(cv.style.translate)cv.style.translate='';
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
   R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
