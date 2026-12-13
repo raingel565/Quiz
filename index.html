@@ -2378,7 +2378,7 @@ const P=()=>G.players[G.cur];
 let LOGCAP=null;
 // ---------- звуки (синтез WebAudio, без файлов; на ход игры не влияют) ----------
 const MAPV='?v=5'; // менять при замене assets/map.webp
-const SBV='&sb=172'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
+const SBV='&sb=174'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
 const SFXV='?v=84'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
 const ENEMY_MP3='assets/sfx_enemy.mp3'+SFXV;
 const WTF_MP3='assets/sfx_wtf.mp3'+SFXV;
@@ -2959,7 +2959,7 @@ function guardTrial(p,loc){
     const L=p.laser|0,so=shipOf(p),opts=[],fin=(win,used)=>{p.laser=Math.max(0,L-used);done(win)};
     for(let i=0;i<=L;i++)opts.push({label:'Победа'+(i?' (лазеров потрачено: '+i+')':''),run:()=>fin(true,i)});
     for(let i=0;i<=L;i++)opts.push({label:'Поражение'+(i?' (лазеров потрачено: '+i+')':''),run:()=>fin(false,i)});
-    ask('ship',{who:p.i,boss:3,flag:0,title:'Испытание хранителя: '+gd.n,gname:gd.n,rew:0,L,hp:so.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'',opts});return}
+    ask('ship',{who:p.i,boss:3,flag:0,title:'Испытание хранителя: '+gd.n,gname:gd.n,rew:0,L,hp:so.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'base',opts});return}
   ask('mind',{who:p.i,kind:k,gname:gd.n,title:'Испытание хранителя: '+gd.n,opts:[{label:'Пройдено',run:()=>done(true)},{label:'Не удалось',run:()=>done(false)}]});
 }
 function gtOpen(box){ // заплыв или гонка: окно игры поверх, итог приходит сообщением {t:'gt'}
@@ -3584,7 +3584,7 @@ function navalFightBot(p,q){
   if(window.__nor){done(rnd()<Math.max(.2,Math.min(.8,.55-((q.lv||2)-2)*.15)),0);return}
   for(let k=0;k<=L;k++)opts.push({label:'Победа'+(k?' (лазеров потрачено: '+k+')':''),run:()=>done(true,k)});
   for(let k=0;k<=L;k++)opts.push({label:'Поражение'+(k?' (лазеров потрачено: '+k+')':''),run:()=>done(false,k)});
-  ask('ship',{who:p.i,boss:bi,flag:0,title:'⚓ Морская дуэль: '+p.name+' — '+q.name,gname:q.name,rew:0,L,hp:so.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'',opts});
+  ask('ship',{who:p.i,boss:bi,flag:0,title:'⚓ Морская дуэль: '+p.name+' — '+q.name,gname:q.name,es:shipOf(q).id||'base',ec:q.i%6,epw:shipOf(q).lv.pow,esp:shipOf(q).lv.spd,edd:shipOf(q).lv.dod,ehp:shipOf(q).hp,rew:0,L,hp:so.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'base',opts});
 }
 function navalFight(p,q){
   if(q.bot)return navalFightBot(p,q);
@@ -3624,7 +3624,7 @@ function finShip(p){
   const opts=[];
   for(let k=0;k<=L;k++)opts.push({label:'Поражение'+(k?' (лазеров: '+k+')':''),run:()=>done(false,k,0)});
   for(let h=1;h<=f.hp;h++)for(let k=0;k<=L;k++)opts.push({label:'Победа, прочность '+h+(k?' (лазеров: '+k+')':''),run:()=>done(true,k,h)});
-  ask('ship',{who:p.i,fin:f.s+1,boss:bi,flag:0,title:'Последнее испытание: '+B.n,gname:B.n,rew:0,L,hp:so.hp,cur:f.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'',opts});
+  ask('ship',{who:p.i,fin:f.s+1,boss:bi,flag:0,title:'Последнее испытание: '+B.n,gname:B.n,rew:0,L,hp:so.hp,cur:f.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'base',opts});
 }
 function imuFight(p){
   if(G.coop)return imuTeam(p);
@@ -3725,7 +3725,7 @@ function busterFight(q,n,next){
   const L=q.laser|0,so=shipOf(q),opts=[];
   for(let k=0;k<=L;k++)opts.push({label:'Победа'+(k?' (лазеров потрачено: '+k+')':''),run:()=>done(true,k)});
   for(let k=0;k<=L;k++)opts.push({label:'Поражение'+(k?' (лазеров потрачено: '+k+')':''),run:()=>done(false,k)});
-  ask('ship',{who:q.i,boss:bi,flag:hasF?1:0,title:'Операция «Рубеж»: '+B.n,gname:B.n,rew:B.rew,L,hp:so.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'',opts});
+  ask('ship',{who:q.i,boss:bi,flag:hasF?1:0,title:'Операция «Рубеж»: '+B.n,gname:B.n,rew:B.rew,L,hp:so.hp,pw:so.lv.pow,sp:so.lv.spd,dd:so.lv.dod,sid:so.id||'base',opts});
 }
 // окно боя живёт вне #modal, иначе перерисовка сбросит бой; результат приходит через postMessage
 function shipMount(){
@@ -3740,7 +3740,7 @@ function shipMount(){
   window.__shipKey=pe;
   const f=document.createElement('iframe');f.id='shipfr';
   const mine=pe.type==='ship3'?(NET.me===pe.who?0:1):0;
-  f.src='assets/shipbattle.html'+SFXV+SBV+(pe.type==='ship3'?'&net=1&role='+(mine?'b':'a')+'&c1='+(mine?pe.c2:pe.c1)+'&s1='+((mine?pe.s2:pe.s1)||'')+'&hp1='+(mine?pe.h2:pe.h1)+'&p1='+(mine?pe.a2:pe.a1)+'&lz1='+(mine?pe.L2:pe.L1)+'&n1='+encodeURIComponent(mine?pe.n2:pe.n1):pe.type==='ship2'?'&hot=1&c1='+pe.c1+'&c2='+pe.c2+'&s1='+(pe.s1||'')+'&s2='+(pe.s2||'')+'&hp1='+pe.h1+'&hp2='+pe.h2+'&p1='+pe.a1+'&p2='+pe.a2+'&lz1='+pe.L1+'&lz2='+pe.L2+'&n1='+encodeURIComponent(pe.n1)+'&n2='+encodeURIComponent(pe.n2):'&boss='+pe.boss+'&flag='+(pe.flag||0)+(pe.fin?'&fin='+pe.fin+'&cur='+pe.cur:'')+'&sid='+(pe.sid||'')+'&hp='+pe.hp+'&pw='+pe.pw+'&sp='+pe.sp+'&dd='+pe.dd+'&lz='+pe.L+'&ship=r');
+  f.src='assets/shipbattle.html'+SFXV+SBV+(pe.type==='ship3'?'&net=1&role='+(mine?'b':'a')+'&c1='+(mine?pe.c2:pe.c1)+'&s1='+((mine?pe.s2:pe.s1)||'')+'&hp1='+(mine?pe.h2:pe.h1)+'&p1='+(mine?pe.a2:pe.a1)+'&lz1='+(mine?pe.L2:pe.L1)+'&n1='+encodeURIComponent(mine?pe.n2:pe.n1):pe.type==='ship2'?'&hot=1&c1='+pe.c1+'&c2='+pe.c2+'&s1='+(pe.s1||'')+'&s2='+(pe.s2||'')+'&hp1='+pe.h1+'&hp2='+pe.h2+'&p1='+pe.a1+'&p2='+pe.a2+'&lz1='+pe.L1+'&lz2='+pe.L2+'&n1='+encodeURIComponent(pe.n1)+'&n2='+encodeURIComponent(pe.n2):'&boss='+pe.boss+(pe.es?'&es='+pe.es+'&ec='+pe.ec+'&epw='+pe.epw+'&esp='+pe.esp+'&edd='+pe.edd+'&ehp='+pe.ehp+'&en='+encodeURIComponent(pe.gname||''):'')+'&flag='+(pe.flag||0)+(pe.fin?'&fin='+pe.fin+'&cur='+pe.cur:'')+'&sid='+(pe.sid||'')+'&hp='+pe.hp+'&pw='+pe.pw+'&sp='+pe.sp+'&dd='+pe.dd+'&lz='+pe.L+'&ship=r');
   f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:80;background:#000';
   f.addEventListener('load',()=>{f.__ld=1});
   document.body.appendChild(f);

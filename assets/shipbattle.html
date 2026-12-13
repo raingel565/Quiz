@@ -198,7 +198,12 @@ var ART={}; // индекс цвета игрока для базового ко
 function baseArt(o,k){if(ART[k]!=null&&window.GLSHIPS){o.rear=GLSHIPS.img('base','rear',ART[k]);o.front=GLSHIPS.img('base','front',ART[k]);o.n='Базовый корабль'}return o}
 function stat(k){var c=CSS[k];if(c)return Object.assign({},SH[k],{n:c.n,man:c.dod,pow:c.pow,fly:c.fly,rear:GLSHIPS.img(c.id,'rear'),front:GLSHIPS.img(c.id,'front')});var l=lvOf(k);return baseArt(Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]}),k)}
 function pS(k){return NAMES[k]||(k===me?'И1':'И2')}
-function mkBoss(i){return Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]})}
+function mkBoss(i){var o=Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]}),qq=new URLSearchParams(location.search),es=qq.get('es');
+ // дуэль с ботом из основной игры: враг выглядит как корабль самого бота и носит его имя (сложность — по уровню бота)
+ if(es&&window.GLSHIPS&&GLSHIPS.get(es)&&GLSHIPS.get(es).art){var ec=qq.get('ec'),cc=es==='base'&&ec!=null&&ec!==''?(+ec)%6:null;o.front=GLSHIPS.img(es,'front',cc);o.rear=GLSHIPS.img(es,'rear',cc);if(qq.get('en'))o.n=qq.get('en').slice(0,18);
+  // показатели врага — только от его корабля (мощность, уклонение, скорость снаряда, прочность); от босса остаётся лишь «характер» ИИ (точность, задержка)
+  var c=GLSHIPS.atLv(es,{pow:Math.max(0,Math.min(3,+qq.get('epw')||0)),spd:Math.max(0,Math.min(3,+qq.get('esp')||0)),dod:Math.max(0,Math.min(3,+qq.get('edd')||0))});if(c){o.man=c.dod;o.pow=c.pow;o.fly=c.fly;o.shipHp=+qq.get('ehp')||c.hp}}
+ return o}
 function nx(L){return W*(.12+.76*L)}
 function fxm(L){return W*(.5+(L-.5)*FW)}
 function seaUp(){if(!RT||SEAOFF||!window.DKSEA)return;var ch=ar.clientHeight;try{DKSEA.update({z:$('seaz'),before:null,W:ar.clientWidth,H:ch,Yh:ch*.47,sy:H*.955,sx:.5,bg:'duel/bg.webp',hf:.5})}catch(e){}}
@@ -222,7 +227,7 @@ function drawSel(){var h='<div id="tabs">';[['bot','Против бота'],['ho
  if($('lv'))[].forEach.call($('lv').children,function(b){b.onclick=function(){if(phase==='idle'){lvl=+b.getAttribute('data-l');applyAll()}}})}
 function layout(){W=ar.clientWidth;H=ar.clientHeight*.802;ph=H*(RT?.28:.4);eh=H*(RT?.165:.23);HZ=RT?ar.clientHeight*.485-eh*.08:H*.44+eh*.4;pl.style.height=ph+'px';pl.style.top=(H-ph-H*.045)+'px';pl.style.transition='none';en.style.height=eh+'px';erf.style.height=eh+'px';seaUp()}
 function applyAll(){foe=me==='r'?'g':'r';A=stat(me);
- if(mode==='bot'){B=mkBoss(lvl<0?2:lvl);if(lvl<0)B.n='Босс Рубежа (случайный)';hpEmax=Math.max(10,Math.round(hpMax*B.hp))}else{B=stat(foe);hpEmax=hpMax}
+ if(mode==='bot'){B=mkBoss(lvl<0?2:lvl);if(lvl<0)B.n='Босс Рубежа (случайный)';hpEmax=B.shipHp?Math.max(1,B.shipHp):Math.max(10,Math.round(hpMax*B.hp))}else{B=stat(foe);hpEmax=hpMax}
  $('pimg').src=A.rear;$('eimg').src=B.front;$('eimg2').src=B.front;$('nP').textContent=A.n+(mode==='hot'?' (И1)':' (вы)');$('nE').textContent=mode==='hot'?B.n+' (И2)':B.n;
  hpM=hpMax;hpE=hpEmax;setHp();Lm=Le=.5;$('rd').textContent='Раунд 1 из '+(mode==='hot'?HR:8);
  var im=new Image();im.onload=function(){pw=ph*im.naturalWidth/im.naturalHeight};im.src=A.rear;
@@ -310,7 +315,7 @@ function surrender(){RESW=false;showEnd('СДАЛИСЬ','#ffd27a',(MINI?'Вы �
 function showBrief(k,t,p,btn,cb,give){$('bk').textContent=k;$('bt').textContent=t;$('bp').textContent=p;$('bGo').textContent=btn;$('bGive').style.display=give?'block':'none';$('bGive').textContent=MINI?'Сдаться':FIN?'Отступить (корабль разбит)':'Сдаться (тюрьма)';$('brief').style.display='flex';$('bGo').onclick=function(){$('brief').style.display='none';cb()};$('bGive').onclick=function(){$('brief').style.display='none';surrender()}}
 function start(){bvInit();round=1;Lm=Le=.5;$('res').style.display='none';$('sel').style.opacity=0;$('sel').style.pointerEvents='none';
  if(mode==='hot')return hotStart();
- MAXR=8;var bi=lvl>=0?lvl:Math.floor(Math.random()*4);B=mkBoss(bi);hpM=CUR||hpMax;hpE=hpEmax=Math.max(10,Math.round(hpMax*B.hp));$('nE').textContent=B.n;setHp();phase='brief';
+ MAXR=8;var bi=lvl>=0?lvl:Math.floor(Math.random()*4);B=mkBoss(bi);hpM=CUR||hpMax;hpE=hpEmax=B.shipHp?Math.max(1,B.shipHp):Math.max(10,Math.round(hpMax*B.hp));$('nE').textContent=B.n;setHp();phase='brief';
  showBrief(MINI?'МОРСКАЯ ДУЭЛЬ':FIN?'ПОСЛЕДНЕЕ ИСПЫТАНИЕ · '+FIN+' ИЗ 3':'ОПЕРАЦИЯ «РУБЕЖ»',(FIN&&!MINI?'Корабль Рубежа: ':MINI?'Противник: ':'Выпал: ')+B.n,MINI?'Бой идёт 60 секунд: побеждает тот, у кого осталось больше прочности, либо тот, кто потопит соперника раньше.':FIN?'Прочность между боями не восстанавливается. Бой идёт 60 секунд: побеждает тот, у кого её больше. Поражение: корабль разбит, ремонт стоит 10 токенов.':'Награда за победу: '+B.rew+' токенов. Бой идёт 60 секунд: побеждает тот, у кого осталось больше прочности. Проигрыш: тюрьма на 2 хода'+(GLF?' и сгоревший флаг.':'.'),'В бой',botBegin,true)}
 function setView(nk,fk){A=stat(nk);B=Object.assign({},stat(fk),{delay:0,good:0});Lm=Le=.5;vm=ve=0;dire=0;$('nP').textContent=A.n+' ('+pS(nk)+')';$('nE').textContent=B.n+' ('+pS(fk)+')';hpMax=HPMX[nk]||hpMax;hpEmax=HPMX[fk]||hpMax;hpM=HP[nk];hpE=HP[fk];setHp();
  var im=new Image();im.onload=function(){pw=ph*im.naturalWidth/im.naturalHeight};im.src=A.rear;var ie=new Image();ie.onload=function(){ew=eh*ie.naturalWidth/ie.naturalHeight};ie.src=B.front;$('pimg').src=A.rear;$('eimg').src=B.front;$('eimg2').src=B.front}
