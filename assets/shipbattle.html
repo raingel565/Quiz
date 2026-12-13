@@ -198,7 +198,10 @@ var ART={}; // индекс цвета игрока для базового ко
 function baseArt(o,k){if(ART[k]!=null&&window.GLSHIPS){o.rear=GLSHIPS.img('base','rear',ART[k]);o.front=GLSHIPS.img('base','front',ART[k]);o.n='Базовый корабль'}return o}
 function stat(k){var c=CSS[k];if(c)return Object.assign({},SH[k],{n:c.n,man:c.dod,pow:c.pow,fly:c.fly,rear:GLSHIPS.img(c.id,'rear'),front:GLSHIPS.img(c.id,'front')});var l=lvOf(k);return baseArt(Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]}),k)}
 function pS(k){return NAMES[k]||(k===me?'И1':'И2')}
-function mkBoss(i){return Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]})}
+function mkBoss(i){var o=Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]}),qq=new URLSearchParams(location.search),es=qq.get('es');
+ // дуэль с ботом из основной игры: враг выглядит как корабль самого бота и носит его имя (сложность — по уровню бота)
+ if(es&&window.GLSHIPS&&GLSHIPS.get(es)&&GLSHIPS.get(es).art){var ec=qq.get('ec'),cc=es==='base'&&ec!=null&&ec!==''?(+ec)%6:null;o.front=GLSHIPS.img(es,'front',cc);o.rear=GLSHIPS.img(es,'rear',cc);if(qq.get('en'))o.n=qq.get('en').slice(0,18)}
+ return o}
 function nx(L){return W*(.12+.76*L)}
 function fxm(L){return W*(.5+(L-.5)*FW)}
 function seaUp(){if(!RT||SEAOFF||!window.DKSEA)return;var ch=ar.clientHeight;try{DKSEA.update({z:$('seaz'),before:null,W:ar.clientWidth,H:ch,Yh:ch*.47,sy:H*.955,sx:.5,bg:'duel/bg.webp',hf:.5})}catch(e){}}
