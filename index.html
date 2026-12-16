@@ -2136,7 +2136,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N368</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N369</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -3010,6 +3010,25 @@ function guardTake(p,loc,gd,mind){ // хранитель побеждён (ду�
 const GT_INFO={swim:'Бесконечный заплыв: доплывите до первого босса (900 м) и собьёте его. Штурвал — поворот, кнопка — огонь.',race:'Гонка с хранителем: у него идеальный пилот и быстрый корабль. Базовым кораблём победить почти невозможно, нужен корабль с улучшением скорости.'};
 function guardP(p,k){const l=p.lv||2,so=shipOf(p),sm=(so.lv.pow|0)+(so.lv.spd|0)+(so.lv.dod|0);
   return k==='simon'?[.4,.55,.75][Math.max(0,Math.min(2,l-1))]:k==='swim'?[.35,.5,.7][Math.max(0,Math.min(2,l-1))]:Math.min(.6,.04+.06*sm)}
+// ---------- бета «Одновременные ходы», шаг 4: спор за остров с хранителем — дуэль на кубиках (2d6, ничья — перебросить) ----------
+// вызывать хранителя первым вправе победитель; проигравший ничего не теряет, но в этом раунде не вызывает (ОД не тратится)
+function dispWin(p,loc){const w=G&&G.disp&&G.disp.r===G.round&&G.disp[loc];return w==null?null:w}
+const dispLost=(p,loc)=>{const w=dispWin(p,loc);return w!=null&&w!==p.i}
+function simDispute(p,loc,next){
+  if(!G.sim||G.tut||G.coop){next();return}
+  if(dispWin(p,loc)!=null){next();return} // спор в этом раунде уже решён, и победитель — вы
+  const rv=G.players.filter(q=>q!==p&&q.loc===loc&&q.jail<=0&&!q.dead);
+  if(!rv.length){next();return}
+  const grp=[p].concat(rv);let rs;
+  do{rs=grp.map(q=>({q,a:d(6),b:d(6)}));rs.forEach(r=>r.t=r.a+r.b);const mx=Math.max.apply(null,rs.map(r=>r.t));rs.top=rs.filter(r=>r.t===mx)}while(rs.top.length>1);
+  const win=rs.top[0].q;G.disp=G.disp&&G.disp.r===G.round?G.disp:{r:G.round};G.disp[loc]=win.i;
+  const nm=GUARD[G.ponAt[loc].g].n;
+  log('🎲 Спор за остров с хранителем '+nm+': '+rs.map(r=>r.q.name+' '+r.a+'+'+r.b+'='+r.t).join(', ')+'. Первым вызывает '+win.name+'; проигравшие ничего не теряют.');
+  const go=()=>{if(win===p)next()};
+  if(window.__nor||(p.bot&&rv.every(q=>q.bot))){go();return}
+  const html='<div class="fct" style="text-align:center">'+rs.map(r=>'<div style="margin:4px 0'+(r.q===win?';font-weight:700':'')+'">'+esc(r.q.name)+': 🎲 '+r.a+' + '+r.b+' = <b>'+r.t+'</b>'+(r.q===win?' ✓':'')+'</div>').join('')+'</div>';
+  ask('info',{who:p.i,title:'Спор за остров: '+nm,text:win===p?'Вы выиграли спор — хранителя вызываете первым.':'Спор проигран: в этом раунде хранителя вызывает '+win.name+'. Вы ничего не теряете.',html,opts:[{label:win===p?'Вызвать хранителя':'Понятно',run:go}]});
+}
 function guardTrial(p,loc){
   const pa=G.ponAt[loc],gd=GUARD[pa.g],k=gd.tr;
   if(G.tb>=3)p.gRound=G.round;
@@ -4864,7 +4883,7 @@ function actions(){
   // poneglyph
   const pnA=G.ponAt[p.loc];
   {const v=G.vault&&G.vault[p.loc];if(v&&v.length&&p.ch!=='smoker')add('task','Напасть на Рубеж: '+GADM.n+' (А'+GADM.A+' / У'+GADM.U+', 1 ОД) · первоисточников: '+v.length,()=>{G.ap-=1;log(p.name+' бросает вызов Гранд-адмиралу Рубежа.');gadmFight(p,p.loc)},ap<1||G.duels>=3)}
-  if(pnA&&pnA.owner==null&&!guardOk(p,pnA))add('task','Вызвать хранителя первоисточника: '+GUARD[pnA.g].n+' — '+({simon:'мини-игра «Саймон»',swim:'бесконечный заплыв',naval:'морская дуэль',race:'гонка'})[GUARD[pnA.g].tr]+' (1 ОД)'+(gLimit(p)?' · уже вызывали в этом раунде':'. Пройдёте — первоисточник ваш'),()=>{G.ap-=1;log(p.name+' вызывает хранителя первоисточника: '+GUARD[pnA.g].n+'.');guardTrial(p,p.loc)},ap<1||gLimit(p));
+  if(pnA&&pnA.owner==null&&!guardOk(p,pnA))add('task','Вызвать хранителя первоисточника: '+GUARD[pnA.g].n+' — '+({simon:'мини-игра «Саймон»',swim:'бесконечный заплыв',naval:'морская дуэль',race:'гонка'})[GUARD[pnA.g].tr]+' (1 ОД)'+(dispLost(p,p.loc)?' · спор проигран, вызывает соперник':gLimit(p)?' · уже вызывали в этом раунде':'. Пройдёте — первоисточник ваш'),()=>simDispute(p,p.loc,()=>{G.ap-=1;log(p.name+' вызывает хранителя первоисточника: '+GUARD[pnA.g].n+'.');guardTrial(p,p.loc)}),ap<1||gLimit(p)||dispLost(p,p.loc));
   if(pnA&&pnA.owner==null&&p.ch!=='smoker'&&guardFree(p,pnA))add('task','Хранитель '+GUARD[pnA.g].n+' пропускает вас: взять первоисточник (1 ОД)',()=>{G.ap-=1;log(p.name+': хранитель '+GUARD[pnA.g].n+' пропускает без испытания.');guardTake(p,p.loc,GUARD[pnA.g],true)},ap<1);
   // laftel: финал — три корабля Рубежа и дуэль с Мергером
   if(p.loc==='L'&&G.coop){ // кооператив: сразу к Мергеру, без боёв с кораблями Рубежа; три попытки
