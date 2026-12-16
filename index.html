@@ -2133,7 +2133,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N366</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N367</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -3171,7 +3171,7 @@ function beginTurn(){
   G._t0=Date.now();
   (G.marks=G.marks||[]).push({pi:p.i,n:G.logN||0,r:G.round,name:p.name});if(G.marks.length>80)G.marks.shift();
   if(p.dolph>0&&apModOf(p)<0&&p.ch!=='nami')log('🐬 '+p.name+': дельфины выводят корабль из Прорыва Бездны, ОД не теряются.');
-  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,apModOf(p)):apModOf(p))+shipAb(p,'ap'));G.apMax=G.ap;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
+  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,apModOf(p)):apModOf(p))+shipAb(p,'ap'));G.apMax=G.ap;G.mv=G.sim?shipRange(p):0;G.mvMax=G.mv;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
   G.stolen=false;G.cardBought=false;G.endAfter=false;
   {const ol=outOf(p);if(ol){p.berries+=OUT_INCOME;log(p.name+': форпост на '+locName(ol)+' приносит '+TKN(OUT_INCOME)+'.')}}
   if(G.fire&&G.fire.by===p.i){log('Огненная стена на '+locName(G.fire.loc)+' гаснет.');G.fire=null}
@@ -3564,7 +3564,11 @@ function endRound(cb){
   if(busterList.length)busterFights(busterList,G.busterN,after);else after();
 }
 // ---------- корабль игрока, док, лазер ----------
-const SHIP_UP=[10,15,20],SHIP_STAT={pow:'Мощность',spd:'Скорость снаряда',dod:'Скорость уклонения'}; // SHIP_UP — улучшения старого «личного корабля»; у кораблей каталога цена от цены корабля
+const SHIP_RNG=[5,7,9,10]; // бета «Одновременные ходы»: дальность купленного корабля по уровням прокачки дока (базовый — 3, не прокачивается)
+const shipRange=p=>{const s=shipOf(p);return s.pers&&s.id?SHIP_RNG[Math.min(3,s.lv.rng|0)]:3};
+const mvOk=()=>G.sim?G.mv>0:G.ap>=1; // шаг: в бете движение не тратит ОД, а шаги за ход
+const mvPay=()=>{if(G.sim)G.mv--;else G.ap-=1};
+const SHIP_UP=[10,15,20],SHIP_STAT={pow:'Мощность',spd:'Скорость снаряда',dod:'Скорость уклонения',rng:'Дальность хода'}; // SHIP_UP — улучшения старого «личного корабля»; у кораблей каталога цена от цены корабля
 const isDock=id=>!!(G&&G.dock&&G.type[id]&&Object.values(G.dock).includes(id)); // док виден только после того, как остров открыли
 const bdgK=(t,id)=>t==='base'?(isDock(id)?'dock':null):(t&&BADGE[t]?t:null);
 const shipOf=p=>p.ship||(p.ship={hp:20,pers:false,lv:{pow:0,spd:0,dod:0}});
@@ -3613,11 +3617,11 @@ function dockSwap(p,onDone){
 }
 function dockUp(p,disc,onDone){
   const s=shipOf(p),st=shipSteps(p),opts=[];
-  for(const k of ['pow','spd','dod']){
-    const lv=s.lv[k],base=s.id?GLSHIPS.upCost(s.id,lv):(SHIP_UP[lv]||0),pr=Math.max(0,base-disc);
+  for(const k of G.sim?['pow','spd','dod','rng']:['pow','spd','dod']){
+    const lv=s.lv[k]|0,base=s.id?GLSHIPS.upCost(s.id,lv):(SHIP_UP[lv]||0),pr=Math.max(0,base-disc);
     let why='';if(!s.pers)why=' · нужен личный корабль (купите в доке)';else if(lv>=3)why=' · максимум';else if(lv+1>st)why=' · нужно заданий: '+Math.max(2,lv+2)+' (выполнено '+(p.evq|0)+')';
-    opts.push({label:SHIP_STAT[k]+' '+lv+' → '+Math.min(3,lv+1)+(lv<3?' ('+TKN(pr)+')':'')+why,dis:!s.pers||lv>=3||lv+1>st||p.berries<pr,run:()=>{
-      pay(p,pr);s.lv[k]=lv+1;shipSync(s);log(p.name+' улучшает корабль: '+SHIP_STAT[k]+' '+(lv+1)+' за '+TKN(pr)+(s.id?' (прочность '+s.hp+')':'')+'.');
+    opts.push({label:(k==='rng'?'Дальность '+SHIP_RNG[lv]+' → '+SHIP_RNG[Math.min(3,lv+1)]+' шагов':SHIP_STAT[k]+' '+lv+' → '+Math.min(3,lv+1))+(lv<3?' ('+TKN(pr)+')':'')+why,dis:!s.pers||lv>=3||lv+1>st||p.berries<pr,run:()=>{
+      pay(p,pr);s.lv[k]=lv+1;shipSync(s);log(p.name+' улучшает корабль: '+(k==='rng'?'дальность '+SHIP_RNG[lv+1]+' шагов':SHIP_STAT[k]+' '+(lv+1))+' за '+TKN(pr)+(s.id?' (прочность '+s.hp+')':'')+'.');
       if(disc&&onDone){onDone(true);return}dockUp(p,disc,onDone)}});
   }
   opts.push({label:disc?'Закрыть':'← Назад',run:()=>{if(disc)onDone&&onDone(false);else dockOpen(p,0,onDone)}});
@@ -4745,17 +4749,17 @@ function actions(){
   // move
   for(const t of nbrsOf(p)){
     const cost=1;
-    let dis=ap<cost;
+    let dis=G.sim?G.mv<1:ap<cost;
     if(t!=='Z'&&t!=='L'&&isCombat(t)&&G.duels>=3)dis=true;
     if(t==='Z'&&!G.zun)continue;
     const lab=(t==='Z'?'Рексус':locName(t))+(t!=='Z'&&t!=='L'&&G.type[t]?' · '+TYPES[G.type[t]].n+(isDock(t)?' · ⚓ Док':''):'');
     const rz=G.rzone&&G.rzone.loc===t&&p.ch!=='roger'?G.players[G.rzone.by]:null;
     if(rz&&p.berries<100)dis=true;
     A.push({g:'move',label:lab+(rz?' · 👑 зона Денвера: 100 токенов':''),loc:t,dis,run:()=>{
-      const go=()=>{if(rz&&G.rzone&&G.rzone.loc===t){pay(p,100);rz.berries+=100;log(p.name+' платит Денверу 100 токенов за вход в Зону короля.')}G.ap-=1;p.cnt.moves++;log(p.name+' идёт на '+locName(t)+'.');arrive(p,t,{zfog:p.ch==='zoro'},null)};
+      const go=()=>{if(rz&&G.rzone&&G.rzone.loc===t){pay(p,100);rz.berries+=100;log(p.name+' платит Денверу 100 токенов за вход в Зону короля.')}mvPay();p.cnt.moves++;log(p.name+' идёт на '+locName(t)+'.');arrive(p,t,{zfog:p.ch==='zoro'},null)};
       if(p.ch==='zoro'&&p.zfog&&p.zfog===p.loc){ // Зоро идёт дальше: скрытая локация уже не последняя — вскрываем её сейчас
         const from=p.loc;
-        return resolveFog(p,()=>{if(G.winner!=null||p.loc!==from||p.jail>0||G.endAfter||G.ap<1)return;go()});
+        return resolveFog(p,()=>{if(G.winner!=null||p.loc!==from||p.jail>0||G.endAfter||!mvOk())return;go()});
       }
       go();
     }});
@@ -4764,8 +4768,8 @@ function actions(){
     const near=new Set(nbrsOf(p));
     for(const t of Object.keys(MAPD.nodes)){
       if(t===p.loc||near.has(t)||walled(t,p)||(G.zun&&t===G.zun.cell))continue;
-      let dis=ap<1;if(isCombat(t)&&G.duels>=3)dis=true;
-      A.push({g:'move',far:true,label:locName(t)+(G.type[t]?' · '+TYPES[G.type[t]].n:''),loc:t,dis,run:()=>{G.ap-=1;p.cnt.moves++;log(p.name+' переносится на '+locName(t)+'.');arrive(p,t,{},null)}});
+      let dis=!mvOk();if(isCombat(t)&&G.duels>=3)dis=true;
+      A.push({g:'move',far:true,label:locName(t)+(G.type[t]?' · '+TYPES[G.type[t]].n:''),loc:t,dis,run:()=>{mvPay();p.cnt.moves++;log(p.name+' переносится на '+locName(t)+'.');arrive(p,t,{},null)}});
     }
   }
   if(p.ch==='smoker'&&p.loc!=='Z'&&p.loc!=='L'){ // V160: Белый Охотник ходит через два острова, как всадник
@@ -4775,8 +4779,8 @@ function actions(){
       for(const Y of (ADJ[X]||[])){
         if(Y==='Z'||Y==='L'||Y===p.loc||direct.has(Y)||seen.has(Y)||deadAt(Y)||(G.zun&&Y===G.zun.cell)||walled(Y,p))continue;
         seen.add(Y);
-        const dis=ap<1||(isCombat(Y)&&G.duels>=3&&G.type[Y]!=='dozor');
-        A.push({g:'move',far:true,hop:true,label:locName(Y)+' через '+locName(X)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:''),loc:Y,dis,run:()=>{G.ap-=1;p.cnt.moves++;log(p.name+' проходит через '+locName(X)+' на '+locName(Y)+'.');arrive(p,Y,{},null)}});
+        const dis=!mvOk()||(isCombat(Y)&&G.duels>=3&&G.type[Y]!=='dozor');
+        A.push({g:'move',far:true,hop:true,label:locName(Y)+' через '+locName(X)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:''),loc:Y,dis,run:()=>{mvPay();p.cnt.moves++;log(p.name+' проходит через '+locName(X)+' на '+locName(Y)+'.');arrive(p,Y,{},null)}});
       }
     }
     if(p.cpon&&p.cpon.length&&G.type[p.loc]==='dozor')add('task','⚓ Сдать первоисточник на Рубеж (1 ОД) · в хранилищах '+vaultCount()+'/3',()=>{G.ap-=1;smokerDeliver(p)},ap<1);
@@ -4788,9 +4792,9 @@ function actions(){
       for(const Y of (ADJ[X]||[])){
         if(Y==='Z'||Y==='L'||Y===p.loc||direct.has(Y)||seen.has(Y)||(G.zun&&Y===G.zun.cell)||seaOf(Y)!==sea0||walled(Y,p))continue;
         seen.add(Y);
-        const dis=ap<1||(isCombat(Y)&&G.duels>=3);
-        A.push({g:'move',sky:true,label:(p.ch==='sanji'?'☁ Небесная походка: через ':'🌊 Подводный рывок: через ')+locName(X)+' на '+locName(Y)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:'')+' (1 ОД)',loc:Y,dis,run:()=>{
-          G.ap-=1;p.cnt.moves++;G.tm.sky=1;
+        const dis=!mvOk()||(isCombat(Y)&&G.duels>=3);
+        A.push({g:'move',sky:true,label:(p.ch==='sanji'?'☁ Небесная походка: через ':'🌊 Подводный рывок: через ')+locName(X)+' на '+locName(Y)+(G.type[Y]?' · '+TYPES[G.type[Y]].n:'')+(G.sim?' (1 шаг)':' (1 ОД)'),loc:Y,dis,run:()=>{
+          mvPay();p.cnt.moves++;G.tm.sky=1;
           log(p.name+(p.ch==='sanji'?' взлетает (Небесная походка) над ':' ныряет (SharkMarine) под ')+locName(X)+(p.ch==='sanji'?' и летит на ':' и всплывает у ')+locName(Y)+'.');
           arrive(p,Y,{},null);
         }});
@@ -5635,7 +5639,7 @@ function mobHead(){ // V156: шапка партии на телефоне
   else if(w.bot)t='Ходит '+w.name;
   else t=G.players.filter(q=>!q.bot).length>1?'Ход: '+w.name:'Ваш ход';
   const dots=Array.from({length:Math.max(3,G.apMax||3)},(_,i)=>'<span class="dot'+(i<G.ap?'':' off')+'"></span>').join('');
-  return '<div class="tp-m"><b class="tm-t">'+esc(t)+'</b><span class="tm-r">Раунд '+G.round+(G.coop?' · кооператив':G.mode&&G.mode!=='std'?' · '+esc(modeOf().n):'')+(G.sim?' · 🧪 бета':'')+'</span>'+(()=>{try{const wn=G.winner==null&&DK_WN[dkWeather()];return wn?'<span class="pill tm-w">'+wn+'</span>':''}catch(e){return ''}})()+(G.winner==null?'<span class="pill tm-od">ОД '+dots+'</span>':'')+'<span class="tm-pl">'+G.players.map(q=>'<span class="tm-p'+(q===w?' on':'')+'" style="--pc:'+q.color+'" title="'+esc(q.name)+': первоисточников '+q.pon.length+'">'+av(q.ch)+'<i>◆</i><b>'+q.pon.length+'</b></span>').join('')+'</span></div>';
+  return '<div class="tp-m"><b class="tm-t">'+esc(t)+'</b><span class="tm-r">Раунд '+G.round+(G.coop?' · кооператив':G.mode&&G.mode!=='std'?' · '+esc(modeOf().n):'')+(G.sim?' · 🧪 бета':'')+'</span>'+(()=>{try{const wn=G.winner==null&&DK_WN[dkWeather()];return wn?'<span class="pill tm-w">'+wn+'</span>':''}catch(e){return ''}})()+(G.winner==null?'<span class="pill tm-od">ОД '+dots+'</span>':'')+(G.winner==null&&G.sim?'<span class="pill tm-od">Шаги '+G.mv+'/'+G.mvMax+'</span>':'')+'<span class="tm-pl">'+G.players.map(q=>'<span class="tm-p'+(q===w?' on':'')+'" style="--pc:'+q.color+'" title="'+esc(q.name)+': первоисточников '+q.pon.length+'">'+av(q.ch)+'<i>◆</i><b>'+q.pon.length+'</b></span>').join('')+'</span></div>';
 }
 try{if(!(/[?&]ui=old\b/.test(location.search)||localStorage.getItem('ui')==='old'))document.body.classList.add('lbn')}catch(e){document.body.classList.add('lbn')}
 function topHtml(){
@@ -5653,7 +5657,7 @@ function topHtml(){
     +item('data-exit="quit"','<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>','Выйти из игры')
     +'</div></span>';
   const st='<span class="pill pl-me"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span><span class="tx">'+esc(pname(p))+'</span></span>'+turnPill()
-    +'<span class="pill">ОД '+dots+(G.ap>0?'':'<b>0</b>')+'</span><span class="pill gold"><i class="coin"></i>'+me.berries+' Б</span>'
+    +'<span class="pill">ОД '+dots+(G.ap>0?'':'<b>0</b>')+'</span>'+(G.sim?'<span class="pill" title="Шаги за ход: движение не тратит ОД">Шаги '+G.mv+'/'+G.mvMax+'</span>':'')+'<span class="pill gold"><i class="coin"></i>'+me.berries+' Б</span>'
     +(iceOn()?'<span class="pill">❄ Заморожено: '+esc((G.iceLocs||[]).map(locName).join(', '))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('')+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')
     +((w=>w?'<span class="pill" title="'+esc(w.n)+'">Погода: '+esc(w.n.split(':')[0])+'</span>':'')(swOfP(p)))
     +(NET.on&&NET.code?'<span class="pill">Комната '+NET.code+(NET.me>=0?' · вы: '+esc(G.players[NET.me].name):' · наблюдатель')+'</span>':'');
@@ -6706,7 +6710,7 @@ function hintHtml(){
   const need=viewerNeeded();
   if(NET.on?need!==NET.me:(UI.viewer!==need||G.players[need].bot))return '';
   const A=(typeof ACTS!=='undefined'?ACTS:[]).filter(a=>!a.dis);
-  if(G.ap<=0)return '<div class="hintbar">💡 Очки действий закончились — нажмите «Закончить ход».</div>';
+  if(G.ap<=0&&!(G.sim&&G.mv>0&&A.some(a=>a.g==='move')))return '<div class="hintbar">💡 '+(G.sim?'Очки действий и шаги закончились':'Очки действий закончились')+' — нажмите «Закончить ход».</div>';
   const mv=A.filter(a=>a.loc).length,has=g=>A.some(a=>a.g===g);
   const parts=[];
   if(mv)parts.push('идти ('+mv+' '+(mv===1?'путь':'пути')+', зелёные кольца на карте)');
@@ -7014,7 +7018,7 @@ function dkRender(){
   const st=id=>[id,dkArt(id),G.flags[id],playersAt(id).map(q=>q.i).join(''),G.akainu&&G.akainu.loc===id?1:0,G.monster&&G.monster.loc===id?1:0,outAt(id)?'o'+outAt(id).pon.length:'',(G.hunt||[]).some(h=>h.loc===id)?1:0,picks.includes(id)?1:0,G.dead&&G.dead[id]?1:0].join(':');
   let plan=navPlan(p);if(plan&&plan.done){UI.nav.arrived=plan.to;UI.nav.to=null;plan=null}else if(UI.nav&&UI.nav.to)UI.nav.arrived=null;
   const navSig=(UI.nav&&(UI.nav.to||'')+'/'+(UI.nav.arrived||''))+':'+(plan&&plan.steps?plan.steps.map(x=>x.n+x.risk.join('')).join(','):'');
-  const wv=(DK.wv&&Date.now()<DK.wv.until&&(DK.wv.wk===wk||DK.wv.wk==='seaking'))?DK.wv:null,kwOn=!!(DK.kw&&Date.now()<DK.kw),sig=[wv?'wv':'',p.ch||'',G.fire?'f'+G.fire.loc:'',p.loc,G.ap+'/'+G.apMax,ACTS.map(a=>a.g+a.label+(a.dis?1:0)).join('|'),navSig,kwOn?'kw':'',DK.dark?1:0,DK.lrise?1:0,(DK.flhold?[...DK.flhold].join(','):''),W,H,wk,p.i,p.loc,dkArt(p.loc),mine?1:0,bt?'b':'',(G.gal?G.gal.who+':'+(G.gal.done?1:0)+':'+(DK.galOpen?1:0):''),(G.pen?G.pen.who+':'+(G.pen.done?1:0):'',G.cat?'c'+G.cat.who+':'+(G.cat.done?1:0):''),p.pengu|0,p.cat|0,(G.dol?G.dol.who+':'+(G.dol.done?1:0):''),p.dolph|0,G.zun&&G.zun.cell,neigh.concat([...SKY]).map(st).join('|'),G.flags[p.loc],playersAt(p.loc).length].join('#');
+  const wv=(DK.wv&&Date.now()<DK.wv.until&&(DK.wv.wk===wk||DK.wv.wk==='seaking'))?DK.wv:null,kwOn=!!(DK.kw&&Date.now()<DK.kw),sig=[wv?'wv':'',p.ch||'',G.fire?'f'+G.fire.loc:'',p.loc,G.ap+'/'+G.apMax+(G.sim?'s'+G.mv:''),ACTS.map(a=>a.g+a.label+(a.dis?1:0)).join('|'),navSig,kwOn?'kw':'',DK.dark?1:0,DK.lrise?1:0,(DK.flhold?[...DK.flhold].join(','):''),W,H,wk,p.i,p.loc,dkArt(p.loc),mine?1:0,bt?'b':'',(G.gal?G.gal.who+':'+(G.gal.done?1:0)+':'+(DK.galOpen?1:0):''),(G.pen?G.pen.who+':'+(G.pen.done?1:0):'',G.cat?'c'+G.cat.who+':'+(G.cat.done?1:0):''),p.pengu|0,p.cat|0,(G.dol?G.dol.who+':'+(G.dol.done?1:0):''),p.dolph|0,G.zun&&G.zun.cell,neigh.concat([...SKY]).map(st).join('|'),G.flags[p.loc],playersAt(p.loc).length].join('#');
   const pl=DK.pl||{};const moves=[];for(const q of G.players){if(q!==p&&pl[q.i]&&pl[q.i]!==q.loc)moves.push({q,from:pl[q.i],to:q.loc})}DK.pl={};for(const q of G.players)DK.pl[q.i]=q.loc;
   if(sig===DK.sig)return;
   const fresh=DK.sig.split('#')[0]!==p.loc;DK.sig=sig;
@@ -7121,7 +7125,7 @@ function dkRender(){
    const SH=[[/Взять задание на ивентовой/,'📜 Задание'],[/Купить карту сокровищ/,'🃏 Карта сокровищ'],[/Купить гостевого/,'🧑 Гость'],[/Нанять охотника за головами на (.+?)(?: за|\s*\(|$)/,'🎯 Охотник: $1'],[/Вызвать хранителя/,'⚔ Хранитель'],[/Карта первоисточника/,'🗿 Задание первоисточника'],[/Выбрать задание Бездны/,'🏝 Задание Бездны'],[/Карта Бездны/,'🏝 Карта Бездны'],[/Последнее испытание|Бой с кораблём Рубежа|Починить корабль|Дуэль с Мергером/,'👑 Финал']];
    const pr=qaOk?ACTS.map((a,i)=>{const r=SH.find(x=>x[0].test(a.label));return r?[a,i,r[1].replace('$1',(r[0].exec(a.label)||[])[1]||'')]:null}).filter(x=>x&&!x[0].far):[];
    const chip=([a,i,t])=>'<button class="dkchip" data-a="'+i+'"'+(a.dis?' disabled':'')+' title="'+esc(a.label)+'">'+esc(t.replace(/^(.{26}).+$/,'$1…'))+'</button>';
-   h+='<div class="dkui bot"><div class="dkqa">'+pr.map(chip).join('')+(G.winner==null?(()=>{const n=Math.max(3,G.apMax||3);return '<span class="dkap">ОД'+Array.from({length:n},(_,i)=>'<i class="'+(i<G.ap?'':'off')+'"></i>').join('')+'</span>'})():'')+'</div>'
+   h+='<div class="dkui bot"><div class="dkqa">'+pr.map(chip).join('')+(G.winner==null?(()=>{const n=Math.max(3,G.apMax||3);return '<span class="dkap">ОД'+Array.from({length:n},(_,i)=>'<i class="'+(i<G.ap?'':'off')+'"></i>').join('')+(G.sim?'<span style="margin-left:6px;opacity:.85">шаги '+G.mv+'/'+G.mvMax+'</span>':'')+'</span>'})():'')+'</div>'
     +'<div class="dkrow3"><span class="dkcur"><span class="dkth"><img src="assets/deck/'+dkImg(p.loc,ca)+'.webp?v=13" alt=""></span><span><b>'+(DK_TI[ca]&&ca!=='base'&&ca!=='fog'?DK_TI[ca]+' ':'')+esc(!bt&&(p===G.players[G.cur]||NET.on)?cn.charAt(0).toUpperCase()+cn.slice(1):p.name+': '+cn)+'</b>'+(mine?'<small>Нажмите на остров · 1 ОД</small>':'')+'</span></span>'+'</div></div>'}
   DK.pos={};for(const o of isl)DK.pos[o.id]={cx:o.cx,ty:o.ty,w:o.w,ih:o.ih,y:o.y};DK.shp={x:W/2,y:shTop+shH*0.25,w:shW,h:shH};DK.fgp={x:-fw*0.54,y:Math.min(H*0.78,shTop+shH*0.9)-fh*0.85,w:fw,h:fh};DK.W=W;DK.H=H;DK.Yh=Yh;
   const oldBg=[...el.querySelectorAll('.dkz img.dkbg,.dksky img')];
@@ -8751,7 +8755,7 @@ function tutTarget(A,p){ // какое действие сейчас нужно 
   if(p.pon.length){const i=A.findIndex(a=>a.g==='end');return[i,'🗿 Первоисточник твой! Теперь нажми «Закончить ход»: в конце хода первоисточник укажет путь к Бездне.']}
   if(p.loc===X){const i=f(/Вызвать хранителя/);if(i>=0)return[i,'❗ Под фишкой нашёлся первоисточник, но его охраняет хранитель. Нажми кнопку «⚔ Хранитель» внизу — начнётся бой (1 ОД).'];
     const j=f(/Карта первоисточника/);if(j>=0)return[j,'Хранитель признал тебя. Нажми «🗿 Задание первоисточника» внизу.']}
-  if(G.ap>0){const st=bStepToward(p,[X],{combat:true});if(st){const j=A.findIndex(a=>a.g==='move'&&a.loc===st.step&&!a.dis);
+  if(G.sim?G.mv>0:G.ap>0){const st=bStepToward(p,[X],{combat:true});if(st){const j=A.findIndex(a=>a.g==='move'&&a.loc===st.step&&!a.dis);
     if(j>=0)return[j,p.loc==='E1'?'🚢 Твой корабль стоит на старте. Жёлтые кружки «ОД» в шапке — очки действий: каждый шаг по морю стоит 1 ОД. Нажми на остров с зелёной рамкой на палубе.':'👍 Отлично! Ещё один шаг: плыви к острову с зелёной рамкой — там что-то спрятано.']}}
   const e=A.findIndex(a=>a.g==='end');
   return[e,'⏳ Очки действий закончились. Нажми «Закончить ход» — следующий ход начнётся с новыми ОД и бросок дохода принесёт токены.'];
@@ -8833,7 +8837,7 @@ function backStep(){
   });
 })();
 window.PADTURN=()=>{try{return G?G.cur:-1}catch(e){return -1}};
-window.__acts=()=>ACTS;window.__g={newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__acts=()=>ACTS;window.__g={shipRange,dockUp,newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
