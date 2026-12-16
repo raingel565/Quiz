@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Бездна</title>
+<script>try{if(/[?&]abold=1/.test(location.search)||localStorage.getItem('abold')==='1')document.documentElement.classList.add('abold')}catch(e){}</script>
 <script>try{if(/[?&]lbold=1/.test(location.search)||localStorage.getItem('lbold')==='1')document.documentElement.classList.add('lbold')}catch(e){}</script>
 <script>try{if(/[?&]gal=1/.test(location.search)||localStorage.getItem('gal')==='1')document.documentElement.classList.add('galon')}catch(e){}</script>
 <script>try{if(/[?&]dsold=1/.test(location.search)||localStorage.getItem('dsold')==='1')document.documentElement.classList.add('dsold')}catch(e){}</script>
@@ -1295,6 +1296,21 @@ body.tutor #app{padding-top:110px}
 /* V154: вертикальная карта на телефоне */
 @media(max-width:700px){#mapscroll.vert #map{min-width:0;max-height:none}#mapscroll.vert:not(.fit) #map{min-width:640px}}
 
+/* способность персонажа — отдельная спокойная карточка (откат: ?abold=1) */
+.card.pr1.abil{border:1px solid var(--line);background:var(--raise);box-shadow:var(--sh-out)}
+.card.pr1.abil h3{margin:0 0 8px;font-size:15px}
+.card.pr1.abil .blk{border:0!important;padding:0!important;background:transparent!important}
+.card.pr1.abil .blk .bt{display:none}
+.card.pr1.abil .row{display:flex;flex-direction:column;gap:8px}
+.card.pr1.abil .mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.card.pr1.abil .mgrid .btn{min-height:44px;height:auto;white-space:normal;justify-content:center;text-align:center;line-height:1.25;padding:8px 10px;border-left:4px solid #ff7a2e}
+/* таблица прогноза погоды */
+.fct{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+.fct th,.fct td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.fct thead th{font-size:11px;font-weight:600;color:var(--muted)}
+.fct tbody th{font-weight:700;white-space:nowrap}
+.fct .fci{display:inline-block;margin-right:3px}
+.fct .fcn{color:var(--muted)}
 /* V155: журнал на телефоне — всплывающее окно */
 .logx{display:none}
 @media all{
@@ -2117,7 +2133,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N364</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N365</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2223,6 +2239,7 @@ const TRE={
  jinwoo:{n:'Сон Джин Ву',d:'Гость. 3-я пассивка, сбрасывается после дуэли, из сброса её не достать. В дуэли вместо 1d12 вы бросаете особый кубик 1d20',ap:null,guest:1,once:1,pas:{a:0,u:0}},
  rearm:{n:'Перевооружение',d:'Постоянная. За ход можно купить две карты вместо одной: две атаки, атаку и пассивку или две пассивки',ap:null,c:0,own:true,guest:true},
  kingwill:{n:'Воля Владыки',d:'Чтобы получить: победить Хранителя Бездны Рейн (А9 / У6), при проигрыше карта в сброс. 1 ОД, один раз: все остальные игроки в вашем море и всадник, если он там, пропускают один ход',ap:1,cond:{n:'Хранитель Бездны Рейн',a:9,u:6},lossObt:1,c:1},
+ forecast:{n:'Прогноз погоды',d:'Один раз: показывает погоду во всех морях на 2 раунда вперёд',ap:0,c:3},
  underground:{n:'Подпольный рынок',d:'Чтобы получить: победить Филина (А5 / У5). Покупать карты сокровищ можно где угодно со скидкой 10',ap:null,cond:{n:'Филин',a:5,u:5},c:2},
 };
 const SPECIAL_PAY={dozor:{4:['dandan']},pirate:{}};
@@ -2254,6 +2271,27 @@ const WEATHER=[
  ...Array(6).fill({k:'storm',n:'Шторм Бездны'}),
  ...Array(6).fill({k:'tarai',n:'Длань Морей'})
 ];
+// ---------- погода по морям (откат: ?sw=0 или localStorage.sw=0) ----------
+// У каждого моря своя очередь погоды: сейчас + 2 раунда вперёд. Карта «Прогноз погоды» и способность Наоми показывают очередь.
+const SW_ON=(()=>{try{const m=/[?&]sw=(\d)/.exec(location.search);if(m)return m[1]!=='0';return localStorage.sw!=='0'}catch(e){return true}})();
+const swOn=()=>!!(G&&G.swOn&&G.sw);
+const swSeas=()=>G.seas||SEAK;
+function swDraw(sea){ // карта из общей колоды; Рексус приходит в то море, где выпал
+  if(!G.decks.weather.length){G.decks.weather=shuffle(G.weatherDiscard||[]);G.weatherDiscard=[]}
+  if(!G.decks.weather.length)G.decks.weather=shuffle(WEATHER.map(w=>Object.assign({},w)));
+  const w=Object.assign({},G.decks.weather.shift());
+  if(w.k==='zun'){w.s=sea;w.n='Рексус ('+SEAF[sea]+')'}
+  return w;
+}
+function swInit(){G.sw={};G.swAp={};G.swBn={};for(const s of swSeas())G.sw[s]={cur:null,q:[swDraw(s),swDraw(s)]}}
+const swCur=sea=>G&&G.sw&&G.sw[sea]?G.sw[sea].cur:null;
+function swOfP(q){if(!q)return G.lastWeather;return swOn()?swCur(seaOf(plocOf(q))):G.lastWeather} // погода моря, где стоит игрок
+const apModOf=q=>swOn()?(G.swAp[seaOf(plocOf(q))]||0):G.apMod;
+const swShow=s=>{ // баннер погоды показываем только там, где есть живой игрок (онлайн — только своё море)
+  if(NET.on&&NET.me>=0)return seaOf(plocOf(G.players[NET.me]))===s;
+  const hs=G.players.filter(q=>!q.bot);const pool=hs.length?hs:G.players;
+  return pool.some(q=>seaOf(plocOf(q))===s)||s===swSeas()[0]&&!pool.some(q=>swSeas().includes(seaOf(plocOf(q))));
+};
 const T_EVENT=[
  {id:'e1',c:3,t:'Зачистка новичков',d:'Вступите в дуэль и победите любого Босса 1-го или 2-го уровня',k:'bossWin',lv:[1,2],o:[{r:10}],rt:'+10 токенов'},
  {id:'e2',c:2,t:'Крупная дичь',d:'Победите Босса 4-го или 5-го уровня',k:'bossWin',lv:[4,5],o:[{r:25,lab:'+25 токенов'},{tre:1,tb:1,lab:'1 карта сокровищ'}],rt:'+25 токенов ИЛИ 1 карта сокровищ'},
@@ -2658,13 +2696,14 @@ const GOJO_D0=TRE.gojo.d;
 function newGame(cfg){
   TRE.gojo.d=cfg&&cfg.coop?'Гость. 3-я пассивка: +15 к атаке во всех раундах дуэли, после этой дуэли сбрасывается. Из сброса её не достать':GOJO_D0;
   try{SFX.stopVoice()}catch(e){}
+  if(cfg.sw==null)cfg.sw=(!window.__rep&&!NET.on&&SW_ON)?1:0; // погода по морям: новые игры — вкл., старые сохранения и онлайн без флага — как раньше
   if(!NET.on&&!window.__nor&&!window.__rep)saveBegin(seedv,cfg);
   CID=1;
   const decks={atk:[],pas:[],tre:[],weather:shuffle(WEATHER.map(w=>Object.assign({},w))),
     tev:shuffle(T_EVENT.filter(x=>!x.tb||cfg.tb).flatMap(x=>Array.from({length:x.c},()=>Object.assign({},x)))),tpon:shuffle(T_PON.concat(T_PON).map(x=>Object.assign({},x))),tlaf:(shuffle([0,0,0,0]),[])};
   for(const [v,c] of [[1,16],[3,16],[5,16],[7,14],[8,12]])for(let i=0;i<c;i++)decks.atk.push(card('atk',{v}));
   for(const k in PAS)for(let i=0;i<PAS[k].c;i++)decks.pas.push(card('pas',{key:k}));
-  for(const k in TRE)if(!TRE[k].sp&&!TRE[k].guest&&!(k==='kingwill'&&!(cfg.tb>=2)))for(let i=0;i<TRE[k].c;i++)decks.tre.push(card('tre',{key:k}));
+  for(const k in TRE)if(!TRE[k].sp&&!TRE[k].guest&&!(k==='kingwill'&&!(cfg.tb>=2))&&!(k==='forecast'&&!cfg.sw))for(let i=0;i<TRE[k].c;i++)decks.tre.push(card('tre',{key:k}));
   shuffle(decks.atk);shuffle(decks.pas);shuffle(decks.tre);
   const specials=[];for(const k in TRE)if(TRE[k].sp)for(let i=0;i<TRE[k].sp;i++)specials.push(card('tre',{key:k,used:false}));
   const bossD={};
@@ -2686,6 +2725,7 @@ function newGame(cfg){
    }
   }
   if(G.seas)cfg.players.forEach((c,i)=>{if(!G.seas.includes(c.sea))c.sea=G.seas[i%2]});
+  G.swOn=cfg.sw?1:0;if(G.swOn)swInit();
   cfg.players.forEach((c,i)=>{
     const p={i,bot:!!c.bot,lv:c.lv||2,name:c.name,ch:c.ch,sea:c.sea,loc:c.sea+'1',berries:20,atk:[card('atk',{v:3}),card('atk',{v:5}),card('atk',{v:7})],pas:[],tre:[],task:null,pon:[],fl:4,skip:0,jail:0,bA:0,bU:0,guest:null,prev:c.sea+'1',
       cnt:{winP:0,winB:0,winD:0,winAny:0,moves:0},color:COLORS[i],poseidonUsed:false,ship:{hp:20,pers:false,lv:{pow:0,spd:0,dod:0}},laser:0,evq:0};
@@ -3128,8 +3168,8 @@ function incomeRoll(){
 function beginTurn(){
   const p=P();
   (G.marks=G.marks||[]).push({pi:p.i,n:G.logN||0,r:G.round,name:p.name});if(G.marks.length>80)G.marks.shift();
-  if(p.dolph>0&&G.apMod<0&&p.ch!=='nami')log('🐬 '+p.name+': дельфины выводят корабль из Прорыва Бездны, ОД не теряются.');
-  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,G.apMod):G.apMod)+shipAb(p,'ap'));G.apMax=G.ap;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
+  if(p.dolph>0&&apModOf(p)<0&&p.ch!=='nami')log('🐬 '+p.name+': дельфины выводят корабль из Прорыва Бездны, ОД не теряются.');
+  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,apModOf(p)):apModOf(p))+shipAb(p,'ap'));G.apMax=G.ap;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
   G.stolen=false;G.cardBought=false;G.endAfter=false;
   {const ol=outOf(p);if(ol){p.berries+=OUT_INCOME;log(p.name+': форпост на '+locName(ol)+' приносит '+TKN(OUT_INCOME)+'.')}}
   if(G.fire&&G.fire.by===p.i){log('Огненная стена на '+locName(G.fire.loc)+' гаснет.');G.fire=null}
@@ -3371,9 +3411,9 @@ function akainuPhaseOne(cb){
 }
 // ---------- N9: Аспид (появляется с картой «Прорыв Бездны») ----------
 const MONSTER={n:'Аспид',a:6,u:2};
-function spawnMonster(){ // король всплывает на соседнем острове у случайного игрока: у него он виден прямо с палубы
+function spawnMonster(pf){ // король всплывает на соседнем острове у случайного игрока: у него он виден прямо с палубы
   const ex=id=>id==='L'||id==='Z'||deadAt(id)||G.type[id]==='start'||!!(G.zun&&G.zun.cell===id)||!!RD(id)||!!(G.laftel&&G.laftel.anch&&G.laftel.anch.includes(id));
-  const opts=G.players.map(q=>({q,n:dkNeigh(q.loc).filter(id=>!ex(id)).sort()})).filter(o=>o.n.length);
+  const opts=G.players.filter(q=>!pf||pf(q)).map(q=>({q,n:dkNeigh(q.loc).filter(id=>!ex(id)).sort()})).filter(o=>o.n.length);
   if(!opts.length)return;
   const o=opts[d(opts.length)-1],loc=o.n[d(o.n.length)-1];G.monster={loc};
   log('🐉 Прорыв Бездны: из глубины всплыл Аспид рядом с игроком '+o.q.name+'. Он караулит '+locName(loc)+' (атака '+MONSTER.a+', уклонение '+MONSTER.u+').');
@@ -3469,6 +3509,7 @@ function endRound(cb){
   if(G.round>1&&(G.round-1)%GINT()===0&&G.gq&&G.gq.length)G.gdue=1;
   guardDueNow();
   // weather
+  if(swOn()&&!G.tut){swReveal(cb);return}
   if(!G.decks.weather.length){G.decks.weather=shuffle(G.weatherDiscard||[]);G.weatherDiscard=[]}
   const w=G.tut?null:G.decks.weather.shift();
   const busterList=[];
@@ -3722,9 +3763,57 @@ function passCards(p,tgt){
 // ---------- Операция «Рубеж»: бой кораблей с кораблём Рубежа вместо мгновенной тюрьмы ----------
 const BC_BOSS=[{n:'Солдат Рубежа',rew:5,odd:.7},{n:'Капитан Рубежа',rew:10,odd:.5},{n:'Страж Рубежа',rew:15,odd:.3},{n:'Гончая Рубежа',rew:25,odd:.15}];
 function busterFights(list,n,cb){
-  const q=list.shift();
-  if(!q)return cb();
-  busterFight(q,n,()=>busterFights(list,n,cb));
+  const it=list.shift();
+  if(!it)return cb();
+  const q=it.q||it,nn=it.n!=null?it.n:n; // по морям у каждого своё выпавшее число
+  busterFight(q,nn,()=>busterFights(list,n,cb));
+}
+// ---------- погода по морям: конец раунда ----------
+function swReveal(cb){
+  const seas=swSeas(),busterList=[],rev={};let zunDone=false;
+  G.swAp={};G.swBn={};
+  for(const sea of seas){const S=G.sw[sea],w=S.q.shift();S.q.push(swDraw(sea));S.cur=w;rev[sea]=w;(G.weatherDiscard=G.weatherDiscard||[]).push(w)}
+  G.lastWeather=rev[seas[0]];
+  const belt=seas.filter(x=>rev[x].k==='belt');
+  if(G.monster&&!belt.includes(seaOf(G.monster.loc))){G.monster=null;log('Прорыв Бездны закончился: Аспид ушёл на глубину.')}
+  for(const sea of seas){
+    const w=rev[sea],WI=WEATHER_INFO[w.k],show=swShow(sea),SN=SEAS[sea],mine=q=>seaOf(q.loc)===sea;
+    log('Погода: '+SN+' — '+w.n+'.');LOGCAP=[];
+    if(w.k==='belt'&&!G.monster)spawnMonster(q=>seaOf(plocOf(q))===sea);
+    if(show)fxEvent({stage:'pre',wk:w.k,cat:'Карта погоды · '+SN,icon:WI.i,title:w.n,desc:WI.d});
+    if(w.k==='zun'){if(!zunDone){zunDone=true;moveZunToSea(sea)}else log('Рексус уже сменил место в этом раунде.')}
+    if(w.k==='tarai')G.swAp[sea]=1;
+    if(w.k==='belt')G.swAp[sea]=-1;
+    if(w.k==='aqua'){const n=d(12);if(show)fxRoll('Погода · Аквапояс · '+SN,[n],12);log('Бросок 1d12: '+n+'. Флаги на локациях №'+n+' в море «'+SN+'» смываются.');
+      for(const l of Object.keys(G.flags)){if(seaOf(l)!==sea||numOf(l)!==n)continue;const o=G.players[G.flags[l]];if(o.ch==='nami'){log('Флаг Наоми устоял (иммунитет).');continue}if(o.dolph>0){log('🐬 Флаг '+o.name+' устоял: дельфины гасят волну.');continue}if(outAt(l)){log('Форпост '+o.name+' на '+locName(l)+' выстоял.');continue}delete G.flags[l];o.fl++;log('Флаг '+o.name+' на '+locName(l)+' смыт.')}}
+    if(w.k==='buster'){const n=d(12);G.swBn[sea]=n;G.busterN=n;if(show)fxRoll('Погода · Операция «Рубеж» · '+SN,[n],12);log('Бросок 1d12: '+n+'. Локации №'+n+' в море «'+SN+'» бомбардируются!');
+      const hit=q=>!(q.ch==='nami'||q.loc==='Z'||q.loc==='L'||!mine(q)||numOf(q.loc)!==n);
+      for(const l of Object.keys(G.flags)){if(seaOf(l)!==sea||numOf(l)!==n)continue;const o=G.players[G.flags[l]];if(o.ch==='nami')continue;if(outAt(l)){log('Форпост '+o.name+' на '+locName(l)+' выстоял.');continue}
+        if(o.loc===l&&hit(o)&&!hasTre(o,'key')){log('Флаг '+o.name+' на '+locName(l)+' под обстрелом: исход решит бой с кораблём Рубежа.');continue}
+        delete G.flags[l];o.fl++;log('Флаг '+o.name+' на '+locName(l)+' сгорел.')}
+      for(const q of G.players){if(!hit(q))continue;if(hasTre(q,'key')){log(q.name+': Ключ от Тюрьмы спасает от тюрьмы.');continue}busterList.push({q,n})}}
+    if(w.k==='storm')for(const q of G.players){
+      if(q.ch==='nami'||q.loc==='Z'||q.loc==='L'||!mine(q))continue;
+      if(q.dolph>0){log('🐬 '+q.name+': дельфины удерживают корабль, шторм его не уносит.');continue}
+      const opts=nbrsOf(q).filter(x=>x!=='Z'&&x!=='L'&&G.type[x]&&!['dozor','battle','jail'].includes(G.type[x]));
+      if(opts.length){const t=opts[d(opts.length)-1];q.prev=q.loc;q.loc=t;q.sea=seaOf(t);log(q.name+' унесён штормом на '+locName(t)+'.')}
+    }
+    const wl=LOGCAP.filter(l=>!/^Бросок 1d12|^Погода:/.test(l));LOGCAP=null;
+    if(w.k==='tarai')wl.unshift('Игроки в море «'+SN+'» получают +1 ОД на этот раунд.');
+    if(w.k==='belt')wl.unshift('Игроки в море «'+SN+'» теряют 1 ОД на этот раунд.');
+    if(w.k==='zun'&&!wl.length)wl.push('Рексус сменил место.');
+    if(show&&w.k!=='still')fxEvent({snd:w.k,wk:w.k,stage:'post',cat:'Карта погоды · '+SN,icon:WI.i,title:w.n,lines:wl.length?wl:['Никто не пострадал.']});
+  }
+  const after=()=>searchStep(()=>huntPhase(cb));
+  if(busterList.length)busterFights(busterList,null,after);else after();
+}
+function swForecast(p){ // карта «Прогноз погоды» / способность Наоми: личное окно, в журнале только факт
+  log('🔮 '+p.name+' смотрит прогноз погоды на два раунда вперёд.');
+  const ic=w=>w.k==='zun'?'🏝️':WEATHER_INFO[w.k].i,nm=w=>esc(w.k==='zun'?'Рексус':w.n);
+  const cell=w=>w?'<td><span class="fci">'+ic(w)+'</span> '+nm(w)+'</td>':'<td class="fcn">—</td>';
+  const rows=swSeas().map(s=>'<tr><th>'+esc(SEAS[s])+'</th>'+cell(G.sw[s].cur)+cell(G.sw[s].q[0])+cell(G.sw[s].q[1])+'</tr>').join('');
+  const html='<table class="fct"><thead><tr><th></th><th>Сейчас</th><th>Следующий раунд</th><th>Через раунд</th></tr></thead><tbody>'+rows+'</tbody></table><div class="small">Прогноз точный: хранители на погоду не влияют.</div>';
+  ask('info',{who:p.i,title:'Прогноз погоды',html,opts:[{label:'Закрыть',run:()=>{}}]});
 }
 function busterFight(q,n,next){
   const bi=d(4)-1,B=BC_BOSS[bi],loc=q.loc,hasF=G.flags[loc]!=null&&G.flags[loc]===q.i;
@@ -4353,8 +4442,8 @@ function huntPhase(cb){
     if(!(G.hunt||[]).includes(h))return step();
     const q=G.players[h.tg],by=G.players[h.by];
     if(!q.pon.length){G.hunt.splice(G.hunt.indexOf(h),1);by.berries+=h.pr;log('Охотник за головами прекращает охоту: у '+q.name+' больше нет первоисточников. '+by.name+' получает назад '+TKN(h.pr)+'.');return step()}
-    const wk=G.lastWeather&&G.lastWeather.k;
-    if(wk==='buster'&&h.loc&&numOf(h.loc)===G.busterN){log('Охотник за головами попал под Операцию «Рубеж» и пропускает раунд.');return step()}
+    const hw=swOn()?(h.loc&&h.loc!=='Z'&&h.loc!=='L'?swCur(seaOf(h.loc)):null):G.lastWeather,wk=hw&&hw.k,hbn=swOn()?G.swBn[h.loc&&seaOf(h.loc)]:G.busterN;
+    if(wk==='buster'&&h.loc&&numOf(h.loc)===hbn){log('Охотник за головами попал под Операцию «Рубеж» и пропускает раунд.');return step()}
     if(wk==='storm'&&h.loc!=='Z'){const o=(ADJ[h.loc]||[]).filter(x=>x!=='Z'&&x!=='L'&&!deadAt(x));if(o.length)h.loc=o[d(o.length)-1]}
     let n=2+(wk==='tarai'?1:0)-(wk==='belt'?1:0);
     const tgt=huntLoc(q.loc);
@@ -4582,6 +4671,8 @@ function useTre(p,c){
     const o=SEAK.filter(s=>!deadAt(s+n)&&!['jail','dozor','battle'].includes(G.type[s+n])&&s+n!==G.zun.cell).map(s=>({label:SEAS[s]+' '+n,loc:s+n,run:()=>{discardCard(p,c);setZun(s+n)}}));
     o.push({label:'Отмена',run:()=>{}});
     ask('pickloc',{who:p.i,title:'Древний путь Рексуса',text:'В какое море?',opts:o,pick:o.filter(x=>x.loc).map(x=>x.loc)});
+  }else if(c.key==='forecast'){
+    discardCard(p,c);swForecast(p);
   }else if(c.key==='kingwill'){
     discardCard(p,c);kingWill(p,'Воля Владыки');
   }else if(c.key==='dandan'){
@@ -4690,6 +4781,7 @@ function actions(){
       }
     }
   }
+  if(p.ch==='nami'&&swOn())A.push({g:'fire',label:'🔮 Прогноз погоды: все моря на 2 раунда'+(p.fcUsed?' · использован':' (раз за игру)'),dis:!!p.fcUsed,run:()=>{p.fcUsed=true;swForecast(p)}});
   if(p.ch==='roger'){
     const cd=(p.kwR==null)?0:Math.max(0,3-(G.round-p.kwR));
     A.push({g:'fire',label:'👑 Воля Владыки: всё твоё море и всадник пропускают ход (1 ОД)'+(cd?' · через '+cd+' р.':''),dis:ap<1||cd>0||p.loc==='Z'||p.loc==='L',run:()=>{G.ap-=1;p.kwR=G.round;kingWill(p,'Воля Владыки',true)}});
@@ -4750,6 +4842,7 @@ function actions(){
   // treasure
   for(const c of p.tre){
     const T=TRE[c.key];
+    if(c.key==='forecast')add('tre','Сыграть: '+T.n,()=>useTre(p,c),!swOn());
     if(['vivre','ancient'].includes(c.key))add('tre','Сыграть: '+T.n,()=>useTre(p,c),!G.zun||ap<(T.ap||0));
     if(c.key==='laxus')add('tre','Сыграть: Лаксус — громовой дождь',()=>useTre(p,c));
     if(c.key==='gojo'&&!c.active&&!c.dom&&!G.coop){for(const q of G.players)if(q!==p&&q.loc!=='Z'&&q.loc!=='L'&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('tre','Годжо: расширение пространства — вызвать на дуэль '+pname(q)+' (1 ОД)',()=>{G.ap-=1;G.tm.pvp++;c.dom=1;log(p.name+' раскрывает расширение пространства (Годжо) и вызывает '+q.name+' на дуэль в любом море.');startPvp(p.i,q.i)},ap<1||G.duels>=3)}
@@ -5546,7 +5639,7 @@ function topHtml(){
   const st='<span class="pill pl-me"><span class="avw sm" style="--pc:'+p.color+'">'+av(p.ch)+'</span><span class="tx">'+esc(pname(p))+'</span></span>'+turnPill()
     +'<span class="pill">ОД '+dots+(G.ap>0?'':'<b>0</b>')+'</span><span class="pill gold"><i class="coin"></i>'+me.berries+' Б</span>'
     +(iceOn()?'<span class="pill">❄ Заморожено: '+esc((G.iceLocs||[]).map(locName).join(', '))+'</span>':'')+ridersAll().map((r=>'<span class="pill pill-ak"><span class="avw sm" style="--pc:'+ADMS[r.adm||G.adm||'akainu'].col+'">'+av(r.adm||G.adm||'akainu')+'</span>'+ADMS[r.adm||G.adm||'akainu'].short+': '+esc(locName(r.loc))+(r.stun>0?' 💫':'')+'</span>')).join('')+(G.roll?'<span class="pill">Кубики '+G.roll[0]+' + '+G.roll[1]+' = '+(G.roll[0]+G.roll[1])+'</span>':'')
-    +(G.lastWeather?'<span class="pill" title="'+esc(G.lastWeather.n)+'">Погода: '+esc(G.lastWeather.n.split(':')[0])+'</span>':'')
+    +((w=>w?'<span class="pill" title="'+esc(w.n)+'">Погода: '+esc(w.n.split(':')[0])+'</span>':'')(swOfP(p)))
     +(NET.on&&NET.code?'<span class="pill">Комната '+NET.code+(NET.me>=0?' · вы: '+esc(G.players[NET.me].name):' · наблюдатель')+'</span>':'');
   return mobHead()+'<div class="tp-l"><span class="title">Бездна</span><span class="pill rnd">Раунд '+G.round+'</span>'+(G.mode&&G.mode!=='std'?'<span class="pill" title="'+esc(modeOf().d)+'">'+esc(modeOf().n)+'</span>':'')+'</div>'
     +'<div class="tp-st">'+st+'</div>'
@@ -5563,6 +5656,7 @@ function sideHtml(){
   const humP=G.players.filter(q=>!q.bot),solo=!NET.on&&humP.length===1; // V158: в игре с ботами инвентарь человека виден всегда
   const showHand=NET.on?!!meP:(solo||UI.viewer===p.i||G.players.length===1);
   const myTurn=!NET.on||viewer===NET.me;
+  const ABL=!document.documentElement.classList.contains('abold');
   h='<div class="card pr1'+(myTurn?' go':' wait')+'">'+(isMob()?'<h3 class="mh">Действия</h3>':'<h3><span class="pn">1</span>'+(myTurn?'Ваш ход: ':'Ход: ')+esc(pname(p))+'<span class="pbadge">'+(myTurn?'действуйте здесь':'ожидание')+'</span></h3>');
   if(NET.on&&viewer!==NET.me){h+='<div class="small">Сейчас решение за игроком '+esc(pname(G.players[viewer]))+'. Ваши действия появятся, когда дойдёт очередь.</div>'}
   else if(botTurnLock()){h+='<div class="small">Сейчас ходит '+esc(pname(G.players[viewer]))+'. Ваши действия появятся, когда дойдёт очередь.</div>'}
@@ -5572,13 +5666,14 @@ function sideHtml(){
     if(isMob()){ // V156: «Действия» на телефоне — ходы лентой, остальное сеткой
       const all=ACTS.map((a,i)=>[a,i]).filter(([a])=>!a.far);
       const B=([a,i],cl)=>'<button class="btn act'+(cl||'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+actLbl(a.label)+'</button>';
-      const mv=all.filter(([a])=>a.g==='move'),oth=all.filter(([a])=>a.g!=='move'&&a.g!=='end'),en=all.filter(([a])=>a.g==='end');
+      const mv=all.filter(([a])=>a.g==='move'),oth=all.filter(([a])=>a.g!=='move'&&a.g!=='end'&&!(ABL&&a.g==='fire')),en=all.filter(([a])=>a.g==='end');
       if(mv.length)h+='<div class="blk g-move"><div class="bt">Куда плыть</div><div class="mrow">'+mv.map(x=>B(x)).join('')+'</div></div>';
       if(oth.length)h+='<div class="blk g-acts"><div class="mgrid">'+oth.map(x=>B(x,' k-'+x[0].g)).join('')+'</div></div>';
       if(document.body.classList.contains('console')&&dealCan()>=0&&!G.coop){const dl=G.players.filter(q=>q.i!==dealCan());if(dl.length)h+='<div class="blk g-deal"><div class="mgrid">'+dl.map(q=>'<button class="btn act dealb" data-deal="'+q.i+'">🤝 Сделка: '+esc(q.name)+'</button>').join('')+'</div></div>'}
       if(en.length)h+='<button class="endfab'+(G.ap===0?' hot':'')+'" data-a="'+en[0][1]+'"'+(en[0][0].dis?' disabled':'')+' aria-label="Закончить ход" title="Закончить ход"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/></svg><span>Конец хода</span></button>';
     }else
     for(const g of Object.keys(groups)){
+      if(ABL&&g==='fire')continue;
       const items=ACTS.map((a,i)=>[a,i]).filter(([a])=>a.g===g&&!a.far);
       if(!items.length)continue;
       h+='<div class="blk g-'+g+'">'+(groups[g]?'<div class="bt">'+groups[g]+'</div>':'')+'<div class="row">'+items.map(([a,i])=>'<button class="btn act'+(g==='end'?(G.ap===0?' primary':''):'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+actLbl(a.label)+'</button>').join('')+'</div></div>';
@@ -5586,9 +5681,16 @@ function sideHtml(){
   }
   h+='</div>';
   if(showHand)h+=handHtml(NET.on?meP:solo?humP[0]:p);
+  if(ABL&&!(NET.on&&viewer!==NET.me)&&!botTurnLock()&&!(G.pending&&G.pending.type!=='prep'))h+=abilHtml();
   h+=hPlayers;
   h+='<div class="card pr4"><h3><span class="pn">4</span>Журнал<button class="btn logx" data-logx aria-label="Закрыть журнал">✕</button></h3><div id="log">'+logGroups()+'</div></div>';
   return h;
+}
+function abilHtml(){ // способность персонажа отдельно от основных действий и ниже инвентаря (откат: ?abold=1)
+  const it=ACTS.map((a,i)=>[a,i]).filter(([a])=>a.g==='fire'&&!a.far);
+  if(!it.length)return'';
+  const mob=isMob();
+  return '<div class="card pr1 abil">'+(mob?'<h3 class="mh">Способность</h3>':'<h3>Способность</h3>')+'<div class="blk g-fire"><div class="'+(mob?'mgrid':'row')+'">'+it.map(([a,i])=>'<button class="btn act'+(mob?' k-fire':'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+actLbl(a.label)+'</button>').join('')+'</div></div></div>';
 }
 function handHtml(p){
   const cnt={};for(const c of p.atk)cnt[c.v]=(cnt[c.v]||0)+1;
@@ -5637,7 +5739,7 @@ function pendingHtml(){
     ACTS.forEach((a,i)=>{if(!a.loc)h+='<button class="btn" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+esc(a.label)+'</button>'});
     return h+'<button class="btn" data-ui="picklist">Выбрать из списка</button></div></div></div>';
   }
-  let h='<div class="ov"><div class="modal"><h2>'+esc(pe.title||'Выбор')+'</h2>'+(pe.text?'<div>'+esc(pe.text)+'</div>':'')+'<div class="grp">';
+  let h='<div class="ov"><div class="modal"><h2>'+esc(pe.title||'Выбор')+'</h2>'+(pe.text?'<div>'+esc(pe.text)+'</div>':'')+(pe.html||'')+'<div class="grp">';
   ACTS.forEach((a,i)=>{h+='<button class="btn'+(a.img?' wimg':'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+(a.img?'<img class="shi" loading="lazy" alt="" src="'+a.img+'">':'')+(a.img?'<span>'+esc(a.label)+'</span>':esc(a.label))+'</button>'});
   if(pe.type==='pickloc'&&retr)h+='<button class="btn" data-ui="pickmap">Выбрать на карте</button>';
   return h+'</div></div></div>';
@@ -5856,7 +5958,7 @@ function helpHtml(){
   +'<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'
   +'<li>Колоды заданий: ивентовые (27 карт), первоисточников (4) и Бездны (4) — ваши карты. Награды за ивентовые я пересчитал в масштаб игры (10–35 токенов), условия сформулированы по тексту карт; спорное место (счёт 2:0 для «Безупречной победы») — моё допущение.</li>'
   +'<li>Игра по сети: у всех одинаковый seed, по сети передаются только решения игроков, каждое устройство пересчитывает партию само. Карты на руке других игроков в интерфейсе не показываются, но технически хранятся на устройстве (от читерства через консоль браузера защиты нет). Для записи ходов каждому нужен доступ Contributor.</li>'
-  +'<li>Погода: Аквапояс ×6, Операция «Рубеж» ×4, Затишье ×6, Рексус ×4 (по морю), Прорыв Бездны ×5 (−1 ОД всем на раунд), Шторм Бездны ×6 (все уходят на случайную безопасную соседнюю локацию), Длань Морей ×6 (+1 ОД всем на раунд). Наоми защищена от негативных эффектов погоды. Эффект на ОД действует в раунде после карты. При бомбардировке «Рубеж» игроки на острове сражаются с кораблём Рубежа (солдат, капитан, страж или гончая; награда 5/10/15/25 токенов): поражение — тюрьма на 2 хода и сгоревший флаг.</li>'
+  +'<li>Погода: Аквапояс ×6, Операция «Рубеж» ×4, Затишье ×6, Рексус ×4 (по морю), Прорыв Бездны ×5 (−1 ОД всем на раунд), Шторм Бездны ×6 (все уходят на случайную безопасную соседнюю локацию), Длань Морей ×6 (+1 ОД всем на раунд). Наоми защищена от негативных эффектов погоды. У каждого моря своя погода: карта открывается для каждого моря отдельно и действует только на игроков и локации этого моря (Рексус приходит в море, где выпал). Карта сокровищ «Прогноз погоды» и способность Наоми (раз за игру) показывают погоду всех морей на 2 раунда вперёд. Эффект на ОД действует в раунде после карты. При бомбардировке «Рубеж» игроки на острове сражаются с кораблём Рубежа (солдат, капитан, страж или гончая; награда 5/10/15/25 токенов): поражение — тюрьма на 2 хода и сгоревший флаг.</li>'
   +'<li>Пожиратель Миров один на всю игру: его получает первый, кто победил Гончую Рубежа (4 ур.); после использования карта уходит из игры. Остальные особые карты сокровищ покупаются как обычные, но неактивны, пока вы не победите в дуэли персонажа, указанного на карте (его А/У напечатаны на карте): действие «Сразиться за карту» из руки, 0 ОД, считается в лимит 3 дуэлей. Для карт с пометкой проигрыш — карта уходит в сброс.</li>'
   +'<li>Выложенные пассивные карты и открытые карты атаки после дуэли уходят в сброс; невскрытые карты атаки возвращаются в руку. Карты сокровищ с характеристиками остаются, если в тексте не сказано иное. Карты сокровищ с характеристиками (А/У) работают как 3-я пассивка; суммы по картам: Ловушка 15, Расписка 10, подпольный рынок −10.</li>'
   +'<li>Гости: в партию выкладывается один из четырёх (Лаксус, Нацу, Сон Джин Ву, Сатору Годжо), покупается за 80 токенов как карта сокровищ (3-я пассивка). Гостевая карта слишком сильна, поэтому после первого использования (одной дуэли или громового дождя Лаксуса) она уходит в сброс навсегда: достать её оттуда, в том числе Мусорщиками, нельзя. Реверс: −3 к итогу соперника и +3 к вашей следующей карте. Контур уклонения: +2 к уклонению. Контур усиления: 5 токенов один раз за дуэль, +3 к атаке в каждом раунде. Годжо можно применить дважды: сначала «расширение пространства» (вызов на дуэль любого игрока в любом море, 1 ОД), потом как пассивку +10 к атаке; после дуэли с пассивкой карта в сбросе навсегда.</li>'
@@ -6753,7 +6855,7 @@ function dkArt(id){
   if(t==='qloc')return QLOC_ART?'qloc':'fog'; // откат: ?qlart=0 или localStorage.qlart=0
   return DK_ART[t]?t:'base';
 }
-function dkWeather(){const k=G.lastWeather&&G.lastWeather.k;return DK_BG[k]!=null?k:'still'}
+function dkWeather(q){const w=swOfP(q||P()),k=w&&w.k;return DK_BG[k]!=null?k:'still'}
 function dkNeigh(loc){let b=(loc==='Z'?(G.zun?ADJ[G.zun.cell]:[]):ADJ[loc])||[];if(loc!=='Z'&&G.zun)b=b.map(x=>x===G.zun.cell?'Z':x);return b.filter((x,i)=>x&&x!==loc&&b.indexOf(x)===i&&!iceEdge(loc,x)&&!(G.seas&&x!=='L'&&x!=='Z'&&!G.seas.includes(x[0])))}
 function dkLabel(id,far){
   if(isQ(id)&&G.type[id]==='qloc')return {top:'❓ Мини-игра',sub:far?SEAS[seaOf(id)]:'вход '+QL_COST+' т',c:'#d9ccff'};
@@ -6889,7 +6991,7 @@ function dkRender(){
   el.hidden=false;
   el.classList.toggle('dkdark',!!DK.dark);
   const W=Math.round(el.clientWidth)||360,H=Math.round(el.clientHeight)||600;
-  const wk=dkWeather(),mine=picks.length&&(!NET.on||viewerNeeded()===NET.me);
+  const wk=dkWeather(p),mine=picks.length&&(!NET.on||viewerNeeded()===NET.me);
   const near=neigh.filter(x=>dkSea(x)===dkSea(p.loc)||x==='Z'||x==='L').sort((a,b)=>nodeNum(a)-nodeNum(b));
   const far=neigh.filter(x=>!near.includes(x)).concat([...SKY].filter(x=>!neigh.includes(x))).sort();
   const st=id=>[id,dkArt(id),G.flags[id],playersAt(id).map(q=>q.i).join(''),G.akainu&&G.akainu.loc===id?1:0,G.monster&&G.monster.loc===id?1:0,outAt(id)?'o'+outAt(id).pon.length:'',(G.hunt||[]).some(h=>h.loc===id)?1:0,picks.includes(id)?1:0,G.dead&&G.dead[id]?1:0].join(':');
@@ -7754,7 +7856,7 @@ function netRebuild(){
   const all=[];for(let i=0;NET.remote[i];i++)all.push(...NET.remote[i]);
   NET.desync=false;NET.err='';NET.log=[];
   window.__nor=true;seedv=NET.meta.seed|0;
-  newGame({players:NET.meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:NET.meta.wseed,mode:NET.meta.mode,tb:NET.meta.tb});
+  newGame({players:NET.meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:NET.meta.wseed,mode:NET.meta.mode,tb:NET.meta.tb,sw:NET.meta.sw?1:0});
   UI.viewer=NET.me;
   try{for(const str of all){const {m,h}=decMove(str);doMove(m,true);NET.log.push(str);if(hashState()!==h){NET.desync=true;break}}}
   catch(e){NET.desync=true;NET.err='Не удалось пересчитать: '+(e&&e.message||e)}
@@ -7764,7 +7866,7 @@ function startOnline(meta){
   NET.log=[];NET.remote={};NET.desync=false;NET.err='';
   NET.me=meta.players.findIndex(p=>p.uid===NET.uid);
   window.__nor=true;seedv=meta.seed|0;
-  newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});
+  newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb,sw:meta.sw?1:0});
   window.__nor=false;UI.viewer=STREAM.on?0:NET.me;
   NET.unsub.push(NET.db.collection('games/'+NET.code+'/moves').onSnapshot(onMoves,e=>{NET.err='Связь с партией потеряна: '+(e&&e.message||e);render()}));
   render();
@@ -7787,7 +7889,7 @@ function streamSide(){
 
 // палуба одного игрока для трансляции: только картинка, без плашек и управления
 function tvScene(q,W,H){
-  const wk=dkWeather(),neigh=dkNeigh(q.loc);
+  const wk=dkWeather(q),neigh=dkNeigh(q.loc);
   const near=neigh.filter(x=>dkSea(x)===dkSea(q.loc)||x==='Z'||x==='L').sort((a,b)=>nodeNum(a)-nodeNum(b));
   const far=neigh.filter(x=>!near.includes(x)).sort();
   const hf=DK_BG[wk],bs=Math.max(W/1080,H/1935),bw=1080*bs,bh=1935*bs;
@@ -7919,7 +8021,7 @@ async function netJoin(code,create){
     const snap=await mref.get();
     if(create){
       if(snap.exists){NET.busy=false;return netJoin(genCode(),true)}
-      await mref.set({host:NET.uid,status:'lobby',mode:'std',ts:Date.now(),wseed:1+Math.floor(Math.random()*2e9)});
+      await mref.set({host:NET.uid,status:'lobby',mode:'std',ts:Date.now(),sw:SW_ON?1:0,wseed:1+Math.floor(Math.random()*2e9)});
     }else if(!snap.exists){NET.err='Комната «'+code+'» не найдена';NET.busy=false;render();return}
     NET.code=code;NET.stage='room';NET.started=false;
     try{localStorage.setItem('gl_room',code);localStorage.setItem('gl_name',NET.name)}catch(e){}
@@ -8713,7 +8815,7 @@ function backStep(){
   });
 })();
 window.PADTURN=()=>{try{return G?G.cur:-1}catch(e){return -1}};
-window.__acts=()=>ACTS;window.__g={ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__acts=()=>ACTS;window.__g={newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},

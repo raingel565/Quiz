@@ -4,7 +4,7 @@
 
 ## ⚠ Тяжёлые строки (картинки base64) — НЕ читать Read-ом, а при grep резать `| cut -c1-160`
 
-Строки: 2123, 2124, 2125, 2126, 2127, 2128, 2129, 2130, 2131, 2132, 2133, 2134, 2135, 2136, 2137, 2138, 2139, 2140, 2141, 2142, 2143, 2187, 2190, 5769, 6480 (всего 25, ~637 КБ). Это таблица `SHIPS` и подобные.
+Строки: 2188, 2189, 2190, 2191, 2192, 2193, 2194, 2195, 2196, 2197, 2198, 2199, 2200, 2201, 2202, 2203, 2204, 2205, 2206, 2207, 2208, 2253, 2256, 5920, 6632 (всего 25, ~638 КБ). Это таблица `SHIPS` и подобные.
 
 ## Главные якоря (куда смотреть)
 
@@ -30,75 +30,81 @@
 
 ## Блоки index.html (style/script)
 
-5:`<script type="importmap">{"imp` · 6:`<script type="module" src="ass` · 7:`<script>window.GL_NOVOX=1;</sc` · 8:`<script>/* десктоп: игра живёт` · 22:`<style>` · 2070:`</style>` · 2073:`<script src="assets/ships.js?v` · 2074:`<script src="assets/duel-scene` · 2075:`<script src="assets/deck/sea.j` · 2076:`<script>` · 8849:`</script>`
+5:`<script>try{if(/[?&]abold=1/.t` · 6:`<script>try{if(/[?&]lbold=1/.t` · 7:`<script>try{if(/[?&]gal=1/.tes` · 8:`<script>try{if(/[?&]dsold=1/.t` · 9:`<script type="importmap">{"imp` · 10:`<script type="module" src="ass` · 11:`<script>window.GL_NOVOX=1;</sc` · 12:`<script>/* десктоп: игра живёт` · 26:`<style>` · 2135:`</style>` · 2138:`<script src="assets/ships.js?v` · 2139:`<script src="assets/duel-scene` · 2140:`<script src="assets/deck/sea.j` · 2141:`<script>` · 9018:`</script>`
 
 ## Разделы и функции верхнего уровня (имя:строка)
 
 ### (начало) (с 1)
 
-### Soft dark theme: выпуклые панели, градиенты, мягкие тени (с 244)
+### Soft dark theme: выпуклые панели, градиенты, мягкие тени (с 248)
 
-### блоки и микроблоки (с 304)
+### блоки и микроблоки (с 308)
 
-### V67: заставка при входе (с 393)
+### V67: заставка при входе (с 397)
 
-### V44: графит + золото, интерфейс в стиле gaming-app (с 766)
+### V44: графит + золото, интерфейс в стиле gaming-app (с 771)
 
-### V45: окно дуэли — ровная сетка (с 859)
+### V45: окно дуэли — ровная сетка (с 864)
 
-### V46: выбор персонажа и моря — шаги (с 875)
+### V46: выбор персонажа и моря — шаги (с 880)
 
-### V47: счётчик «в игре сейчас» (с 896)
+### V47: счётчик «в игре сейчас» (с 901)
 
-### V48: зал славы (с 904)
+### V48: зал славы (с 909)
 
-### V49: Кинг — огненная стена (с 916)
+### V49: Кинг — огненная стена (с 922)
 
-### V51: босс Адская гончая (с 921)
+### V51: босс Адская гончая (с 927)
 
-### стартовый экран (лобби) (с 926)
+### стартовый экран (лобби) (с 932)
 
-### режим трансляции (ТВ): карта и журнал (с 1000)
+### режим трансляции (ТВ): карта и журнал (с 1006)
 
-### дуэль: аккуратная вёрстка (N28) (с 1082)
+### дуэль: аккуратная вёрстка (N28) (с 1088)
 
-### КИБЕР-ТЕМА: стартовое меню, режимы, выбор героев (N164) (с 1698)
+### галерея временно скрыта (13.12). Вернуть: ?gal=1 или localStorage.gal=1 (с 1120)
 
-### КИБЕР-ТЕМА: весь интерфейс (N165) (с 1825)
+### дуэль: компактный вид (N353, 12.12). Откат: ?dsold=1 или localStorage.dsold=1 (с 1122)
 
-### N304: новый вид стартового экрана (макет от Максима). Откат: ?ui=old или localSt (с 1884)
+### КИБЕР-ТЕМА: стартовое меню, режимы, выбор героев (N164) (с 1748)
 
-### N305: спокойный, компактный вид стартового экрана (в духе Apple) (с 1978)
+### КИБЕР-ТЕМА: весь интерфейс (N165) (с 1875)
 
-### Спокойный интерфейс остальной игры (в духе стартового экрана). Откат: ?ui=old ил (с 2022)
-isQ:2087, oppImg:2113, dk3dCv:2116, dkShipArt:2117, av:2144, activeC:2180, islOf:2189, seedv:2228, rnd:2229, d:2230, shuffle:2231, card:2233, link:2236, rebuildAdj:2237, mulb:2249, segX:2250, segDist:2251, genWorld:2253, setWorld:2327, worldFor:2331, worldDist:2332, baseGraph:2340, seaOf:2341, P:2344, SFX:2371, coinSnd:2494, coinWatch:2495, fxSnd:2496, logSnd:2497, logGroups:2525, logOpen:2532, toastTick:2545, toastClose:2553, toastSync:2554, toastPush:2555, logBanner:2591, logTn:2593, log:2594, lgViewer:2596, lgv:2597, logP:2598, pname:2599, typeOf:2600, isCombat:2601, baseStat:2604, shipAb:2606, stats:2607, newGame:2609, pay:2673, recycleAtk:2674, drawDeck:2675, drawFor:2682, cfull:2693, cname:2701, cdesc:2709, ask:2710, optsOf:2717, deadAt:2718, iceOn:2719, iceEdge:2720, walled:2721, nbrsOf:2722, revealed:2730, drawToken:2731, guardPlace:2745, GINT:2759, guardSpawn:2760, guardOpen:2766, guardDueNow:2767, guardNext:2770, guardMove:2775, ponRestore:2785, guardRelocate:2789, nodeNum:2805, locName:2806, flagCount:2807, playersAt:2808, gA:2814, gLimit:2815, guardFree:2817, guardOk:2818, mgMount:2821, mgFinish:2833, mgDraw:2840, keyVid:2884, guardTake:2903, guardP:2917, guardTrial:2919, gtOpen:2932, guardMind:2941, qlAvail:2949, qlStart:2950, qlGo:2954, qlWin:2959, kidDuel:2963, arrive:2975, tokenFx:2996, resolveFog:3012, hasTre:3019, jailEntry:3020, discardCard:3035, discardTre:3040, discardTre2:3050, TKN:3052, incomeRoll:3056, beginTurn:3079, galRoll:3110, eggOk:3112, penRoll:3113, dolRoll:3115, catRoll:3117, startTurnMain:3118, endTurn:3119, ridersAll:3140, RD:3141, adm:3142, plocOf:3144, akPath:3145, hardJail:3151, akainuDuels:3158, riderSeas:3169, lavaRain:3170, kizaruBlind:3206, fujiMarks:3225, admRetreat:3241, admDefeat:3246, akainuPhase:3262, akainuPhaseOne:3284, spawnMonster:3325, monsterReward:3333, startMonsterFight:3343, outAt:3365, outOf:3366, ponStored:3367, ponN:3368, outDrop:3369, outStorm:3370, outGate:3404, endRound:3414, isDock:3462, bdgK:3463, shipOf:3464, shipSteps:3465, shipName:3466, shipSync:3467, shipNew:3468, fleetOf:3469, shipOwned:3470, shipCount:3472, shipTaken:3473, shipShop:3474, giveLaser:3475, shipInfo:3476, shipLine0:3480, dockOpen:3481, dockBuy:3492, dockSwap:3500, dockUp:3508, ndKey:3522, ndWhy:3524, ndCan:3536, navalChallenge:3537, navalFightBot:3548, navalFight:3556, navalDone:3563, finShip:3580, imuFight:3596, teamSide:3612, teamApply:3617, teamPreps:3622, imuCoop:3623, imuTeam:3624, tkOk:3647, passItems:3648, passMenu:3654, passCards:3665, busterFights:3675, busterFight:3680, shipMount:3698, ndStart:3718, ndStop:3739, moveZunToSea:3754, setZun:3759, modeOf:3770, ownersKey:3772, searchStep:3773, doSearchEasy:3791, doSearchRoll:3807, rogerGold:3832, checkLaftelArrival:3839, coopLose:3845, win:3846, giveTask:3848, taskDone:3853, checkTasks:3868, giveCards:3880, statRoom:3884, mileGive:3885, mileStep:3889, treLeft:3893, giveRearm:3894, applyOpt:3899, taskReward:3906, evT:3911, evSlot:3912, cancelTask:3913, taskEvent:3917, marchCheck:3932, completeTask:3936, prepKey:3947, validPrep:3948, randomPrep:3958, sideFromPrep:3968, runDuel:3975, applyDuelCards:4033, duelChoice:4047, manualOk:4053, duelProbe:4054, duelDry:4055, mdClose:4056, mdKey:4058, manualDuel:4059, reqPrep:4157, startPvp:4160, afterPvp:4187, smokerArrest:4234, vaultCount:4245, smokerDeliver:4246, gadmFight:4254, huntPrice:4277, huntV:4281, huntIntro:4282, huntOf:4292, huntLoc:4293, huntPath:4294, huntPhase:4299, huntFight:4323, huntResolve:4332, pactOn:4349, dealText:4350, dealOk:4354, dealAsk:4356, bDeal:4367, dealSend:4375, dealCan:4376, dealOpen:4382, retreat:4399, riderTeamFight:4419, startNpcFight:4434, uniqueFight:4497, kingWill:4513, useTre:4522, bfsNear:4577, ownFlagNum:4582, actions:4584, act:4791, after:4798, $:4809, esc:4810, dmore:4812, duelSpect:4815, viewerNeeded:4821, ponFaceUrl:4833, ponDie:4847, fxRoll:4851, fxNavH:4853, fxMine:4862, incLock:4864, fxGate:4865, fxEvent:4871, fxGuard:4872, fxAkainu:4873, fxAbyssFound:4874, SPLV:4875, abfFx:4876, AKVID:4892, akFx:4893, KWVID:4915, kwFx:4916, wxSrc:4960, aquaFx:4962, admUnlock:4988, admMusicStart:4996, admMusicStop:5007, akTheme:5013, akScene:5035, ponFx:5059, ponGotFx:5072, grFx:5073, eventFx:5092, gojoSnd:5110, fxCard:5113, cardInfo:5115, cardFace:5122, cardFx:5135, fxBd:5165, fxAnchor:5171, botActing:5189, botSkipGo:5190, botSkipSync:5198, padSkip:5205, flushFx:5214, diceFx:5232, splitDice:5271
+### N304: новый вид стартового экрана (макет от Максима). Откат: ?ui=old или localSt (с 1934)
 
-### сколько человек сейчас в игре (Firebase presence) (с 5274)
-DEVT:5277, ccGuess:5280, ccGet:5285, modelGet:5297, devInfo:5323, presBadge:5327, presPaint:5328, presSet:5329, presInit:5335, render:5351, goalHtml:5402, advHtml:5414, nowHtml:5431, turnPill:5462, isMob:5471, mobHead:5472, topHtml:5483, actLbl:5506, sideHtml:5507, handHtml:5544, curtainHtml:5570, winHtml:5574, pendingHtml:5579, prepHtml:5596
+### N305: спокойный, компактный вид стартового экрана (в духе Apple) (с 2028)
 
-### V125: сцена дуэли поверх итога боя (assets/duel-scene.js). Сцена только показыва (с 5623)
-dsMode:5624, dsWanted:5626, dzSig:5627, dzRoll:5628, dsCompactHtml:5647, dzNext:5675, dzAuto:5686, dzMode:5693, dsMount:5702, mav:5716, resultHtml:5717, rulesSecs:5771, rulesRender:5775, rulesOpen:5783, rulesClose:5789, helpHtml:5804, musShort:5824, musLabel:5825, musicWant:5828, musicSync:5829, isStandalone:5855, verStamp:5857, refreshRow:5858, gameRefresh:5863, installRow:5891, setSave:5902, applyTheme:5903, fwBind:5908, ecoOn:5932, ecoApply:5933, achLoad:5947, ST0:5948, achCheck:5949, statLine:5960, statsHtml:5975, replayHtml:5983, setHtml:5998
+### Спокойный интерфейс остальной игры (в духе стартового экрана). Откат: ?ui=old ил (с 2072)
 
-### Зал славы (Firebase hall/) (с 6016)
-hallSave:6017
+### меню лобби (мобильная): ровная сетка кнопок, без дыр. Откат: ?lbold=1 (с 2120)
+isQ:2152, oppImg:2178, dk3dCv:2181, dkShipArt:2182, av:2209, activeC:2246, islOf:2255, SW_ON:2276, swOn:2277, swSeas:2278, swDraw:2279, swInit:2286, swCur:2287, swOfP:2288, apModOf:2289, swShow:2290, seedv:2315, rnd:2316, d:2317, shuffle:2318, card:2320, link:2323, rebuildAdj:2324, mulb:2336, segX:2337, segDist:2338, genWorld:2340, setWorld:2414, worldFor:2418, worldDist:2419, baseGraph:2427, seaOf:2428, P:2431, SFX:2458, coinSnd:2581, coinWatch:2582, fxSnd:2583, logSnd:2584, logGroups:2612, logOpen:2619, toastTick:2632, toastClose:2640, toastSync:2641, toastPush:2642, logBanner:2678, logTn:2680, log:2681, lgViewer:2683, lgv:2684, logP:2685, pname:2686, typeOf:2687, isCombat:2688, baseStat:2691, shipAb:2693, stats:2694, newGame:2696, pay:2762, recycleAtk:2763, drawDeck:2764, drawFor:2771, cfull:2782, cname:2790, cdesc:2798, ask:2799, optsOf:2806, deadAt:2807, iceOn:2808, iceEdge:2809, walled:2810, nbrsOf:2811, revealed:2819, drawToken:2820, guardPlace:2834, GINT:2848, guardSpawn:2849, guardOpen:2855, guardDueNow:2856, guardNext:2859, guardMove:2864, ponRestore:2874, guardRelocate:2878, nodeNum:2894, locName:2895, flagCount:2896, playersAt:2897, gA:2903, gLimit:2904, guardFree:2906, guardOk:2907, mgMount:2910, mgFinish:2922, mgDraw:2929, keyVid:2973, guardTake:2992, guardP:3006, guardTrial:3008, gtOpen:3021, guardMind:3030, qlAvail:3038, qlStart:3039, qlGo:3043, qlWin:3048, kidDuel:3052, arrive:3064, tokenFx:3085, resolveFog:3101, hasTre:3108, jailEntry:3109, discardCard:3124, discardTre:3129, discardTre2:3139, TKN:3141, incomeRoll:3145, beginTurn:3168, galRoll:3199, eggOk:3201, penRoll:3202, dolRoll:3204, catRoll:3206, startTurnMain:3207, endTurn:3208, ridersAll:3229, RD:3230, adm:3231, plocOf:3233, akPath:3234, hardJail:3240, akainuDuels:3247, riderSeas:3258, lavaRain:3259, kizaruBlind:3295, fujiMarks:3314, admRetreat:3330, admDefeat:3335, akainuPhase:3351, akainuPhaseOne:3373, spawnMonster:3414, monsterReward:3422, startMonsterFight:3432, outAt:3454, outOf:3455, ponStored:3456, ponN:3457, outDrop:3458, outStorm:3459, outGate:3493, endRound:3503, isDock:3552, bdgK:3553, shipOf:3554, shipSteps:3555, shipName:3556, shipSync:3557, shipNew:3558, fleetOf:3559, shipOwned:3560, shipCount:3562, shipTaken:3563, shipShop:3564, giveLaser:3565, shipInfo:3566, shipLine0:3570, dockOpen:3571, dockBuy:3582, dockSwap:3590, dockUp:3598, ndKey:3612, ndWhy:3614, ndCan:3626, navalChallenge:3627, navalFightBot:3638, navalFight:3646, navalDone:3653, finShip:3670, imuFight:3686, teamSide:3702, teamApply:3707, teamPreps:3712, imuCoop:3713, imuTeam:3714, tkOk:3737, passItems:3738, passMenu:3744, passCards:3755, busterFights:3765, swReveal:3772, swForecast:3810, busterFight:3818, shipMount:3836, ndStart:3856, ndStop:3877, moveZunToSea:3892, setZun:3897, modeOf:3908, ownersKey:3910, searchStep:3911, doSearchEasy:3929, doSearchRoll:3945, rogerGold:3970, checkLaftelArrival:3977, coopLose:3983, win:3984, giveTask:3986, taskDone:3991, checkTasks:4006, giveCards:4018, statRoom:4022, mileGive:4023, mileStep:4027, treLeft:4031, giveRearm:4032, applyOpt:4037, taskReward:4044, evT:4049, evSlot:4050, cancelTask:4051, taskEvent:4055, marchCheck:4070, completeTask:4074, prepKey:4085, validPrep:4086, randomPrep:4096, sideFromPrep:4106, runDuel:4113, applyDuelCards:4171, duelChoice:4185, manualOk:4191, duelProbe:4192, duelDry:4193, mdClose:4194, mdKey:4196, manualDuel:4197, reqPrep:4295, startPvp:4298, afterPvp:4325, smokerArrest:4372, vaultCount:4383, smokerDeliver:4384, gadmFight:4392, huntPrice:4415, huntV:4419, huntIntro:4420, huntOf:4430, huntLoc:4431, huntPath:4432, huntPhase:4437, huntFight:4461, huntResolve:4470, pactOn:4487, dealText:4488, dealOk:4492, dealAsk:4494, bDeal:4505, dealSend:4513, dealCan:4514, dealOpen:4520, retreat:4537, riderTeamFight:4557, startNpcFight:4572, uniqueFight:4635, kingWill:4651, useTre:4660, bfsNear:4717, ownFlagNum:4722, actions:4724, act:4933, after:4940, $:4951, esc:4952, dmore:4954, duelSpect:4957, viewerNeeded:4963, ponFaceUrl:4975, ponDie:4989, fxRoll:4993, fxNavH:4995, fxMine:5004, incLock:5006, fxGate:5007, fxEvent:5013, fxGuard:5014, fxAkainu:5015, fxAbyssFound:5016, SPLV:5017, abfFx:5018, AKVID:5034, akFx:5035, KWVID:5057, kwFx:5058, wxSrc:5102, aquaFx:5104, admUnlock:5130, admMusicStart:5138, admMusicStop:5149, akTheme:5155, akScene:5177, ponFx:5201, ponGotFx:5214, grFx:5215, eventFx:5234, gojoSnd:5252, fxCard:5255, cardInfo:5257, cardFace:5264, cardFx:5277, fxBd:5307, fxAnchor:5313, botActing:5331, botSkipGo:5332, botSkipSync:5340, padSkip:5347, flushFx:5356, diceFx:5374, splitDice:5413
 
-### Журнал всех партий (Firebase gamelog/ + копия на этом устройстве) (с 6024)
-logLocalGet:6026, logLocalPut:6027, devInfo:6028, logRec:6038, logSave:6046, logCsv:6052, logGate:6059, logLoad:6069, hallHtml:6090, hallLoad:6091, sha256hex:6108, admClose:6123, admOpen:6124, galInfo:6167, galPhotos:6169, galHtml:6170, galOpen:6179, galClose:6192, galStep:6193, qoOpen:6204, qoClose:6209
+### сколько человек сейчас в игре (Firebase presence) (с 5416)
+DEVT:5419, ccGuess:5422, ccGet:5427, modelGet:5439, devInfo:5465, presBadge:5469, presPaint:5470, presSet:5471, presInit:5477, render:5493, goalHtml:5544, advHtml:5556, nowHtml:5573, turnPill:5604, isMob:5613, mobHead:5614, topHtml:5625, actLbl:5648, sideHtml:5649, abilHtml:5689, handHtml:5695, curtainHtml:5721, winHtml:5725, pendingHtml:5730, prepHtml:5747
 
-### Мини-игры: Гонки пиратов (assets/race/, соло против ботов, трасса дня, рекорды в (с 6210)
-raceSeed:6211, raceBest:6212, swimBest:6213
+### V125: сцена дуэли поверх итога боя (assets/duel-scene.js). Сцена только показыва (с 5774)
+dsMode:5775, dsWanted:5777, dzSig:5778, dzRoll:5779, dsCompactHtml:5798, dzNext:5826, dzAuto:5837, dzMode:5844, dsMount:5853, mav:5867, resultHtml:5868, rulesSecs:5922, rulesRender:5926, rulesOpen:5934, rulesClose:5940, helpHtml:5955, musShort:5975, musLabel:5976, musicWant:5979, musicSync:5980, isStandalone:6006, verStamp:6008, refreshRow:6009, gameRefresh:6014, installRow:6042, setSave:6053, applyTheme:6054, fwBind:6059, ecoOn:6083, ecoApply:6084, achLoad:6098, ST0:6099, achCheck:6100, statLine:6111, statsHtml:6126, replayHtml:6134, setHtml:6149
 
-### Мини-игры: шаг 2 (корабль + сложность + трасса) и общие настройки графики; значе (с 6214)
-lsg:6217, msSeg:6218, msetupHtml:6219, msHtml:6225, msBind:6232, miniHtml:6238, miniBind:6249, swimTop:6250, raceTop:6258, raceOpen:6267, raceClose:6273
+### Зал славы (Firebase hall/) (с 6167)
+hallSave:6168
 
-### Живой заезд: до 4 кораблей на общей трассе (Firebase racelive/<код>), боты ведёт (с 6274)
-rlName:6276, rlCode:6277, rlRef:6278, rlRender:6279, rlErr:6280, rlInit:6281, rlPlayers:6288, liveHtml:6289, liveBind:6311, rlCreate:6326, rlJoin:6336, rlEnter:6350, rlStart:6366, rlOpenGame:6373, rlSend:6391, rlLeave:6396, duelStats:6405, duelWins:6406, miniShip:6409, shipLine:6410, shipPickHtml:6411, shipPickBind:6413, duelHtml:6414, duelBind:6419, duelOpen:6420, duelDone:6426, mduelStats:6433, mduelWins:6434, mduelHtml:6436, mduelBind:6442, mduelPlay:6443, swimSave:6455, raceSave:6462, newsSeen:6482, newsPopSeen:6483, newsMark:6484, newsItem:6485, newsHtml:6486, newsPopHtml:6487, notifyTurn:6515, hintHtml:6528, hintMark:6542, endAsk:6547, endAskClose:6554, bind:6555, nodePos:6617, mapBase:6622, mapVert:6633, vertify:6634, smokerSees:6649, dkBgSrc:6669, asp3On:6677, dkOn:6678, dkFocus:6679, dkSea:6685, dkImg:6686, dkArt:6688, dkWeather:6699, dkNeigh:6700, dkLabel:6701, dkAv:6707, dkWait:6709, dkOv:6710, dkShake:6712, dkFlash:6713, dkBanner:6714, dkSpot:6716, dkPlay:6779, dkEvents:6789, dkRender:6807, dkHintOk:6961, dkHintHide:6962, dkPreload:6964, dkWv:6969, dkFx:6983, dkZoomTo:7002, dkZoomApply:7007, dkSailLaftel:7027, deckLoader:7065, dkSail:7078, dkReveal:7113, navBfs:7122, navFor:7124, navPlan:7130, navDanger:7141, navRisk:7147, navName:7148, navQuick:7149, navOpen:7163, mapCourse:7194, navClose:7208, renderMap:7218, worldPreviewHtml:7311, seaInfo:7332, pickSteps:7333, autoSea:7337, seaTaken:7338, seaPick:7345, pickBar:7349, pickNudge:7353, heroHtml:7358, gdFind:7362, gdSteps:7363, gdClose:7387, gdDraw:7388, startGuide:7413, gdAsk:7419, secHash:7450, secretOk:7451, secretAsk:7452, charBtn:7459, chBtn:7462, chSnap:7466, chFlip:7467, chSndReset:7478, chVid:7479, chInfo:7514, modalKey:7516, setModalKeep:7517, renderSetup:7518, safeId:7619, genCode:7620, hashState:7621, encMove:7626, decMove:7627, doMove:7628, botTurnLock:7639, submit:7644, pushMove:7652, onMoves:7661, drain:7665, netRebuild:7686, startOnline:7696, streamTop:7707, streamSide:7715, tvScene:7722, tvDecks:7745, renderStream:7764, netWatch:7785, streamLeave:7804, netErr:7809, loadScript:7814, fbLoad:7815, fbDb:7820, localUid:7833, netInit:7834, netJoin:7845, reactShow:7875, reactSend:7880, reactSub:7886, setSeat:7905, netRollOrder:7909, netStart:7915, netLeave:7923, netBanner:7929, renderLobby:7934, bNeed:8015, bPirateNames:8016, bWithRng:8017, bOppSide:8018, bSimWin:8031, bCardCost:8042, bPasCost:8043, bPrep:8044, bPrepCtx:8089, bPrepFor:8115, bNb:8120, bMap:8125, bStepToward:8146, bTypeNodes:8153, bUnknown:8154, bHolders:8155, bAvgWin:8157, bPvpWin:8163, bL:8170, bGuardReady:8171, bFreePons:8175, bFlagSpot:8177, bAllFreePons:8183, bGoal:8185, bVal:8239, bPend:8244, bFromNode:8319, bTurnSimple:8327, bTurn:8354, bGal:8490, botMove:8496, botSchedule:8510
+### Журнал всех партий (Firebase gamelog/ + копия на этом устройстве) (с 6175)
+logLocalGet:6177, logLocalPut:6178, devInfo:6179, logRec:6189, logSave:6197, logCsv:6203, logGate:6210, logLoad:6220, hallHtml:6241, hallLoad:6242, sha256hex:6259, admClose:6274, admOpen:6275, galInfo:6318, galPhotos:6320, galHtml:6321, galOpen:6330, galClose:6343, galStep:6344, qoOpen:6355, qoClose:6360
 
-### V143: обучающая партия — с нуля до победы за пару ходов (с 8531)
-tutIntro:8537, startTutorial:8545, tutTarget:8560, tutRestrict:8572, tutCoach:8577, tutFinale:8597, tutOffer:8605
+### Мини-игры: Гонки пиратов (assets/race/, соло против ботов, трасса дня, рекорды в (с 6361)
+raceSeed:6362, raceBest:6363, swimBest:6364
 
-### V140: кнопка «Назад» на телефоне — шаг назад вместо закрытия игры (с 8614)
-backStep:8615, saveWrite:8782, saveClear:8783, saveBegin:8784, saveMove:8785, resumeInfo:8787, resumeCardHtml:8793, resumeLocal:8800, resumeNet:8801, exitGame:8802, saveRestore:8813
+### Мини-игры: шаг 2 (корабль + сложность + трасса) и общие настройки графики; значе (с 6365)
+lsg:6368, msSeg:6369, msetupHtml:6370, msHtml:6376, msBind:6384, miniHtml:6390, miniBind:6401, swimTop:6402, raceTop:6410, raceOpen:6419, raceClose:6425
+
+### Живой заезд: до 4 кораблей на общей трассе (Firebase racelive/<код>), боты ведёт (с 6426)
+rlName:6428, rlCode:6429, rlRef:6430, rlRender:6431, rlErr:6432, rlInit:6433, rlPlayers:6440, liveHtml:6441, liveBind:6463, rlCreate:6478, rlJoin:6488, rlEnter:6502, rlStart:6518, rlOpenGame:6525, rlSend:6543, rlLeave:6548, duelStats:6557, duelWins:6558, miniShip:6561, shipLine:6562, shipPickHtml:6563, shipPickBind:6565, duelHtml:6566, duelBind:6571, duelOpen:6572, duelDone:6578, mduelStats:6585, mduelWins:6586, mduelHtml:6588, mduelBind:6594, mduelPlay:6595, swimSave:6607, raceSave:6614, newsSeen:6634, newsPopSeen:6635, newsMark:6636, newsItem:6637, newsBannerHtml:6638, newsBannerInit:6642, newsHtml:6645, newsPopHtml:6646, notifyTurn:6674, hintHtml:6687, hintMark:6701, endAsk:6706, endAskClose:6713, bind:6714, nodePos:6776, mapBase:6781, mapVert:6792, vertify:6793, smokerSees:6808, dkBgSrc:6828, asp3On:6836, dkOn:6837, dkFocus:6838, dkSea:6844, dkImg:6845, dkArt:6847, dkWeather:6858, dkNeigh:6859, dkLabel:6860, dkAv:6866, dkWait:6868, dkOv:6869, dkShake:6871, dkFlash:6872, dkBanner:6873, dkSpot:6875, dkPlay:6938, dkEvents:6948, aspRoar:6967, dkRender:6973, dkHintOk:7128, dkHintHide:7129, dkPreload:7131, dkWv:7136, dkFx:7151, dkZoomTo:7170, dkZoomApply:7175, dkSailLaftel:7195, deckLoader:7233, dkSail:7246, dkReveal:7281, navBfs:7290, navFor:7292, navPlan:7298, navDanger:7309, navRisk:7315, navName:7316, navQuick:7317, navOpen:7331, mapCourse:7362, navClose:7376, renderMap:7386, worldPreviewHtml:7479, seaInfo:7500, pickSteps:7501, autoSea:7505, seaTaken:7506, seaPick:7513, pickBar:7517, pickNudge:7521, heroHtml:7526, gdFind:7530, gdSteps:7531, gdClose:7555, gdDraw:7556, startGuide:7581, gdAsk:7587, secHash:7618, secretOk:7619, secretAsk:7620, charBtn:7627, chBtn:7630, chSnap:7634, chFlip:7635, chSndReset:7646, chVid:7647, chInfo:7682, modalKey:7684, setModalKeep:7685, renderSetup:7686, safeId:7788, genCode:7789, hashState:7790, encMove:7795, decMove:7796, doMove:7797, botTurnLock:7808, submit:7813, pushMove:7821, onMoves:7830, drain:7834, netRebuild:7855, startOnline:7865, streamTop:7876, streamSide:7884, tvScene:7891, tvDecks:7914, renderStream:7933, netWatch:7954, streamLeave:7973, netErr:7978, loadScript:7983, fbLoad:7984, fbDb:7989, localUid:8002, netInit:8003, netJoin:8014, reactShow:8044, reactSend:8049, reactSub:8055, setSeat:8074, netRollOrder:8078, netStart:8084, netLeave:8092, netBanner:8098, renderLobby:8103, bNeed:8184, bPirateNames:8185, bWithRng:8186, bOppSide:8187, bSimWin:8200, bCardCost:8211, bPasCost:8212, bPrep:8213, bPrepCtx:8258, bPrepFor:8284, bNb:8289, bMap:8294, bStepToward:8315, bTypeNodes:8322, bUnknown:8323, bHolders:8324, bAvgWin:8326, bPvpWin:8332, bL:8339, bGuardReady:8340, bFreePons:8344, bFlagSpot:8346, bAllFreePons:8352, bGoal:8354, bVal:8408, bPend:8413, bFromNode:8488, bTurnSimple:8496, bTurn:8523, bGal:8659, botMove:8665, botSchedule:8679
+
+### V143: обучающая партия — с нуля до победы за пару ходов (с 8700)
+tutIntro:8706, startTutorial:8714, tutTarget:8729, tutRestrict:8741, tutCoach:8746, tutFinale:8766, tutOffer:8774
+
+### V140: кнопка «Назад» на телефоне — шаг назад вместо закрытия игры (с 8783)
+backStep:8784, saveWrite:8951, saveClear:8952, saveBegin:8953, saveMove:8954, resumeInfo:8956, resumeCardHtml:8962, resumeLocal:8969, resumeNet:8970, exitGame:8971, saveRestore:8982
 
 ## Прочие файлы
 
@@ -106,15 +112,16 @@ backStep:8615, saveWrite:8782, saveClear:8783, saveBegin:8784, saveMove:8785, re
 - `assets/col.html` (21 стр.) 
 - `assets/conlobby.js` (124 стр.) U:8, setU:9, mk:80, take:81, build:84, arrange:110, start:118
 - `assets/conmenu.js` (118 стр.) txt:36, esc:37, splitCost:38, acts:39, infos:47, islandActs:53, items:61, pos:67, paint:71, can:87, openM:88, closeM:89
-- `assets/deck3d.js` (107 стр.) init:34, load:44, points:60, frame:64, dkPhys:78, draw:85, loop:99
+- `assets/deck3d.js` (108 стр.) init:34, load:44, points:60, frame:64, dkPhys:78, draw:85, loop:100
 - `assets/duel-scene.js` (1264 стр.) hitstop:58, frame:59, startClock:61, stopClock:62, run:65, lagAng:70, mix:94, solve:95, bone:112, circ:114, attachSword:155, el:164, burst:165, ring:167, flash:168, shake:169, hitFx:170, tdot:347, flyer:348, boom:354, cutAt:355, bolt:356, hearts:372, cloud:373, sphere:375, legFlame:377, stretchArm:381, rubberArms:386, zap:561, cloud2:563, bladeFollow:565, crackTo:567, groundRings:571, attachCrown:722, legFlameC:759, bodyFlame:764, shade:766, shadeIn:768, shadeOut:769, bodyAura:824
 - `assets/pad.js` (239 стр.) scrollAnc:20, vis:29, cands:44, ocBuild:50, ocTick:60, ocOff:67, islandImg:68, show:73, move:85, ok:116, skip:125, back:131, kbOk:168, labels:169, gameFrame:174, toGame:176, padGame:177, poll:189, pr:196, edge:207, relax:230, padToast:233
 - `assets/padnav.js` (33 стр.) vis:7, btns:8, mark:10, exitGame:13
 - `assets/party.html` (192 стр.) shipIdx:52, drawShips:54, shipMove:60, shipOk:63, showShips:64, drawSlots:67, addSlot:72, startMatch:79, send:96, finish:111, poll:153, pr:158, edge:159
 - `assets/rex3d.js` (72 стр.) init:9, load:19, draw:44, loop:64
-- `assets/shipbattle.html` (603 стр.) pn:192, updLZ:194, lvOf:195, baseArt:198, stat:199, pS:200, mkBoss:201, nx:202, fxm:203, seaUp:204, lowfx:205, say:207, later:208, setHp:209, dots:210, drawSel:211, layout:223, applyAll:224, dmgOf:231, fl:233, fx:235, dbSvg:241, poly:242, dbInit:252, dbPlace:256, dbLayout:259, dbBreak:261, dbBeam:266, beam:267, mz:273, shake:274, hitFlash:275, flick:276, anim:277, hb:280, tick:281, aim:292, fire:294, defend:302, showEnd:307
+- `assets/shipbattle.html` (613 стр.) pn:192, updLZ:194, lvOf:195, baseArt:198, stat:199, pS:200, mkBoss:201, nx:207, fxm:208, seaUp:209, lowfx:210, say:212, later:213, setHp:214, dots:215, drawSel:216, layout:228, applyAll:229, dmgOf:236, fl:238, fx:240, dbSvg:246, poly:247, dbInit:257, dbPlace:261, dbLayout:264, dbBreak:266, dbBeam:271, beam:272, mz:278, shake:279, hitFlash:280, flick:281, anim:282, hb:285, tick:286, aim:297, fire:299, defend:307, showEnd:312
 - `assets/ships.js` (51 стр.) by:24, rnd:25, at:27, hpLv:38, atLv:39, upCost:44
+- `assets/shipview.js` (62 стр.) css:7, close:16, open:18
 - `assets/test3d.html` (118 стр.) resize:62, setView:70, setMode:73, loop:93
 - `assets/test3d_parts.html` (157 стр.) rs:38, placeCam:45, add:75, splash:78, wl:80, explode:115, loop:141
-- `assets/race/index.html` (950 стр.) sh:304, sh:340, rng:366, mkObs:373, mineBoom:381, end:388, fb:389, addO:397, genTo:398, genTrack:429, mkShip:432, liveShips:434, liveNet:443, liveRecv:448, liveSend:456, pk:457, liveFx:460, liveShip:461, liveBoard:462, liveBegin:469, reset:472, proj:489, sy:490, lvlTxt:493, toggleLvl:494, dlTxt:497, toggleDl:498, kap:499, crvUpd:500, crvOff:501, sx:502, sc:503, wheelPt:506, wend:510, SSM:517, TURNK:518, dirNow:519, mkEl:520, fire:521, pkCtx:524, pkTone:525, pkNoise:527, pick:530, shoot:542, useLaser:544, updLZ:545, bossHit:546, laser:549, lzInit:556, prep:563
-- `assets/race/endless.html` (875 стр.) sh:304, sh:340, rng:364, mkObs:371, mineBoom:379, end:386, fb:387, addO:395, genTo:396, genTrack:427, mkShip:430, reset:431, proj:446, sy:447, lvlTxt:450, toggleLvl:451, kap:452, crvUpd:453, crvOff:454, sx:455, sc:456, wheelPt:459, wend:463, SSM:470, TURNK:471, dirNow:472, mkEl:473, fire:474, pkCtx:478, pkTone:479, pkNoise:481, pick:484, shoot:496, useLaser:498, updLZ:499, bossHit:500, laser:503, lzInit:509, prep:516, lzOk:526, lzDraw:527, bvInit:538, bvDraw:542, beam:543, boom:552, txt:553, say:554, hurt:555, step:560, spray:629
+- `assets/race/index.html` (959 стр.) sh:307, sh:343, rng:369, mkObs:376, mineBoom:384, end:391, fb:392, addO:400, genTo:401, genTrack:432, mkShip:435, liveShips:437, liveNet:446, liveRecv:451, liveSend:459, pk:460, liveFx:463, liveShip:464, liveBoard:465, liveBegin:472, reset:475, proj:492, sy:493, lvlTxt:496, toggleLvl:497, dlTxt:500, toggleDl:501, kap:502, crvUpd:503, crvOff:504, sx:505, sc:506, wheelPt:509, wend:513, SSM:520, TURNK:521, dirNow:522, mkEl:523, fire:524, pkCtx:527, pkTone:528, pkNoise:530, pick:533, shoot:545, useLaser:547, updLZ:548, bossHit:549, laser:552, lzInit:559, prep:566
+- `assets/race/endless.html` (885 стр.) sh:307, sh:343, rng:367, mkObs:374, mineBoom:382, end:389, fb:390, addO:398, genTo:399, genTrack:430, mkShip:433, reset:434, proj:449, sy:450, lvlTxt:453, toggleLvl:454, kap:455, crvUpd:456, crvOff:457, sx:458, sc:459, wheelPt:462, wend:466, SSM:473, TURNK:474, dirNow:475, mkEl:476, fire:477, pkCtx:481, pkTone:482, pkNoise:484, pick:487, shoot:499, useLaser:501, updLZ:502, bossRam:503, bossHit:504, laser:507, lzInit:513, prep:520, lzOk:530, lzDraw:531, bvInit:542, bvDraw:546, beam:547, boom:556, txt:557, say:558, hurt:559, step:564
