@@ -2136,7 +2136,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N369</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N370</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -3237,13 +3237,13 @@ const simLeft=()=>Math.max(0,SIM_T-Math.floor((Date.now()-SIMT0)/1000));
 const simFmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 function simPill(cls){if(!G||!G.sim||G.winner!=null)return'';const p=P();if(!p||p.bot||SIMK!==G.turnNo+':'+G.cur)return'';return '<span class="'+(cls||'pill')+' simt">⏱ '+simFmt(simLeft())+'</span>'}
 function simTick(){
-  if(!G||!G.sim||G.winner!=null||window.__nor||window.__rep||NET.on)return;
+  if(!G||!G.sim||G.winner!=null||window.__nor||window.__rep||(NET.on&&!NET.started))return;
   const p=P();if(!p||p.bot)return;
-  const k=G.turnNo+':'+G.cur;
-  if(SIMK!==k){if(incLock()||FXQ.length||FXBUSY)return;SIMK=k;SIMT0=Date.now();render();return} // отсчёт идёт после броска дохода и заставок
+  const k=G.turnNo+':'+G.cur,own=!NET.on||NET.me===G.cur; // онлайн: таймер идёт у всех, но ход заканчивает только клиент самого игрока
+  if(SIMK!==k){if(own&&(incLock()||FXQ.length||FXBUSY))return;SIMK=k;SIMT0=Date.now();render();return} // отсчёт идёт после броска дохода и заставок
   const l=simLeft();
   document.querySelectorAll('.simt').forEach(e=>{e.textContent='⏱ '+simFmt(l);e.classList.toggle('warn',l<=10)});
-  if(l<=0&&!G.pending&&!botTurnLock()&&!incLock()&&!FXQ.length&&!FXBUSY){ // время вышло: ход заканчивается сам (если идёт дуэль или окно выбора, сначала доиграть его)
+  if(own&&l<=0&&!G.pending&&!botTurnLock()&&!incLock()&&!FXQ.length&&!FXBUSY){ // время вышло: ход заканчивается сам (если идёт дуэль или окно выбора, сначала доиграть его)
     const A=actions(),i=A.findIndex(a=>a.g==='end'&&!a.dis);
     if(i>=0){try{toastPush('⏱ Время хода вышло')}catch(e){}submit({t:'a',i})}
   }
@@ -7921,7 +7921,7 @@ function netRebuild(){
   const all=[];for(let i=0;NET.remote[i];i++)all.push(...NET.remote[i]);
   NET.desync=false;NET.err='';NET.log=[];
   window.__nor=true;seedv=NET.meta.seed|0;
-  newGame({players:NET.meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:NET.meta.wseed,mode:NET.meta.mode,tb:NET.meta.tb,sw:NET.meta.sw?1:0});
+  newGame({players:NET.meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:NET.meta.wseed,mode:NET.meta.mode,tb:NET.meta.tb,sw:NET.meta.sw?1:0,sim:NET.meta.sim?1:0});
   UI.viewer=NET.me;
   try{for(const str of all){const {m,h}=decMove(str);doMove(m,true);NET.log.push(str);if(hashState()!==h){NET.desync=true;break}}}
   catch(e){NET.desync=true;NET.err='Не удалось пересчитать: '+(e&&e.message||e)}
@@ -7931,7 +7931,7 @@ function startOnline(meta){
   NET.log=[];NET.remote={};NET.desync=false;NET.err='';
   NET.me=meta.players.findIndex(p=>p.uid===NET.uid);
   window.__nor=true;seedv=meta.seed|0;
-  newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb,sw:meta.sw?1:0});
+  newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb,sw:meta.sw?1:0,sim:meta.sim?1:0});
   window.__nor=false;UI.viewer=STREAM.on?0:NET.me;
   NET.unsub.push(NET.db.collection('games/'+NET.code+'/moves').onSnapshot(onMoves,e=>{NET.err='Связь с партией потеряна: '+(e&&e.message||e);render()}));
   render();
@@ -8199,7 +8199,7 @@ function renderLobby(){
     h+='<div class="lbcard roomh"><div class="lbh"><span class="num">⚓</span><b>Комната</b><span class="sp"></span><span class="rcode">'+esc(NET.code)+'</span></div>';
     if(!ord){
       h+='<div class="small">Сообщите код друзьям. Игроков от 2 до 4. Когда все зашли, создатель бросает очерёдность. Карту вы увидите до выбора персонажа.</div>';
-      h+=isHost?'<div class="row"><label>Режим: <select id="nmode">'+Object.keys(MODES).map(k=>'<option value="'+k+'"'+((M.mode||'std')===k?' selected':'')+'>'+MODES[k].n+'</option>').join('')+'</select></label></div><div class="small">'+esc(MODES[M.mode||'std'].d)+'</div>':'<div class="small"><b>Режим: '+esc(MODES[M.mode||'std'].n)+'.</b> '+esc(MODES[M.mode||'std'].d)+'</div>';
+      h+=isHost?'<div class="row"><label>Режим: <select id="nmode">'+Object.keys(MODES).map(k=>'<option value="'+k+'"'+((M.mode||'std')===k?' selected':'')+'>'+MODES[k].n+'</option>').join('')+'</select></label></div><div class="small">'+esc(MODES[M.mode||'std'].d)+'</div><div class="row"><label><input type="checkbox" id="nsim"'+(M.sim?' checked':'')+'> 🧪 Одновременные ходы (бета): таймер хода, случайный порядок, свободное движение</label></div>':(M.sim?'<div class="small">🧪 Одновременные ходы (бета)</div>':'')+'<div class="small"><b>Режим: '+esc(MODES[M.mode||'std'].n)+'.</b> '+esc(MODES[M.mode||'std'].d)+'</div>';
       h+='<table class="t"><tr><th>Игрок</th></tr>'+seats.map(x=>'<tr><td>'+esc(x.name)+(x.uid===NET.uid?' (вы)':'')+(M.host===x.uid?' ★':'')+'</td></tr>').join('')+'</table>';
       if(W)h+='<div class="small">Карта этой партии (у каждой партии своя):</div>'+worldPreviewHtml(W,{});
       h+='<div class="row">'+(isHost?'<button class="btn primary" id="nroll"'+(seats.length<2?' disabled':'')+'>Бросить очерёдность и выбирать персонажей</button>':'<span class="small">Ждём, пока создатель комнаты начнёт выбор…</span>')+'<button class="btn" id="nleave">Выйти</button></div>';
@@ -8239,6 +8239,7 @@ function renderLobby(){
   document.querySelectorAll('[data-nsea]').forEach(b=>b.onclick=()=>setSeat({sea:b.dataset.nsea}));
   if(g('nstart'))g('nstart').onclick=netStart;
   if(g('nroll'))g('nroll').onclick=netRollOrder;
+  if(g('nsim'))g('nsim').onchange=async e=>{try{await NET.db.doc('games/'+NET.code).update({sim:e.target.checked?1:0})}catch(er){}};
   if(g('nmode'))g('nmode').onchange=async e=>{try{await NET.db.doc('games/'+NET.code).update({mode:e.target.value})}catch(er){}};
   if(g('nok'))g('nok').onclick=()=>{if(g('nok').dataset.ready!=='1'){pickNudge(0,mine.ch);return}SFX.stopVoice();setSeat({ok:true,sea:autoSea(seaTaken(NET.seats.filter(x=>x.uid!==NET.uid&&x.ok&&x.sea),(NET.meta&&NET.meta.mode)||'std'))})};
   if(g('nleave'))g('nleave').onclick=()=>{netLeave();render()};
