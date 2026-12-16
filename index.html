@@ -2136,7 +2136,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N371</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N372</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2758,6 +2758,7 @@ function newGame(cfg){
   if(G.tut||(window.GFIRST0))guardSpawn(); // в обычной партии первый хранитель выходит через 5 раундов (в начале раунда 6), в обучении — сразу
   G.gdue=0;
   if(G.sim){G.ord=shuffle(G.players.map((q,i)=>i));G.oi=0;G.cur=G.ord[0]}else G.cur=0; // бета: порядок ходов случайный в каждом раунде
+  G.cc=ccOn()?1:0;G.ctx={};G.done={};G.began={};if(G.cc){G.cur=ccHuman();G.began[G.cur]=1}
   log('Игра началась. Первым ходит '+pname(G.players[G.cur])+'.');
   UI.viewer=-1;UI.pp={};UI.nav=null;UI.navs={};
   beginTurn();
@@ -3230,17 +3231,58 @@ function dolRoll(p){G.dol=null;if(G.coop||G.tut||G.pen||!eggOk())return;if(d(100
 // кот: ~15% на ход игрока (не одновременно с пингвинами и дельфинами); взять = кот на корабле 3 хода: никто не вызывает на дуэль, Рубеж, Тюрьма и Поле битвы пропускаются без боя
 function catRoll(p){G.cat=null;if(G.coop||G.tut||G.pen||G.dol||!eggOk())return;if(d(100)<=7){G.eggT=G.turnNo|0;G.cat={who:p.i,done:false};log('🐈 Где-то рядом слышно тихое мяуканье… Присмотрись к воде.')}}
 function startTurnMain(){const p=P();galRoll(p);penRoll(p);dolRoll(p);catRoll(p);if(p.ch==='zoro'&&p.zfog)return resolveFog(p,incomeRoll);incomeRoll()}
+// ---------- бета «Одновременные ходы», шаг 6: настоящая одновременность (человек + боты, один экран) ----------
+// У каждого игрока своё состояние хода (ОД, шаги, дуэли…). Пока человек думает, боты делают по одному действию: контекст хода переключается.
+// Раунд кончается, когда закончили все. Откат: ?cc=0 или localStorage.cc=0 (тогда бета ходит по очереди с таймером).
+const CC_OFF=(()=>{try{return /[?&]cc=0/.test(location.search)||localStorage.cc==='0'}catch(e){return false}})();
+const CTXF={_t0:0,ap:0,apMax:0,mv:0,mvMax:0,duels:0,tm:null,stolen:false,cardBought:false,endAfter:false,gal:null,pen:null,dol:null,cat:null,pending:null};
+const ccHuman=()=>G.players.findIndex(q=>!q.bot);
+function ccOn(){return !!(G.sim&&!CC_OFF&&!NET.on&&!window.__rep&&!G.coop&&!G.tut&&G.players.filter(q=>!q.bot).length===1&&G.players.some(q=>q.bot))}
+function ccSnap(){const o={};for(const k in CTXF)o[k]=G[k];return o}
+function ccLoad(o){for(const k in CTXF)G[k]=o&&k in o?o[k]:CTXF[k]}
+function ccSwitch(i){
+  const cur=G.cur;if(cur!==i&&!G.done[cur])G.ctx[cur]=ccSnap();
+  if(G.began[i]){ccLoad(G.ctx[i]);G.cur=i}else{G.began[i]=1;G.cur=i;ccLoad(null);beginTurn()}
+  render();
+}
+function ccNext(){ // игрок закончил ход: вернуться к человеку, иначе к следующему боту, иначе раунд кончился
+  if(G.winner!=null)return;
+  const h=ccHuman();
+  if(G.players.every((q,i)=>G.done[i])){
+    G.done={};G.began={};G.ctx={};G.cur=h;ccLoad(null);
+    endRound(()=>akainuPhase(ccRoundStart));return}
+  if(!G.done[h]){ccSwitch(h);return}
+  const b=(G.ord||G.players.map((q,i)=>i)).find(i=>!G.done[i]&&i!==h);
+  ccSwitch(b==null?G.players.findIndex((q,i)=>!G.done[i]):b);
+}
+function ccRoundStart(){
+  const h=ccHuman();G.done={};G.began={};G.ctx={};G.ord=shuffle(G.players.map((q,i)=>i));G.ccRR=0;
+  G.cur=h;G.began[h]=1;ccLoad(null);beginTurn();
+}
+const ccIdle=()=>!!(G&&G.cc&&G.winner==null&&G.cur===ccHuman()&&!G.done[G.cur]&&G.tm&&!G.pending&&!FXBUSY&&!FXQ.length&&!incLock()&&!document.getElementById('gtfr')&&!document.getElementById('dicefx'));
+function ccPump(){ // человек свободен: один бот делает одно действие
+  if(!ccIdle()||botActing())return;
+  const h=ccHuman(),c=(G.ord||[]).filter(i=>i!==h&&!G.done[i]);
+  if(!c.length)return;
+  ccSwitch(c[(G.ccRR=(G.ccRR|0)+1)%c.length]);
+}
+function ccYield(){ // бот сделал своё действие: вернуть ход человеку (если у бота нет незавершённых окон)
+  const h=ccHuman();
+  if(!G.cc||G.cur===h||G.done[h]||G.pending||FXBUSY||FXQ.length)return false;
+  ccSwitch(h);return true}
+setInterval(()=>{try{ccPump()}catch(e){}},550);
 // ---------- бета «Одновременные ходы»: таймер хода человека (по умолчанию 120 с; ?simt=N или localStorage.simt) ----------
 const SIM_T=(()=>{try{const m=/[?&]simt=(\d+)/.exec(location.search);const v=m?+m[1]:+localStorage.simt;return v>=10&&v<=900?v:120}catch(e){return 120}})();
 let SIMK='',SIMT0=0,SIML=0;
 const simPaused=()=>!!(G&&(G.pending||FXBUSY||document.getElementById('gtfr')||document.getElementById('dicefx'))); // дуэль, окно выбора, мини-игра хранителя, заставка: таймер стоит
 const simLeft=()=>Math.max(0,SIM_T-Math.floor((Date.now()-SIMT0)/1000));
 const simFmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
-function simPill(cls){if(!G||!G.sim||G.winner!=null)return'';const p=P();if(!p||p.bot||SIMK!==G.turnNo+':'+G.cur)return'';return '<span class="'+(cls||'pill')+' simt">⏱ '+simFmt(simLeft())+'</span>'}
+const simKey=()=>G.cc?G.round+':cc':G.turnNo+':'+G.cur;
+function simPill(cls){if(!G||!G.sim||G.winner!=null)return'';const p=G.cc?G.players[ccHuman()]:P();if(!p||p.bot||(G.cc&&G.done[p.i])||SIMK!==simKey())return'';return '<span class="'+(cls||'pill')+' simt">⏱ '+simFmt(simLeft())+'</span>'}
 function simTick(){
   if(!G||!G.sim||G.winner!=null||window.__nor||window.__rep||(NET.on&&!NET.started))return;
-  const p=P();if(!p||p.bot)return;
-  const k=G.turnNo+':'+G.cur,own=!NET.on||NET.me===G.cur; // онлайн: таймер идёт у всех, но ход заканчивает только клиент самого игрока
+  const p=G.cc?G.players[ccHuman()]:P();if(!p||p.bot||(G.cc&&G.done[p.i]))return;
+  const k=simKey(),own=G.cc?G.cur===p.i:(!NET.on||NET.me===G.cur); // онлайн: таймер идёт у всех, но ход заканчивает только клиент самого игрока
   if(SIMK!==k){if(own&&(incLock()||FXQ.length||FXBUSY))return;SIMK=k;SIMT0=Date.now();SIML=0;render();return} // отсчёт идёт после броска дохода и заставок
   const now=Date.now(),pz=simPaused();if(SIML&&pz)SIMT0+=now-SIML;SIML=now; // на паузе время хода не уходит
   const l=simLeft();
@@ -3270,6 +3312,7 @@ function endTurn(){
   marchCheck(P());
   if(P().task&&P().task.armed)P().task.armed=false;
   G.pending=null;G.gal=null;G.pen=null;G.dol=null;G.cat=null;if(P().pengu>0)P().pengu--;if(P().dolph>0)P().dolph--;if(P().cat>0)P().cat--;
+  if(G.cc){G.done[G.cur]=1;ccNext();return}
   if(G.sim&&G.ord){G.oi++;if(G.oi>=G.players.length){G.ord=shuffle(G.players.map((q,i)=>i));G.oi=0;G.cur=G.ord[0];endRound(()=>akainuPhase(beginTurn))}else{G.cur=G.ord[G.oi];beginTurn()}return}
   G.cur++;
   if(G.cur>=G.players.length){G.cur=0;endRound(()=>akainuPhase(beginTurn))}else beginTurn();
@@ -5661,7 +5704,7 @@ function nowHtml(){
   }else{
     now='Ход '+pname(p)+': осталось ОД — '+G.ap+' из '+G.apMax+(G.duels?', дуэлей за ход: '+G.duels+'/3':'');
     const last=G.sim&&G.ord?G.oi===G.players.length-1:G.cur===G.players.length-1;
-    next='После хода: бросок дохода 2d6 у следующего игрока'+(last?', перед этим — карта погоды раунда':'')+'.';
+    next=G.cc?'Остальные игроки ходят одновременно с вами; раунд кончится, когда закончат все.':'После хода: бросок дохода 2d6 у следующего игрока'+(last?', перед этим — карта погоды раунда':'')+'.';
   }
   const lg=G.log&&G.log.length?lgv(G.log[0]):'';
   return goalHtml()+(mine?'<span><b style="color:var(--accent)">▶ Ваш ход</b></span>':NET.on?'<span class="nx">Ожидаем: '+esc(pname(G.players[viewerNeeded()]))+'</span>':'')+'<span><b>Сейчас:</b> '+esc(now)+'</span>'+(next?'<span class="nx"><b>Дальше:</b> '+esc(next)+'</span>':'')+(lg?'<span class="nx"><b>Только что:</b> '+esc(lg)+'</span>':'');
@@ -8757,6 +8800,7 @@ function botSchedule(){
     BOTTIMER=null;
     if(!G||G.winner!=null||NET.on)return;
     if(FXQ.length||FXBUSY){if(BOTSKIP){FXQ.length=0;FXBUSY=false}else{BOTTIMER=setTimeout(tick,350);return}}
+    if(G.cc&&ccYield())return;
     const w2=viewerNeeded();if(w2==null||!G.players[w2].bot){render();return}
     const m=botMove();if(!m){return}
     try{const a=m.t==='a'&&ACTS[m.i],bt=a&&a.loc&&a.g==='move'&&document.body.classList.contains('dkon')&&document.querySelector('#deck .dkhit[data-dk="'+a.loc+'"]');
@@ -8884,7 +8928,7 @@ function backStep(){
   });
 })();
 window.PADTURN=()=>{try{return G?G.cur:-1}catch(e){return -1}};
-window.__acts=()=>ACTS;window.__g={shipRange,dockUp,newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__acts=()=>ACTS;window.__g={dbg:()=>({q:FXQ.map(r=>[r.t,r.who,r.gate,r.inc,r.title||r.cat||'']).slice(0,4),fxq:FXQ.length,fxb:FXBUSY,bt:!!BOTTIMER,cc:G&&G.cc}),shipRange,dockUp,newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
