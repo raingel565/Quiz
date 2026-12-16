@@ -1484,9 +1484,9 @@ body.console .m-pl{display:none!important}
 #navov .navm{width:min(560px,100%);max-height:94vh;overflow:auto;background:#1b2129;border:1px solid #3e4654;border-radius:18px;padding:12px;color:#d3e6ee;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #navov .navh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#navov .navh b{font-size:16px}
 #navov .navx{width:34px;height:34px;border-radius:50%;border:1px solid #3e4654;background:#262d37;color:#fff;cursor:pointer}
-#navov .navqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-#navov .navq{text-align:left;padding:7px 10px;border-radius:12px;border:1px solid #3e4654;background:#232a34;color:#d3e6ee;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer}
-#navov .navq small{display:block;font-weight:500;font-size:11px;color:#9fb0bf;margin-top:2px}
+#navov .navqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:5px;max-height:152px;overflow:auto}
+#navov .navq{text-align:left;padding:5px 8px;border-radius:10px;border:1px solid #3e4654;background:#232a34;color:#d3e6ee;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+#navov .navq small{display:block;font-weight:500;font-size:10px;color:#9fb0bf;margin-top:2px}
 #navov .navq:disabled{opacity:.45;cursor:default}
 #navov .navq:not(:disabled):hover{border-color:#56bdea}
 #navov .navtabs{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}
@@ -2136,7 +2136,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N374</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N375</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -7434,13 +7434,19 @@ function navQuick(p){
   const d=navBfs(p.loc),near=f=>Object.keys(d).filter(x=>x!==p.loc&&f(x)).sort((a,b)=>d[a]-d[b]||nodeNum(a)-nodeNum(b))[0]||null;
   const own=Object.keys(G.ponAt).filter(k=>G.ponAt[k].owner==null&&k!=='Z');
   return [
+    ['⚓ Док',near(x=>isDock(x))],
     ['💰 Рынок',near(x=>G.type[x]==='market')],
-    ['🗿 Первоисточник',near(x=>own.includes(x)&&!!G.type[x])],
+    ['⚔ Поле битвы',near(x=>G.type[x]==='battle')],
+    ['🛡 Рубеж',near(x=>G.type[x]==='dozor')],
+    ['⛓ Тюрьма',near(x=>G.type[x]==='jail')],
+    ['📜 Задания',near(x=>G.type[x]==='event')],
+    ['🗿 Источник',near(x=>own.includes(x)&&!!G.type[x])],
     ['⛰ Переход',near(x=>REDL.includes(x)&&seaOf(x)===seaOf(p.loc==='Z'||p.loc==='L'?(p.prev||'N1'):p.loc))||near(x=>REDL.includes(x))],
     ['? Неоткрытый',near(x=>x!=='L'&&x!=='Z'&&!G.type[x]&&!REDL.includes(x))],
     ['⚑ Старт',d[p.sea+'1']!=null&&p.loc!==p.sea+'1'?p.sea+'1':null],
     ['🏰 Форпост',outOf(p)&&outOf(p)!==p.loc&&d[outOf(p)]!=null?outOf(p):null],
     ['🐉 Король',G.monster&&d[G.monster.loc]!=null?G.monster.loc:null],
+    ['🦖 Рексус',G.zun&&d.Z!=null&&p.loc!=='Z'?'Z':null],
     ['★ Бездна',d.L!=null?'L':null],
   ];
 }
