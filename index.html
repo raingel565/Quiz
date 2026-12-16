@@ -2133,7 +2133,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N365</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N366</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2726,6 +2726,7 @@ function newGame(cfg){
   }
   if(G.seas)cfg.players.forEach((c,i)=>{if(!G.seas.includes(c.sea))c.sea=G.seas[i%2]});
   G.swOn=cfg.sw?1:0;if(G.swOn)swInit();
+  G.sim=cfg.sim?1:0; // бета: одновременные ходы (пока только сбор данных о длине хода)
   cfg.players.forEach((c,i)=>{
     const p={i,bot:!!c.bot,lv:c.lv||2,name:c.name,ch:c.ch,sea:c.sea,loc:c.sea+'1',berries:20,atk:[card('atk',{v:3}),card('atk',{v:5}),card('atk',{v:7})],pas:[],tre:[],task:null,pon:[],fl:4,skip:0,jail:0,bA:0,bU:0,guest:null,prev:c.sea+'1',
       cnt:{winP:0,winB:0,winD:0,winAny:0,moves:0},color:COLORS[i],poseidonUsed:false,ship:{hp:20,pers:false,lv:{pow:0,spd:0,dod:0}},laser:0,evq:0};
@@ -3167,6 +3168,7 @@ function incomeRoll(){
 // ---------- turns ----------
 function beginTurn(){
   const p=P();
+  G._t0=Date.now();
   (G.marks=G.marks||[]).push({pi:p.i,n:G.logN||0,r:G.round,name:p.name});if(G.marks.length>80)G.marks.shift();
   if(p.dolph>0&&apModOf(p)<0&&p.ch!=='nami')log('🐬 '+p.name+': дельфины выводят корабль из Прорыва Бездны, ОД не теряются.');
   G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,apModOf(p)):apModOf(p))+shipAb(p,'ap'));G.apMax=G.ap;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
@@ -3205,8 +3207,22 @@ function dolRoll(p){G.dol=null;if(G.coop||G.tut||G.pen||!eggOk())return;if(d(100
 // кот: ~15% на ход игрока (не одновременно с пингвинами и дельфинами); взять = кот на корабле 3 хода: никто не вызывает на дуэль, Рубеж, Тюрьма и Поле битвы пропускаются без боя
 function catRoll(p){G.cat=null;if(G.coop||G.tut||G.pen||G.dol||!eggOk())return;if(d(100)<=7){G.eggT=G.turnNo|0;G.cat={who:p.i,done:false};log('🐈 Где-то рядом слышно тихое мяуканье… Присмотрись к воде.')}}
 function startTurnMain(){const p=P();galRoll(p);penRoll(p);dolRoll(p);catRoll(p);if(p.ch==='zoro'&&p.zfog)return resolveFog(p,incomeRoll);incomeRoll()}
+// ---------- длина хода человека (для таймера режима «Одновременные ходы»): журнал в localStorage ----------
+const TL_KEY='gl_turnlog';
+function tlLoad(){try{const a=JSON.parse(localStorage.getItem(TL_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function tlRec(p){
+  if(window.__nor||window.__rep||!G||!p||p.bot||!G._t0||(NET.on&&NET.me!==p.i))return;
+  const sec=Math.min(900,Math.round((Date.now()-G._t0)/1000));if(sec<1)return;
+  try{const a=tlLoad();a.push({s:sec,r:G.round,ap:Math.max(0,(G.apMax|0)-(G.ap|0)),sim:G.sim?1:0});localStorage.setItem(TL_KEY,JSON.stringify(a.slice(-400)))}catch(e){}
+}
+function tlRow(){
+  const a=tlLoad();if(!a.length)return'';
+  const s=a.map(x=>x.s).sort((x,y)=>x-y),avg=Math.round(s.reduce((x,y)=>x+y,0)/s.length),med=s[s.length>>1],p80=s[Math.min(s.length-1,Math.floor(s.length*.8))];
+  return '<div class="tgrow"><div><b>Длина хода</b><div class="small">Среднее '+avg+' с · медиана '+med+' с · 80% ходов до '+p80+' с (ходов: '+s.length+'). Нужно для таймера режима «Одновременные ходы».</div></div><button class="btn" data-qo="tlreset">Сбросить</button></div>';
+}
 function endTurn(){
   if(G.winner!=null)return;
+  tlRec(P());
   marchCheck(P());
   if(P().task&&P().task.armed)P().task.armed=false;
   G.pending=null;G.gal=null;G.pen=null;G.dol=null;G.cat=null;if(P().pengu>0)P().pengu--;if(P().dolph>0)P().dolph--;if(P().cat>0)P().cat--;
@@ -5619,7 +5635,7 @@ function mobHead(){ // V156: шапка партии на телефоне
   else if(w.bot)t='Ходит '+w.name;
   else t=G.players.filter(q=>!q.bot).length>1?'Ход: '+w.name:'Ваш ход';
   const dots=Array.from({length:Math.max(3,G.apMax||3)},(_,i)=>'<span class="dot'+(i<G.ap?'':' off')+'"></span>').join('');
-  return '<div class="tp-m"><b class="tm-t">'+esc(t)+'</b><span class="tm-r">Раунд '+G.round+(G.coop?' · кооператив':G.mode&&G.mode!=='std'?' · '+esc(modeOf().n):'')+'</span>'+(()=>{try{const wn=G.winner==null&&DK_WN[dkWeather()];return wn?'<span class="pill tm-w">'+wn+'</span>':''}catch(e){return ''}})()+(G.winner==null?'<span class="pill tm-od">ОД '+dots+'</span>':'')+'<span class="tm-pl">'+G.players.map(q=>'<span class="tm-p'+(q===w?' on':'')+'" style="--pc:'+q.color+'" title="'+esc(q.name)+': первоисточников '+q.pon.length+'">'+av(q.ch)+'<i>◆</i><b>'+q.pon.length+'</b></span>').join('')+'</span></div>';
+  return '<div class="tp-m"><b class="tm-t">'+esc(t)+'</b><span class="tm-r">Раунд '+G.round+(G.coop?' · кооператив':G.mode&&G.mode!=='std'?' · '+esc(modeOf().n):'')+(G.sim?' · 🧪 бета':'')+'</span>'+(()=>{try{const wn=G.winner==null&&DK_WN[dkWeather()];return wn?'<span class="pill tm-w">'+wn+'</span>':''}catch(e){return ''}})()+(G.winner==null?'<span class="pill tm-od">ОД '+dots+'</span>':'')+'<span class="tm-pl">'+G.players.map(q=>'<span class="tm-p'+(q===w?' on':'')+'" style="--pc:'+q.color+'" title="'+esc(q.name)+': первоисточников '+q.pon.length+'">'+av(q.ch)+'<i>◆</i><b>'+q.pon.length+'</b></span>').join('')+'</span></div>';
 }
 try{if(!(/[?&]ui=old\b/.test(location.search)||localStorage.getItem('ui')==='old'))document.body.classList.add('lbn')}catch(e){document.body.classList.add('lbn')}
 function topHtml(){
@@ -6151,7 +6167,7 @@ function setHtml(){
   const seg=(k,v,l)=>'<button class="btn'+(SET[k]===v?' on':'')+'" data-qo="'+k+'" data-v="'+v+'">'+l+'</button>';
   const tg=(k,l,sub)=>'<div class="tgrow"><div><b>'+l+'</b>'+(sub?'<div class="small">'+sub+'</div>':'')+'</div><button class="btn tg'+(SET[k]?' on':'')+'" data-qo="'+k+'">'+(SET[k]?'Вкл':'Выкл')+'</button></div>';
   const nsup=typeof Notification==='undefined';
-  let h='<h2>Настройки</h2>'+installRow()+refreshRow()
+  let h='<h2>Настройки</h2>'+installRow()+refreshRow()+tlRow()
    +'<div class="tgrow"><b>Тема</b><div class="seg">'+seg('theme','dark','Тёмная')+seg('theme','light','Светлая')+'</div></div>'
    +'<div class="tgrow"><div><b>Уведомления в игре</b><div class="small">«Строка» — одна короткая строка внизу; полный список всегда в «📜 Что было».</div></div><div class="seg">'+seg('toast','off','Выкл')+seg('toast','one','Строка')+seg('toast','all','Все')+'</div></div>'
    +'<div class="tgrow"><div><b>Режим экономии</b><div class="small">Меньше анимаций, без размытия и фонового видео на палубе. Помогает, если телефон греется или быстро садится.</div></div><button class="btn tg'+(ecoOn()?' on':'')+'" data-qo="eco">'+(ecoOn()?'Вкл':'Выкл')+'</button></div>'
@@ -6654,6 +6670,7 @@ document.addEventListener('click',async ev=>{
   if(k==='replay'||k==='settings'||k==='hall'||k==='news'||k==='newspop'||k==='gallery'||k==='mini'||k==='duel'){qoOpen(k);return}
   if(k==='close'){qoClose();return}
   if(k==='refresh'){gameRefresh(bt);return}
+  if(k==='tlreset'){try{localStorage.removeItem(TL_KEY)}catch(e){}qoOpen('settings');return}
   if(k==='theme'){SET.theme=bt.dataset.v;setSave();applyTheme()}
   else if(k==='install'){if(DEFER){try{DEFER.prompt();await DEFER.userChoice}catch(e){}DEFER=null}}
   else if(k==='toast'){SET.toast=bt.dataset.v;setSave();const h=document.getElementById('toasts');if(h){h.classList.toggle('one',SET.toast==='one');if(SET.toast==='off')h.querySelectorAll('.toast').forEach(e=>e.remove())}}
@@ -7707,7 +7724,7 @@ function renderSetup(){
     if(!NW&&S.bots.slice(0,S.n).some(Boolean))h+='<div class="botnote"><b>Простой</b>: гуляет по карте, дерётся и покупает карты. <b>Средний</b>: ищет острова первоисточников, проходит испытания хранителей и Бездны. <b>Сложный</b>: копит сильную руку, ставит флаги ради дохода и идёт к хранителю подготовленным.</div>';
     h+='</div>';
     if(!NW)h+='<button class="lbtut" data-tut="1"><span>🎓</span><span class="tt"><b>Обучение</b><small>Узнайте основы игры и условия победы</small></span><em>первая партия за 3 минуты</em></button>';
-    h+='<div class="lbcard"><div class="lbh">'+(NW?'':'<span class="num">2</span>')+'<b>'+(NW?'⚔️ ':'')+'Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'" data-need="'+m.need+'">'+(NW?'<span class="qm" role="button" tabindex="0" aria-label="Описание режима" data-ttl="'+esc(m.n)+'" data-tip="'+esc(m.d)+'">?</span>':'')+'<div class="mt">'+(NW?'<span class="gems">'+'<i></i>'.repeat(m.need)+'</span><b>'+['Лёгкий','Средний','Сложный'][Object.keys(MODES).indexOf(k)]+'</b><span class="mneed">'+m.need+'<br>'+(m.need===1?'первоисточник':'первоисточника')+'</span>':esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span>')+'</div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div>'+(NET.on?'':'<button type="button" class="mode coopmode'+(S.coop?' on':'')+'" data-coop="1" style="margin-top:8px;width:100%"><div class="mt"><b>🤝 Кооператив</b></div><small>Все против игры: соберите 4 первоисточника, откройте Бездну и победите Мергера вместе. Сложность — как в «сложном» режиме.</small></button>')+'</div>';
+    h+='<div class="lbcard"><div class="lbh">'+(NW?'':'<span class="num">2</span>')+'<b>'+(NW?'⚔️ ':'')+'Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'" data-need="'+m.need+'">'+(NW?'<span class="qm" role="button" tabindex="0" aria-label="Описание режима" data-ttl="'+esc(m.n)+'" data-tip="'+esc(m.d)+'">?</span>':'')+'<div class="mt">'+(NW?'<span class="gems">'+'<i></i>'.repeat(m.need)+'</span><b>'+['Лёгкий','Средний','Сложный'][Object.keys(MODES).indexOf(k)]+'</b><span class="mneed">'+m.need+'<br>'+(m.need===1?'первоисточник':'первоисточника')+'</span>':esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span>')+'</div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div>'+(NET.on?'':'<button type="button" class="mode coopmode'+(S.coop?' on':'')+'" data-coop="1" style="margin-top:8px;width:100%"><div class="mt"><b>🤝 Кооператив</b></div><small>Все против игры: соберите 4 первоисточника, откройте Бездну и победите Мергера вместе. Сложность — как в «сложном» режиме.</small></button>')+(NET.on?'':'<button type="button" class="mode coopmode simmode'+(S.sim?' on':'')+'" data-sim="1" style="margin-top:8px;width:100%"><div class="mt"><b>🧪 Одновременные ходы (бета)</b></div><small>Все ходят одновременно, раунд идёт по таймеру. Режим в разработке: пока играется как обычный, идёт сбор данных о длине хода.</small></button>')+'</div>';
     if(NW)h+='<div class="lbq3"><button class="lbq" data-tut="1"><span class="qi">📖</span>Обучение</button><button class="lbq" data-qo="mini"><span class="qi">🎮</span>Мини-игры</button><button class="lbq" data-qo="gallery"><span class="qi">🖼️</span>Галерея</button></div>';
     h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
     if(!NW)h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
@@ -7722,7 +7739,7 @@ function renderSetup(){
       const ch=BCH_RANK.find(k=>!tk.includes(k)&&k!==SECRET);
       S.picks.push({name:S.order[S.cur].name,ch,sea,bot:true,lv:S.order[S.cur].lv||2});S.cur++;
     }
-    if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop};UI.setup=null;newGame(cfg);render();return}
+    if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop,sim:S.sim?1:0};UI.setup=null;newGame(cfg);render();return}
     const pl=S.order[S.cur];
     const taken=S.picks.map(p=>p.ch),seas=S.picks.map(p=>p.sea);
     h+='<h2>'+esc(pl.name)+': выберите персонажа ('+(S.cur+1)+'/'+S.order.length+')</h2>'+pickSteps(S.selCh,S.selSea);
@@ -7746,7 +7763,8 @@ function renderSetup(){
     setTimeout(tutOffer,1600);
     document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{collect();S.n=+b.dataset.n;renderSetup()});
     document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{collect();S.mode=b.dataset.mode;S.coop=false;renderSetup()});
-    document.querySelectorAll('[data-coop]').forEach(b=>b.onclick=()=>{collect();S.coop=!S.coop;if(S.coop)S.mode='std';renderSetup()});
+    document.querySelectorAll('[data-coop]').forEach(b=>b.onclick=()=>{collect();S.coop=!S.coop;if(S.coop){S.mode='std';S.sim=false}renderSetup()});
+    document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{collect();S.sim=!S.sim;if(S.sim)S.coop=false;renderSetup()});
     document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const p=b.dataset.lv.split(':');g('bl'+p[0]).value=p[1];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
     [0,1,2,3].forEach(i=>{const c=g('bt'+i);if(c)c.onchange=()=>{collect();renderSetup()}});
     g('go').onclick=()=>{
@@ -7775,7 +7793,7 @@ function renderSetup(){
       if(!S.selCh){pickNudge(0,S.selCh);return}
       SFX.stopVoice();
       S.picks.push({name:S.order[S.cur].name,ch:S.selCh,sea:autoSea(seaTaken(S.picks,S.mode||'std'))});S.selCh=null;S.selSea=null;S.cur++;
-      if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop};UI.setup=null;newGame(cfg);render()}else renderSetup();
+      if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop,sim:S.sim?1:0};UI.setup=null;newGame(cfg);render()}else renderSetup();
     };
   }
 }
