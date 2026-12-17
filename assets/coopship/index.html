@@ -87,7 +87,7 @@ function loadShip(){
     md.position.sub(cc);ship.P=P;
     const wrap=new T.Group();wrap.add(md);const L=Math.max(sz.x,sz.z),s=CFG.shipLen/L;wrap.scale.setScalar(s);
     // длинная ось модели — x: разворачиваем её вдоль +Z (нос вперёд)
-    wrap.rotation.y=sz.x>=sz.z?-Math.PI/2:0;if(Q.get('flip')==='1')wrap.rotation.y+=Math.PI;
+    wrap.rotation.y=sz.x>=sz.z?-Math.PI/2:0;if(Q.get('flip')!=='0')wrap.rotation.y+=Math.PI;
     wrap.updateMatrixWorld(true);const bb2=new T.Box3().setFromObject(wrap);wrap.position.y=-bb2.min.y-CFG.shipLen*.05; /* киль чуть ниже ватерлинии */ship.g.add(wrap);ship.mdl=wrap;ship.hl=sz.y*s/2;ship.hw=Math.min(sz.x,sz.z)*s/2;
   },undefined,()=>{const m=new T.Mesh(new T.BoxGeometry(4,2,CFG.shipLen),new T.MeshStandardMaterial({color:0x6b4a2f}));m.position.y=1;ship.g.add(m);ship.mdl=m});
 }
@@ -196,7 +196,7 @@ function gameOver(){G.state='over';let best=0;try{best=+localStorage.getItem('co
   boom(ship.g.position.clone().setY(3),14);$('ovT').textContent='Корабль потоплен';$('ovS').textContent='Волн пройдено: '+Math.max(0,G.wave-1)+' · врагов потоплено: '+G.kills+' · рекорд: '+Math.max(0,G.best-1);$('over').style.display='flex'}
 function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,flash:0,clearT:0,spawnT:2,banner:'',bt:0});Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0];gun.lz=0;$('over').style.display='none'}
 function loadEnemyModel(key){return ENM[key]||(ENM[key]=new Promise(res=>{new GLTFLoader().load('../ships/'+(window.COOP_SM[key]||{}).glb,g=>{g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
-    const inner=new T.Group();g.scene.position.sub(cc);inner.add(g.scene);const wrap=new T.Group();wrap.add(inner);const s=CFG.enemyLen/Math.max(sz.x,sz.z);wrap.scale.setScalar(s);wrap.rotation.y=sz.x>=sz.z?-Math.PI/2:0;
+    const inner=new T.Group();g.scene.position.sub(cc);inner.add(g.scene);const wrap=new T.Group();wrap.add(inner);const s=CFG.enemyLen/Math.max(sz.x,sz.z);wrap.scale.setScalar(s);wrap.rotation.y=(sz.x>=sz.z?-Math.PI/2:0)+(Q.get('flip')!=='0'?Math.PI:0);
     wrap.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(wrap);res({wrap,off:-b2.min.y-CFG.enemyLen*.05,hw:Math.min(sz.x,sz.z)*s/2})},undefined,()=>res(null))}))}
 function sprite(color,w,h){const sp=new T.Sprite(new T.SpriteMaterial({color,depthTest:false,transparent:true,opacity:.95}));sp.scale.set(w,h,1);sp.renderOrder=9;return sp}
 async function spawnEnemy(key,x,z,hp,chase){
