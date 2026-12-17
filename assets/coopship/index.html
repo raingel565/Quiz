@@ -57,16 +57,70 @@ const TS={steer:0,lever:0,stop:0};let ENEMIES_ON=!TOUCH,CAMLAG=2.2,CAMMODE=0;
 const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.prepend(R.domElement);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(58,innerWidth/innerHeight,.3,1200);
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
-/* небо + дымка */
-const SKY=new T.Mesh(new T.SphereGeometry(900,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 d;void main(){float y=max(d.y,0.);vec3 hor=vec3(.62,.78,.9),top=vec3(.16,.34,.62);gl_FragColor=vec4(mix(hor,top,pow(y,.55)),1.);}'}));sc.add(SKY);
+/* ───── вид: закат / шторм / день (?look=sunset|storm|day, клавиша L, кнопка на телефоне); переход плавный ───── */
+const LOOKS={
+ sunset:{c:{hor:0xffa062,mid:0xd9708a,top:0x3a4580,sunCol:0xffa24a,cl:0xffb080,cd:0x5a3050,fog:0xf0906a,deep:0x12305a,shal:0x3b7490,hemS:0xffc9a0,hemG:0x3a3a62,sunL:0xffa860},
+  n:{cover:.75,storm:0,amp:1,fogN:90,fogF:560,hemI:1.9,sunI:2.6,exp:.95,rain:0,sx:.32,sy:.13,sz:.94,lx:-.5,ly:.45,lz:-.6}},
+ storm:{c:{hor:0x505a64,mid:0x343c46,top:0x0f1319,sunCol:0x8896a8,cl:0x7a8896,cd:0x12171d,fog:0x3a434c,deep:0x0a1c26,shal:0x2a5560,hemS:0xa8b8c8,hemG:0x2a3a4a,sunL:0xc8d4e4},
+  n:{cover:1,storm:1,amp:2.3,fogN:40,fogF:380,hemI:1.7,sunI:1.6,exp:1.15,rain:1,sx:.2,sy:.3,sz:.9,lx:.3,ly:.7,lz:-.5}},
+ day:{c:{hor:0x9ec7e6,mid:0x5d93cc,top:0x2a57a0,sunCol:0xfff0d0,cl:0xffffff,cd:0x9fb4cc,fog:0x9fc6e0,deep:0x084a6e,shal:0x1b6f8c,hemS:0xdcecff,hemG:0x2a4a66,sunL:0xfff0d8},
+  n:{cover:.45,storm:0,amp:1,fogN:120,fogF:620,hemI:1.6,sunI:2.6,exp:1.05,rain:0,sx:-.5,sy:.7,sz:.4,lx:-.5,ly:.7,lz:.4}}};
+const LK_NAMES=['sunset','storm','day'],LK_RU={sunset:'закат',storm:'шторм',day:'день'};
+let LKN=(LOOKS[Q.get('look')]?Q.get('look'):(()=>{try{return LOOKS[localStorage.coop_look]?localStorage.coop_look:'sunset'}catch(e){return 'sunset'}})());
+const LK={amp:1,flash:0};
+const CU={};Object.keys(LOOKS.sunset.c).forEach(k=>CU[k]={value:new T.Color(LOOKS[LKN].c[k])});
+const NU={};Object.keys(LOOKS.sunset.n).forEach(k=>{LK[k]=LOOKS[LKN].n[k]});
+const SUND=new T.Vector3(),LD=new T.Vector3();
+const SKYU=Object.assign({t:{value:0},cover:{value:.7},storm:{value:0},flash:{value:0},sunDir:{value:SUND}},CU);
+/* небо: градиент + солнце + облака (fbm), в шторм — тёмные тучи и вспышки */
+const NOISE='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}';
+const SKY=new T.Mesh(new T.SphereGeometry(900,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:SKYU,
+ vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform float t,cover,storm,flash;uniform vec3 hor,mid,top,sunCol,cl,cd,sunDir;varying vec3 d;'+NOISE+
+ 'void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(hor,mid,smoothstep(0.,.22,y));c=mix(c,top,smoothstep(.15,.85,y));'+
+ 'float sd=max(dot(v,sunDir),0.);float vis=1.-storm*.8;c+=sunCol*(pow(sd,900.)*4.+pow(sd,40.)*.5+pow(sd,5.)*.22)*vis;'+
+ 'vec2 uv=v.xz/(v.y+.2)*.8+vec2(t*.012,t*.005);float n=fbm(uv*1.5),n2=fbm(uv*1.5+sunDir.xz*.18);'+
+ 'float a=smoothstep(.62-cover*.3,.86,n)*smoothstep(0.,.14,v.y);float lit=clamp((n-n2)*3.2+.55,0.,1.);'+
+ 'vec3 cc=mix(cd,cl,lit);cc+=sunCol*pow(sd,6.)*.5*vis*lit;c=mix(c,cc,a*(.55+.4*cover));'+
+ 'c+=flash*vec3(.75,.8,.95)*(a*.9+.25);gl_FragColor=vec4(c,1.);}'}));sc.add(SKY);
 sc.fog=new T.Fog(0x9fc6e0,120,620);
-sc.add(new T.HemisphereLight(0xdcecff,0x2a4a66,1.6));const sun=new T.DirectionalLight(0xfff0d8,2.6);sun.position.set(-60,90,40);sc.add(sun);
-/* вода: волны привязаны к мировым координатам, плоскость едет за кораблём */
-const WU={t:{value:0}};
+const HEMI=new T.HemisphereLight(0xdcecff,0x2a4a66,1.6);sc.add(HEMI);const sun=new T.DirectionalLight(0xfff0d8,2.6);sc.add(sun);
+/* вода: волны привязаны к мировым координатам; нормали, отражение неба, блики солнца, пена на гребнях */
+const WU=Object.assign({t:{value:0},amp:{value:1},storm:{value:0},fogN:{value:120},fogF:{value:620},sunDir:{value:SUND},flash:{value:0}},CU);
 const waterMat=new T.ShaderMaterial({uniforms:WU,fog:false,transparent:false,
- vertexShader:'uniform float t;varying vec3 w;float h(vec2 p){return sin(p.x*.11+t*.9)*.55+sin(p.y*.15-t*.7)*.4+sin((p.x+p.y)*.23+t*1.4)*.22;}void main(){vec4 p=modelMatrix*vec4(position,1.);p.y+=h(p.xz);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
- fragmentShader:'uniform float t;varying vec3 w;void main(){float f=sin(w.x*.33+sin(w.z*.21+t*.6)*1.6+t*.8)*.5+.5;float r=smoothstep(.94,1.,f)*.14+smoothstep(.96,1.,sin(w.z*.41-sin(w.x*.18-t*.5)*1.4-t*.7)*.5+.5)*.08;vec3 deep=vec3(.03,.2,.33),sh=vec3(.1,.42,.55);float d=length(w.xz-cameraPosition.xz);vec3 c=mix(sh,deep,smoothstep(0.,160.,d))+r;vec3 hor=vec3(.62,.78,.9);c=mix(c,hor,smoothstep(160.,700.,d));gl_FragColor=vec4(c,1.);}'});
-const water=new T.Mesh(new T.PlaneGeometry(1400,1400,180,180).rotateX(-Math.PI/2),waterMat);sc.add(water);
+ vertexShader:'uniform float t,amp;varying vec3 w;varying vec3 n;float h(vec2 p){return sin(p.x*.11+t*.9)*.55+sin(p.y*.15-t*.7)*.4+sin((p.x+p.y)*.23+t*1.4)*.22;}void main(){vec4 p=modelMatrix*vec4(position,1.);float h0=h(p.xz)*amp,hx=h(p.xz+vec2(.7,0.))*amp,hz=h(p.xz+vec2(0.,.7))*amp;p.y+=h0;w=p.xyz;n=normalize(vec3(-(hx-h0)/.7,1.,-(hz-h0)/.7));gl_Position=projectionMatrix*viewMatrix*p;}',
+ fragmentShader:'uniform float t,amp,storm,fogN,fogF,flash;uniform vec3 hor,mid,top,deep,shal,fog,sunCol,sunDir;varying vec3 w;varying vec3 n;'+NOISE+
+ 'void main(){vec3 V=normalize(cameraPosition-w);float k=1.+storm*1.2;'+
+ 'vec3 N=normalize(n+vec3(sin(w.x*1.3+t*2.)*.05+sin(w.z*2.3-t*1.7)*.04,0.,sin(w.z*1.1+t*1.9)*.05+sin(w.x*2.1+t*1.5)*.04)*k+vec3(ns(w.xz*.9+t*.6)-.5,0.,ns(w.zx*.9-t*.5)-.5)*.12*k);'+
+ 'float d=length(w.xz-cameraPosition.xz);vec3 base=mix(shal,deep,smoothstep(0.,150.,d));'+
+ 'float fr=.03+.97*pow(1.-max(dot(N,V),0.),4.5);vec3 R=reflect(-V,N);vec3 sk=mix(hor,mix(mid,top,.5),pow(max(R.y,0.),.45));'+
+ 'float sd=max(dot(R,sunDir),0.);vec3 spec=sunCol*(pow(sd,220.)*3.+pow(sd,14.)*.22)*(1.-storm*.85);'+
+ 'float cr=clamp(w.y/(amp*.8+.001),0.,1.);base+=shal*smoothstep(.35,1.,cr)*.55;'+
+ 'float fm=smoothstep(.66,1.,cr)*smoothstep(.35,.75,fbm(w.xz*.55+vec2(t*.35,-t*.2)))*(.55+storm*.7);fm+=smoothstep(.5,.9,ns(w.xz*1.6+t*.8))*storm*.12*smoothstep(.4,1.,cr);'+
+ 'vec3 c=mix(base,sk,fr)+spec+vec3(.92,.96,1.)*clamp(fm,0.,1.)*(.6+.25*(1.-storm))+flash*vec3(.5,.55,.7)*fr;'+
+ 'c=mix(c,fog,smoothstep(fogN+40.,fogF+120.,d));gl_FragColor=vec4(c,1.);}'});
+const water=new T.Mesh(new T.PlaneGeometry(1400,1400,220,220).rotateX(-Math.PI/2),waterMat);sc.add(water);
+/* дождь (только шторм): капли-штрихи в коробке вокруг камеры, движутся в шейдере */
+const RAIN=(()=>{const N=2200,p=new Float32Array(N*6),o=new Float32Array(N*2);for(let i=0;i<N;i++){const x=Math.random()*60,y=Math.random()*40,z=Math.random()*60;for(let j=0;j<2;j++){p.set([x,y,z],i*6+j*3);o[i*2+j]=j}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('o',new T.BufferAttribute(o,1));
+ const m=new T.LineSegments(g,new T.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{t:{value:0},cp:{value:new T.Vector3()},al:{value:0}},
+  vertexShader:'uniform float t;uniform vec3 cp;attribute float o;void main(){vec3 q=position;q.y-=t*34.;q.x+=t*5.;vec3 bx=vec3(60.,40.,60.);q=mod(q-cp+bx*.5,bx)-bx*.5+cp;q+=vec3(.25,1.,0.)*o*1.3;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}',
+  fragmentShader:'uniform float al;void main(){gl_FragColor=vec4(.7,.78,.86,.32*al);}'}));m.frustumCulled=false;m.renderOrder=5;sc.add(m);return m})();
+function setLook(n){LKN=n;try{localStorage.coop_look=n}catch(e){}}
+function cycleLook(){setLook(LK_NAMES[(LK_NAMES.indexOf(LKN)+1)%LK_NAMES.length]);return LKN}
+let lkNext=5;
+function lookStep(dt,snap){const L=LOOKS[LKN],k=snap?1:Math.min(1,dt*1.4);
+ for(const q in L.c)CU[q].value.lerp(new T.Color(L.c[q]),k);
+ for(const q in L.n)LK[q]+=(L.n[q]-LK[q])*k;
+ SUND.set(LK.sx,LK.sy,LK.sz).normalize();LD.set(LK.lx,LK.ly,LK.lz).normalize();
+ if(LK.storm>.5){lkNext-=dt;if(lkNext<0){LK.flash=1;lkNext=3+Math.random()*7}}LK.flash*=Math.pow(.02,dt)*(Math.random()<.3?.7:1);if(LK.flash<.01)LK.flash=0;
+ const fl=LK.flash;SKYU.t.value=WU.t.value;SKYU.cover.value=LK.cover;SKYU.storm.value=LK.storm;SKYU.flash.value=fl;
+ WU.amp.value=LK.amp;WU.storm.value=LK.storm;WU.fogN.value=LK.fogN;WU.fogF.value=LK.fogF;WU.flash.value=fl;
+ sc.fog.color.copy(CU.fog.value);sc.fog.near=LK.fogN;sc.fog.far=LK.fogF;
+ HEMI.color.copy(CU.hemS.value);HEMI.groundColor.copy(CU.hemG.value);HEMI.intensity=LK.hemI+fl*3;
+ sun.color.copy(CU.sunL.value);sun.intensity=LK.sunI+fl*2;sun.position.copy(LD).multiplyScalar(100);
+ R.toneMappingExposure=LK.exp;RAIN.material.uniforms.t.value=WU.t.value;RAIN.material.uniforms.al.value=Math.min(1,LK.storm);RAIN.visible=LK.storm>.05;RAIN.material.uniforms.cp.value.copy(cam.position)}
+lookStep(0,true);
 /* ───── корабль ───── */
 const ship={g:new T.Group(),x:0,z:0,h:0,vx:0,vz:0,om:0,lever:0,steer:0,sail:0,sailT:0,spd:0,roll:0,pitch:0,mdl:null,P:null};
 ship.g.add(new T.Object3D());sc.add(ship.g);
@@ -111,6 +165,7 @@ function joinPoll(){
   if(roles.helm!=null&&(roles.gun!=null||Q.get('solo')==='1')){started=true;setTimeout(()=>$('join').style.display='none',350)}
 }
 if(Q.get('h')!=null&&Q.get('g')!=null){const pv=v=>v==='kb'?'kb':+v;roles.helm=pv(Q.get('h'));roles.gun=pv(Q.get('g'));}
+addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat)cycleLook()});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){if(history.length>1)history.back()}});
 if(TOUCH){roles.helm='touch';roles.gun='kb';$('join').style.display='none';started=true;initTouch()}
 if(Q.get('solo')==='1'){roles.helm='kb';roles.gun='kb';$('join').style.display='none';started=true}
@@ -302,7 +357,7 @@ function initTouch(){
   #top{top:12px!important;font-size:12px}`;document.head.appendChild(css);
   const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h;const e=d.firstElementChild;document.body.appendChild(e);return e};
   const zone=mk('<div id="tz"></div>'),base=mk('<div id="tb"><i></i></div>'),lev=mk('<div id="tl"><b style="top:8px">ВПЕРЁД</b><b style="top:50%;margin-top:-6px">0</b><b style="bottom:8px">НАЗАД</b><i></i></div>'),stop=mk('<button id="tk">СТОП</button>'),
-        bar=mk('<div id="tm"><button id="tcam">Камера: плавная</button><button id="ten">Враги: выкл</button></div>');
+        bar=mk('<div id="tm"><button id="tcam">Камера: плавная</button><button id="ten">Враги: выкл</button><button id="tlk">Вид: '+LK_RU[LKN]+'</button></div>');
   // руль: палец ведёт влево/вправо от точки касания
   let sid=null,sx=0,sy=0;const R0=60;
   zone.addEventListener('pointerdown',e=>{if(sid!=null)return;sid=e.pointerId;sx=e.clientX;sy=e.clientY;zone.setPointerCapture(sid);base.style.display='block';base.style.left=sx+'px';base.style.top=sy+'px';e.preventDefault()});
@@ -320,7 +375,7 @@ function initTouch(){
   setInterval(upd,60);
   // камера: плавная / свободная (отстаёт сильнее, видно поворот) / жёсткая (приклеена к корме)
   const M=[['плавная',2.2],['свободная',.9],['жёсткая',30]];
-  $('tcam').onclick=()=>{CAMMODE=(CAMMODE+1)%M.length;CAMLAG=M[CAMMODE][1];$('tcam').textContent='Камера: '+M[CAMMODE][0]};
+  $('tlk').onclick=()=>{$('tlk').textContent='Вид: '+LK_RU[cycleLook()]};$('tcam').onclick=()=>{CAMMODE=(CAMMODE+1)%M.length;CAMLAG=M[CAMMODE][1];$('tcam').textContent='Камера: '+M[CAMMODE][0]};
   $('ten').onclick=()=>{ENEMIES_ON=!ENEMIES_ON;$('ten').classList.toggle('on',ENEMIES_ON);$('ten').textContent='Враги: '+(ENEMIES_ON?'вкл':'выкл');
     if(ENEMIES_ON){G.spawnT=1.5;G.clearT=0}else{EN.slice().forEach(e=>killEnemy(e,true));G.wave=0;G.spawnT=2;G.nextSwim=false}};
   $('top').textContent='';
@@ -384,9 +439,9 @@ function gunHud(dt){
 }
 /* ───── кадр ───── */
 let last=performance.now(),tt=0,camH=0,camInit=false;
-function waveH(x,z){return Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22}
+function waveH(x,z){return (Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22)*LK.amp}
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;
+  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);
   joinPoll();overPoll();if(started)step(dt);
   ship.g.position.set(ship.x,waveH(ship.x,ship.z)*.8,ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
@@ -397,7 +452,7 @@ function frame(now){
   const back=CFG.shipLen*1.15,up=CFG.shipLen*.5;
   cam.position.set(ship.x-Math.sin(camH)*back,up+waveH(ship.x,ship.z)*.3,ship.z-Math.cos(camH)*back);
   cam.lookAt(ship.x+Math.sin(camH)*CFG.shipLen*.5,3.2,ship.z+Math.cos(camH)*CFG.shipLen*.5);
-  water.position.set(Math.round(ship.x/10)*10,0,Math.round(ship.z/10)*10);sun.position.set(ship.x-60,90,ship.z+40);sun.target.position.set(ship.x,0,ship.z);
+  water.position.set(Math.round(ship.x/10)*10,0,Math.round(ship.z/10)*10);sun.position.set(ship.x+LD.x*100,LD.y*100,ship.z+LD.z*100);sun.target.position.set(ship.x,0,ship.z);
   camPos();cam.position.x+=(Math.random()-.5)*G.flash*1.2;cam.position.y+=(Math.random()-.5)*G.flash*1.2;
   for(let i=WK.length-1;i>=0;i--){const m=WK[i];m.userData.a+=dt;const k=m.userData.a/2.4;m.scale.setScalar(2.2+k*5);m.material.opacity=.5*(1-k);if(k>=1){sc.remove(m);m.material.dispose();WK.splice(i,1)}}
   // HUD
