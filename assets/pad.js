@@ -13,7 +13,7 @@
   var fr=document.createElement('div');fr.id='padfr';
   document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(fr)});
 
-  var SEL='button,a[href],input,select,textarea,[role=button],[data-dk],.dkhit.pk,[data-navopen],[data-dkmap],[tabindex]:not([tabindex="-1"])';
+  var SEL='button,a[href],label.sw,input,select,textarea,[role=button],[data-dk],.dkhit.pk,[data-navopen],[data-dkmap],[tabindex]:not([tabindex="-1"])';
   var cur=null,lastMove=0;
 
   // прокручиваемый предок (контейнер или страница); null, если элемент в fixed-оверлее (модалка, меню) — там прокрутки нет
@@ -117,7 +117,7 @@
     var sp=document.getElementById('splash');if(sp&&sp.classList.contains('ab')&&vis(sp)){sp.click();return} // заставка: A запускает игру
     if(skip())return;
     if(!cur||!cur.isConnected){move('down');return}
-    if(cur.tagName==='INPUT'&&(cur.type==='text'||!cur.type)){cur.focus();return}
+    if(cur.tagName==='INPUT'&&(cur.type==='text'||!cur.type)){if(window.GL_VKB){window.GL_VKB.open(cur);return}cur.focus();return}
     cur.click();
     setTimeout(function(){if(!cur||!cur.isConnected||!vis(cur))show(null)},60);
   }
