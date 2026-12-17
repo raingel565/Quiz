@@ -113,13 +113,31 @@
     if(!best)best=fb;
     if(best)show(best);
   }
+  // «подпись» элемента: чтобы после перерисовки экрана найти его двойника
+  function sig(e){
+    var t=(e.textContent||'').trim().slice(0,30),c=(e.className&&e.className.baseVal==null?e.className:'').replace(/\b(on|sel|active)\b/g,'').trim(),
+        d=[].map.call(e.attributes,function(a){return /^data-/.test(a.name)?a.name+'='+a.value:''}).join(';'),
+        same=cands().filter(function(x){return x.tagName===e.tagName&&x.id===e.id&&x.textContent.trim().slice(0,30)===t});
+    return{id:e.id,tag:e.tagName,t:t,d:d,c:c,i:Math.max(0,same.indexOf(e))};
+  }
+  function find(g){
+    var l=cands().filter(function(x){return x.tagName===g.tag&&x.id===g.id&&x.textContent.trim().slice(0,30)===g.t});
+    if(!l.length&&g.id)l=cands().filter(function(x){return x.id===g.id});
+    if(!l.length&&g.d)l=cands().filter(function(x){return x.tagName===g.tag&&[].map.call(x.attributes,function(a){return /^data-/.test(a.name)?a.name+'='+a.value:''}).join(';')===g.d});
+    return l[Math.min(g.i,l.length-1)]||null;
+  }
   function ok(){
     var sp=document.getElementById('splash');if(sp&&sp.classList.contains('ab')&&vis(sp)){sp.click();return} // заставка: A запускает игру
     if(skip())return;
     if(!cur||!cur.isConnected){move('down');return}
     if(cur.tagName==='INPUT'&&(cur.type==='text'||!cur.type)){if(window.GL_VKB){window.GL_VKB.open(cur);return}cur.focus();return}
+    var sg=sig(cur);
     cur.click();
-    setTimeout(function(){if(!cur||!cur.isConnected||!vis(cur))show(null)},60);
+    setTimeout(function(){
+      if(cur&&cur.isConnected&&vis(cur))return;
+      var n=sg&&window.PADKEEP!==0?find(sg):null; // экран перерисовался (лобби, режимы): курсор остаётся на том же месте, а не прыгает в центр. Откат: window.PADKEEP=0
+      show(n||null);
+    },90);
   }
   // пропуск видео/заставки: крестик (ОК), если на экране есть кнопка пропуска
   function skip(){

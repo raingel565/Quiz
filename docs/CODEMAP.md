@@ -110,11 +110,11 @@ backStep:8918, saveWrite:9085, saveClear:9086, saveBegin:9087, saveMove:9088, re
 
 - `assets/aspid3d.js` (59 стр.) init:8, load:18, draw:38, loop:51
 - `assets/col.html` (21 стр.) 
-- `assets/conlobby.js` (124 стр.) U:8, setU:9, mk:80, take:81, build:84, arrange:110, start:118
+- `assets/conlobby.js` (130 стр.) U:8, setU:9, mk:86, take:87, build:90, arrange:116, start:124
 - `assets/conmenu.js` (118 стр.) txt:36, esc:37, splitCost:38, acts:39, infos:47, islandActs:53, items:61, pos:67, paint:71, can:87, openM:88, closeM:89
 - `assets/deck3d.js` (108 стр.) init:34, load:44, points:60, frame:64, dkPhys:78, draw:85, loop:100
 - `assets/duel-scene.js` (1264 стр.) hitstop:58, frame:59, startClock:61, stopClock:62, run:65, lagAng:70, mix:94, solve:95, bone:112, circ:114, attachSword:155, el:164, burst:165, ring:167, flash:168, shake:169, hitFx:170, tdot:347, flyer:348, boom:354, cutAt:355, bolt:356, hearts:372, cloud:373, sphere:375, legFlame:377, stretchArm:381, rubberArms:386, zap:561, cloud2:563, bladeFollow:565, crackTo:567, groundRings:571, attachCrown:722, legFlameC:759, bodyFlame:764, shade:766, shadeIn:768, shadeOut:769, bodyAura:824
-- `assets/pad.js` (239 стр.) scrollAnc:20, vis:29, cands:44, ocBuild:50, ocTick:60, ocOff:67, islandImg:68, show:73, move:85, ok:116, skip:125, back:131, kbOk:168, labels:169, gameFrame:174, toGame:176, padGame:177, poll:189, pr:196, edge:207, relax:230, padToast:233
+- `assets/pad.js` (257 стр.) scrollAnc:20, vis:29, cands:44, ocBuild:50, ocTick:60, ocOff:67, islandImg:68, show:73, move:85, sig:117, find:123, ok:129, skip:143, back:149, kbOk:186, labels:187, gameFrame:192, toGame:194, padGame:195, poll:207, pr:214, edge:225, relax:248, padToast:251
 - `assets/padnav.js` (33 стр.) vis:7, btns:8, mark:10, exitGame:13
 - `assets/party.html` (192 стр.) shipIdx:52, drawShips:54, shipMove:60, shipOk:63, showShips:64, drawSlots:67, addSlot:72, startMatch:79, send:96, finish:111, poll:153, pr:158, edge:159
 - `assets/rex3d.js` (72 стр.) init:9, load:19, draw:44, loop:64
