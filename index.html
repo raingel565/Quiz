@@ -2136,7 +2136,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N375</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N376</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2242,6 +2242,9 @@ const TRE={
  jinwoo:{n:'Сон Джин Ву',d:'Гость. 3-я пассивка, сбрасывается после дуэли, из сброса её не достать. В дуэли вместо 1d12 вы бросаете особый кубик 1d20',ap:null,guest:1,once:1,pas:{a:0,u:0}},
  rearm:{n:'Перевооружение',d:'Постоянная. За ход можно купить две карты вместо одной: две атаки, атаку и пассивку или две пассивки',ap:null,c:0,own:true,guest:true},
  kingwill:{n:'Воля Владыки',d:'Чтобы получить: победить Хранителя Бездны Рейн (А9 / У6), при проигрыше карта в сброс. 1 ОД, один раз: все остальные игроки в вашем море и всадник, если он там, пропускают один ход',ap:1,cond:{n:'Хранитель Бездны Рейн',a:9,u:6},lossObt:1,c:1},
+ navi1:{n:'Неоштурман: +1 ОД',d:'Сыграть в свой ход: получить 1 ОД. Одноразовая',ap:0,c:3},
+ navi2:{n:'Неоштурман: +2 ОД',d:'Сыграть в свой ход: получить 2 ОД. Одноразовая',ap:0,c:2},
+ navi3:{n:'Неоштурман: +3 ОД',d:'Сыграть в свой ход: получить 3 ОД. Одноразовая',ap:0,c:1},
  forecast:{n:'Прогноз погоды',d:'Один раз: показывает погоду во всех морях на 2 раунда вперёд',ap:0,c:3},
  underground:{n:'Подпольный рынок',d:'Чтобы получить: победить Филина (А5 / У5). Покупать карты сокровищ можно где угодно со скидкой 10',ap:null,cond:{n:'Филин',a:5,u:5},c:2},
 };
@@ -2692,7 +2695,8 @@ function isCombat(id){const t=G.type[id];return t==='dozor'||t==='battle'}
 // V9: новые базовые статы персонажей; старые онлайн-комнаты (без флага top) играют по прежним значениям, чтобы не рассинхронизироваться
 const CH_OLD={zoro:[4,2],kata:[4,7],luffy:[4,3],law:[5,3]};
 function baseStat(ch){const o=NET.on&&!(NET.meta&&NET.meta.top===1)&&CH_OLD[ch];return o?{A:o[0],U:o[1]}:CH[ch]}
-const SHIP_AB={neo:{ap:1,t:'+1 ОД каждый ход'},raid:{A:2,t:'+2 к атаке в дуэлях'},destr:{A:1,fire:1,t:'+1 к атаке в дуэлях, проходит сквозь огненную стену Кинга'},shark:{sky:1,t:'раз в ход перелёт через один остров (1 ОД)'},love:{U:2,t:'+2 к уклонению в дуэлях'}}; // особые способности кораблей: действуют, пока корабль активен
+const SHIP_AB={neo:{ap:2,t:'+2 ОД каждый ход (всего 5)'},raid:{A:2,t:'+2 к атаке в дуэлях'},destr:{A:1,fire:1,t:'+1 к атаке в дуэлях, проходит сквозь огненную стену Кинга'},shark:{sky:1,t:'раз в ход перелёт через один остров (1 ОД)'},love:{U:2,t:'+2 к уклонению в дуэлях'}}; // особые способности кораблей: действуют, пока корабль активен
+const shipBaseAp=p=>p&&p.ship&&p.ship.id&&!SHIP_AB[p.ship.id]?.ap?1:0; // любой купленный корабль, кроме базового: 4 ОД за ход (Неошторм — 5, это в SHIP_AB)
 const shipAb=(p,k)=>{const s=p&&p.ship,a=s&&s.id&&SHIP_AB[s.id];return a&&a[k]||0};
 function stats(p){const b=baseStat(p.ch);return{A:b.A+p.bA+(p.tA|0)+shipAb(p,'A'),U:b.U+p.bU+(p.tU|0)+shipAb(p,'U')}}
 const GOJO_D0=TRE.gojo.d;
@@ -3195,7 +3199,7 @@ function beginTurn(){
   G._t0=Date.now();
   (G.marks=G.marks||[]).push({pi:p.i,n:G.logN||0,r:G.round,name:p.name});if(G.marks.length>80)G.marks.shift();
   if(p.dolph>0&&apModOf(p)<0&&p.ch!=='nami')log('🐬 '+p.name+': дельфины выводят корабль из Прорыва Бездны, ОД не теряются.');
-  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,apModOf(p)):apModOf(p))+shipAb(p,'ap'));G.apMax=G.ap;G.mv=G.sim?shipRange(p):0;G.mvMax=G.mv;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
+  G.ap=Math.max(1,3+(p.ch==='nami'||p.dolph>0?Math.max(0,apModOf(p)):apModOf(p))+shipAb(p,'ap')+shipBaseAp(p));G.apMax=G.ap;G.mv=G.sim?shipRange(p):0;G.mvMax=G.mv;G.duels=0;G.turnNo=(G.turnNo||0)+1;G.tm={mv0:p.cnt.moves,buy:0,pvp:0};
   G.stolen=false;G.cardBought=false;G.endAfter=false;
   {const ol=outOf(p);if(ol){p.berries+=OUT_INCOME;log(p.name+': форпост на '+locName(ol)+' приносит '+TKN(OUT_INCOME)+'.')}}
   if(G.fire&&G.fire.by===p.i){log('Огненная стена на '+locName(G.fire.loc)+' гаснет.');G.fire=null}
@@ -3675,7 +3679,7 @@ function shipInfo(p){const s=shipOf(p);let t;
   if(s.id){const a=GLSHIPS.atLv(s.id,s.lv);t=shipName(s)+' · прочность '+s.hp+' · мощность '+a.pow+', скорость снаряда '+a.kmh+' км/ч, уклонение '+a.dod}
   else t=(s.pers?'Личный корабль':'Базовый корабль')+' · прочность '+s.hp+' · мощность '+s.lv.pow+', скорость снаряда '+[300,400,500,650][s.lv.spd]+' км/ч, уклонение '+s.lv.dod;
   return t+(SHIP_AB[s.id]?' · способность: '+SHIP_AB[s.id].t:'')+(p.laser?' · лазеров: '+p.laser:'')}
-function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.atLv(id);return (SHIP_AB[id]?'★ '+SHIP_AB[id].t+' · ':'')+'прочность '+a.hp+'→'+b.hp+', мощность '+a.pow+'→'+b.pow+', снаряд '+a.kmh+'→'+b.kmh+' км/ч, уклонение '+a.dod+'→'+b.dod}
+function shipLine0(id){const a=GLSHIPS.atLv(id,{pow:0,spd:0,dod:0}),b=GLSHIPS.atLv(id);return (SHIP_AB[id]?'★ '+SHIP_AB[id].t+' · ':'')+(SHIP_AB[id]&&SHIP_AB[id].ap?'':'4 ОД за ход · ')+'прочность '+a.hp+'→'+b.hp+', мощность '+a.pow+'→'+b.pow+', снаряд '+a.kmh+'→'+b.kmh+' км/ч, уклонение '+a.dod+'→'+b.dod}
 function dockOpen(p,disc,onDone){
   if(disc)return dockUp(p,disc,onDone); // Галеон: только улучшение со скидкой
   const s=shipOf(p),opts=[];
@@ -4779,6 +4783,8 @@ function useTre(p,c){
     const o=SEAK.filter(s=>!deadAt(s+n)&&!['jail','dozor','battle'].includes(G.type[s+n])&&s+n!==G.zun.cell).map(s=>({label:SEAS[s]+' '+n,loc:s+n,run:()=>{discardCard(p,c);setZun(s+n)}}));
     o.push({label:'Отмена',run:()=>{}});
     ask('pickloc',{who:p.i,title:'Древний путь Рексуса',text:'В какое море?',opts:o,pick:o.filter(x=>x.loc).map(x=>x.loc)});
+  }else if(c.key==='navi1'||c.key==='navi2'||c.key==='navi3'){
+    const n=+c.key.slice(4);discardCard(p,c);G.ap+=n;G.apMax=Math.max(G.apMax,G.ap);log(p.name+' разыгрывает «Неоштурман»: +'+n+' ОД.');fxEvent({banner:true,tone:'good',icon:'🧭',title:'Неоштурман: +'+n+' ОД',desc:pname(p)+' получает ещё '+n+' ОД на этот ход',auto:2200});render();
   }else if(c.key==='forecast'){
     discardCard(p,c);swForecast(p);
   }else if(c.key==='kingwill'){
@@ -4951,6 +4957,7 @@ function actions(){
   for(const c of p.tre){
     const T=TRE[c.key];
     if(c.key==='forecast')add('tre','Сыграть: '+T.n,()=>useTre(p,c),!swOn());
+    if(/^navi[123]$/.test(c.key))add('tre','Сыграть: '+T.n,()=>useTre(p,c));
     if(['vivre','ancient'].includes(c.key))add('tre','Сыграть: '+T.n,()=>useTre(p,c),!G.zun||ap<(T.ap||0));
     if(c.key==='laxus')add('tre','Сыграть: Лаксус — громовой дождь',()=>useTre(p,c));
     if(c.key==='gojo'&&!c.active&&!c.dom&&!G.coop){for(const q of G.players)if(q!==p&&q.loc!=='Z'&&q.loc!=='L'&&!(q.cat>0)&&(q.jail<=0||q.ch==='kid')&&!pactOn(p.i,q.i))add('tre','Годжо: расширение пространства — вызвать на дуэль '+pname(q)+' (1 ОД)',()=>{G.ap-=1;G.tm.pvp++;c.dom=1;log(p.name+' раскрывает расширение пространства (Годжо) и вызывает '+q.name+' на дуэль в любом море.');startPvp(p.i,q.i)},ap<1||G.duels>=3)}
