@@ -2279,7 +2279,7 @@ const WEATHER=[
 ];
 // ---------- погода по морям (откат: ?sw=0 или localStorage.sw=0) ----------
 // У каждого моря своя очередь погоды: сейчас + 2 раунда вперёд. Карта «Прогноз погоды» и способность Наоми показывают очередь.
-const SW_ON=(()=>{try{const m=/[?&]sw=(\d)/.exec(location.search);if(m)return m[1]!=='0';return localStorage.sw!=='0'}catch(e){return true}})();
+const SW_ON=(()=>{try{const m=/[?&]sw=(\d)/.exec(location.search);if(m)return m[1]!=='0';return localStorage.sw==='1'}catch(e){return false}})(); // решение Максима 17.12: по умолчанию одна погода на все моря; погода по морям — только с ?sw=1 / localStorage.sw=1
 const swOn=()=>!!(G&&G.swOn&&G.sw);
 const swSeas=()=>G.seas||SEAK;
 function swDraw(sea){ // карта из общей колоды; Рексус приходит в то море, где выпал
