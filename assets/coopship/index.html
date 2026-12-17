@@ -113,7 +113,7 @@ function lookStep(dt,snap){const L=LOOKS[LKN],k=snap?1:Math.min(1,dt*1.4);
  for(const q in L.c)CU[q].value.lerp(new T.Color(L.c[q]),k);
  for(const q in L.n)LK[q]+=(L.n[q]-LK[q])*k;
  SUND.set(LK.sx,LK.sy,LK.sz).normalize();LD.set(LK.lx,LK.ly,LK.lz).normalize();
- if(LK.storm>.5){lkNext-=dt;if(lkNext<0){LK.flash=1;lkNext=3+Math.random()*7}}LK.flash*=Math.pow(.02,dt)*(Math.random()<.3?.7:1);if(LK.flash<.01)LK.flash=0;
+ if(LK.storm>.5){lkNext-=dt;if(lkNext<0){LK.flash=1;lkNext=3+Math.random()*7;setTimeout(()=>snd('sfx_storm.mp3',.45),350+Math.random()*900)}}LK.flash*=Math.pow(.02,dt)*(Math.random()<.3?.7:1);if(LK.flash<.01)LK.flash=0;
  const fl=LK.flash;SKYU.t.value=WU.t.value;SKYU.cover.value=LK.cover;SKYU.storm.value=LK.storm;SKYU.flash.value=fl;
  WU.amp.value=LK.amp;WU.storm.value=LK.storm;WU.fogN.value=LK.fogN;WU.fogF.value=LK.fogF;WU.flash.value=fl;
  sc.fog.color.copy(CU.fog.value);sc.fog.near=LK.fogN;sc.fog.far=LK.fogF;
@@ -206,6 +206,15 @@ const TG=[],OB=[],BALLS=[],FX=[];
 const mkGlow=(c,r)=>new T.Mesh(new T.SphereGeometry(r,14,10),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}));
 function splash(p){const m=new T.Mesh(new T.RingGeometry(.4,1,24).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,depthWrite:false,side:T.DoubleSide}));m.position.set(p.x,.2,p.z);sc.add(m);FX.push({m,t:0,d:.7,k:'ring'})}
 function boom(p,r){const m=mkGlow(0xffa040,1);m.position.copy(p);m.scale.setScalar(r*.4);sc.add(m);FX.push({m,t:0,d:.5,k:'boom',r})}
+/* шум моря и хода корабля: бесшовный цикл (тот же ship_move.mp3, что в гонке), громкость и тон от скорости, в шторм громче; гром на молнии. Старт — по первому касанию/клавише */
+const SHIPMOVE='../race/ship_move.mp3';const SD={ctx:null,gain:null,src:null};
+function seaInit(){if(SD.ctx){try{SD.ctx.resume()}catch(e){}return}
+  try{if(localStorage.getItem('gl_snd')==='0')return}catch(e){}
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;SD.ctx=new AC();SD.gain=SD.ctx.createGain();SD.gain.gain.value=0;SD.gain.connect(SD.ctx.destination);
+    fetch(SHIPMOVE).then(r=>r.arrayBuffer()).then(b=>SD.ctx.decodeAudioData(b,buf=>{const s=SD.ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(SD.gain);s.start(0);SD.src=s},()=>{})).catch(()=>{})}catch(e){}}
+['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,seaInit,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!SD.ctx)return;try{document.hidden?SD.ctx.suspend():SD.ctx.resume()}catch(e){}});
+function seaUpd(){if(!SD.ctx||!SD.gain)return;try{const sp=Math.min(1,Math.abs(ship.spd)/CFG.vMax);SD.gain.gain.setTargetAtTime((.16+.5*sp)*(1+LK.storm*.35),SD.ctx.currentTime,.25);if(SD.src)SD.src.playbackRate.value=.92+.2*sp}catch(e){}}
 let SN={};function snd(n,vol){try{if(localStorage.getItem('gl_snd')==='0')return;const a=(SN[n]||(SN[n]=new Audio('../'+n))).cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
 function shootBall(i,sh=ship,gn=gun,team='p'){const err=team==='e'?(Math.random()-.5)*2*3*D2R:0,p=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,err);p.addScaledVector(d,1.6);const m=new T.Mesh(BG,team==='e'?BME:BMP);m.position.copy(p);sc.add(m);
   BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg,team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
@@ -441,7 +450,7 @@ function gunHud(dt){
 let last=performance.now(),tt=0,camH=0,camInit=false;
 function waveH(x,z){return (Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22)*LK.amp}
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);
+  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);seaUpd();
   joinPoll();overPoll();if(started)step(dt);
   ship.g.position.set(ship.x,waveH(ship.x,ship.z)*.8,ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
