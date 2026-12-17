@@ -307,6 +307,33 @@ function updEnemies(dt){
 }
 // монстр-Аспид — настоящая 3D-модель посреди арены: вокруг неё можно плавать
 new GLTFLoader().load('../deck/aspid.glb',g=>{const b=new T.Box3().setFromObject(g.scene),sz=b.getSize(new T.Vector3()),cc=b.getCenter(new T.Vector3()),k=26/Math.max(sz.x,sz.y,sz.z);const w=new T.Group();g.scene.position.sub(cc);w.add(g.scene);w.scale.setScalar(k);w.position.set(-150,sz.y*k*.3,320);w.rotation.y=2.4;sc.add(w);OB.push({pos:w.position,r:Math.max(sz.x,sz.z)*k*.35,m:w});ASPID=w},undefined,()=>{});let ASPID=null;
+/* Рексус: огромный (в 5 раз больше корабля), стоит по грудь в воде, шагает на месте и поворачивается за кораблём; ?rex=0 — выключить, ?rexflip=1 — развернуть */
+let REXO=null;const REXK=CFG.shipLen*5;
+if(Q.get('rex')!=='0')new GLTFLoader().load('../deck/rex_parts.glb',g=>{try{
+  const model=g.scene;model.updateMatrixWorld(true);const byN={};model.traverse(o=>{if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
+  const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
+  const root=new T.Group(),body=new T.Group();root.add(body);
+  const mk=(n,pf)=>{const o=byN[n],bb=new T.Box3().setFromObject(o),pv=pf(bb);const gr=new T.Group();gr.position.copy(pv);o.removeFromParent();o.position.copy(pv).negate();gr.add(o);body.add(gr);return{g:gr,p0:pv.clone()}};
+  const top=bb=>new T.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.03,(bb.min.z+bb.max.z)/2);
+  const L={legL:mk(0,top),legR:mk(3,top),arm:mk(2,top),tail:mk(1,bb=>new T.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.06,bb.max.z-.16)),head:mk(5,bb=>new T.Vector3((bb.min.x+bb.max.x)/2,bb.min.y+.12,bb.min.z+.02))};
+  [4,6].forEach(n=>{const o=byN[n];o.removeFromParent();body.add(o)});
+  body.position.sub(c);body.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.setRGB(.8,1.15,1.1)}});
+  const k=REXK/sz.y;root.scale.setScalar(k);const y0=b.min.y-c.y;
+  const holder=new T.Group();holder.add(root);root.position.y=-y0*k-k*.2; // ноги по колено в воде
+  holder.position.set(110,0,260);sc.add(holder);
+  const rings=[0,1].map(()=>{const m=new T.Mesh(new T.RingGeometry(.7,1,32).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false}));m.position.y=.25;sc.add(m);return m});
+  REXO=window.__rex={holder,root,body,L,k,rings,ph:0,yaw:null,r:Math.max(sz.x,sz.z)*k*.28,sz};
+  OB.push({pos:holder.position,r:REXO.r,m:holder});
+}catch(e){console.error('rex',e.message)}},undefined,()=>{});
+const REXF=Q.get('rexflip')==='1'?Math.PI:0;
+function rexUpd(dt){const R0=REXO;if(!R0)return;
+  R0.ph+=dt*.9;const ph=R0.ph,L=R0.L,hp=R0.holder.position;
+  const want=Math.atan2(ship.z-hp.z,-(ship.x-hp.x))+REXF; // модель в профиле смотрит влево (-x)
+  if(R0.yaw==null)R0.yaw=want;let d=want-R0.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));R0.yaw+=d*Math.min(1,dt*.35);R0.root.rotation.y=R0.yaw;
+  L.legL.g.rotation.x=Math.sin(ph)*.3;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.3;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
+  L.tail.g.rotation.y=Math.sin(ph*.5-.9)*.09;L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1;L.head.g.rotation.x=Math.sin(ph-.8)*.035;
+  R0.body.position.y=-.004+Math.pow(Math.abs(Math.cos(ph)),1.6)*.016;R0.body.rotation.z=Math.sin(ph)*.026;
+  [L.legL,L.legR].forEach((l,i)=>{const r=R0.rings[i],p=R0.body.localToWorld(l.p0.clone());const u=(ph/(Math.PI)+i*.5)%1,sc_=R0.k*(.18+.5*u);r.position.set(p.x,.25,p.z);r.scale.setScalar(sc_);r.material.opacity=.45*(1-u)})}
 /* ───── этап «Прорыв»: заплыв по полосам, Канонир расчищает путь и отбивается от преследователей ───── */
 CFG.swim={lanes:5,laneW:14,baseV:34,vInc:2,goal:650,goalInc:220,rowGap:48,mineHp:1,hitRock:5,hitMine:6,z0:3000};
 const SW={obs:[],z0:0,goal:0,v:0,nextZ:0,chT:0};let fadeT=0;
@@ -450,7 +477,7 @@ function gunHud(dt){
 let last=performance.now(),tt=0,camH=0,camInit=false;
 function waveH(x,z){return (Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22)*LK.amp}
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);seaUpd();
+  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);seaUpd();rexUpd(dt);
   joinPoll();overPoll();if(started)step(dt);
   ship.g.position.set(ship.x,waveH(ship.x,ship.z)*.8,ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
