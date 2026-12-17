@@ -307,6 +307,19 @@ function updEnemies(dt){
 }
 // монстр-Аспид — настоящая 3D-модель посреди арены: вокруг неё можно плавать
 new GLTFLoader().load('../deck/aspid.glb',g=>{const b=new T.Box3().setFromObject(g.scene),sz=b.getSize(new T.Vector3()),cc=b.getCenter(new T.Vector3()),k=26/Math.max(sz.x,sz.y,sz.z);const w=new T.Group();g.scene.position.sub(cc);w.add(g.scene);w.scale.setScalar(k);w.position.set(-150,sz.y*k*.3,320);w.rotation.y=2.4;sc.add(w);OB.push({pos:w.position,r:Math.max(sz.x,sz.z)*k*.35,m:w});ASPID=w},undefined,()=>{});let ASPID=null;
+/* пушки на трёх орудийных точках корабля игрока (Meshy): ствол поворачивается по наводке Канонира, откат после выстрела; ?cannon=0 — выкл */
+const CAN=[],CANK=CFG.shipLen*.225/1.87;
+if(Q.get('cannon')!=='0')new GLTFLoader().load('../coopship/cannon.glb',g=>{try{
+  const parts={};g.scene.traverse(o=>{if(o.isMesh)parts[parseInt(o.name.replace(/\D/g,''))]=o});
+  const bc=new T.Box3().setFromObject(parts[8]).getCenter(new T.Vector3());
+  for(let i=0;i<3;i++){const root=new T.Group(),yaw=new T.Group(),pit=new T.Group();root.add(yaw);yaw.add(pit);
+    for(let n=0;n<=8;n++){const o=parts[n];if(!o)continue;const m=new T.Mesh(o.geometry,o.material);m.position.copy(bc).negate();(n===8?pit:yaw).add(m)}
+    root.scale.setScalar(CANK);ship.g.add(root);CAN.push({root,yaw,pit})}
+}catch(e){console.error('cannon',e.message)}},undefined,()=>{});
+function cannonUpd(){if(!CAN.length)return;const L=ship.L||CFG.shipLen,hw=ship.hw||L*.16,my=CFG.mountY*L/CFG.shipLen;
+  CAN.forEach((c,i)=>{const lp=i===1?[0,my,L*.46]:[(i===0?1:-1)*hw*.92,my,L*.04];c.root.position.set(lp[0],lp[1]-.2,lp[2]);
+    c.yaw.rotation.y=MN[i].base-gun.a[i]*D2R+Math.PI/2; // дуло модели смотрит в -x
+    c.pit.rotation.z=-gun.p[i]*D2R;const rk=Math.max(0,gun.rl[i]-(CFG.ball.cd-.14))/.14;c.pit.position.x=rk*.3})}
 /* Рексус: огромный (в 5 раз больше корабля), стоит по грудь в воде, шагает на месте и поворачивается за кораблём; ?rex=0 — выключить, ?rexflip=1 — развернуть */
 let REXO=null;const REXK=CFG.shipLen*5;
 if(Q.get('rex')!=='0')new GLTFLoader().load('../deck/rex_parts.glb',g=>{try{
@@ -456,7 +469,7 @@ function renderSplit(){
   if(TOUCH){R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();SKY.position.copy(cam.position);R.render(sc,cam);return}
   const W=innerWidth,H=innerHeight,h=Math.floor(W/2);R.setScissorTest(true);
   R.setViewport(0,0,h,H);R.setScissor(0,0,h,H);cam.aspect=h/H;cam.updateProjectionMatrix();SKY.position.copy(cam.position);R.render(sc,cam);
-  R.setViewport(h,0,W-h,H);R.setScissor(h,0,W-h,H);camG.aspect=(W-h)/H;camG.updateProjectionMatrix();SKY.position.copy(camG.position);R.render(sc,camG);
+  R.setViewport(h,0,W-h,H);R.setScissor(h,0,W-h,H);camG.aspect=(W-h)/H;camG.updateProjectionMatrix();SKY.position.copy(camG.position);const cg=CAN[gun.m];if(cg)cg.root.visible=false;R.render(sc,camG);if(cg)cg.root.visible=true;
 }
 const cmp=$('cmp').getContext('2d'),rdc=$('rdr').getContext('2d');
 function radar(){const c=rdc,S=200,Rr=92,range=260;c.clearRect(0,0,S,S);c.save();c.translate(S/2,S/2);c.fillStyle='rgba(255,255,255,.05)';c.beginPath();c.arc(0,0,Rr,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;c.beginPath();c.arc(0,0,Rr,0,7);c.stroke();c.beginPath();c.arc(0,0,Rr/2,0,7);c.stroke();
@@ -481,7 +494,7 @@ function gunHud(dt){
 let last=performance.now(),tt=0,camH=0,camInit=false;
 function waveH(x,z){return (Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22)*LK.amp}
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);seaUpd();rexUpd(dt);
+  const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);seaUpd();rexUpd(dt);cannonUpd();
   joinPoll();overPoll();if(started)step(dt);
   ship.g.position.set(ship.x,waveH(ship.x,ship.z)*.8,ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
@@ -508,5 +521,5 @@ function frame(now){
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__coop={ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+window.__coop={CAN,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 </script></body></html>
