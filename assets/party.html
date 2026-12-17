@@ -34,7 +34,7 @@ button:disabled{opacity:.4;cursor:default}
   <h2>Кто играет?</h2>
   <div class="hint">Каждый игрок нажимает ✕/A на своём геймпаде (или Enter на клавиатуре — для первого игрока). Затем Start — откроется выбор корабля.</div>
   <div class="sl" id="slots"></div>
-  <div class="row seg" id="modes"><button data-m="race" class="sel">🏁 Гонка</button><button data-m="endless">🌊 Бесконечный заплыв</button></div>
+  <div class="row seg" id="modes"><button data-m="race" class="sel">🏁 Гонка</button><button data-m="endless">🌊 Бесконечный заплыв</button><button data-m="coop">👥 Кооп: один корабль</button></div>
   <div class="row"><button class="pr" id="go" disabled>Старт (Start / S)</button></div>
   <div class="hint" id="jh">С двумя и более игроками в гонке все едут по одной трассе, видят друг друга и могут стрелять (✕/A — пушка, ○/B — лазер). Нужен хотя бы один игрок. Управление: левый стик — руль, стик вверх/вниз — паруса, ✕/A — выстрел, ○/B — лазер.</div>
 </div>
@@ -67,17 +67,18 @@ button:disabled{opacity:.4;cursor:default}
   function drawSlots(){
     $('slots').innerHTML=[0,1,2,3].map(function(i){var s=slots[i];
       return '<div class="slot'+(s?' on':'')+'" style="'+(s?'border-color:'+COL[i]:'')+'"><i>'+(s?(s.kb?'⌨️':'🎮'):'＋')+'</i>'+(s?NAMES[i]:'свободно')+'</div>'}).join('');
-    $('go').disabled=!slots.length;
+    $('go').disabled=!slots.length||(mode==='coop'&&slots.length!==2);
   }
   function addSlot(o){
     if(slots.length>=4)return;
     if(slots.some(function(s){return o.kb?s.kb:(!s.kb&&s.pad===o.pad)}))return;
     o.ship=o.ship||'raid';slots.push(o);drawSlots();
   }
-  [].forEach.call(document.querySelectorAll('#modes button'),function(b){b.onclick=function(){mode=b.dataset.m;[].forEach.call(document.querySelectorAll('#modes button'),function(x){x.classList.toggle('sel',x===b)})}});
+  [].forEach.call(document.querySelectorAll('#modes button'),function(b){b.onclick=function(){mode=b.dataset.m;$('go').disabled=!slots.length||(mode==='coop'&&slots.length!==2);if(mode==='coop')$('jh').textContent='Кооп: ровно 2 игрока на одном корабле. Первый — Рулевой (стик, RT/LT, B), второй — Канонир (правый стик, LB/Y/RB, RT, LT). Корабль берётся Рулевого.';[].forEach.call(document.querySelectorAll('#modes button'),function(x){x.classList.toggle('sel',x===b)})}});
 
   function startMatch(){
     if(!slots.length)return;
+    if(mode==='coop'){if(slots.length!==2)return;var pid=function(o){return o.kb?'kb':o.pad};location.href='coopship/index.html?ship='+encodeURIComponent(slots[0].ship||'raid')+'&h='+pid(slots[0])+'&g='+pid(slots[1]);return}
     seed=(Math.random()*1e9|0);res=[];running=true;panes=[];var at=Date.now()+5000;
     var ar=$('arena');ar.innerHTML='';ar.style.display='flex';$('join').style.display='none';$('shp').style.display='none';$('res').style.display='none';stage='play';
     slots.forEach(function(s,i){

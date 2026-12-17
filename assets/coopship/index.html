@@ -107,6 +107,8 @@ function joinPoll(){
   $('s0').classList.toggle('on',roles.helm!=null);$('s1').classList.toggle('on',roles.gun!=null);
   if(roles.helm!=null&&(roles.gun!=null||Q.get('solo')==='1')){started=true;setTimeout(()=>$('join').style.display='none',350)}
 }
+if(Q.get('h')!=null&&Q.get('g')!=null){const pv=v=>v==='kb'?'kb':+v;roles.helm=pv(Q.get('h'));roles.gun=pv(Q.get('g'));}
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){if(history.length>1)history.back()}});
 if(Q.get('solo')==='1'){roles.helm='kb';roles.gun='kb';$('join').style.display='none';started=true}
 addEventListener('keydown',e=>{if(G.state==='over'&&(e.code==='Enter'||e.code==='Space'))resetGame()});
 let prevOv=false;function overPoll(){if(G.state!=='over')return;let a=!!(keys.Enter||keys.Space);pads().forEach(p=>{if(p.buttons[0]&&p.buttons[0].pressed)a=true});if(a&&!prevOv)resetGame();prevOv=a}
