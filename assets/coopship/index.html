@@ -51,6 +51,9 @@ const CFG=window.COOP_CFG={
 };
 const Q=new URLSearchParams(location.search),SHIP=(Q.get('ship')||'raid').replace(/[^a-z]/g,'')||'raid';
 const $=id=>document.getElementById(id);
+/* ───── телефон: один игрок, весь экран — вид за кораблём; ?touch=1 / ?touch=0, по умолчанию — если основной указатель «палец» ───── */
+const TOUCH=Q.get('touch')==='1'||(Q.get('touch')!=='0'&&matchMedia('(pointer:coarse)').matches);
+const TS={steer:0,lever:0,stop:0};let ENEMIES_ON=!TOUCH,CAMLAG=2.2,CAMMODE=0;
 const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.prepend(R.domElement);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(58,innerWidth/innerHeight,.3,1200);
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
@@ -109,10 +112,12 @@ function joinPoll(){
 }
 if(Q.get('h')!=null&&Q.get('g')!=null){const pv=v=>v==='kb'?'kb':+v;roles.helm=pv(Q.get('h'));roles.gun=pv(Q.get('g'));}
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){if(history.length>1)history.back()}});
+if(TOUCH){roles.helm='touch';roles.gun='kb';$('join').style.display='none';started=true;initTouch()}
 if(Q.get('solo')==='1'){roles.helm='kb';roles.gun='kb';$('join').style.display='none';started=true}
 addEventListener('keydown',e=>{if(G.state==='over'&&(e.code==='Enter'||e.code==='Space'))resetGame()});
 let prevOv=false;function overPoll(){if(G.state!=='over')return;let a=!!(keys.Enter||keys.Space);pads().forEach(p=>{if(p.buttons[0]&&p.buttons[0].pressed)a=true});if(a&&!prevOv)resetGame();prevOv=a}
 function helmInput(dt){
+  if(roles.helm==='touch'){ship.steer=TS.steer;ship.lever+=(TS.lever-ship.lever)*Math.min(1,dt*3);ship.stopHard=TS.stop;if(TS.stop&&Math.abs(ship.lever)<.02)TS.stop=0;return}
   let st=0,gas=0,br=0,stop=0;
   const p=roles.helm!=null&&roles.helm!=='kb'?pads().find(x=>x.index===roles.helm):null;
   if(p){const ax=p.axes[0]||0;st=Math.abs(ax)>.14?ax:0;gas=(p.buttons[7]&&p.buttons[7].value)||0;br=(p.buttons[6]&&p.buttons[6].value)||0;stop=p.buttons[1]&&p.buttons[1].pressed?1:0;
@@ -231,7 +236,7 @@ function updEnemies(dt){
     if(ok&&gn.lz<=0&&dist<260&&Math.random()<dt*1.2){gn.p[m]=Math.atan2(P.g.position.y+2-(e.g.position.y+2.6),R)/D2R;shootLaser(m,e,gn,'e');gn.lz=CFG.laser.cd*(1+Math.random()*.3)}
   });
   if(G.state==='play'){
-    if(G.mode==='arena'&&!EN.length&&!G.pend){if(G.spawnT>0){G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=0;if(G.nextSwim)startSwim();else spawnWave()}}else if(G.wave>0&&!G.clearT){G.clearT=1;say('Волна '+G.wave+' зачищена',3.5);G.spawnT=4.5;G.nextSwim=true}}
+    if(G.mode==='arena'&&ENEMIES_ON&&!EN.length&&!G.pend){if(G.spawnT>0){G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=0;if(G.nextSwim)startSwim();else spawnWave()}}else if(G.wave>0&&!G.clearT){G.clearT=1;say('Волна '+G.wave+' зачищена',3.5);G.spawnT=4.5;G.nextSwim=true}}
     else if(EN.length)G.clearT=0;
   }
   G.flash=Math.max(0,G.flash-dt*2.2);G.bt=Math.max(0,G.bt-dt);
@@ -280,6 +285,46 @@ function swimStep(dt){
   if(SW.chT<=0&&EN.length+(G.pend||0)<want){SW.chT=9;const keys=Object.keys(window.COOP_SM),i=EN.length;spawnEnemy(keys[Math.floor(Math.random()*keys.length)],ship.x+(i%2?12:-12),ship.z-110,3+G.stage,{back:45+i*28,lane:(i%2?1:-1)*(10+i*3)})}
   if(ship.z-SW.z0>=SW.goal&&G.mode==='swim')endSwim();
 }
+
+/* ───── сенсорное управление ───── */
+function initTouch(){
+  const css=document.createElement('style');css.textContent=`
+  html,body{touch-action:none;overscroll-behavior:none}#hm,#gn,#mid,#xh,#prog{display:none!important}#hit{width:100%!important}
+  #tz{position:fixed;left:0;top:30%;bottom:0;width:62%;z-index:4;touch-action:none}
+  #tb{position:fixed;z-index:5;pointer-events:none;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);display:none}
+  #tb i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.5)}
+  #tl{position:fixed;right:18px;top:26%;bottom:96px;width:64px;z-index:4;border-radius:32px;background:rgba(14,22,34,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);touch-action:none}
+  #tl i{position:absolute;left:6px;right:6px;height:52px;margin-top:-26px;border-radius:26px;background:#52bee9;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  #tl b{position:absolute;left:0;right:0;text-align:center;font:600 10px system-ui;letter-spacing:.1em;color:#8da0b4;pointer-events:none}
+  #tk{position:fixed;right:18px;bottom:22px;width:64px;height:64px;z-index:4;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(14,22,34,.5);color:#eaf2f8;font:700 13px system-ui;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #tm{position:fixed;left:14px;top:12px;z-index:4;display:flex;gap:8px}#tm button{padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(14,22,34,.55);color:#eaf2f8;font:600 12px system-ui;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #tm button.on{border-color:#52bee9;color:#52bee9}
+  #top{top:12px!important;font-size:12px}`;document.head.appendChild(css);
+  const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h;const e=d.firstElementChild;document.body.appendChild(e);return e};
+  const zone=mk('<div id="tz"></div>'),base=mk('<div id="tb"><i></i></div>'),lev=mk('<div id="tl"><b style="top:8px">ВПЕРЁД</b><b style="top:50%;margin-top:-6px">0</b><b style="bottom:8px">НАЗАД</b><i></i></div>'),stop=mk('<button id="tk">СТОП</button>'),
+        bar=mk('<div id="tm"><button id="tcam">Камера: плавная</button><button id="ten">Враги: выкл</button></div>');
+  // руль: палец ведёт влево/вправо от точки касания
+  let sid=null,sx=0,sy=0;const R0=60;
+  zone.addEventListener('pointerdown',e=>{if(sid!=null)return;sid=e.pointerId;sx=e.clientX;sy=e.clientY;zone.setPointerCapture(sid);base.style.display='block';base.style.left=sx+'px';base.style.top=sy+'px';e.preventDefault()});
+  zone.addEventListener('pointermove',e=>{if(e.pointerId!==sid)return;const dx=Math.max(-R0,Math.min(R0,e.clientX-sx));TS.steer=Math.abs(dx)<6?0:dx/R0;base.firstElementChild.style.transform='translate('+dx+'px,0)'});
+  const up=e=>{if(e.pointerId!==sid)return;sid=null;TS.steer=0;base.style.display='none';base.firstElementChild.style.transform=''};
+  zone.addEventListener('pointerup',up);zone.addEventListener('pointercancel',up);
+  // рычаг скорости: тянем ползунок вверх — вперёд, ниже середины — назад
+  const knob=lev.querySelector('i');let lid=null;
+  const setLev=y=>{const r=lev.getBoundingClientRect(),k=Math.max(0,Math.min(1,(y-r.top-26)/(r.height-52)));const v=k<.5?(1-k/.5)*1:-(k-.5)/.5*CFG.reverse;TS.lever=Math.abs(v)<.04?0:v;TS.stop=0};
+  const upd=()=>{const r=lev.getBoundingClientRect(),v=ship.lever,k=v>=0?(1-v)*.5:.5+(-v/CFG.reverse)*.5;knob.style.top=(26+k*(r.height-52))+'px'};
+  lev.addEventListener('pointerdown',e=>{lid=e.pointerId;lev.setPointerCapture(lid);setLev(e.clientY);e.preventDefault()});
+  lev.addEventListener('pointermove',e=>{if(e.pointerId===lid)setLev(e.clientY)});
+  const lup=e=>{if(e.pointerId===lid)lid=null};lev.addEventListener('pointerup',lup);lev.addEventListener('pointercancel',lup);
+  stop.addEventListener('pointerdown',e=>{TS.lever=0;TS.stop=1;e.preventDefault()});
+  setInterval(upd,60);
+  // камера: плавная / свободная (отстаёт сильнее, видно поворот) / жёсткая (приклеена к корме)
+  const M=[['плавная',2.2],['свободная',.9],['жёсткая',30]];
+  $('tcam').onclick=()=>{CAMMODE=(CAMMODE+1)%M.length;CAMLAG=M[CAMMODE][1];$('tcam').textContent='Камера: '+M[CAMMODE][0]};
+  $('ten').onclick=()=>{ENEMIES_ON=!ENEMIES_ON;$('ten').classList.toggle('on',ENEMIES_ON);$('ten').textContent='Враги: '+(ENEMIES_ON?'вкл':'выкл');
+    if(ENEMIES_ON){G.spawnT=1.5;G.clearT=0}else{EN.slice().forEach(e=>killEnemy(e,true));G.wave=0;G.spawnT=2;G.nextSwim=false}};
+  $('top').textContent='';
+}
 /* ───── физика ───── */
 function step(dt){
   helmInput(dt);gunInput(dt);
@@ -313,6 +358,7 @@ function camPos(){
   gp.lerp(p,gun.sw>0?.35:1);camG.position.copy(gp);camG.up.copy(up);camG.lookAt(gp.clone().add(d));
 }
 function renderSplit(){
+  if(TOUCH){R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();SKY.position.copy(cam.position);R.render(sc,cam);return}
   const W=innerWidth,H=innerHeight,h=Math.floor(W/2);R.setScissorTest(true);
   R.setViewport(0,0,h,H);R.setScissor(0,0,h,H);cam.aspect=h/H;cam.updateProjectionMatrix();SKY.position.copy(cam.position);R.render(sc,cam);
   R.setViewport(h,0,W-h,H);R.setScissor(h,0,W-h,H);camG.aspect=(W-h)/H;camG.updateProjectionMatrix();SKY.position.copy(camG.position);R.render(sc,camG);
@@ -347,7 +393,7 @@ function frame(now){
   ship.g.rotation.set(ship.pitch+Math.sin(tt*1.3)*.012,ship.h,ship.roll+Math.sin(tt*1.1)*.02,'YXZ');
   applySails(tt);
   if(!camInit){camH=ship.h;camInit=true}
-  let dh=ship.h-camH;dh=Math.atan2(Math.sin(dh),Math.cos(dh));camH+=dh*Math.min(1,dt*2.2);
+  let dh=ship.h-camH;dh=Math.atan2(Math.sin(dh),Math.cos(dh));camH+=dh*Math.min(1,dt*CAMLAG);
   const back=CFG.shipLen*1.15,up=CFG.shipLen*.5;
   cam.position.set(ship.x-Math.sin(camH)*back,up+waveH(ship.x,ship.z)*.3,ship.z-Math.cos(camH)*back);
   cam.lookAt(ship.x+Math.sin(camH)*CFG.shipLen*.5,3.2,ship.z+Math.cos(camH)*CFG.shipLen*.5);
@@ -360,8 +406,10 @@ function frame(now){
   $('hsail').textContent=ship.sail>.5?'⛵ Парус поднят':'⛵ Парус убран';$('hdir').textContent=ship.lever<-.01?'задний ход':'';
   $('hhp').textContent=Math.ceil(G.hp);$('hhpb').style.width=G.hp/CFG.hp*100+'%';$('hhpb').style.background=G.hp<CFG.hp*.3?'#ff6b5a':'#7bd88f';
   $('hit').style.opacity=G.flash;$('bn').style.opacity=G.bt>0?1:0;$('bn').textContent=G.banner;$('bn').style.color=/зачищена/.test(G.banner)?'#7bd88f':'#ffd27a';
-  const sw=G.mode==='swim';$('prog').style.opacity=sw?1:0;if(sw)$('progi').style.width=Math.min(100,(ship.z-SW.z0)/SW.goal*100)+'%';
+  if(TOUCH&&G.mode==='arena'&&!ENEMIES_ON){$('top').textContent='скорость '+Math.round(Math.abs(ship.spd)*1.9)}else
+  {const sw=G.mode==='swim';$('prog').style.opacity=sw?1:0;if(sw)$('progi').style.width=Math.min(100,(ship.z-SW.z0)/SW.goal*100)+'%';
   $('top').textContent=sw?'Кооператив · прорыв · осталось '+Math.max(0,Math.round(SW.goal-(ship.z-SW.z0)))+' м':'Кооператив · волна '+Math.max(1,G.wave)+' · врагов: '+EN.length+' · потоплено: '+G.kills;
+  }
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
