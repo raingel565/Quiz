@@ -33,7 +33,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="gn" class="hud"><h4>Канонир</h4><div class="ch" id="gch"><div data-m="0">ЛЕВЫЙ<i></i></div><div data-m="1">НОС<i></i></div><div data-m="2">ПРАВЫЙ<i></i></div></div><div class="lz"><span>Лазер</span><div class="bar"><i id="lzb" style="width:100%"></i></div><b id="lzt">готов</b></div><canvas id="cmp" width="192" height="192"></canvas></div>
 <div id="join"><h2>Кто за что отвечает?</h2>
  <div class="sl"><div class="slot" id="s0"><b>Рулевой</b><span>нажмите ✕ / A на геймпаде<br>или Enter</span></div><div class="slot" id="s1"><b>Канонир</b><span>нажмите ✕ / A на втором геймпаде<br>или Пробел</span></div></div>
- <p>Рулевой: стик — руль, RT/LT — скорость, B — стоп. Канонир: правый стик — прицел, LB / Y / RB — левый борт / нос / правый, RT — ядро, LT или B — лазер.</p></div>
+ <p>Без геймпадов: нажмите B — обе роли на клавиатуре (Рулевой WASD, X — стоп; Канонир IJKL, пробел — ядро, N — лазер, U/H/O — левый/нос/правый).<br>Рулевой: стик — руль, RT/LT — скорость, B — стоп. Канонир: правый стик — прицел, LB / Y / RB — левый борт / нос / правый, RT — ядро, LT или B — лазер.</p></div>
 <script src="sm.js"></script>
 <script type="module">
 import * as T from 'three';
@@ -103,7 +103,7 @@ function joinPoll(){
   ps.forEach(p=>{const a=p.buttons[0]&&p.buttons[0].pressed;if(a&&!prevA[p.index]){if(roles.helm==null&&roles.gun!==p.index)roles.helm=p.index;else if(roles.gun==null&&roles.helm!==p.index)roles.gun=p.index}prevA[p.index]=a});
   if(keys.Enter&&roles.helm==null&&roles.gun!=='kb')roles.helm='kb';
   if(keys.Space&&roles.gun==null&&roles.helm!=='kb')roles.gun='kb';
-  if(keys.Space&&roles.gun==null&&roles.helm==='kb'){} 
+  if(keys.KeyB&&roles.helm==null&&roles.gun==null){roles.helm='kb';roles.gun='kb'} // обе роли на одной клавиатуре (проба без геймпадов)
   $('s0').classList.toggle('on',roles.helm!=null);$('s1').classList.toggle('on',roles.gun!=null);
   if(roles.helm!=null&&(roles.gun!=null||Q.get('solo')==='1')){started=true;setTimeout(()=>$('join').style.display='none',350)}
 }
