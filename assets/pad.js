@@ -70,8 +70,9 @@
     var i=document.querySelector('#deck .dki[data-i="'+e.getAttribute('data-dk')+'"]:not(.rf)');
     return i&&i.complete&&i.naturalWidth?i:null;
   }
+  var lastR=null; // последняя видимая позиция рамки: если элемент пропал (кубики, перерисовка), отсчитываем от неё, а не от угла/центра экрана
   function show(e){
-    cur=e;
+    cur=e;if(e){var q=e.getBoundingClientRect();if(q.width>=4&&q.height>=4)lastR={left:q.left,right:q.right,top:q.top,bottom:q.bottom,width:q.width,height:q.height}}
     if(window.CMENU&&CMENU.isOpen()){fr.style.display='none';ocOff();return}
     if(!e){fr.style.display='none';ocOff();return}
     var im=islandImg(e);
@@ -87,9 +88,11 @@
     if(cur&&cur.isConnected&&!list.includes(cur)&&list.length){ // рамка стоит на временно закрытом элементе: идём от неё, а не от центра экрана
       var r1=cur.getBoundingClientRect();list=list.concat([cur]);
     }
-    if(!cur||!cur.isConnected){
-      // стартуем с ближайшего к центру экрана
-      var best=null,bd=1e9;list.forEach(function(e){var r=e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-innerWidth/2,r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=e}});
+    var hid=cur&&cur.isConnected&&!list.includes(cur)&&(function(){var q=cur.getBoundingClientRect();return q.width<4||q.height<4})();
+    if(!cur||!cur.isConnected||hid){
+      // стартуем с ближайшего к последней позиции рамки (иначе — к центру экрана)
+      var ox=lastR?(lastR.left+lastR.right)/2:innerWidth/2,oy=lastR?(lastR.top+lastR.bottom)/2:innerHeight/2;
+      var best=null,bd=1e9;list.forEach(function(e){var r=e.getBoundingClientRect();if(r.width<4||r.height<4)return;var d=Math.hypot(r.left+r.width/2-ox,r.top+r.height/2-oy);if(e.id==='logbtn'||e.classList.contains('logbtn'))d+=400;if(d<bd){bd=d;best=e}});
       show(best);return;
     }
     var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9,fb=null,fs=1e9;
