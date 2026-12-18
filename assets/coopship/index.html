@@ -31,11 +31,17 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <<<<<<< HEAD
 <div id="up" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e8f0f8;font:500 14px system-ui"><div id="upT" style="font:600 13px system-ui;color:#9fb4c8;letter-spacing:.06em"></div><div id="upC" style="display:flex;gap:10px"></div><div style="font-size:12px;color:#8da0b4">1 / 2 / 3 · ◀ ▶ + A · касание</div></div>
 <style>.upc{width:176px;padding:12px 12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e8f0f8;text-align:left;font:500 13px system-ui}.upc b{display:block;font:600 14px system-ui;margin-bottom:5px}.upc span{color:#b9cadb;line-height:1.35}.upc.on{background:rgba(120,190,255,.24);border-color:rgba(160,210,255,.7)}</style>
+<style>.ovc{padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-align:left}.ovc b{display:block;font:700 20px system-ui;color:#fff}.ovc span{font:500 11px system-ui;color:#9fb4c8}</style>
 =======
+<<<<<<< HEAD
+<div id="up" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e8f0f8;font:500 14px system-ui"><div id="upT" style="font:600 13px system-ui;color:#9fb4c8;letter-spacing:.06em"></div><div id="upC" style="display:flex;gap:10px"></div><div style="font-size:12px;color:#8da0b4">1 / 2 / 3 · ◀ ▶ + A · касание</div></div>
+<style>.upc{width:176px;padding:12px 12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e8f0f8;text-align:left;font:500 13px system-ui}.upc b{display:block;font:600 14px system-ui;margin-bottom:5px}.upc span{color:#b9cadb;line-height:1.35}.upc.on{background:rgba(120,190,255,.24);border-color:rgba(160,210,255,.7)}</style>
+=======
+>>>>>>> origin/main
 >>>>>>> origin/main
 <div id="shl" style="display:none;position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:6;padding:4px 12px;border-radius:12px;background:rgba(40,110,200,.55);border:1px solid rgba(140,200,255,.6);color:#eaf4ff;font:600 13px system-ui;backdrop-filter:blur(8px)"></div>
 <div id="fade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8;transition:opacity .4s"></div><div id="mid" class="hud"></div><div id="prog" class="hud" style="left:50%;top:48px;width:260px;height:4px;margin-left:-130px;border-radius:2px;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s"><i id="progi" style="display:block;height:100%;width:0;border-radius:2px;background:#52bee9"></i></div><div id="hit" class="hud" style="left:0;top:0;bottom:0;width:50%;background:radial-gradient(ellipse at center,rgba(255,40,30,0) 45%,rgba(255,40,30,.6));opacity:0"></div><div id="bn" class="hud" style="left:50%;top:15%;transform:translateX(-50%);font:700 22px system-ui;letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .3s;white-space:nowrap"></div>
-<div id="over" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"><h2 id="ovT" style="margin:0;font:700 30px system-ui"></h2><div id="ovS" style="color:#b9cde0"></div><div style="color:#8da0b4;font-size:13px;margin-top:8px">✕ / A или Enter — ещё раз</div></div><div id="xh" class="hud"></div>
+<div id="over" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"><h2 id="ovT" style="margin:0;font:700 30px system-ui"></h2><div id="ovS" style="color:#b9cde0"></div><div id="ovG" style="display:grid;grid-template-columns:repeat(3,128px);gap:8px;margin-top:6px"></div><div id="ovU" style="color:#9fb4c8;font-size:12px;max-width:420px;text-align:center"></div><div style="color:#8da0b4;font-size:13px;margin-top:8px">✕ / A или Enter — ещё раз</div></div><div id="xh" class="hud"></div>
 <div id="pz" style="display:none;position:fixed;inset:0;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(6,10,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 15px system-ui;color:#e8f0f8"><div style="font:600 13px system-ui;color:#8da0b4;margin-bottom:4px;letter-spacing:.08em">ПАУЗА</div><button class="pzb" data-a="resume">Продолжить</button><button class="pzb" data-a="restart">Заново</button><button class="pzb" data-a="exit">Выйти</button><div style="color:#8da0b4;font-size:12px;margin-top:6px">Start / Esc — закрыть</div></div>
 <button id="pzo" style="position:fixed;top:8px;right:8px;z-index:8;width:30px;height:30px;border-radius:15px;border:1px solid rgba(255,255,255,.25);background:rgba(20,30,44,.45);color:#dbe8f5;font:15px system-ui;padding:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">❚❚</button>
 <style>.pzb{width:190px;padding:9px 0;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e8f0f8;font:500 15px system-ui}.pzb.on{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}</style>
@@ -246,7 +252,11 @@ function shootBall(i,sh=ship,gn=gun,team='p'){if(team==='p')G.stat.shots++;const
 <<<<<<< HEAD
   BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg*(team==='p'?G.U.bdm:1),team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
 =======
+<<<<<<< HEAD
+  BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg*(team==='p'?G.U.bdm:1),team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
+=======
   BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg,team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
+>>>>>>> origin/main
 >>>>>>> origin/main
 const BG=new T.SphereGeometry(.38,10,8),BMP=new T.MeshStandardMaterial({color:0x1a1a1e,metalness:.6,roughness:.4}),BME=new T.MeshStandardMaterial({color:0x5a1010,emissive:0x661111,metalness:.5,roughness:.4});
 function rayCut(o,d,len){let c=len;OB.forEach(b=>{const w=b.pos.clone().sub(o),t=w.dot(d);if(t<0||t>c)return;const dist2=w.lengthSq()-t*t;if(dist2<b.r*b.r)c=Math.max(0,t-Math.sqrt(b.r*b.r-dist2))});return c}
@@ -277,7 +287,11 @@ function shootLaser(i,sh=ship,gn=gun,team='p'){const o=mountPos(i,v3(),sh),d=aim
 <<<<<<< HEAD
   if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0){g.hit(CFG.laser.dmg*G.U.ldm,o.clone().addScaledVector(d,tb));G.stat.hits++;G.stat.dmg+=CFG.laser.dmg*G.U.ldm}});
 =======
+<<<<<<< HEAD
+  if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0){g.hit(CFG.laser.dmg*G.U.ldm,o.clone().addScaledVector(d,tb));G.stat.hits++;G.stat.dmg+=CFG.laser.dmg*G.U.ldm}});
+=======
   if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0){g.hit(CFG.laser.dmg,o.clone().addScaledVector(d,tb));G.stat.hits++;G.stat.dmg+=CFG.laser.dmg}});
+>>>>>>> origin/main
 >>>>>>> origin/main
   else{let tb=-1;psph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0)hurt(CFG.laser.dmg,o.clone().addScaledVector(d,tb))}
   const lf=laserFx(o,d,len,team);if(lf){sc.add(lf.m);FX.push({m:lf.m,t:0,d:.45,k:'lz',lz:lf.upd,cl:()=>lf.mats.forEach(x=>x.dispose())});boom(o.clone().addScaledVector(d,1.5),2.2);if(team==='p')gun.laser=.25;snd('sfx_laser.mp3',team==='p'?.6:.35);return}
@@ -361,7 +375,11 @@ CFG.hp=30;CFG.enemyLen=13;CFG.enemyV=17;CFG.enemyTurn=.75;
 <<<<<<< HEAD
 const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:null,U:{bcd:1,lcd:1,bdm:1,ldm:1,spd:1,list:[]},upO:false,upWho:'gun',flash:0,clearT:0,spawnT:2,banner:'',bt:0};
 =======
+<<<<<<< HEAD
+const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:null,U:{bcd:1,lcd:1,bdm:1,ldm:1,spd:1,list:[]},upO:false,upWho:'gun',flash:0,clearT:0,spawnT:2,banner:'',bt:0};
+=======
 const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:null,flash:0,clearT:0,spawnT:2,banner:'',bt:0};
+>>>>>>> origin/main
 >>>>>>> origin/main
 const EN=[];let ENM={};const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const newStat=()=>({shots:0,hits:0,dmg:0,taken:0,healed:0,ram:0,pu:0,arch:0,statue:0,t:0});
@@ -396,7 +414,11 @@ function statueHit(p){if(!PUON||G.state!=='play'||G.mode!=='arena'){return}
   if(G.statueT>0){boom(p,1.6);return}
   G.statueT=CFG.pu.statueCd;const S=CFG.statue,a=Math.atan2(ship.x-S.x,ship.z-S.z)+(Math.random()-.5)*.8,rr=S.s*.55;
   mkPU(Math.random()<.5?'shield':'repair',S.x+Math.sin(a)*rr,S.z+Math.cos(a)*rr);say('🗿 Монумент отдал дар',2.4);G.stat.statue++}
+<<<<<<< HEAD
+function hurt(d,p){if(G.state!=='play')return;if(G.shield>0){boom(p,2);G.flash=Math.max(G.flash,.15);return}G.stat.taken+=Math.min(d,G.hp);G.hp=Math.max(0,G.hp-d);G.flash=1;boom(p,3);if(G.hp<=0)gameOver()}
+=======
 function hurt(d,p){if(G.state!=='play')return;if(G.shield>0){boom(p,2);G.flash=Math.max(G.flash,.15);return}G.stat.taken+=d;G.hp=Math.max(0,G.hp-d);G.flash=1;boom(p,3);if(G.hp<=0)gameOver()}
+>>>>>>> origin/main
 function say(t,s=2.4){G.banner=t;G.bt=s}
 /* улучшения между волнами: 1 из 3, выбирают по очереди Рулевой и Канонир. Откат ?up=0 */
 const UPS=[['bcd','Быстрое ядро','Перезарядка ядер −20%',U=>{U.bcd*=.8}],['lcd','Холодный лазер','Перезарядка лазера −20%',U=>{U.lcd*=.8}],['bdm','Тяжёлое ядро','Урон ядер +25%',U=>{U.bdm*=1.25}],['ldm','Фокус лазера','Урон лазера +25%',U=>{U.ldm*=1.25}],['hull','Крепкий корпус','+10 к максимуму и +10 корпуса',U=>{G.maxhp+=10;G.hp+=10}],['spd','Попутный ветер','Скорость хода +10%',U=>{U.spd*=1.1}]];
@@ -416,11 +438,20 @@ addEventListener('keydown',e=>{if(!G.upO||e.repeat)return;if(!upAllowed('kb')&&!
 function upPoll(){if(!G.upO){upPrev={};return}pads().forEach(p=>{if(!upAllowed(p.index))return;const bt=i=>!!(p.buttons[i]&&p.buttons[i].pressed),ax=p.axes[0]||0,pr=upPrev[p.index]||(upPrev[p.index]={}),c={l:bt(14)||bt(4)||ax<-.6,r:bt(15)||bt(5)||ax>.6,a:bt(0)};
   if(c.l&&!pr.l)upSel(upI-1);if(c.r&&!pr.r)upSel(upI+1);if(c.a&&!pr.a)upPick(upI);upPrev[p.index]=c})}
 function gameOver(){G.state='over';let best=0;try{best=+localStorage.getItem('coop_best')||0;if(G.wave>best)localStorage.setItem('coop_best',G.wave)}catch(e){}G.best=Math.max(best,G.wave);
+<<<<<<< HEAD
+  boom(ship.g.position.clone().setY(3),14);$('ovT').textContent='Корабль потоплен';$('ovS').textContent='Волн пройдено: '+Math.max(0,G.wave-1)+' · врагов потоплено: '+G.kills+' · рекорд: '+Math.max(0,G.best-1);const st=G.stat||{},acc=st.shots?Math.round(st.hits/st.shots*100):0,mm=Math.floor((st.t||0)/60),ss=Math.floor((st.t||0)%60);
+  const cell=[[mm+':'+String(ss).padStart(2,'0'),'время в бою'],[Math.max(0,G.wave-1),'волн пройдено'],[G.kills,'потоплено'],[acc+'%','точность ('+(st.hits||0)+'/'+(st.shots||0)+')'],[Math.round(st.dmg||0),'урон врагам'],[Math.round(st.taken||0),'урон получен'],[Math.round(st.ram||0),'урон тараном (вам)'],[Math.round(st.healed||0),'отремонтировано'],[(st.pu||0)+' / '+(st.arch||0)+' / '+(st.statue||0),'предметы / арка / монумент']];
+  $('ovG').innerHTML=cell.map(c=>'<div class="ovc"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>').join('');
+  $('ovU').textContent=G.U&&G.U.list.length?'Улучшения: '+G.U.list.join(' · '):'';
+  $('over').style.display='flex'}
+function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:newStat(),U:{bcd:1,lcd:1,bdm:1,ldm:1,spd:1,list:[]},upO:false,flash:0,clearT:0,spawnT:2,banner:'',bt:0});puClear();$('up').style.display='none';Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
+=======
   boom(ship.g.position.clone().setY(3),14);$('ovT').textContent='Корабль потоплен';$('ovS').textContent='Волн пройдено: '+Math.max(0,G.wave-1)+' · врагов потоплено: '+G.kills+' · рекорд: '+Math.max(0,G.best-1);$('over').style.display='flex'}
 <<<<<<< HEAD
 function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:newStat(),U:{bcd:1,lcd:1,bdm:1,ldm:1,spd:1,list:[]},upO:false,flash:0,clearT:0,spawnT:2,banner:'',bt:0});puClear();$('up').style.display='none';Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
 =======
 function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:newStat(),flash:0,clearT:0,spawnT:2,banner:'',bt:0});puClear();Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
+>>>>>>> origin/main
 >>>>>>> origin/main
 function loadEnemyModel(key){return ENM[key]||(ENM[key]=new Promise(res=>{new GLTFLoader().load('../ships/'+(window.COOP_SM[key]||{}).glb,g=>{g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     const inner=new T.Group();g.scene.position.sub(cc);inner.add(g.scene);const wrap=new T.Group();wrap.add(inner);const s=CFG.enemyLen/Math.max(sz.x,sz.z);wrap.scale.setScalar(s);wrap.rotation.y=(sz.x>=sz.z?-Math.PI/2:0)+(Q.get('flip')!=='0'?Math.PI:0);
@@ -716,6 +747,10 @@ requestAnimationFrame(frame);
 <<<<<<< HEAD
 window.__coop={upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 =======
+<<<<<<< HEAD
+window.__coop={upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+=======
 window.__coop={PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+>>>>>>> origin/main
 >>>>>>> origin/main
 </script></body></html>
