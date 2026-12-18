@@ -290,6 +290,14 @@ function mkRock(x,z,r,seed){let g=new T.IcosahedronGeometry(r,DET>1?18:3);if(DET
 function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometry(1.1,1.4,3,DET>1?40:16),new T.MeshStandardMaterial({color:0xd8443c,roughness:.6})),b=new T.Mesh(new T.CylinderGeometry(1.15,1.15,.9,DET>1?40:16),new T.MeshStandardMaterial({color:0xf2f2f2}));b.position.y=.3;g.add(a,b);g.position.set(x,1.1,z);sc.add(g);
   const t={m:g,r:2.4,hp,max:hp,sph(){return[{c:new T.Vector3(g.position.x,g.position.y+.6,g.position.z),r:2.4}]},hit(d,p){this.hp-=d;boom(p,2.4);g.scale.setScalar(.85+.15*Math.max(0,this.hp)/this.max);if(this.hp<=0){boom(g.position,6);sc.remove(g);const k=TG.indexOf(this);if(k>=0)TG.splice(k,1);setTimeout(()=>{if(!Q.get('nore'))mkBuoy(x,z,hp)},4000)}}};TG.push(t)}
 [[-45,95,9,11],[60,150,13,22],[-110,180,7,5],[120,60,8,9],[0,260,16,3]].forEach(a=>mkRock(a[0],a[1],a[2],a[3]));
+/* Древняя арка (Meshy, assets/coopship/arch.glb): корабль проплывает сквозь проём, о «столбы» бьётся как о камни (по три круга на столб). ?arch=0 — выкл */
+CFG.arch={x:0,z:130,s:30};
+if(Q.get('arch')!=='0')new GLTFLoader().load('arch.glb?v=1',g=>{try{
+  const{x,z,s}=CFG.arch,w=new T.Group();g.scene.traverse(o=>{if(o.isMesh&&o.material)o.material.roughness=Math.max(.8,o.material.roughness||0)});w.add(g.scene);
+  w.scale.setScalar(s);w.position.set(x-.05*s,.93*s,z);sc.add(w); // проём в модели чуть смещён от центра (+.05), основание садим у воды
+  for(const px of[-.61,.66])for(const dz of[-.3,0,.3])OB.push({pos:new T.Vector3(x+px*s-.05*s,12,z+dz*s),r:.32*s,m:null,arch:true});
+}catch(e){}},undefined,()=>{});
+
 [[-20,70,3],[25,95,3],[-60,130,5],[70,110,3]].forEach(a=>mkBuoy(a[0],a[1],a[2]));
 function collide(dt){const L=CFG.shipLen,fx=Math.sin(ship.h),fz=Math.cos(ship.h);OB.forEach(o=>{if(o.sw)return;
   // три круга на корпус (нос, центр, корма): носовой камень не заходит в корабль и в камеру канонира
