@@ -85,7 +85,7 @@ button:disabled{opacity:.4;cursor:default}
     slots.forEach(function(s,i){
       var d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);
       d.innerHTML='<div class="tag">'+NAMES[i]+'</div>';
-      var f=document.createElement('iframe');
+      var f=document.createElement('iframe');f.allow='autoplay; fullscreen';
       var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1&ship='+encodeURIComponent(slots[i].ship||'raid');
       if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:slots[k].ship||'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
       f.src=(mode==='race'?'race/index.html':'race/endless.html')+q+'&v='+Date.now();
