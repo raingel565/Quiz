@@ -241,9 +241,31 @@ function shootBall(i,sh=ship,gn=gun,team='p'){const err=team==='e'?(Math.random(
 const BG=new T.SphereGeometry(.38,10,8),BMP=new T.MeshStandardMaterial({color:0x1a1a1e,metalness:.6,roughness:.4}),BME=new T.MeshStandardMaterial({color:0x5a1010,emissive:0x661111,metalness:.5,roughness:.4});
 function rayCut(o,d,len){let c=len;OB.forEach(b=>{const w=b.pos.clone().sub(o),t=w.dot(d);if(t<0||t>c)return;const dist2=w.lengthSq()-t*t;if(dist2<b.r*b.r)c=Math.max(0,t-Math.sqrt(b.r*b.r-dist2))});return c}
 function rayT(o,d,len,sp){const w=sp.c.clone().sub(o),t=w.dot(d);if(t<0||t>len)return -1;return w.lengthSq()-t*t<sp.r*sp.r?t:-1}
+/* 3D-луч лазера: модель assets/ships/laser3d_beam.glb (как в гонке/дуэли): спираль + бегущие кольца. Нет модели или ?lz3d=0 — прежний белый цилиндр */
+const LZM={ok:false};
+if(Q.get('lz3d')!=='0')new GLTFLoader().load('../ships/laser3d_beam.glb',g=>{try{
+  const by={};g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh)by[parseInt(o.name.replace(/\D/g,''))]=o});
+  const beam=by[1];if(!beam)return;const rings=[by[2],by[3]].filter(Boolean);
+  const prep=o=>{const m=o.material,nm=new T.MeshBasicMaterial({map:m.map,transparent:true,blending:o===beam?T.NormalBlending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false});if(nm.map)nm.map.colorSpace=T.SRGBColorSpace;o.material=nm};
+  const bb=new T.Box3().setFromObject(beam),sz=bb.getSize(new T.Vector3()),c=bb.getCenter(new T.Vector3());
+  LZM.h=sz.y||1;LZM.sx=Math.max(sz.x,sz.z)||1;LZM.ok=true;LZM.beam=beam;LZM.rings=rings;LZM.c=c;LZM.minY=bb.min.y;
+  [beam,...rings].forEach(prep)}catch(e){LZM.ok=false}});
+function laserFx(o,d,len,team){
+  if(!LZM.ok)return null;const u=1/LZM.h,ds=1.1,wr=ds/(LZM.sx*u);
+  const root=new T.Group(),sh=new T.Group();root.add(sh);
+  const tint=team==='e'?new T.Color(1,.55,.45):new T.Color(1,1,1),mats=[];
+  const mk=(src,add)=>{const m=src.clone();m.material=src.material.clone();m.material.color.copy(tint);mats.push(m.material);m.removeFromParent();return m};
+  const bm=mk(LZM.beam);bm.position.set(-LZM.c.x,-LZM.minY,-LZM.c.z);const bg=new T.Group();bg.add(bm);bg.scale.setScalar(u);sh.add(bg);
+  const rg=LZM.rings.map(src=>{const m=mk(src),g2=new T.Group();m.position.set(-LZM.c.x,0,-LZM.c.z);g2.add(m);root.add(g2);return g2});
+  root.position.copy(o);root.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);
+  return{m:root,mats,upd(t,k){const gr=Math.min(1,t/.1),gk=1-Math.pow(1-gr,3),fade=k<.6?1:Math.max(0,1-(k-.6)/.4);
+    sh.scale.set(wr,Math.max(.04,gk*len),wr);bm.rotation.y=t*7;
+    rg.forEach((g2,i)=>{const ph=((t*3+i*.5)%1),kk=.35+ph*1.1;g2.position.y=ph*len*gk;g2.scale.setScalar(ds/LZM.sx*kk*(LZM.h?1:1));g2.visible=gr>.3;g2.children[0].material.opacity=Math.max(0,Math.sin(Math.PI*ph))*fade});
+    bm.material.opacity=fade}}}
 function shootLaser(i,sh=ship,gn=gun,team='p'){const o=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,team==='e'?(Math.random()-.5)*2*D2R:0),len=rayCut(o,d,420);
   if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0)g.hit(CFG.laser.dmg,o.clone().addScaledVector(d,tb))});
   else{let tb=-1;psph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0)hurt(CFG.laser.dmg,o.clone().addScaledVector(d,tb))}
+  const lf=laserFx(o,d,len,team);if(lf){sc.add(lf.m);FX.push({m:lf.m,t:0,d:.45,k:'lz',lz:lf.upd,cl:()=>lf.mats.forEach(x=>x.dispose())});boom(o.clone().addScaledVector(d,1.5),2.2);if(team==='p')gun.laser=.25;snd('sfx_laser.mp3',team==='p'?.6:.35);return}
   const m=new T.Mesh(new T.CylinderGeometry(.22,.22,len,10,1,true),new T.MeshBasicMaterial({color:team==='e'?0xff7a6a:0x9ae8ff,transparent:true,opacity:.95,depthWrite:false,blending:T.AdditiveBlending}));
   m.position.copy(o).addScaledVector(d,len/2);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);sc.add(m);FX.push({m,t:0,d:.35,k:'beam'});boom(o.clone().addScaledVector(d,1.5),2.2);if(team==='p')gun.laser=.25;snd('sfx_laser.mp3',team==='p'?.6:.35)}
 const psph=()=>{const L=CFG.shipLen,r=L*.2,o=[];for(const k of[-.3,0,.3]){const c=ship.g.localToWorld(new T.Vector3(0,2,L*k));o.push({c,r})}return o};
@@ -255,8 +277,8 @@ function updProj(dt){
     if(!dead&&p.y<waveH(p.x,p.z)*.8){splash(p);dead=true}
     if(dead||b.t>9){sc.remove(b.m);BALLS.splice(i,1)}}
   for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=f.t/f.d;
-    if(f.k==='ring'){f.m.scale.setScalar(1+k*6);f.m.material.opacity=.8*(1-k)}else if(f.k==='boom'){f.m.scale.setScalar((f.r||1)*(.4+k*1.4));f.m.material.opacity=.9*(1-k)}else f.m.material.opacity=.95*(1-k);
-    if(k>=1){sc.remove(f.m);f.m.material.dispose();FX.splice(i,1)}}
+    if(f.lz){f.lz(f.t,k)}else if(f.k==='ring'){f.m.scale.setScalar(1+k*6);f.m.material.opacity=.8*(1-k)}else if(f.k==='boom'){f.m.scale.setScalar((f.r||1)*(.4+k*1.4));f.m.material.opacity=.9*(1-k)}else f.m.material.opacity=.95*(1-k);
+    if(k>=1){sc.remove(f.m);if(f.m.material)f.m.material.dispose();if(f.cl)f.cl();FX.splice(i,1)}}
 }
 /* учебные цели и камни: настоящие 3D-тела, вокруг которых можно плавать */
 const DET=Q.get('detail')==='0'?1:2; // повышенная детализация процедурных объектов (скалы, мины, буи); ?detail=0 — как раньше
@@ -602,5 +624,5 @@ function frame(now){
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__coop={EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+window.__coop={FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 </script></body></html>
