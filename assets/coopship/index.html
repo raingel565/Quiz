@@ -269,7 +269,11 @@ function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometr
   const t={m:g,r:2.4,hp,max:hp,sph(){return[{c:new T.Vector3(g.position.x,g.position.y+.6,g.position.z),r:2.4}]},hit(d,p){this.hp-=d;boom(p,2.4);g.scale.setScalar(.85+.15*Math.max(0,this.hp)/this.max);if(this.hp<=0){boom(g.position,6);sc.remove(g);const k=TG.indexOf(this);if(k>=0)TG.splice(k,1);setTimeout(()=>{if(!Q.get('nore'))mkBuoy(x,z,hp)},4000)}}};TG.push(t)}
 [[-45,95,9,11],[60,150,13,22],[-110,180,7,5],[120,60,8,9],[0,260,16,3]].forEach(a=>mkRock(a[0],a[1],a[2],a[3]));
 [[-20,70,3],[25,95,3],[-60,130,5],[70,110,3]].forEach(a=>mkBuoy(a[0],a[1],a[2]));
-function collide(dt){OB.forEach(o=>{if(o.sw)return;const dx=ship.x-o.pos.x,dz=ship.z-o.pos.z,d=Math.hypot(dx,dz),min=o.r+CFG.shipLen*.28;if(d<min&&d>.01){const nx=dx/d,nz=dz/d;ship.x=o.pos.x+nx*min;ship.z=o.pos.z+nz*min;const vn=ship.vx*nx+ship.vz*nz;if(vn<0){ship.vx-=vn*nx*1.5;ship.vz-=vn*nz*1.5;ship.sp*=.4;if(vn<-6)boom(new T.Vector3(ship.x-nx*CFG.shipLen*.28,2,ship.z-nz*CFG.shipLen*.28),3)}}})}
+function collide(dt){const L=CFG.shipLen,fx=Math.sin(ship.h),fz=Math.cos(ship.h);OB.forEach(o=>{if(o.sw)return;
+  // три круга на корпус (нос, центр, корма): носовой камень не заходит в корабль и в камеру канонира
+  for(const k of[.46,0,-.34]){const px=ship.x+fx*L*k,pz=ship.z+fz*L*k,dx=px-o.pos.x,dz=pz-o.pos.z,d=Math.hypot(dx,dz),min=o.r+L*.2;
+    if(d<min&&d>.01){const nx=dx/d,nz=dz/d;ship.x+=nx*(min-d);ship.z+=nz*(min-d);const vn=ship.vx*nx+ship.vz*nz;
+      if(vn<0){ship.vx-=vn*nx*1.5;ship.vz-=vn*nz*1.5;ship.sp*=.4;if(vn<-6)boom(new T.Vector3(px-nx*L*.2,2,pz-nz*L*.2),3)}}}})}
 
 /* столкновения кораблей: три круга на корпус (как у попаданий), толчок по массе, снос скорости, разворот от удара, урон от тарана + тряска камеры. ?ram=0 — выкл */
 CFG.ram={e:.35,minV:5,dmgP:.3,dmgE:1.8,mP:1,mE:.8};const SHK={v:0},RAM=Q.get('ram')!=='0';
