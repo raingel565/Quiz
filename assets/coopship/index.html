@@ -28,6 +28,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 </style></head><body>
 <div id="top" class="hud">Кооператив · зона 1 · арена</div>
 <div id="hm" class="hud"><h4>Рулевой</h4><div class="r"><span>Скорость</span><b id="hs">0</b></div><div class="bar"><i id="hsb" style="width:0"></i><u id="hlv" style="left:0"></u></div><div class="r"><span>Корпус</span><b id="hhp">30</b></div><div class="bar"><i id="hhpb" style="width:100%;background:#7bd88f"></i></div><canvas id="rdr" width="200" height="200" style="display:block;width:100px;height:100px;margin:6px auto 8px"></canvas><div class="r"><span id="hsail">⛵ Парус убран</span><span id="hdir"></span></div></div>
+<div id="shl" style="display:none;position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:6;padding:4px 12px;border-radius:12px;background:rgba(40,110,200,.55);border:1px solid rgba(140,200,255,.6);color:#eaf4ff;font:600 13px system-ui;backdrop-filter:blur(8px)"></div>
 <div id="fade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8;transition:opacity .4s"></div><div id="mid" class="hud"></div><div id="prog" class="hud" style="left:50%;top:48px;width:260px;height:4px;margin-left:-130px;border-radius:2px;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s"><i id="progi" style="display:block;height:100%;width:0;border-radius:2px;background:#52bee9"></i></div><div id="hit" class="hud" style="left:0;top:0;bottom:0;width:50%;background:radial-gradient(ellipse at center,rgba(255,40,30,0) 45%,rgba(255,40,30,.6));opacity:0"></div><div id="bn" class="hud" style="left:50%;top:15%;transform:translateX(-50%);font:700 22px system-ui;letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .3s;white-space:nowrap"></div>
 <div id="over" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"><h2 id="ovT" style="margin:0;font:700 30px system-ui"></h2><div id="ovS" style="color:#b9cde0"></div><div style="color:#8da0b4;font-size:13px;margin-top:8px">✕ / A или Enter — ещё раз</div></div><div id="xh" class="hud"></div>
 <div id="pz" style="display:none;position:fixed;inset:0;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(6,10,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 15px system-ui;color:#e8f0f8"><div style="font:600 13px system-ui;color:#8da0b4;margin-bottom:4px;letter-spacing:.08em">ПАУЗА</div><button class="pzb" data-a="resume">Продолжить</button><button class="pzb" data-a="restart">Заново</button><button class="pzb" data-a="exit">Выйти</button><div style="color:#8da0b4;font-size:12px;margin-top:6px">Start / Esc — закрыть</div></div>
@@ -236,7 +237,7 @@ function seaInit(){if(SD.ctx){try{SD.ctx.resume()}catch(e){}return}
 document.addEventListener('visibilitychange',()=>{if(!SD.ctx)return;try{document.hidden?SD.ctx.suspend():SD.ctx.resume()}catch(e){}});
 function seaUpd(){if(!SD.ctx||!SD.gain)return;try{const sp=Math.min(1,Math.abs(ship.spd)/CFG.vMax);SD.gain.gain.setTargetAtTime((.16+.5*sp)*(1+LK.storm*.35),SD.ctx.currentTime,.25);if(SD.src)SD.src.playbackRate.value=.92+.2*sp}catch(e){}}
 let SN={};function snd(n,vol){try{if(localStorage.getItem('gl_snd')==='0')return;const a=(SN[n]||(SN[n]=new Audio('../'+n))).cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
-function shootBall(i,sh=ship,gn=gun,team='p'){const err=team==='e'?(Math.random()-.5)*2*3*D2R:0,p=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,err);p.addScaledVector(d,1.6);const m=new T.Mesh(BG,team==='e'?BME:BMP);m.position.copy(p);sc.add(m);
+function shootBall(i,sh=ship,gn=gun,team='p'){if(team==='p')G.stat.shots++;const err=team==='e'?(Math.random()-.5)*2*3*D2R:0,p=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,err);p.addScaledVector(d,1.6);const m=new T.Mesh(BG,team==='e'?BME:BMP);m.position.copy(p);sc.add(m);
   BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg,team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
 const BG=new T.SphereGeometry(.38,10,8),BMP=new T.MeshStandardMaterial({color:0x1a1a1e,metalness:.6,roughness:.4}),BME=new T.MeshStandardMaterial({color:0x5a1010,emissive:0x661111,metalness:.5,roughness:.4});
 function rayCut(o,d,len){let c=len;OB.forEach(b=>{const w=b.pos.clone().sub(o),t=w.dot(d);if(t<0||t>c)return;const dist2=w.lengthSq()-t*t;if(dist2<b.r*b.r)c=Math.max(0,t-Math.sqrt(b.r*b.r-dist2))});return c}
@@ -263,7 +264,8 @@ function laserFx(o,d,len,team){
     rg.forEach((g2,i)=>{const ph=((t*3+i*.5)%1),kk=.35+ph*1.1;g2.position.y=ph*len*gk;g2.scale.setScalar(ds/LZM.sx*kk*(LZM.h?1:1));g2.visible=gr>.3;g2.children[0].material.opacity=Math.max(0,Math.sin(Math.PI*ph))*fade});
     bm.material.opacity=fade}}}
 function shootLaser(i,sh=ship,gn=gun,team='p'){const o=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,team==='e'?(Math.random()-.5)*2*D2R:0),len=rayCut(o,d,420);
-  if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0)g.hit(CFG.laser.dmg,o.clone().addScaledVector(d,tb))});
+  if(team==='p'){G.stat.shots++;OB.forEach(ob=>{if(ob.statue){const t=rayT(o,d,len+3,{c:ob.pos,r:ob.r});if(t>=0)statueHit(o.clone().addScaledVector(d,t))}})}
+  if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0){g.hit(CFG.laser.dmg,o.clone().addScaledVector(d,tb));G.stat.hits++;G.stat.dmg+=CFG.laser.dmg}});
   else{let tb=-1;psph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0)hurt(CFG.laser.dmg,o.clone().addScaledVector(d,tb))}
   const lf=laserFx(o,d,len,team);if(lf){sc.add(lf.m);FX.push({m:lf.m,t:0,d:.45,k:'lz',lz:lf.upd,cl:()=>lf.mats.forEach(x=>x.dispose())});boom(o.clone().addScaledVector(d,1.5),2.2);if(team==='p')gun.laser=.25;snd('sfx_laser.mp3',team==='p'?.6:.35);return}
   const m=new T.Mesh(new T.CylinderGeometry(.22,.22,len,10,1,true),new T.MeshBasicMaterial({color:team==='e'?0xff7a6a:0x9ae8ff,transparent:true,opacity:.95,depthWrite:false,blending:T.AdditiveBlending}));
@@ -271,9 +273,9 @@ function shootLaser(i,sh=ship,gn=gun,team='p'){const o=mountPos(i,v3(),sh),d=aim
 const psph=()=>{const L=CFG.shipLen,r=L*.2,o=[];for(const k of[-.3,0,.3]){const c=ship.g.localToWorld(new T.Vector3(0,2,L*k));o.push({c,r})}return o};
 function updProj(dt){
   for(let i=BALLS.length-1;i>=0;i--){const b=BALLS[i];b.t+=dt;b.v.y-=CFG.grav*dt;b.m.position.addScaledVector(b.v,dt);const p=b.m.position;let dead=false;
-    if(b.team==='p'){for(const g of TG){if(g.sph().some(sp=>sp.c.distanceTo(p)<sp.r+.4)){g.hit(b.dmg,p.clone());dead=true;break}}}
+    if(b.team==='p'){for(const g of TG){if(g.sph().some(sp=>sp.c.distanceTo(p)<sp.r+.4)){g.hit(b.dmg,p.clone());G.stat.hits++;G.stat.dmg+=b.dmg;dead=true;break}}}
     else if(G.state==='play'&&psph().some(sp=>sp.c.distanceTo(p)<sp.r+.4)){hurt(b.dmg,p.clone());dead=true}
-    if(!dead)for(const o of OB){if(o.pos.distanceTo(p)<o.r){boom(p,1.6);dead=true;break}}
+    if(!dead)for(const o of OB){if(o.pos.distanceTo(p)<o.r){boom(p,1.6);dead=true;if(o.statue&&b.team==='p')statueHit(p.clone());break}}
     if(!dead&&p.y<waveH(p.x,p.z)*.8){splash(p);dead=true}
     if(dead||b.t>9){sc.remove(b.m);BALLS.splice(i,1)}}
   for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=f.t/f.d;
@@ -294,7 +296,7 @@ function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometr
 CFG.arch={x:0,z:130,s:30};
 if(Q.get('arch')!=='0')new GLTFLoader().load('arch.glb?v=1',g=>{try{
   const{x,z,s}=CFG.arch,w=new T.Group();g.scene.traverse(o=>{if(o.isMesh&&o.material)o.material.roughness=Math.max(.8,o.material.roughness||0)});w.add(g.scene);
-  w.scale.setScalar(s);w.position.set(x-.05*s,.93*s,z);sc.add(w); // проём в модели чуть смещён от центра (+.05), основание садим у воды
+  w.scale.setScalar(s);w.position.set(x-.05*s,.93*s,z);sc.add(w);CFG.arch.on=true; // проём в модели чуть смещён от центра (+.05), основание садим у воды
   for(const px of[-.61,.66])for(const dz of[-.3,0,.3])OB.push({pos:new T.Vector3(x+px*s-.05*s,12,z+dz*s),r:.32*s,m:null,arch:true});
 }catch(e){}},undefined,()=>{});
 
@@ -335,7 +337,7 @@ function bump(dt){
         else{b.o.kx=(b.o.kx||0)+Jx;b.o.kz=(b.o.kz||0)+Jz;b.o.sp*=Math.max(.4,1-(-vn)*.03);b.o.h+=Math.max(-.25,Math.min(.25,tor*.012))}});
       const hit=-vn;SHK.v=Math.max(SHK.v,Math.min(1.1,hit*.07));
       const P=B.find(b=>b.p)===A?A:(D.p?D:null),E=P===A?D:A;
-      if(P&&hit>CFG.ram.minV&&!(E.o.rc>0)){E.o.rc=1.2;const k=Math.min(3,hit/6),pt=new T.Vector3(cx,2,cz);boom(pt,3+k);snd('sfx_cannon.mp3',.3);hurt(CFG.ram.dmgP*k,pt);E.o.hit&&E.o.hit(CFG.ram.dmgE*k,pt)}
+      if(P&&hit>CFG.ram.minV&&!(E.o.rc>0)){E.o.rc=1.2;const k=Math.min(3,hit/6),pt=new T.Vector3(cx,2,cz);boom(pt,3+k);snd('sfx_cannon.mp3',.3);G.stat.ram+=CFG.ram.dmgP*k;hurt(CFG.ram.dmgP*k,pt);E.o.hit&&E.o.hit(CFG.ram.dmgE*k,pt)}
       else if(hit>2)boom(new T.Vector3(cx,2,cz),2)
     }
   }
@@ -343,13 +345,45 @@ function bump(dt){
 }
 /* ───── состояние партии, враги, волны ───── */
 CFG.hp=30;CFG.enemyLen=13;CFG.enemyV=17;CFG.enemyTurn=.75;
-const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,flash:0,clearT:0,spawnT:2,banner:'',bt:0};
+const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:null,flash:0,clearT:0,spawnT:2,banner:'',bt:0};
 const EN=[];let ENM={};const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
-function hurt(d,p){if(G.state!=='play')return;G.hp=Math.max(0,G.hp-d);G.flash=1;boom(p,3);if(G.hp<=0)gameOver()}
+const newStat=()=>({shots:0,hits:0,dmg:0,taken:0,healed:0,ram:0,pu:0,arch:0,statue:0,t:0});
+/* подбираемые предметы: ремонтный набор (+10 корпуса) и щит (10 с без урона). Падают с потопленных (45%), от монумента (раз в 30 с при попадании), щит даёт проход через арку. ?pu=0 — выкл */
+G.stat=newStat();const PUON=Q.get('pu')!=='0',PU=[];CFG.pu={repair:10,shield:10,life:28,drop:.45,statueCd:30,archCd:20,pick:8};
+function mkPU(kind,x,z){if(!PUON)return;const g=new T.Group(),col=kind==='shield'?0x4aa8ff:0x5be08a;
+  if(kind==='shield'){const b=new T.Mesh(new T.IcosahedronGeometry(1.7,2),new T.MeshStandardMaterial({color:0x5ab4ff,emissive:0x2a7bd8,emissiveIntensity:1.1,transparent:true,opacity:.75,roughness:.2,metalness:.3}));g.add(b)}
+  else{const b=new T.Mesh(new T.BoxGeometry(2.6,2.2,2.6),new T.MeshStandardMaterial({color:0xb8864c,roughness:.8}));g.add(b);
+    const cm=new T.MeshStandardMaterial({color:0x5be08a,emissive:0x2bb862,emissiveIntensity:1.3}),a=new T.Mesh(new T.BoxGeometry(2.7,.6,.6),cm),c=new T.Mesh(new T.BoxGeometry(.6,.6,2.7),cm),d=new T.Mesh(new T.BoxGeometry(.6,2.3,.6),cm);d.position.set(0,0,1.31);[a,c].forEach(m=>{m.position.y=0;g.add(m)});const cr=new T.Mesh(new T.BoxGeometry(.6,.6,2.7),cm);cr.position.y=1.12;g.add(cr)}
+  const ring=new T.Mesh(new T.TorusGeometry(2.9,.14,8,32).rotateX(Math.PI/2),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.7,depthWrite:false,blending:T.AdditiveBlending}));ring.position.y=-.9;g.add(ring);
+  const beam=new T.Mesh(new T.CylinderGeometry(.18,.18,26,6,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.35,depthWrite:false,blending:T.AdditiveBlending}));beam.position.y=13;g.add(beam);
+  g.position.set(x,1.8,z);sc.add(g);PU.push({g,kind,x,z,t:0,ring,beam});boom(new T.Vector3(x,2,z),2.2)}
+function puClear(){PU.splice(0).forEach(p=>sc.remove(p.g))}
+function shieldOn(){G.shield=CFG.pu.shield;say('🛡 Щит · '+CFG.pu.shield+' с',2.2)}
+function puStep(dt){
+  if(G.state==='play')G.stat.t+=dt;
+  if(G.statueT>0)G.statueT-=dt;if(G.archT>0)G.archT-=dt;if(G.shield>0)G.shield=Math.max(0,G.shield-dt);
+  const sg=ship.g.userData.shieldMesh||(ship.g.userData.shieldMesh=(()=>{const m=new T.Mesh(new T.SphereGeometry(CFG.shipLen*.55,24,16),new T.MeshBasicMaterial({color:0x5ab4ff,transparent:true,opacity:.07,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));m.position.y=3;ship.g.add(m);return m})());
+  sg.visible=G.shield>0;if(G.shield>0)sg.material.opacity=(G.shield<2?(Math.sin(G.shield*18)>0?.09:.02):.07)+.015*Math.sin(performance.now()/160);
+  $('shl').style.display=G.shield>0?'block':'none';if(G.shield>0)$('shl').textContent='🛡 '+Math.ceil(G.shield)+' с';
+  if(G.mode!=='arena'){if(PU.length)puClear();return}
+  for(let i=PU.length-1;i>=0;i--){const p=PU[i];p.t+=dt;const y=1.8+Math.sin(p.t*2)*.45;p.g.position.y=y;p.g.rotation.y+=dt*1.2;p.beam.material.opacity=.3+.12*Math.sin(p.t*4);
+    if(p.t>CFG.pu.life-6)p.g.visible=Math.sin(p.t*14)>0;
+    if(G.state==='play'&&Math.hypot(p.x-ship.x,p.z-ship.z)<CFG.pu.pick+CFG.shipLen*.3){
+      if(p.kind==='shield')shieldOn();else{const h=Math.min(CFG.pu.repair,(G.maxhp||CFG.hp)-G.hp);G.hp+=h;G.stat.healed+=h;say('🔧 Ремонт +'+Math.round(h),2)}
+      G.stat.pu++;boom(new T.Vector3(p.x,3,p.z),3);sc.remove(p.g);PU.splice(i,1);continue}
+    if(p.t>CFG.pu.life){sc.remove(p.g);PU.splice(i,1)}}
+  // арка: проплыв сквозь проём даёт щит
+  const A=CFG.arch;if(PUON&&A&&A.on&&G.state==='play'){const side=Math.sign(ship.z-A.z);if(A.side!==undefined&&side!==A.side&&Math.abs(ship.x-A.x)<9&&G.archT<=0){G.archT=CFG.pu.archCd;shieldOn();G.stat.arch++}A.side=side}
+}
+function statueHit(p){if(!PUON||G.state!=='play'||G.mode!=='arena'){return}
+  if(G.statueT>0){boom(p,1.6);return}
+  G.statueT=CFG.pu.statueCd;const S=CFG.statue,a=Math.atan2(ship.x-S.x,ship.z-S.z)+(Math.random()-.5)*.8,rr=S.s*.55;
+  mkPU(Math.random()<.5?'shield':'repair',S.x+Math.sin(a)*rr,S.z+Math.cos(a)*rr);say('🗿 Монумент отдал дар',2.4);G.stat.statue++}
+function hurt(d,p){if(G.state!=='play')return;if(G.shield>0){boom(p,2);G.flash=Math.max(G.flash,.15);return}G.stat.taken+=d;G.hp=Math.max(0,G.hp-d);G.flash=1;boom(p,3);if(G.hp<=0)gameOver()}
 function say(t,s=2.4){G.banner=t;G.bt=s}
 function gameOver(){G.state='over';let best=0;try{best=+localStorage.getItem('coop_best')||0;if(G.wave>best)localStorage.setItem('coop_best',G.wave)}catch(e){}G.best=Math.max(best,G.wave);
   boom(ship.g.position.clone().setY(3),14);$('ovT').textContent='Корабль потоплен';$('ovS').textContent='Волн пройдено: '+Math.max(0,G.wave-1)+' · врагов потоплено: '+G.kills+' · рекорд: '+Math.max(0,G.best-1);$('over').style.display='flex'}
-function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,flash:0,clearT:0,spawnT:2,banner:'',bt:0});Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
+function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:newStat(),flash:0,clearT:0,spawnT:2,banner:'',bt:0});puClear();Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
 function loadEnemyModel(key){return ENM[key]||(ENM[key]=new Promise(res=>{new GLTFLoader().load('../ships/'+(window.COOP_SM[key]||{}).glb,g=>{g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     const inner=new T.Group();g.scene.position.sub(cc);inner.add(g.scene);const wrap=new T.Group();wrap.add(inner);const s=CFG.enemyLen/Math.max(sz.x,sz.z);wrap.scale.setScalar(s);wrap.rotation.y=(sz.x>=sz.z?-Math.PI/2:0)+(Q.get('flip')!=='0'?Math.PI:0);
     wrap.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(wrap);res({wrap,off:-b2.min.y-CFG.enemyLen*.05,hw:Math.min(sz.x,sz.z)*s/2})},undefined,()=>res(null))}))}
@@ -360,7 +394,7 @@ async function spawnEnemy(key,x,z,hp,chase){
   const bb=sprite(0x000000,7.2,.8),bf=sprite(0xff6b5a,7,.6);bf.center.set(0,.5);bb.position.y=8;bf.position.set(-3.5,8,0);const bars=new T.Group();bars.add(bb);bars.add(bf);g.add(bars);
   const e={g,x,z,h:Math.random()*6.28,vx:0,vz:0,sp:6,hw:M.hw,L:CFG.enemyLen,hp,max:hp,bf,key,gun:{m:1,a:[0,0,0],p:[4,4,4],rl:[Math.random(),Math.random(),Math.random()],lz:2+Math.random()*3},ai:0,om:0,chase,bars};
   e.sph=()=>{const L=e.L,o=[];for(const k of[-.3,0,.3])o.push({c:e.g.localToWorld(new T.Vector3(0,2,L*k)),r:L*.21});return o};
-  e.hit=(d,p)=>{e.hp-=d;boom(p,2.4);bf.scale.x=7*Math.max(0,e.hp)/e.max;if(e.hp<=0){G.kills++;killEnemy(e)}};
+  e.hit=(d,p)=>{e.hp-=d;boom(p,2.4);bf.scale.x=7*Math.max(0,e.hp)/e.max;if(e.hp<=0){G.kills++;if(Math.random()<CFG.pu.drop)mkPU(Math.random()<.35?'shield':'repair',e.x,e.z);killEnemy(e)}};
   e.center=o=>o.set(e.x,2,e.z);TG.push(e);EN.push(e)}
 function killEnemy(e,quiet){if(!quiet){boom(e.g.position.clone().setY(3),9);splash(e.g.position)}sc.remove(e.g);let k=TG.indexOf(e);if(k>=0)TG.splice(k,1);k=EN.indexOf(e);if(k>=0)EN.splice(k,1)}
 function spawnWave(){G.wave++;const n=Math.min(6,G.wave),keys=Object.keys(window.COOP_SM);say('Волна '+G.wave+' · кораблей: '+n,3);
@@ -545,7 +579,7 @@ function step(dt){
   ship.x+=ship.vx*dt;ship.z+=ship.vz*dt;
   // паруса: убираются при малом газе / остановке
   ship.sailT=ship.lever>.12?1:0;ship.sail+=(ship.sailT-ship.sail)*Math.min(1,dt*2.6);
-  collide(dt);bump(dt);wake(dt,sp);updProj(dt);updEnemies(dt);
+  collide(dt);bump(dt);puStep(dt);wake(dt,sp);updProj(dt);updEnemies(dt);
 }
 function applySails(tt){
   const P=ship.P;if(!P)return;const fv=1-ship.sail;
@@ -594,6 +628,7 @@ const cmp=$('cmp').getContext('2d'),rdc=$('rdr').getContext('2d');
 function radar(){const c=rdc,S=200,Rr=92,range=260;c.clearRect(0,0,S,S);c.save();c.translate(S/2,S/2);c.fillStyle='rgba(255,255,255,.05)';c.beginPath();c.arc(0,0,Rr,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;c.beginPath();c.arc(0,0,Rr,0,7);c.stroke();c.beginPath();c.arc(0,0,Rr/2,0,7);c.stroke();
   const pt=(x,z)=>{const dx=x-ship.x,dz=z-ship.z,ch=Math.cos(ship.h),sh=Math.sin(ship.h),fx=dx*sh+dz*ch,rx=-(dx*ch-dz*sh);let X=rx/range*Rr,Y=-fx/range*Rr;const d=Math.hypot(X,Y);if(d>Rr-4){X*=(Rr-4)/d;Y*=(Rr-4)/d}return[X,Y]};
   OB.forEach(o=>{const[p,q]=pt(o.pos.x,o.pos.z);c.fillStyle='rgba(160,170,180,.55)';c.beginPath();c.arc(p,q,Math.max(3,o.r/range*Rr),0,7);c.fill()});
+  PU.forEach(u=>{const[p,q]=pt(u.x,u.z);c.fillStyle=u.kind==='shield'?'#4aa8ff':'#5be08a';c.beginPath();c.arc(p,q,4,0,7);c.fill()});
   EN.forEach(e=>{const[p,q]=pt(e.x,e.z);c.fillStyle='#ff6b5a';c.beginPath();c.arc(p,q,6,0,7);c.fill();const dx=Math.sin(e.h-ship.h)*9,dy=-Math.cos(e.h-ship.h)*9;c.strokeStyle='#ff6b5a';c.lineWidth=2.5;c.beginPath();c.moveTo(p,q);c.lineTo(p+dx,q+dy);c.stroke()});
   c.fillStyle='#fff';c.beginPath();c.moveTo(0,-11);c.lineTo(-7,8);c.lineTo(7,8);c.closePath();c.fill();c.restore()}
 function gunHud(dt){
@@ -640,5 +675,5 @@ function frame(now){
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__coop={FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+window.__coop={PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 </script></body></html>
