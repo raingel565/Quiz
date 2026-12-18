@@ -40,7 +40,7 @@ button:disabled{opacity:.4;cursor:default}
   <div class="hint" id="jh">С двумя и более игроками в гонке все едут по одной трассе, видят друг друга и могут стрелять (✕/A — пушка, ○/B — лазер). Нужен хотя бы один игрок. Управление: левый стик — руль, стик вверх/вниз — паруса, ✕/A — выстрел, ○/B — лазер.</div>
 </div>
 
-<div id="shp"><h2>Выберите корабль</h2><div class="sg" id="sg"></div><div class="hint" id="shst"></div><div class="hint">◀ ▶ ▲ ▼ — выбор, ✕/A — «готов» (ещё раз — отмена). Когда все готовы, нажмите Start.</div><div class="row"><button class="pr" id="shgo">Старт (Start / S)</button><button id="shback">← К подключению</button></div></div>
+<div id="shp"><h2>Выберите корабль</h2><div class="sg" id="sg"></div><div class="hint" id="shst"></div><div class="row seg" id="wx"></div><div class="hint">Погода: LB / RB или клавиша W</div><div class="hint">◀ ▶ ▲ ▼ — выбор, ✕/A — «готов» (ещё раз — отмена). Когда все готовы, нажмите Start.</div><div class="row"><button class="pr" id="shgo">Старт (Start / S)</button><button id="shback">← К подключению</button></div></div>
 <div id="arena"></div>
 <div id="res"><div class="box"><h3 id="rt">Итоги</h3><table id="rtab"></table><div class="row" style="margin-top:14px"><button class="pr" id="again">Ещё раз</button><button id="tojoin">К выбору</button></div></div></div>
 
@@ -62,7 +62,7 @@ button:disabled{opacity:.4;cursor:default}
     if(dx)c=(c+dx+n)%n;else if(dy){var t=c+dy*COLS;if(t>=0&&t<n)c=t;else if(dy>0)c=c%COLS;else{var r=Math.floor((n-1)/COLS)*COLS+(c%COLS);c=r<n?r:n-1}}
     o.ci=c;o.ship=SL[c].id;drawShips()}
   function shipOk(si){var o=slots[si];if(!o)return;o.ok=!o.ok;drawShips()}
-  function showShips(){if(!slots.length)return;stage='ships';slots.forEach(function(o){if(o.ci==null)o.ci=shipIdx(o);o.ok=false});$('join').style.display='none';$('res').style.display='none';$('arena').style.display='none';$('shp').style.display='flex';drawShips();$('st').textContent=''}
+  function showShips(){if(!slots.length)return;stage='ships';wxDraw();slots.forEach(function(o){if(o.ci==null)o.ci=shipIdx(o);o.ok=false});$('join').style.display='none';$('res').style.display='none';$('arena').style.display='none';$('shp').style.display='flex';drawShips();$('st').textContent=''}
   var slots=[],mode='race',seed=0,panes=[],res=[],running=false,prev={};
 
   function drawSlots(){
@@ -77,16 +77,23 @@ button:disabled{opacity:.4;cursor:default}
   }
   [].forEach.call(document.querySelectorAll('#modes button'),function(b){b.onclick=function(){mode=b.dataset.m;$('go').disabled=!slots.length||(mode==='coop'&&slots.length!==2);if(mode==='coop')$('jh').textContent='Кооп: ровно 2 игрока на одном корабле. Первый — Рулевой (стик, RT/LT, B), второй — Канонир (правый стик, LB/Y/RB, RT, LT). Корабль берётся Рулевого.';[].forEach.call(document.querySelectorAll('#modes button'),function(x){x.classList.toggle('sel',x===b)})}});
 
+  /* погода перед стартом: кооп — закат/шторм/день (?look=), гонка и заплыв — закат/ночь (?night=) */
+  var WXL={coop:[['sunset','🌅 Закат'],['storm','⛈ Шторм'],['day','☀️ День']],race:[['0','🌅 Закат'],['1','🌙 Ночь']]},wxi={coop:0,race:0};
+  try{wxi.coop=+localStorage.getItem('pty_wx_coop')||0;wxi.race=+localStorage.getItem('pty_wx_race')||0}catch(e){}
+  function wxKey(){return mode==='coop'?'coop':'race'}
+  function wxDraw(){var k=wxKey(),L=WXL[k];if(wxi[k]>=L.length)wxi[k]=0;$('wx').innerHTML=L.map(function(x,i){return '<button data-i="'+i+'" class="'+(i===wxi[k]?'sel':'')+'">'+x[1]+'</button>'}).join('')}
+  function wxSet(i){var k=wxKey(),n=WXL[k].length;wxi[k]=(i+n)%n;try{localStorage.setItem('pty_wx_'+k,wxi[k])}catch(e){}wxDraw()}
+  $('wx').addEventListener('click',function(e){var b=e.target.closest('button');if(b)wxSet(+b.dataset.i)});
   function startMatch(){
     if(!slots.length)return;
-    if(mode==='coop'){if(slots.length!==2)return;var pid=function(o){return o.kb?'kb':o.pad};location.href='coopship/index.html?ship='+encodeURIComponent(slots[0].ship||'raid')+'&h='+pid(slots[0])+'&g='+pid(slots[1]);return}
+    if(mode==='coop'){if(slots.length!==2)return;var pid=function(o){return o.kb?'kb':o.pad};location.href='coopship/index.html?look='+WXL.coop[wxi.coop][0]+'&ship='+encodeURIComponent(slots[0].ship||'raid')+'&h='+pid(slots[0])+'&g='+pid(slots[1]);return}
     seed=(Math.random()*1e9|0);res=[];running=true;panes=[];var at=Date.now()+5000;
     var ar=$('arena');ar.innerHTML='';ar.style.display='flex';$('join').style.display='none';$('shp').style.display='none';$('res').style.display='none';stage='play';
     slots.forEach(function(s,i){
       var d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);
       d.innerHTML='<div class="tag">'+NAMES[i]+'</div>';
       var f=document.createElement('iframe');f.allow='autoplay; fullscreen';
-      var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1&ship='+encodeURIComponent(slots[i].ship||'raid');
+      var live=mode==='race'&&slots.length>=2,q='?night='+WXL.race[wxi.race][0]+'&seed='+seed+'&pad=1&ship='+encodeURIComponent(slots[i].ship||'raid');
       if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:slots[k].ship||'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
       f.src=(mode==='race'?'race/index.html':'race/endless.html')+q+'&v='+Date.now();
       d.appendChild(f);ar.appendChild(d);panes.push(f);
@@ -138,6 +145,7 @@ button:disabled{opacity:.4;cursor:default}
     if(stage==='ships'){
       var ki=slots.findIndex(function(x){return x.kb});
       if(k==='s'||k==='S'){startMatch();return}
+      if(k==='w'||k==='W'){wxSet(wxi[wxKey()]+1);return}
       if(ki<0)return;
       if(k==='ArrowLeft'){shipMove(ki,-1,0);e.preventDefault()}else if(k==='ArrowRight'){shipMove(ki,1,0);e.preventDefault()}
       else if(k==='ArrowUp'){shipMove(ki,0,-1);e.preventDefault()}else if(k==='ArrowDown'){shipMove(ki,0,1);e.preventDefault()}
@@ -168,6 +176,7 @@ button:disabled{opacity:.4;cursor:default}
         p.mh=mh;
       }else if(stage==='ships'){
         if(edge(9)){startMatch()}
+        if(edge(4))wxSet(wxi[wxKey()]-1);if(edge(5))wxSet(wxi[wxKey()]+1);
         var js=slots.findIndex(function(x){return !x.kb&&x.pad===g.index});
         if(js>=0){
           var jx=g.axes[0]||0,jy=g.axes[1]||0,jh=pr(14)||jx<-.55?-1:pr(15)||jx>.55?1:0,jv=pr(12)||jy<-.55?-1:pr(13)||jy>.55?1:0;
