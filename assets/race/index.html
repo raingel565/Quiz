@@ -516,7 +516,7 @@ $('lzb2').addEventListener('pointerdown',function(e){e.preventDefault();useLaser
 $('go').addEventListener('pointerdown',function(e){e.preventDefault();fire()});
 addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft')keys.l=1;else if(k==='ArrowRight')keys.r=1;else if(k==='ArrowUp'){sailT=1;e.preventDefault()}else if(k==='ArrowDown'){sailT=0;e.preventDefault()}else if(k===' '){fire();e.preventDefault()}else if(k==='l'||k==='L')useLaser();else if(k==='r'||k==='R')start()});
 addEventListener('keyup',function(e){if(e.key==='ArrowLeft')keys.l=0;if(e.key==='ArrowRight')keys.r=0});
-addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pad')return;if(d.dir!=null)dirIn=+d.dir||0;if(d.sail!=null)sailT=d.sail?1:0;if(d.fire)fire();if(d.laser)useLaser();if(d.start)start();if(d.quit){try{parent.postMessage({t:'race-exit'},'*')}catch(x){}}});
+addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pad')return;if(d.dir!=null)dirIn=+d.dir||0;if(d.sail!=null)sailT=d.sail?1:0;if(d.fire)fire();if(d.laser)useLaser();if(d.start)start();try{if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()}catch(x){}if(d.quit){try{parent.postMessage({t:'race-exit'},'*')}catch(x){}}});
 function SSM(){try{var m=/[?&]ss=([\d.]+)/.exec(location.search)||[0,localStorage.rc_ss];var v=+m[1];if(v>0)return Math.min(6,v)}catch(e){}return document.documentElement.classList.contains('wide')?2:1}
 function TURNK(){try{var m=/[?&]tk=([\d.]+)/.exec(location.search)||[0,localStorage.rc_tk];var v=+m[1];if(v>0)return Math.min(2,v)}catch(e){}return document.documentElement.classList.contains('wide')?.65:1}
 function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn}
@@ -724,7 +724,7 @@ function g3Init(){
   }).catch(function(){G3.fail=true;g3Txt()});
 }
 function g3Load(key){
-  if(G3.M[key])return;var M=G3.M[key]={ready:false,lt:({raid:.96,king:1.11,wave:.15,donat:.5,destr:1.38,shark:.62,neo:.23,renn:.25,hunt:.7,dozor:1.27,base:.45,love:.96})[key]||1},sp=SM[key],T=G3.T;
+  if(G3.M[key])return;var M=G3.M[key]={ready:false,lt:({raid:.68,king:1.11,wave:.15,donat:.5,destr:1.38,shark:.62,neo:.23,renn:.25,hunt:.7,dozor:1.27,base:.45,love:.96})[key]||1},sp=SM[key],T=G3.T;
   G3.LD.load('../ships/'+sp.glb,function(g){
     g.scene.updateMatrixWorld(true);var b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     var md=new T.Group(),byN={};g.scene.traverse(function(o){if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});

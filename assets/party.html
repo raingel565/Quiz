@@ -34,6 +34,7 @@ button:disabled{opacity:.4;cursor:default}
   <h2>Кто играет?</h2>
   <div class="hint">Каждый игрок нажимает ✕/A на своём геймпаде (или Enter на клавиатуре — для первого игрока). Затем Start — откроется выбор корабля.</div>
   <div class="sl" id="slots"></div>
+  <div class="hint" style="margin-bottom:-6px">Игра: ◀ ▶ на крестовине или LB / RB</div>
   <div class="row seg" id="modes"><button data-m="race" class="sel">🏁 Гонка</button><button data-m="endless">🌊 Бесконечный заплыв</button><button data-m="coop">👥 Кооп: один корабль</button></div>
   <div class="row"><button class="pr" id="go" disabled>Старт (Start / S)</button></div>
   <div class="hint" id="jh">С двумя и более игроками в гонке все едут по одной трассе, видят друг друга и могут стрелять (✕/A — пушка, ○/B — лазер). Нужен хотя бы один игрок. Управление: левый стик — руль, стик вверх/вниз — паруса, ✕/A — выстрел, ○/B — лазер.</div>
@@ -84,7 +85,7 @@ button:disabled{opacity:.4;cursor:default}
     slots.forEach(function(s,i){
       var d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);
       d.innerHTML='<div class="tag">'+NAMES[i]+'</div>';
-      var f=document.createElement('iframe');
+      var f=document.createElement('iframe');f.allow='autoplay; fullscreen';
       var live=mode==='race'&&slots.length>=2,q='?seed='+seed+'&pad=1&ship='+encodeURIComponent(slots[i].ship||'raid');
       if(live){var lp={me:'p'+i,host:i===0,combat:1,at:at,list:slots.map(function(_,k){return{id:'p'+k,name:NAMES[k],ship:slots[k].ship||'raid'}})};q+='&live=1&lp='+encodeURIComponent(JSON.stringify(lp))}
       f.src=(mode==='race'?'race/index.html':'race/endless.html')+q+'&v='+Date.now();
@@ -161,6 +162,10 @@ button:disabled{opacity:.4;cursor:default}
       if(stage==='join'){
         if(edge(0))addSlot({pad:g.index});
         if(edge(9))showShips();
+        // выбор игры: ◀ ▶ крестовины/стика или LB/RB переключают режим (гонка / заплыв / кооп)
+        var mx=g.axes[0]||0,mh=pr(14)||pr(4)||mx<-.6?-1:pr(15)||pr(5)||mx>.6?1:0;
+        if(mh&&mh!==p.mh){var mb=[].slice.call(document.querySelectorAll('#modes button')),mi=mb.findIndex(function(x){return x.classList.contains('sel')});if(mb.length)mb[(mi+mh+mb.length)%mb.length].click()}
+        p.mh=mh;
       }else if(stage==='ships'){
         if(edge(9)){startMatch()}
         var js=slots.findIndex(function(x){return !x.kb&&x.pad===g.index});
