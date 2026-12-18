@@ -13,7 +13,7 @@
   var fr=document.createElement('div');fr.id='padfr';
   document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(fr)});
 
-  var SEL='button,a[href],label.sw,input,select,textarea,[role=button],[data-dk],.dkhit.pk,[data-navopen],[data-dkmap],[tabindex]:not([tabindex="-1"])';
+  var SEL='button,a[href],label.sw,input,select,textarea,[role=button],[data-dk],.slot[data-slot],.dkhit.pk,[data-navopen],[data-dkmap],[tabindex]:not([tabindex="-1"])';
   var cur=null,lastMove=0;
 
   // прокручиваемый предок (контейнер или страница); null, если элемент в fixed-оверлее (модалка, меню) — там прокрутки нет
