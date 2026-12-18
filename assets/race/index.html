@@ -521,7 +521,7 @@ function SSM(){try{var m=/[?&]ss=([\d.]+)/.exec(location.search)||[0,localStorag
 function TURNK(){try{var m=/[?&]tk=([\d.]+)/.exec(location.search)||[0,localStorage.rc_tk];var v=+m[1];if(v>0)return Math.min(2,v)}catch(e){}return document.documentElement.classList.contains('wide')?.65:1}
 function dirNow(){if(keys.l||keys.r)return(keys.r?1:0)-(keys.l?1:0);return dirIn}
 function mkEl(c){var d=document.createElement('div');d.className=c;world.appendChild(d);return d}
-function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=1.7;shoot(A);$('fb').style.opacity=.5}
+function fire(){if(phase!=='run'||A.dead||reload>0)return;reload=+(Q.get('cd')||1);shoot(A);$('fb').style.opacity=.5}
 // ---------- звуки подбора (синтез WebAudio, без файлов): сразу ясно, что именно взял ----------
 var PKC=null,PKN=0,PKT=0;
 function pkCtx(){try{if(localStorage.getItem('gl_snd')==='0')return null}catch(e){}var c=(SND&&SND.ctx)||PKC;if(!c){try{c=PKC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}try{if(c.state==='suspended')c.resume()}catch(e){}return c}
