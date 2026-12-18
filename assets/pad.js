@@ -71,8 +71,19 @@
     return i&&i.complete&&i.naturalWidth?i:null;
   }
   var lastR=null; // последняя видимая позиция рамки: если элемент пропал (кубики, перерисовка), отсчитываем от неё, а не от угла/центра экрана
+  /* ЗОНЫ (в партии, не в модалках): курсор ходит только внутри зоны — «Действия» (#side .pr1), «Игроки/инвентарь» (#side), «Карта» (#mapwrap).
+     Верх (журнал/звук/меню) из навигации убран — он в круговом меню (Y). LB/RB — смена зоны; влево/вправо/вниз/вверх за край зоны — в соседнюю. Откат: ?nav=0 или window.PADZONE=0 */
+  var ZN='act',zl={},ZORD=['act','side','map'];
+  function zoneOf(e){return e.closest('#side .pr1,#side .endfab')?'act':e.closest('#side')?'side':e.closest('#mapwrap')?'map':e.closest('#top,#now,#bnav,#ver')?'top':null}
+  function zOn(list){if(window.PADZONE===0||/[?&]nav=0/.test(location.search)||!document.body.classList.contains('ingame')||!document.getElementById('side'))return false;return list.every(function(e){return zoneOf(e)!==null})}
+  function zIn(list,z){return list.filter(function(e){return zoneOf(e)===z})}
+  function zFirst(l){return l.slice().sort(function(a,b){var p=a.getBoundingClientRect(),q=b.getBoundingClientRect();var ea=a.closest('.endfab')?1:0,eb=b.closest('.endfab')?1:0;return (ea-eb)||(p.top-q.top)||(p.left-q.left)})[0]||null}
+  function zEnter(z){var all=cands(),l=zIn(all,z);if(!l.length)return false;ZN=z;var m=zl[z];show(m&&l.includes(m)?m:zFirst(l));return true}
+  function zHint(){try{if(sessionStorage.getItem('padzh'))return;sessionStorage.setItem('padzh','1')}catch(e){}padToast('LB / RB — зона: действия · игроки · карта')}
+  function zCycle(d){var all=cands();if(!zOn(all))return;if(cur&&cur.isConnected){var cz=zoneOf(cur);if(cz&&cz!=='top')ZN=cz}
+    var have=ZORD.filter(function(z){return zIn(all,z).length});if(!have.length)return;var i=have.indexOf(ZN);zEnter(have[((i<0?0:i)+d+have.length)%have.length])}
   function show(e){
-    cur=e;if(e){var q=e.getBoundingClientRect();if(q.width>=4&&q.height>=4)lastR={left:q.left,right:q.right,top:q.top,bottom:q.bottom,width:q.width,height:q.height}}
+    cur=e;if(e){var zz=zoneOf(e);if(zz&&zz!=='top')zl[zz]=e}if(e){var q=e.getBoundingClientRect();if(q.width>=4&&q.height>=4)lastR={left:q.left,right:q.right,top:q.top,bottom:q.bottom,width:q.width,height:q.height}}
     if(window.CMENU&&CMENU.isOpen()){fr.style.display='none';ocOff();return}
     if(!e){fr.style.display='none';ocOff();return}
     var im=islandImg(e);
@@ -85,6 +96,17 @@
   }
   function move(dir){
     var list=cands();if(!list.length)return;
+    var zoned=zOn(list);
+    if(zoned){
+      if(cur&&cur.isConnected){var cz=zoneOf(cur);if(cz&&cz!=='top')ZN=cz}else ZN='act';
+      var have=ZORD.filter(function(z){return zIn(list,z).length});
+      if(!have.length)zoned=false;else{
+        if(have.indexOf(ZN)<0)ZN=have[0];
+        zHint();
+        if(!cur||!cur.isConnected||!list.includes(cur)){var f0=zFirst(zIn(list,ZN));if(f0){show(f0);return}}
+        list=zIn(list,ZN);
+      }
+    }
     if(cur&&cur.isConnected&&!list.includes(cur)&&list.length){ // рамка стоит на временно закрытом элементе: идём от неё, а не от центра экрана
       var r1=cur.getBoundingClientRect();list=list.concat([cur]);
     }
@@ -115,6 +137,12 @@
     });
     if(!best)best=fb;
     if(best)show(best);
+    else if(zoned){ // за краем зоны — соседняя зона
+      var all2=cands(),nx=null;
+      if(dir==='left'&&(ZN==='act'||ZN==='side'))nx='map';else if(dir==='right'&&ZN==='map')nx='act';
+      else if(dir==='down'&&ZN==='act')nx='side';else if(dir==='up'&&ZN==='side')nx='act';
+      if(nx&&zIn(all2,nx).length)zEnter(nx);
+    }
   }
   // «подпись» элемента: чтобы после перерисовки экрана найти его двойника
   function sig(e){
@@ -174,6 +202,7 @@
         return}
     }
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key!=='Escape'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();zCycle(e.key==='PageUp'?-1:1);return}
     if(KEY[e.key]){e.preventDefault();move(KEY[e.key])}
     else if(e.key==='Enter'||e.key===' '){e.preventDefault();ok()}
     else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}
@@ -240,6 +269,7 @@
       }else p.held=false;
       p.ld=d;
       if(edge(3)&&window.CMENU)CMENU.toggle();
+      if(!(window.CMENU&&CMENU.isOpen())){if(edge(4))zCycle(-1);if(edge(5))zCycle(1)}
       if(window.CMENU&&CMENU.isOpen()){if(edge(0))CMENU.ok();if(edge(1))CMENU.back()}
       else{if(edge(0))ok();
       if(edge(1))back()}
