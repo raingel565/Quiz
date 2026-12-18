@@ -256,6 +256,34 @@ function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometr
 [[-20,70,3],[25,95,3],[-60,130,5],[70,110,3]].forEach(a=>mkBuoy(a[0],a[1],a[2]));
 function collide(dt){OB.forEach(o=>{if(o.sw)return;const dx=ship.x-o.pos.x,dz=ship.z-o.pos.z,d=Math.hypot(dx,dz),min=o.r+CFG.shipLen*.28;if(d<min&&d>.01){const nx=dx/d,nz=dz/d;ship.x=o.pos.x+nx*min;ship.z=o.pos.z+nz*min;const vn=ship.vx*nx+ship.vz*nz;if(vn<0){ship.vx-=vn*nx*1.5;ship.vz-=vn*nz*1.5;ship.sp*=.4;if(vn<-6)boom(new T.Vector3(ship.x-nx*CFG.shipLen*.28,2,ship.z-nz*CFG.shipLen*.28),3)}}})}
 
+/* столкновения кораблей: три круга на корпус (как у попаданий), толчок по массе, снос скорости, разворот от удара, урон от тарана + тряска камеры. ?ram=0 — выкл */
+CFG.ram={e:.35,minV:5,dmgP:.3,dmgE:1.8,mP:1,mE:.8};const SHK={v:0},RAM=Q.get('ram')!=='0';
+function bump(dt){
+  SHK.v*=Math.exp(-dt*6);if(!RAM||G.mode!=='arena'||G.state!=='play')return;
+  const B=[{o:ship,L:CFG.shipLen,m:CFG.ram.mP,p:true},...EN.filter(e=>!e.chase).map(e=>({o:e,L:e.L,m:CFG.ram.mE,p:false}))];
+  const circ=b=>[-.3,0,.3].map(k=>({x:b.o.x+Math.sin(b.o.h)*b.L*k,z:b.o.z+Math.cos(b.o.h)*b.L*k,r:b.L*.21}));
+  const C=B.map(circ);
+  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){
+    let best=null;
+    for(const a of C[i])for(const c of C[j]){const dx=a.x-c.x,dz=a.z-c.z,d=Math.hypot(dx,dz),pen=a.r+c.r-d;if(pen>0&&(!best||pen>best.pen)){const n=d>.01?[dx/d,dz/d]:[Math.sin(B[i].o.h),Math.cos(B[i].o.h)];best={pen,nx:n[0],nz:n[1],cx:(a.x+c.x)/2,cz:(a.z+c.z)/2}}}
+    if(!best)continue;
+    const A=B[i],D=B[j],{pen,nx,nz,cx,cz}=best,mt=A.m+D.m;
+    // разводим корпуса пропорционально массе
+    A.o.x+=nx*pen*D.m/mt;A.o.z+=nz*pen*D.m/mt;D.o.x-=nx*pen*A.m/mt;D.o.z-=nz*pen*A.m/mt;
+    const vx=(A.o.vx||0)-(D.o.vx||0),vz=(A.o.vz||0)-(D.o.vz||0),vn=vx*nx+vz*nz;
+    if(vn<0){
+      const j2=-(1+CFG.ram.e)*vn/(1/A.m+1/D.m),sw=[[A,1],[D,-1]];
+      sw.forEach(([b,sg])=>{const Jx=nx*j2*sg/b.m,Jz=nz*j2*sg/b.m,rx=cx-b.o.x,rz=cz-b.o.z,tor=rz*Jx-rx*Jz;
+        if(b.p){b.o.vx+=Jx;b.o.vz+=Jz;b.o.sp*=Math.max(.3,1-(-vn)*.035);b.o.om=Math.max(-1,Math.min(1,b.o.om-tor*.05))}
+        else{b.o.kx=(b.o.kx||0)+Jx;b.o.kz=(b.o.kz||0)+Jz;b.o.sp*=Math.max(.4,1-(-vn)*.03);b.o.h+=Math.max(-.25,Math.min(.25,tor*.012))}});
+      const hit=-vn;SHK.v=Math.max(SHK.v,Math.min(1.1,hit*.07));
+      const P=B.find(b=>b.p)===A?A:(D.p?D:null),E=P===A?D:A;
+      if(P&&hit>CFG.ram.minV&&!(E.o.rc>0)){E.o.rc=1.2;const k=Math.min(3,hit/6),pt=new T.Vector3(cx,2,cz);boom(pt,3+k);snd('sfx_cannon.mp3',.3);hurt(CFG.ram.dmgP*k,pt);E.o.hit&&E.o.hit(CFG.ram.dmgE*k,pt)}
+      else if(hit>2)boom(new T.Vector3(cx,2,cz),2)
+    }
+  }
+  EN.forEach(e=>{if(e.rc>0)e.rc-=dt})
+}
 /* ───── состояние партии, враги, волны ───── */
 CFG.hp=30;CFG.enemyLen=13;CFG.enemyV=17;CFG.enemyTurn=.75;
 const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,flash:0,clearT:0,spawnT:2,banner:'',bt:0};
@@ -293,7 +321,7 @@ function updEnemies(dt){
     const df=wrapA(steerTo-e.h),turn=CFG.enemyTurn*(.4+.6*Math.min(1,Math.abs(e.sp)/8));e.om=Math.max(-turn,Math.min(turn,df*1.6));e.h+=e.om*dt;
     const vT=(dist>130?CFG.enemyV:dist>70?CFG.enemyV*.55:CFG.enemyV*.8)*(1+G.wave*.01);e.sp+=(vT-e.sp)*Math.min(1,dt*.7);
     if(e.chase&&G.mode==='swim'){e.h+=(ship.h-e.h)*Math.min(1,dt*3);e.sp=ship.sp;e.vx=ship.vx;e.vz=ship.vz;e.x+=(ship.x+e.chase.lane-e.x)*Math.min(1,dt*1.2)+e.vx*dt*0;e.z+=((ship.z-e.chase.back)-e.z)*Math.min(1,dt*1.5)+ship.sp*dt*0;e.om=0}
-    else{e.vx=Math.sin(e.h)*e.sp;e.vz=Math.cos(e.h)*e.sp;e.x+=e.vx*dt;e.z+=e.vz*dt;}
+    else{e.vx=Math.sin(e.h)*e.sp;e.vz=Math.cos(e.h)*e.sp;e.x+=e.vx*dt;e.z+=e.vz*dt;if(e.kx){e.x+=e.kx*dt;e.z+=e.kz*dt;const k=Math.exp(-dt*1.8);e.kx*=k;e.kz*=k}}
     if(!e.chase)OB.forEach(o=>{if(o.sw)return;const ddx=e.x-o.pos.x,ddz=e.z-o.pos.z,d=Math.hypot(ddx,ddz),mn=o.r+e.L*.3;if(d<mn&&d>.01){e.x=o.pos.x+ddx/d*mn;e.z=o.pos.z+ddz/d*mn;e.sp*=.8;e.h+=.5*dt*Math.sign(wrapA(Math.atan2(ddx,ddz)-e.h))}});
     if(!e.chase)EN.forEach(o=>{if(o===e)return;const ddx=e.x-o.x,ddz=e.z-o.z,d=Math.hypot(ddx,ddz),mn=e.L*.8;if(d<mn&&d>.01){e.x+=ddx/d*(mn-d)*.5;e.z+=ddz/d*(mn-d)*.5}});
     e.g.position.set(e.x,waveH(e.x,e.z)*.8,e.z);e.g.rotation.set(Math.sin(tt*1.2+e.x)*.012,e.h,-e.om*.2+Math.sin(tt*1.1+e.z)*.02,'YXZ');e.g.updateMatrixWorld(true);
@@ -460,7 +488,7 @@ function step(dt){
   ship.x+=ship.vx*dt;ship.z+=ship.vz*dt;
   // паруса: убираются при малом газе / остановке
   ship.sailT=ship.lever>.12?1:0;ship.sail+=(ship.sailT-ship.sail)*Math.min(1,dt*2.6);
-  collide(dt);wake(dt,sp);updProj(dt);updEnemies(dt);
+  collide(dt);bump(dt);wake(dt,sp);updProj(dt);updEnemies(dt);
 }
 function applySails(tt){
   const P=ship.P;if(!P)return;const fv=1-ship.sail;
@@ -498,6 +526,7 @@ function initGv(){
   setInterval(()=>{if(!GV)return;ms.forEach((b,i)=>b.classList.toggle('on',gun.m===i));F.firstElementChild.style.height=Math.round(Math.max(0,gun.rl[gun.m])/CFG.ball.cd*100)+'%';Lz.firstElementChild.style.height=Math.round(Math.max(0,gun.lz)/CFG.laser.cd*100)+'%'},60);
 }
 function renderSplit(){
+  if(SHK.v>.01){const q=SHK.v*.8;[cam,camG].forEach(c=>{c.position.x+=(Math.random()-.5)*q;c.position.y+=(Math.random()-.5)*q*.7;c.position.z+=(Math.random()-.5)*q})}
   if(TOUCH&&GV){const W=innerWidth,H=innerHeight;R.setScissorTest(false);R.setViewport(0,0,W,H);camG.aspect=W/H;camG.updateProjectionMatrix();SKY.position.copy(camG.position);R.render(sc,camG);if(vm.ok){VMR.position.copy(camG.position);VMR.quaternion.copy(camG.quaternion);R.autoClear=false;R.clearDepth();R.render(VM,camG);R.autoClear=true}return}
   if(TOUCH){R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();SKY.position.copy(cam.position);R.render(sc,cam);return}
   const W=innerWidth,H=innerHeight,h=Math.floor(W/2);R.setScissorTest(true);
@@ -554,5 +583,5 @@ function frame(now){
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__coop={vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+window.__coop={EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 </script></body></html>
