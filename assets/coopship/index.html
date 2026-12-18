@@ -28,8 +28,11 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 </style></head><body>
 <div id="top" class="hud">Кооператив · зона 1 · арена</div>
 <div id="hm" class="hud"><h4>Рулевой</h4><div class="r"><span>Скорость</span><b id="hs">0</b></div><div class="bar"><i id="hsb" style="width:0"></i><u id="hlv" style="left:0"></u></div><div class="r"><span>Корпус</span><b id="hhp">30</b></div><div class="bar"><i id="hhpb" style="width:100%;background:#7bd88f"></i></div><canvas id="rdr" width="200" height="200" style="display:block;width:100px;height:100px;margin:6px auto 8px"></canvas><div class="r"><span id="hsail">⛵ Парус убран</span><span id="hdir"></span></div></div>
+<<<<<<< HEAD
 <div id="up" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e8f0f8;font:500 14px system-ui"><div id="upT" style="font:600 13px system-ui;color:#9fb4c8;letter-spacing:.06em"></div><div id="upC" style="display:flex;gap:10px"></div><div style="font-size:12px;color:#8da0b4">1 / 2 / 3 · ◀ ▶ + A · касание</div></div>
 <style>.upc{width:176px;padding:12px 12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e8f0f8;text-align:left;font:500 13px system-ui}.upc b{display:block;font:600 14px system-ui;margin-bottom:5px}.upc span{color:#b9cadb;line-height:1.35}.upc.on{background:rgba(120,190,255,.24);border-color:rgba(160,210,255,.7)}</style>
+=======
+>>>>>>> origin/main
 <div id="shl" style="display:none;position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:6;padding:4px 12px;border-radius:12px;background:rgba(40,110,200,.55);border:1px solid rgba(140,200,255,.6);color:#eaf4ff;font:600 13px system-ui;backdrop-filter:blur(8px)"></div>
 <div id="fade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8;transition:opacity .4s"></div><div id="mid" class="hud"></div><div id="prog" class="hud" style="left:50%;top:48px;width:260px;height:4px;margin-left:-130px;border-radius:2px;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s"><i id="progi" style="display:block;height:100%;width:0;border-radius:2px;background:#52bee9"></i></div><div id="hit" class="hud" style="left:0;top:0;bottom:0;width:50%;background:radial-gradient(ellipse at center,rgba(255,40,30,0) 45%,rgba(255,40,30,.6));opacity:0"></div><div id="bn" class="hud" style="left:50%;top:15%;transform:translateX(-50%);font:700 22px system-ui;letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .3s;white-space:nowrap"></div>
 <div id="over" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"><h2 id="ovT" style="margin:0;font:700 30px system-ui"></h2><div id="ovS" style="color:#b9cde0"></div><div style="color:#8da0b4;font-size:13px;margin-top:8px">✕ / A или Enter — ещё раз</div></div><div id="xh" class="hud"></div>
@@ -240,7 +243,11 @@ document.addEventListener('visibilitychange',()=>{if(!SD.ctx)return;try{document
 function seaUpd(){if(!SD.ctx||!SD.gain)return;try{const sp=Math.min(1,Math.abs(ship.spd)/CFG.vMax);SD.gain.gain.setTargetAtTime((.16+.5*sp)*(1+LK.storm*.35),SD.ctx.currentTime,.25);if(SD.src)SD.src.playbackRate.value=.92+.2*sp}catch(e){}}
 let SN={};function snd(n,vol){try{if(localStorage.getItem('gl_snd')==='0')return;const a=(SN[n]||(SN[n]=new Audio('../'+n))).cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
 function shootBall(i,sh=ship,gn=gun,team='p'){if(team==='p')G.stat.shots++;const err=team==='e'?(Math.random()-.5)*2*3*D2R:0,p=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,err);p.addScaledVector(d,1.6);const m=new T.Mesh(BG,team==='e'?BME:BMP);m.position.copy(p);sc.add(m);
+<<<<<<< HEAD
   BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg*(team==='p'?G.U.bdm:1),team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
+=======
+  BALLS.push({m,v:d.multiplyScalar(CFG.ballV).add(new T.Vector3(sh.vx,0,sh.vz)),t:0,dmg:CFG.ball.dmg,team});boom(p,1.2);if(team==='p')gun.fire=.12;snd('sfx_cannon.mp3',team==='p'?.5:.3)}
+>>>>>>> origin/main
 const BG=new T.SphereGeometry(.38,10,8),BMP=new T.MeshStandardMaterial({color:0x1a1a1e,metalness:.6,roughness:.4}),BME=new T.MeshStandardMaterial({color:0x5a1010,emissive:0x661111,metalness:.5,roughness:.4});
 function rayCut(o,d,len){let c=len;OB.forEach(b=>{const w=b.pos.clone().sub(o),t=w.dot(d);if(t<0||t>c)return;const dist2=w.lengthSq()-t*t;if(dist2<b.r*b.r)c=Math.max(0,t-Math.sqrt(b.r*b.r-dist2))});return c}
 function rayT(o,d,len,sp){const w=sp.c.clone().sub(o),t=w.dot(d);if(t<0||t>len)return -1;return w.lengthSq()-t*t<sp.r*sp.r?t:-1}
@@ -267,7 +274,11 @@ function laserFx(o,d,len,team){
     bm.material.opacity=fade}}}
 function shootLaser(i,sh=ship,gn=gun,team='p'){const o=mountPos(i,v3(),sh),d=aimDir(i,v3(),sh,gn,team==='e'?(Math.random()-.5)*2*D2R:0),len=rayCut(o,d,420);
   if(team==='p'){G.stat.shots++;OB.forEach(ob=>{if(ob.statue){const t=rayT(o,d,len+3,{c:ob.pos,r:ob.r});if(t>=0)statueHit(o.clone().addScaledVector(d,t))}})}
+<<<<<<< HEAD
   if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0){g.hit(CFG.laser.dmg*G.U.ldm,o.clone().addScaledVector(d,tb));G.stat.hits++;G.stat.dmg+=CFG.laser.dmg*G.U.ldm}});
+=======
+  if(team==='p')TG.slice().forEach(g=>{let tb=-1;g.sph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0){g.hit(CFG.laser.dmg,o.clone().addScaledVector(d,tb));G.stat.hits++;G.stat.dmg+=CFG.laser.dmg}});
+>>>>>>> origin/main
   else{let tb=-1;psph().forEach(sp=>{const t=rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});if(tb>=0)hurt(CFG.laser.dmg,o.clone().addScaledVector(d,tb))}
   const lf=laserFx(o,d,len,team);if(lf){sc.add(lf.m);FX.push({m:lf.m,t:0,d:.45,k:'lz',lz:lf.upd,cl:()=>lf.mats.forEach(x=>x.dispose())});boom(o.clone().addScaledVector(d,1.5),2.2);if(team==='p')gun.laser=.25;snd('sfx_laser.mp3',team==='p'?.6:.35);return}
   const m=new T.Mesh(new T.CylinderGeometry(.22,.22,len,10,1,true),new T.MeshBasicMaterial({color:team==='e'?0xff7a6a:0x9ae8ff,transparent:true,opacity:.95,depthWrite:false,blending:T.AdditiveBlending}));
@@ -347,7 +358,11 @@ function bump(dt){
 }
 /* ───── состояние партии, враги, волны ───── */
 CFG.hp=30;CFG.enemyLen=13;CFG.enemyV=17;CFG.enemyTurn=.75;
+<<<<<<< HEAD
 const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:null,U:{bcd:1,lcd:1,bdm:1,ldm:1,spd:1,list:[]},upO:false,upWho:'gun',flash:0,clearT:0,spawnT:2,banner:'',bt:0};
+=======
+const G={mode:'arena',stage:0,nextSwim:false,state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:null,flash:0,clearT:0,spawnT:2,banner:'',bt:0};
+>>>>>>> origin/main
 const EN=[];let ENM={};const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const newStat=()=>({shots:0,hits:0,dmg:0,taken:0,healed:0,ram:0,pu:0,arch:0,statue:0,t:0});
 /* подбираемые предметы: ремонтный набор (+10 корпуса) и щит (10 с без урона). Падают с потопленных (45%), от монумента (раз в 30 с при попадании), щит даёт проход через арку. ?pu=0 — выкл */
@@ -402,7 +417,11 @@ function upPoll(){if(!G.upO){upPrev={};return}pads().forEach(p=>{if(!upAllowed(p
   if(c.l&&!pr.l)upSel(upI-1);if(c.r&&!pr.r)upSel(upI+1);if(c.a&&!pr.a)upPick(upI);upPrev[p.index]=c})}
 function gameOver(){G.state='over';let best=0;try{best=+localStorage.getItem('coop_best')||0;if(G.wave>best)localStorage.setItem('coop_best',G.wave)}catch(e){}G.best=Math.max(best,G.wave);
   boom(ship.g.position.clone().setY(3),14);$('ovT').textContent='Корабль потоплен';$('ovS').textContent='Волн пройдено: '+Math.max(0,G.wave-1)+' · врагов потоплено: '+G.kills+' · рекорд: '+Math.max(0,G.best-1);$('over').style.display='flex'}
+<<<<<<< HEAD
 function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:newStat(),U:{bcd:1,lcd:1,bdm:1,ldm:1,spd:1,list:[]},upO:false,flash:0,clearT:0,spawnT:2,banner:'',bt:0});puClear();$('up').style.display='none';Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
+=======
+function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,maxhp:CFG.hp,shield:0,statueT:0,archT:0,stat:newStat(),flash:0,clearT:0,spawnT:2,banner:'',bt:0});puClear();Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
+>>>>>>> origin/main
 function loadEnemyModel(key){return ENM[key]||(ENM[key]=new Promise(res=>{new GLTFLoader().load('../ships/'+(window.COOP_SM[key]||{}).glb,g=>{g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     const inner=new T.Group();g.scene.position.sub(cc);inner.add(g.scene);const wrap=new T.Group();wrap.add(inner);const s=CFG.enemyLen/Math.max(sz.x,sz.z);wrap.scale.setScalar(s);wrap.rotation.y=(sz.x>=sz.z?-Math.PI/2:0)+(Q.get('flip')!=='0'?Math.PI:0);
     wrap.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(wrap);res({wrap,off:-b2.min.y-CFG.enemyLen*.05,hw:Math.min(sz.x,sz.z)*s/2})},undefined,()=>res(null))}))}
@@ -694,5 +713,9 @@ function frame(now){
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+<<<<<<< HEAD
 window.__coop={upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+=======
+window.__coop={PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+>>>>>>> origin/main
 </script></body></html>
