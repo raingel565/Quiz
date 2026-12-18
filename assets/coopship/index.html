@@ -33,7 +33,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="pz" style="display:none;position:fixed;inset:0;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(6,10,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 15px system-ui;color:#e8f0f8"><div style="font:600 13px system-ui;color:#8da0b4;margin-bottom:4px;letter-spacing:.08em">ПАУЗА</div><button class="pzb" data-a="resume">Продолжить</button><button class="pzb" data-a="restart">Заново</button><button class="pzb" data-a="exit">Выйти</button><div style="color:#8da0b4;font-size:12px;margin-top:6px">Start / Esc — закрыть</div></div>
 <button id="pzo" style="position:fixed;top:8px;right:8px;z-index:8;width:30px;height:30px;border-radius:15px;border:1px solid rgba(255,255,255,.25);background:rgba(20,30,44,.45);color:#dbe8f5;font:15px system-ui;padding:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">❚❚</button>
 <style>.pzb{width:190px;padding:9px 0;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e8f0f8;font:500 15px system-ui}.pzb.on{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}</style>
-<div id="gn" class="hud"><h4>Канонир</h4><div class="ch" id="gch"><div data-m="0">ЛЕВЫЙ<i></i></div><div data-m="1">НОС<i></i></div><div data-m="2">ПРАВЫЙ<i></i></div></div><div class="lz"><span>Лазер</span><div class="bar"><i id="lzb" style="width:100%"></i></div><b id="lzt">готов</b></div><canvas id="cmp" width="192" height="192"></canvas></div>
+<div id="gn" class="hud"><h4>Канонир</h4><div class="ch" id="gch"><div data-m="0">ЛЕВЫЙ<i></i></div><div data-m="1">НОС<i></i></div><div data-m="2">ПРАВЫЙ<i></i></div><div data-m="3">КОРМА<i></i></div></div><div class="lz"><span>Лазер</span><div class="bar"><i id="lzb" style="width:100%"></i></div><b id="lzt">готов</b></div><canvas id="cmp" width="192" height="192"></canvas></div>
 <div id="join"><h2>Кто за что отвечает?</h2>
  <div class="sl"><div class="slot" id="s0"><b>Рулевой</b><span>нажмите ✕ / A на геймпаде<br>или Enter</span></div><div class="slot" id="s1"><b>Канонир</b><span>нажмите ✕ / A на втором геймпаде<br>или Пробел</span></div></div>
  <p>Без геймпадов: нажмите B — обе роли на клавиатуре (Рулевой WASD, X — стоп; Канонир IJKL, пробел — ядро, N — лазер, U/H/O — левый/нос/правый).<br>Рулевой: стик — руль, RT/LT — скорость, B — стоп. Канонир: правый стик — прицел, LB / Y / RB — левый борт / нос / правый, RT — ядро, LT или B — лазер.</p></div>
@@ -201,17 +201,17 @@ function helmInput(dt){
   if(stop){ship.lever=0;ship.stopHard=1}else ship.stopHard=0;
 }
 /* ───── Канонир: 3 точки стрельбы, ядра, лазер ───── */
-const MN=[{n:'ЛЕВЫЙ',base:Math.PI/2,lim:()=>CFG.aim.side},{n:'НОС',base:0,lim:()=>CFG.aim.bow},{n:'ПРАВЫЙ',base:-Math.PI/2,lim:()=>CFG.aim.side}];
-const gun={m:1,a:[0,0,0],p:[4,4,4],rl:[0,0,0],lz:0,atLim:false,fire:0,laser:0};
+const MN=[{n:'ЛЕВЫЙ',base:Math.PI/2,lim:()=>CFG.aim.side},{n:'НОС',base:0,lim:()=>CFG.aim.bow},{n:'ПРАВЫЙ',base:-Math.PI/2,lim:()=>CFG.aim.side},{n:'КОРМА',base:Math.PI,lim:()=>CFG.aim.bow}];
+const gun={m:1,a:[0,0,0,0],p:[4,4,4,4],rl:[0,0,0,0],lz:0,atLim:false,fire:0,laser:0};
 const D2R=Math.PI/180,v3=()=>new T.Vector3();
-function mountPos(i,out,sh=ship){const L=sh.L||CFG.shipLen,hw=sh.hw||L*.16,my=CFG.mountY*L/CFG.shipLen;const lp=i===1?[0,my,L*.46]:[(i===0?1:-1)*hw*.92,my,L*.04];return sh.g.localToWorld(out.set(lp[0],lp[1],lp[2]))}
+function mountPos(i,out,sh=ship){const L=sh.L||CFG.shipLen,hw=sh.hw||L*.16,my=CFG.mountY*L/CFG.shipLen;const lp=i===1?[0,my,L*.46]:i===3?[0,my,-L*.46]:[(i===0?1:-1)*hw*.92,my,L*.04];return sh.g.localToWorld(out.set(lp[0],lp[1],lp[2]))}
 function aimDir(i,out,sh=ship,gn=gun,err=0){const th=MN[i].base-gn.a[i]*D2R+err,p=gn.p[i]*D2R;out.set(Math.sin(th)*Math.cos(p),Math.sin(p),Math.cos(th)*Math.cos(p));return out.applyQuaternion(sh.g.quaternion)}
 function gunInput(dt){
   const p=roles.gun!=null&&roles.gun!=='kb'?pads().find(x=>x.index===roles.gun):null;let ax=0,ay=0,fire=0,laser=0,sel=-1;
   const b=i=>p&&p.buttons[i]&&p.buttons[i].pressed;
   if(p){ax=Math.abs(p.axes[2]||0)>.14?p.axes[2]:0;ay=Math.abs(p.axes[3]||0)>.14?p.axes[3]:0;if(!ax&&Math.abs(p.axes[0]||0)>.3)ax=p.axes[0];
-    fire=b(7)||b(0)?1:0;laser=b(6)||b(1)||b(2)?1:0;if(b(4)||b(14))sel=0;else if(b(3)||b(12))sel=1;else if(b(5)||b(15))sel=2}
-  if(roles.gun==='kb'||p==null){if(keys.KeyJ)ax-=1;if(keys.KeyL)ax+=1;if(keys.KeyI)ay-=1;if(keys.KeyK)ay+=1;if(keys.Space)fire=1;if(keys.KeyN)laser=1;if(keys.KeyU)sel=0;else if(keys.KeyH)sel=1;else if(keys.KeyO)sel=2}
+    fire=b(7)||b(0)?1:0;laser=b(6)||b(1)||b(2)?1:0;if(b(4)||b(14))sel=0;else if(b(3)||b(12))sel=1;else if(b(5)||b(15))sel=2;else if(b(13))sel=3}
+  if(roles.gun==='kb'||p==null){if(keys.KeyJ)ax-=1;if(keys.KeyL)ax+=1;if(keys.KeyI)ay-=1;if(keys.KeyK)ay+=1;if(keys.Space)fire=1;if(keys.KeyN)laser=1;if(keys.KeyU)sel=0;else if(keys.KeyH)sel=1;else if(keys.KeyO)sel=2;else if(keys.KeyM)sel=3}
   if(TOUCH){if(TS.fire||TS.fireL)fire=1;if(TS.laser||TS.laserL)laser=1;TS.fireL=TS.laserL=0;if(TS.sel>=0){sel=TS.sel;TS.sel=-1}}
   if(sel>=0&&sel!==gun.m){gun.m=sel;gun.sw=.18}
   const m=gun.m,lim=MN[m].lim(),r=CFG.aim.rate;
@@ -269,7 +269,11 @@ function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometr
   const t={m:g,r:2.4,hp,max:hp,sph(){return[{c:new T.Vector3(g.position.x,g.position.y+.6,g.position.z),r:2.4}]},hit(d,p){this.hp-=d;boom(p,2.4);g.scale.setScalar(.85+.15*Math.max(0,this.hp)/this.max);if(this.hp<=0){boom(g.position,6);sc.remove(g);const k=TG.indexOf(this);if(k>=0)TG.splice(k,1);setTimeout(()=>{if(!Q.get('nore'))mkBuoy(x,z,hp)},4000)}}};TG.push(t)}
 [[-45,95,9,11],[60,150,13,22],[-110,180,7,5],[120,60,8,9],[0,260,16,3]].forEach(a=>mkRock(a[0],a[1],a[2],a[3]));
 [[-20,70,3],[25,95,3],[-60,130,5],[70,110,3]].forEach(a=>mkBuoy(a[0],a[1],a[2]));
-function collide(dt){OB.forEach(o=>{if(o.sw)return;const dx=ship.x-o.pos.x,dz=ship.z-o.pos.z,d=Math.hypot(dx,dz),min=o.r+CFG.shipLen*.28;if(d<min&&d>.01){const nx=dx/d,nz=dz/d;ship.x=o.pos.x+nx*min;ship.z=o.pos.z+nz*min;const vn=ship.vx*nx+ship.vz*nz;if(vn<0){ship.vx-=vn*nx*1.5;ship.vz-=vn*nz*1.5;ship.sp*=.4;if(vn<-6)boom(new T.Vector3(ship.x-nx*CFG.shipLen*.28,2,ship.z-nz*CFG.shipLen*.28),3)}}})}
+function collide(dt){const L=CFG.shipLen,fx=Math.sin(ship.h),fz=Math.cos(ship.h);OB.forEach(o=>{if(o.sw)return;
+  // три круга на корпус (нос, центр, корма): носовой камень не заходит в корабль и в камеру канонира
+  for(const k of[.46,0,-.34]){const px=ship.x+fx*L*k,pz=ship.z+fz*L*k,dx=px-o.pos.x,dz=pz-o.pos.z,d=Math.hypot(dx,dz),min=o.r+L*.2;
+    if(d<min&&d>.01){const nx=dx/d,nz=dz/d;ship.x+=nx*(min-d);ship.z+=nz*(min-d);const vn=ship.vx*nx+ship.vz*nz;
+      if(vn<0){ship.vx-=vn*nx*1.5;ship.vz-=vn*nz*1.5;ship.sp*=.4;if(vn<-6)boom(new T.Vector3(px-nx*L*.2,2,pz-nz*L*.2),3)}}}})}
 
 /* столкновения кораблей: три круга на корпус (как у попаданий), толчок по массе, снос скорости, разворот от удара, урон от тарана + тряска камеры. ?ram=0 — выкл */
 CFG.ram={e:.35,minV:5,dmgP:.3,dmgE:1.8,mP:1,mE:.8};const SHK={v:0},RAM=Q.get('ram')!=='0';
@@ -307,7 +311,7 @@ function hurt(d,p){if(G.state!=='play')return;G.hp=Math.max(0,G.hp-d);G.flash=1;
 function say(t,s=2.4){G.banner=t;G.bt=s}
 function gameOver(){G.state='over';let best=0;try{best=+localStorage.getItem('coop_best')||0;if(G.wave>best)localStorage.setItem('coop_best',G.wave)}catch(e){}G.best=Math.max(best,G.wave);
   boom(ship.g.position.clone().setY(3),14);$('ovT').textContent='Корабль потоплен';$('ovS').textContent='Волн пройдено: '+Math.max(0,G.wave-1)+' · врагов потоплено: '+G.kills+' · рекорд: '+Math.max(0,G.best-1);$('over').style.display='flex'}
-function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,flash:0,clearT:0,spawnT:2,banner:'',bt:0});Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0];gun.lz=0;$('over').style.display='none'}
+function resetGame(){SW.obs.slice().forEach(rm);Object.assign(G,{mode:'arena',stage:0,nextSwim:false,pend:0});EN.slice().forEach(e=>killEnemy(e,true));Object.assign(G,{state:'play',wave:0,kills:0,hp:CFG.hp,flash:0,clearT:0,spawnT:2,banner:'',bt:0});Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0});BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;gun.rl=[0,0,0,0];gun.lz=0;$('over').style.display='none'}
 function loadEnemyModel(key){return ENM[key]||(ENM[key]=new Promise(res=>{new GLTFLoader().load('../ships/'+(window.COOP_SM[key]||{}).glb,g=>{g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     const inner=new T.Group();g.scene.position.sub(cc);inner.add(g.scene);const wrap=new T.Group();wrap.add(inner);const s=CFG.enemyLen/Math.max(sz.x,sz.z);wrap.scale.setScalar(s);wrap.rotation.y=(sz.x>=sz.z?-Math.PI/2:0)+(Q.get('flip')!=='0'?Math.PI:0);
     wrap.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(wrap);res({wrap,off:-b2.min.y-CFG.enemyLen*.05,hw:Math.min(sz.x,sz.z)*s/2})},undefined,()=>res(null))}))}
@@ -421,7 +425,7 @@ function startSwim(){
   fade(true);setTimeout(()=>{
     EN.slice().forEach(e=>killEnemy(e,true));BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;
     G.mode='swim';G.nextSwim=false;const C=CFG.swim;Object.assign(ship,{x:0,z:C.z0,h:0,vx:0,vz:C.baseV,sp:C.baseV,om:0,lever:1,sail:1});
-    Object.assign(SW,{z0:C.z0,goal:C.goal+C.goalInc*G.stage,v:C.baseV+C.vInc*G.stage,nextZ:C.z0+120,chT:1.5});gun.a=[0,0,0];gun.p=[4,4,4];
+    Object.assign(SW,{z0:C.z0,goal:C.goal+C.goalInc*G.stage,v:C.baseV+C.vInc*G.stage,nextZ:C.z0+120,chT:1.5});gun.a=[0,0,0,0];gun.p=[4,4,4,4];
     say('Прорыв! Рулевой — уклоняйся, Канонир — расчищай путь',3.5);fade(false)},450)}
 function endSwim(){
   G.stage++;say('Прорыв пройден!',3);fade(true);setTimeout(()=>{
@@ -529,7 +533,7 @@ function initGv(){
   .gm{left:16px;bottom:22px;width:auto;height:40px;border-radius:99px;padding:0 14px;display:none}body.gv .gm{display:block}.gm.on{border-color:#52bee9;color:#52bee9}`;document.head.appendChild(css);
   const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h;const e=d.firstElementChild;document.body.appendChild(e);return e};
   const z=mk('<div id="gz"></div>'),F=mk('<button class="gbtn" id="gf"><i></i><span>ОГОНЬ</span></button>'),Lz=mk('<button class="gbtn" id="gl"><i></i><span>ЛАЗЕР</span></button>');
-  const ms=[0,1,2].map(i=>{const b=mk('<button class="gbtn gm">'+MN[i].n+'</button>');b.style.left=(16+i*88)+'px';b.style.width='80px';b.style.padding='0';b.onpointerdown=e=>{TS.sel=i;e.preventDefault()};return b});
+  const ms=[0,1,2,3].map(i=>{const b=mk('<button class="gbtn gm">'+MN[i].n+'</button>');b.style.left=(10+i*66)+'px';b.style.width='62px';b.style.padding='0';b.onpointerdown=e=>{TS.sel=i;e.preventDefault()};return b});
   let pid=null,lx=0,ly=0;
   z.addEventListener('pointerdown',e=>{if(pid!=null)return;pid=e.pointerId;lx=e.clientX;ly=e.clientY;z.setPointerCapture(pid);e.preventDefault()});
   z.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;TS.gdx+=e.clientX-lx;TS.gdy+=e.clientY-ly;lx=e.clientX;ly=e.clientY});
@@ -562,7 +566,7 @@ function gunHud(dt){
   const c=cmp,S=192,R0=78;c.clearRect(0,0,S,S);c.save();c.translate(S/2,S/2);
   c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=1.5;c.beginPath();c.arc(0,0,R0,0,7);c.stroke();
   c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(0,0,13,34,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(0,-40);c.lineTo(-7,-28);c.lineTo(7,-28);c.fill();
-  MN.forEach((m,i)=>{const lim=m.lim()*D2R,sa=(i===0?-Math.PI/2:i===2?Math.PI/2:0);
+  MN.forEach((m,i)=>{const lim=m.lim()*D2R,sa=(i===0?-Math.PI/2:i===2?Math.PI/2:i===3?Math.PI:0);
     c.beginPath();c.moveTo(0,0);c.arc(0,0,R0,sa-Math.PI/2-lim,sa-Math.PI/2+lim);c.closePath();c.fillStyle=gun.m===i?'rgba(82,190,234,.22)':'rgba(255,255,255,.05)';c.fill();
     if(gun.m===i){const aa=sa+gun.a[i]*D2R;c.strokeStyle=gun.atLim?'#ffb454':'#52bee9';c.lineWidth=3;c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(aa)*R0,-Math.cos(aa)*R0);c.stroke()}});
   c.restore();

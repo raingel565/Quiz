@@ -56,13 +56,21 @@ button:disabled{opacity:.4;cursor:default}
     $('sg').innerHTML=SL.map(function(x,k){
       var d=slots.map(function(o,i){return (o.ci===k)?'<i class="'+(o.ok?'ok':'')+'" style="background:'+COL[i]+'"></i>':''}).join('');
       return '<div class="sc'+(slots.some(function(o){return o.ci===k})?' cur':'')+'"><span class="dots">'+d+'</span><img alt="" src="ships/'+x.id+'_rear.webp"><b>'+x.n+'</b></div>'}).join('');
+    if(mode==='coop'){$('shst').textContent='Один корабль на двоих — выбирайте вместе: '+(slots[0]&&slots[0].ok?'готов ✔':'выбираете');return}
     $('shst').textContent=slots.map(function(o,i){return NAMES[i]+': '+(o.ok?'готов ✔':'выбирает')}).join(' · ');
   }
-  function shipMove(si,dx,dy){var o=slots[si];if(!o||o.ok)return;var n=SL.length,c=o.ci==null?0:o.ci;
+  function shipMove(si,dx,dy){if(mode==='coop')si=0; // кооп: один корабль на двоих — общий выбор
+    var o=slots[si];if(!o||o.ok)return;var n=SL.length,c=o.ci==null?0:o.ci;
     if(dx)c=(c+dx+n)%n;else if(dy){var t=c+dy*COLS;if(t>=0&&t<n)c=t;else if(dy>0)c=c%COLS;else{var r=Math.floor((n-1)/COLS)*COLS+(c%COLS);c=r<n?r:n-1}}
+<<<<<<< HEAD
     o.ci=c;o.ship=SL[c].id;drawShips()}
   function shipOk(si){var o=slots[si];if(!o)return;o.ok=!o.ok;drawShips()}
   function showShips(){if(!slots.length)return;stage='ships';wxDraw();slots.forEach(function(o){if(o.ci==null)o.ci=shipIdx(o);o.ok=false});$('join').style.display='none';$('res').style.display='none';$('arena').style.display='none';$('shp').style.display='flex';drawShips();$('st').textContent=''}
+=======
+    o.ci=c;o.ship=SL[c].id;if(mode==='coop')slots.forEach(function(x){x.ci=c;x.ship=o.ship});drawShips()}
+  function shipOk(si){var o=slots[si];if(!o)return;o.ok=!o.ok;if(mode==='coop')slots.forEach(function(x){x.ok=o.ok});drawShips()}
+  function showShips(){if(!slots.length)return;stage='ships';slots.forEach(function(o){if(o.ci==null)o.ci=shipIdx(o);o.ok=false});if(mode==='coop'&&slots[0])slots.forEach(function(o){o.ci=slots[0].ci;o.ship=slots[0].ship});$('join').style.display='none';$('res').style.display='none';$('arena').style.display='none';$('shp').style.display='flex';drawShips();$('st').textContent=''}
+>>>>>>> origin/main
   var slots=[],mode='race',seed=0,panes=[],res=[],running=false,prev={};
 
   function drawSlots(){
