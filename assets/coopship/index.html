@@ -30,6 +30,9 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="hm" class="hud"><h4>Рулевой</h4><div class="r"><span>Скорость</span><b id="hs">0</b></div><div class="bar"><i id="hsb" style="width:0"></i><u id="hlv" style="left:0"></u></div><div class="r"><span>Корпус</span><b id="hhp">30</b></div><div class="bar"><i id="hhpb" style="width:100%;background:#7bd88f"></i></div><canvas id="rdr" width="200" height="200" style="display:block;width:100px;height:100px;margin:6px auto 8px"></canvas><div class="r"><span id="hsail">⛵ Парус убран</span><span id="hdir"></span></div></div>
 <div id="fade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8;transition:opacity .4s"></div><div id="mid" class="hud"></div><div id="prog" class="hud" style="left:50%;top:48px;width:260px;height:4px;margin-left:-130px;border-radius:2px;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s"><i id="progi" style="display:block;height:100%;width:0;border-radius:2px;background:#52bee9"></i></div><div id="hit" class="hud" style="left:0;top:0;bottom:0;width:50%;background:radial-gradient(ellipse at center,rgba(255,40,30,0) 45%,rgba(255,40,30,.6));opacity:0"></div><div id="bn" class="hud" style="left:50%;top:15%;transform:translateX(-50%);font:700 22px system-ui;letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .3s;white-space:nowrap"></div>
 <div id="over" style="display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,18,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"><h2 id="ovT" style="margin:0;font:700 30px system-ui"></h2><div id="ovS" style="color:#b9cde0"></div><div style="color:#8da0b4;font-size:13px;margin-top:8px">✕ / A или Enter — ещё раз</div></div><div id="xh" class="hud"></div>
+<div id="pz" style="display:none;position:fixed;inset:0;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(6,10,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 15px system-ui;color:#e8f0f8"><div style="font:600 13px system-ui;color:#8da0b4;margin-bottom:4px;letter-spacing:.08em">ПАУЗА</div><button class="pzb" data-a="resume">Продолжить</button><button class="pzb" data-a="restart">Заново</button><button class="pzb" data-a="exit">Выйти</button><div style="color:#8da0b4;font-size:12px;margin-top:6px">Start / Esc — закрыть</div></div>
+<button id="pzo" style="position:fixed;top:8px;right:8px;z-index:8;width:30px;height:30px;border-radius:15px;border:1px solid rgba(255,255,255,.25);background:rgba(20,30,44,.45);color:#dbe8f5;font:15px system-ui;padding:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">❚❚</button>
+<style>.pzb{width:190px;padding:9px 0;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e8f0f8;font:500 15px system-ui}.pzb.on{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}</style>
 <div id="gn" class="hud"><h4>Канонир</h4><div class="ch" id="gch"><div data-m="0">ЛЕВЫЙ<i></i></div><div data-m="1">НОС<i></i></div><div data-m="2">ПРАВЫЙ<i></i></div></div><div class="lz"><span>Лазер</span><div class="bar"><i id="lzb" style="width:100%"></i></div><b id="lzt">готов</b></div><canvas id="cmp" width="192" height="192"></canvas></div>
 <div id="join"><h2>Кто за что отвечает?</h2>
  <div class="sl"><div class="slot" id="s0"><b>Рулевой</b><span>нажмите ✕ / A на геймпаде<br>или Enter</span></div><div class="slot" id="s1"><b>Канонир</b><span>нажмите ✕ / A на втором геймпаде<br>или Пробел</span></div></div>
@@ -169,7 +172,19 @@ function joinPoll(){
 }
 if(Q.get('h')!=null&&Q.get('g')!=null){const pv=v=>v==='kb'?'kb':+v;roles.helm=pv(Q.get('h'));roles.gun=pv(Q.get('g'));}
 addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat)cycleLook()});
-addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){if(history.length>1)history.back()}});
+/* меню паузы: Start/Esc/кнопка ❚❚ → Продолжить / Заново / Выйти */
+let PAUSE=false,pzI=0,pzPrev={};const PZB=[...document.querySelectorAll('.pzb')];
+function pzSel(i){pzI=(i+PZB.length)%PZB.length;PZB.forEach((b,k)=>b.classList.toggle('on',k===pzI))}
+function pzOpen(v){if(v&&!started)return;PAUSE=v;$('pz').style.display=v?'flex':'none';if(v)pzSel(0)}
+function pzDo(a){if(a==='resume')pzOpen(false);else if(a==='restart'){resetGame();pzOpen(false)}else if(a==='exit'){if(history.length>1)history.back();else location.href='../../index.html'}}
+PZB.forEach(b=>b.addEventListener('click',()=>pzDo(b.dataset.a)));$('pzo').addEventListener('click',()=>pzOpen(!PAUSE));
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'||(e.code==='KeyP'&&started)){if(started)pzOpen(!PAUSE);else if(history.length>1)history.back();return}
+  if(!PAUSE)return;if(e.code==='ArrowUp')pzSel(pzI-1);else if(e.code==='ArrowDown')pzSel(pzI+1);else if(e.code==='Enter'||e.code==='Space')pzDo(PZB[pzI].dataset.a)});
+function pzPoll(){pads().forEach(p=>{const bt=i=>!!(p.buttons[i]&&p.buttons[i].pressed),pr=pzPrev[p.index]||(pzPrev[p.index]={}),ay=p.axes[1]||0;
+  const cur={st:bt(9),a:bt(0),b:bt(1),u:bt(12)||ay<-.6,d:bt(13)||ay>.6};
+  if(cur.st&&!pr.st)pzOpen(!PAUSE);
+  if(PAUSE){if(cur.u&&!pr.u)pzSel(pzI-1);if(cur.d&&!pr.d)pzSel(pzI+1);if(cur.a&&!pr.a)pzDo(PZB[pzI].dataset.a);if(cur.b&&!pr.b)pzOpen(false)}
+  pzPrev[p.index]=cur})}
 if(TOUCH){roles.helm='touch';roles.gun='kb';$('join').style.display='none';started=true;initTouch();setTimeout(initGv,0)}
 if(Q.get('solo')==='1'){roles.helm='kb';roles.gun='kb';$('join').style.display='none';started=true}
 addEventListener('keydown',e=>{if(G.state==='over'&&(e.code==='Enter'||e.code==='Space'))resetGame()});
@@ -300,8 +315,8 @@ function sprite(color,w,h){const sp=new T.Sprite(new T.SpriteMaterial({color,dep
 async function spawnEnemy(key,x,z,hp,chase){
   G.pend=(G.pend||0)+1;const M=await loadEnemyModel(key);G.pend--;if(!M||G.state!=='play')return;
   const g=new T.Group(),mdl=M.wrap.clone(true);mdl.position.y=M.off;g.add(mdl);g.position.set(x,0,z);sc.add(g);
-  const bb=sprite(0x000000,7.2,.8),bf=sprite(0xff6b5a,7,.6);bf.center.set(0,.5);bb.position.y=8;bf.position.set(-3.5,8,0);g.add(bb);g.add(bf);
-  const e={g,x,z,h:Math.random()*6.28,vx:0,vz:0,sp:6,hw:M.hw,L:CFG.enemyLen,hp,max:hp,bf,key,gun:{m:1,a:[0,0,0],p:[4,4,4],rl:[Math.random(),Math.random(),Math.random()],lz:2+Math.random()*3},ai:0,om:0,chase};
+  const bb=sprite(0x000000,7.2,.8),bf=sprite(0xff6b5a,7,.6);bf.center.set(0,.5);bb.position.y=8;bf.position.set(-3.5,8,0);const bars=new T.Group();bars.add(bb);bars.add(bf);g.add(bars);
+  const e={g,x,z,h:Math.random()*6.28,vx:0,vz:0,sp:6,hw:M.hw,L:CFG.enemyLen,hp,max:hp,bf,key,gun:{m:1,a:[0,0,0],p:[4,4,4],rl:[Math.random(),Math.random(),Math.random()],lz:2+Math.random()*3},ai:0,om:0,chase,bars};
   e.sph=()=>{const L=e.L,o=[];for(const k of[-.3,0,.3])o.push({c:e.g.localToWorld(new T.Vector3(0,2,L*k)),r:L*.21});return o};
   e.hit=(d,p)=>{e.hp-=d;boom(p,2.4);bf.scale.x=7*Math.max(0,e.hp)/e.max;if(e.hp<=0){G.kills++;killEnemy(e)}};
   e.center=o=>o.set(e.x,2,e.z);TG.push(e);EN.push(e)}
@@ -324,7 +339,7 @@ function updEnemies(dt){
     else{e.vx=Math.sin(e.h)*e.sp;e.vz=Math.cos(e.h)*e.sp;e.x+=e.vx*dt;e.z+=e.vz*dt;if(e.kx){e.x+=e.kx*dt;e.z+=e.kz*dt;const k=Math.exp(-dt*1.8);e.kx*=k;e.kz*=k}}
     if(!e.chase)OB.forEach(o=>{if(o.sw)return;const ddx=e.x-o.pos.x,ddz=e.z-o.pos.z,d=Math.hypot(ddx,ddz),mn=o.r+e.L*.3;if(d<mn&&d>.01){e.x=o.pos.x+ddx/d*mn;e.z=o.pos.z+ddz/d*mn;e.sp*=.8;e.h+=.5*dt*Math.sign(wrapA(Math.atan2(ddx,ddz)-e.h))}});
     if(!e.chase)EN.forEach(o=>{if(o===e)return;const ddx=e.x-o.x,ddz=e.z-o.z,d=Math.hypot(ddx,ddz),mn=e.L*.8;if(d<mn&&d>.01){e.x+=ddx/d*(mn-d)*.5;e.z+=ddz/d*(mn-d)*.5}});
-    e.g.position.set(e.x,waveH(e.x,e.z)*.8,e.z);e.g.rotation.set(Math.sin(tt*1.2+e.x)*.012,e.h,-e.om*.2+Math.sin(tt*1.1+e.z)*.02,'YXZ');e.g.updateMatrixWorld(true);
+    e.g.position.set(e.x,waveH(e.x,e.z)*.8,e.z);e.g.rotation.set(Math.sin(tt*1.2+e.x)*.012,e.h,-e.om*.2+Math.sin(tt*1.1+e.z)*.02,'YXZ');e.bars.rotation.set(0,-e.h,0);e.g.updateMatrixWorld(true);
     // наводка и огонь — по тем же правилам, что у игрока
     gn.m=m;const lim=MN[m].lim(),aT=Math.max(-lim,Math.min(lim,need[m]/D2R)),r=CFG.aim.rate*.8;gn.a[m]+=Math.max(-r*dt,Math.min(r*dt,aT-gn.a[m]));
     const R=Math.max(10,dist),pt=Math.max(CFG.aim.pMin,Math.min(CFG.aim.pMax,.5*Math.asin(Math.min(1,R*CFG.grav/(CFG.ballV*CFG.ballV)))/D2R));gn.p[m]=pt;
@@ -557,7 +572,7 @@ let last=performance.now(),tt=0,camH=0,camInit=false;
 function waveH(x,z){return (Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22)*LK.amp}
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;WU.t.value=tt;lookStep(dt);seaUpd();rexUpd(dt);vmUpd(dt);
-  joinPoll();overPoll();if(started)step(dt);
+  joinPoll();pzPoll();if(!PAUSE)overPoll();if(started&&!PAUSE)step(dt);
   ship.g.position.set(ship.x,waveH(ship.x,ship.z)*.8,ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
   ship.g.rotation.set(ship.pitch+Math.sin(tt*1.3)*.012,ship.h,ship.roll+Math.sin(tt*1.1)*.02,'YXZ');
