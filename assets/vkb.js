@@ -37,6 +37,7 @@
     if(!ok&&t){t.value=orig;t.dispatchEvent(new Event('input',{bubbles:true}))}
     if(ok&&t)t.dispatchEvent(new Event('change',{bubbles:true}));
     box.remove();box=null;tgt=null;document.removeEventListener('keydown',onKey,true);
+    if(t&&window.PAD&&PAD.goto)setTimeout(function(){PAD.goto(t)},30); // курсор обратно на поле
     if(t)setTimeout(function(){try{t.blur()}catch(e){}},0); // чтобы повторное нажатие ✕ на поле снова открыло клавиатуру
   }
   function rows(){
@@ -72,6 +73,7 @@
     });
     document.addEventListener('keydown',onKey,true);
     try{inp.blur()}catch(e){}
+    if(window.PAD&&PAD.goto){var k=box.querySelector('button[data-a=ok]')||box.querySelector('button');setTimeout(function(){PAD.goto(k)},30)} // курсор геймпада сразу на клавиатуру
   }
   document.addEventListener('click',function(e){var t=e.target;if(t&&t.tagName==='INPUT'&&(t.type==='text'||!t.type)&&!t.readOnly)open(t)},true);
   window.GL_VKB={open:open,close:close};
