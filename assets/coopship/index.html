@@ -57,6 +57,9 @@ const CFG=window.COOP_CFG={
   mountY:2.6,ballV:95,grav:14,         // высота орудий над водой, скорость и «вес» ядра                 // градусы доводки прицела (используется в этапе канонира)
   ball:{cd:1,dmg:1},laser:{cd:5,dmg:2}  // ядра 1/с, лазер 2x раз в 5 с
 };
+/* второстепенные модели (арка, монумент, Рексус, Аспид) грузятся после появления корабля — не мешают ему и пушке. Откат: ?late=0 */
+const LATE=(()=>{let ready=false;const q=[];const go=()=>{if(ready)return;ready=true;q.splice(0).forEach(f=>{try{f()}catch(e){}})};return{go,run:f=>(ready||new URLSearchParams(location.search).get('late')==='0')?f():q.push(f)}})();setTimeout(()=>LATE.go(),6000);
+class LGLTF extends GLTFLoader{load(...a){LATE.run(()=>super.load(...a))}}
 const Q=new URLSearchParams(location.search),SHIP=(Q.get('ship')||'raid').replace(/[^a-z]/g,'')||'raid';
 const $=id=>document.getElementById(id);
 /* ───── телефон: один игрок, весь экран — вид за кораблём; ?touch=1 / ?touch=0, по умолчанию — если основной указатель «палец» ───── */
@@ -136,7 +139,7 @@ const ship={g:new T.Group(),x:0,z:0,h:0,vx:0,vz:0,om:0,lever:0,steer:0,sail:0,sa
 ship.g.add(new T.Object3D());sc.add(ship.g);
 function loadShip(){
   const sp=window.COOP_SM[SHIP]||window.COOP_SM.raid;
-  new GLTFLoader().load('../ships/'+sp.glb,g=>{
+  new GLTFLoader().load('../ships/'+sp.glb,g=>{LATE.go();
     g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),cc=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
     const md=new T.Group(),byN={};g.scene.traverse(o=>{if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
     function mk(n,mode){const o=byN[n];if(!o)return null;const bb=new T.Box3().setFromObject(o),c=bb.getCenter(new T.Vector3()),pv=c.clone();if(mode==='top')pv.y=bb.max.y;else if(mode==='base')pv.y=bb.min.y;
@@ -297,7 +300,7 @@ function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometr
 [[-45,95,9,11],[60,150,13,22],[-110,180,7,5],[120,60,8,9],[0,260,16,3]].forEach(a=>mkRock(a[0],a[1],a[2],a[3]));
 /* Древняя арка (Meshy, assets/coopship/arch.glb): корабль проплывает сквозь проём, о «столбы» бьётся как о камни (по три круга на столб). ?arch=0 — выкл */
 CFG.arch={x:0,z:130,s:30};
-if(Q.get('arch')!=='0')new GLTFLoader().load('arch.glb?v=1',g=>{try{
+if(Q.get('arch')!=='0')new LGLTF().load('arch.glb?v=1',g=>{try{
   const{x,z,s}=CFG.arch,w=new T.Group();g.scene.traverse(o=>{if(o.isMesh&&o.material)o.material.roughness=Math.max(.8,o.material.roughness||0)});w.add(g.scene);
   w.scale.setScalar(s);w.position.set(x-.05*s,.93*s,z);sc.add(w);CFG.arch.on=true; // проём в модели чуть смещён от центра (+.05), основание садим у воды
   for(const px of[-.61,.66])for(const dz of[-.3,0,.3])OB.push({pos:new T.Vector3(x+px*s-.05*s,12,z+dz*s),r:.32*s,m:null,arch:true});
@@ -305,7 +308,7 @@ if(Q.get('arch')!=='0')new GLTFLoader().load('arch.glb?v=1',g=>{try{
 
 /* Монумент-пантера (Meshy, assets/coopship/statue.glb): около 48 м — меньше Рексуса (80 м), больше Аспида (26 м); о постамент корабль бьётся как о камень. ?statue=0 — выкл */
 CFG.statue={x:-110,z:60,s:25,yaw:-.6};
-if(Q.get('statue')!=='0')new GLTFLoader().load('statue.glb?v=1',g=>{try{
+if(Q.get('statue')!=='0')new LGLTF().load('statue.glb?v=1',g=>{try{
   const{x,z,s,yaw}=CFG.statue,w=new T.Group();g.scene.traverse(o=>{if(o.isMesh&&o.material)o.material.roughness=Math.max(.8,o.material.roughness||0)});w.add(g.scene);
   w.scale.setScalar(s);w.rotation.y=yaw;w.position.set(x,.93*s,z);sc.add(w);
   OB.push({pos:new T.Vector3(x,14,z),r:.46*s,m:null,statue:true});
@@ -459,7 +462,7 @@ function updEnemies(dt){
   G.flash=Math.max(0,G.flash-dt*2.2);G.bt=Math.max(0,G.bt-dt);
 }
 // монстр-Аспид — настоящая 3D-модель посреди арены: вокруг неё можно плавать
-new GLTFLoader().load('../deck/aspid.glb',g=>{const b=new T.Box3().setFromObject(g.scene),sz=b.getSize(new T.Vector3()),cc=b.getCenter(new T.Vector3()),k=26/Math.max(sz.x,sz.y,sz.z);const w=new T.Group();g.scene.position.sub(cc);w.add(g.scene);w.scale.setScalar(k);w.position.set(-150,sz.y*k*.3,320);w.rotation.y=2.4;sc.add(w);OB.push({pos:w.position,r:Math.max(sz.x,sz.z)*k*.35,m:w});ASPID=w},undefined,()=>{});let ASPID=null;
+new LGLTF().load('../deck/aspid.glb',g=>{const b=new T.Box3().setFromObject(g.scene),sz=b.getSize(new T.Vector3()),cc=b.getCenter(new T.Vector3()),k=26/Math.max(sz.x,sz.y,sz.z);const w=new T.Group();g.scene.position.sub(cc);w.add(g.scene);w.scale.setScalar(k);w.position.set(-150,sz.y*k*.3,320);w.rotation.y=2.4;sc.add(w);OB.push({pos:w.position,r:Math.max(sz.x,sz.z)*k*.35,m:w});ASPID=w},undefined,()=>{});let ASPID=null;
 /* ствол пушки от первого лица у Канонира (Meshy): виден внизу по центру, при наводке чуть запаздывает и «качается», откат при выстреле; на корабле не рисуется. ?cannon=0 — выкл */
 const VM=new T.Scene(),VMH=new T.HemisphereLight(0xffffff,0x445566,1.6),VMD=new T.DirectionalLight(0xffffff,2.2);VMD.position.set(2,3,2);VM.add(VMH,VMD);
 const vm={g:new T.Group(),sy:0,sp:0,py:0,pp:0,rec:0,ok:false},VMK=Q.get('cannon')==='0'?0:.95;vm.g.position.set(0,-.62,-1.65);const VMR=new T.Group();VMR.add(vm.g);VM.add(VMR); // VMR следует за камерой Канонира
@@ -478,7 +481,7 @@ function vmUpd(dt){if(!vm.ok||!dt)return;const m=gun.m,a=gun.a[m],p=gun.p[m];
   VMH.color.copy(HEMI.color);VMH.groundColor.copy(HEMI.groundColor);VMH.intensity=HEMI.intensity;VMD.color.copy(sun.color);VMD.intensity=sun.intensity}
 /* Рексус: огромный (в 5 раз больше корабля), стоит по грудь в воде, шагает на месте и поворачивается за кораблём; ?rex=0 — выключить, ?rexflip=1 — развернуть */
 let REXO=null;const REXK=CFG.shipLen*5;
-if(Q.get('rex')!=='0')new GLTFLoader().load('../deck/rex_parts.glb',g=>{try{
+if(Q.get('rex')!=='0')new LGLTF().load('../deck/rex_parts.glb',g=>{try{
   const model=g.scene;model.updateMatrixWorld(true);const byN={};model.traverse(o=>{if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
   const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
   const root=new T.Group(),body=new T.Group();root.add(body);
