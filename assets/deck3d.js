@@ -6,6 +6,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const COL=[[1.9,.8,.7],[.7,1.1,2.1],[2.1,1.6,.45],[1.35,.8,2],[.65,1.6,1.3],[1.9,.9,1.3]]; // красный, синий, жёлтый, фиолетовый, зелёный, розовый
 // у базового корабля парус красится в цвет игрока (деталь part1); у остальных — свои цвета
 const TINT={base:1};
+const DL={neo:.3}; // яркость по кораблям на палубе (Неошторм был пересвечен); 1 = как у всех. Откат: убрать запись
 // пена у ватерлинии: [полуширина b, высота y в системе центрированной модели]; не заданное считаем по корпусу
 const FOAMV={base:[.27,-.46]},FRAC={hunt:.42,dozor:.42};
 const D={fail:false,t0:performance.now()};
@@ -93,7 +94,7 @@ function draw(cv,now){
   if(FXR.p||FXR.s){const q=FXR.s,wob=Math.sin(now*.0026)*.7+Math.sin(now*.0041)*.3;m.pv.rotation.x+=FXR.p+q*Math.sin(now*.0033)*.4;m.pv.rotation.z+=q*wob*1.4;cv.style.translate=(q*wob*40).toFixed(1)+'px '+(q*Math.sin(now*.0029)*50).toFixed(1)+'px'}else if(cv.style.translate)cv.style.translate='';
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
-  R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
+  R.toneMappingExposure=1.9*(DL[id]||1);R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
   if(!cv.classList.contains('on')){cv.classList.add('on');const im=cv.parentNode&&cv.parentNode.querySelector('img');if(im)im.style.visibility='hidden'}
 }
 let raf=0,last=0;
