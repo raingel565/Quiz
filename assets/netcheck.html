@@ -24,7 +24,16 @@ async function one(n,u,ext){const row=document.createElement('div');row.classNam
   const s=(performance.now()-t0)/1000,sl=s>6;
   const cls=!ok?'bad':sl?'slow':'ok';row.innerHTML='<b>'+n+'</b><i>'+(ok?(sz?(sz/1048576).toFixed(1)+' МБ · ':'')+s.toFixed(1)+' с':msg)+'</i><span class="'+cls+'">'+(!ok?'✖':sl?'●':'✔')+'</span>';
   return{n,ok,sl,ext}}
-document.getElementById('go').onclick=async()=>{out.innerHTML='';const R=[];for(const t of T)R.push(await one(...t));
+function gl(){const row=document.createElement('div');row.className='r';let t='',cls='ok',mark='✔';
+  try{const c=document.createElement('canvas');const g=c.getContext('webgl2')||c.getContext('webgl');
+    if(!g){t='WebGL недоступен — 3D-модели не покажутся';cls='bad';mark='✖'}
+    else{const e=g.getExtension('WEBGL_debug_renderer_info');const r=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'неизвестно';t=r;if(/swiftshader|llvmpipe|software|basic render/i.test(r)){cls='bad';mark='✖';t+=' — это ПРОГРАММНАЯ отрисовка, видеокарта не используется'}}
+  }catch(e){t='ошибка WebGL';cls='bad';mark='✖'}
+  row.innerHTML='<b>3D / видеокарта в браузере</b><i>'+t+'</i><span class="'+cls+'">'+mark+'</span>';out.appendChild(row);return{n:'WebGL (видеокарта)',ok:cls==='ok'}}
+function eco(){const row=document.createElement('div');row.className='r';let sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+  let se=null;try{se=(JSON.parse(localStorage.getItem('gl_set')||'{}')||{}).eco}catch(e){}
+  const on=sd||se===true;row.innerHTML='<b>Режим экономии (отключает 3D на палубе)</b><i>'+(sd?'включена «экономия трафика» в браузере':se===true?'включён в настройках игры':'выключен')+'</i><span class="'+(on?'bad':'ok')+'">'+(on?'✖':'✔')+'</span>';out.appendChild(row);return{n:'Режим экономии',ok:!on}}
+document.getElementById('go').onclick=async()=>{out.innerHTML='';const R=[gl(),eco()];for(const t of T)R.push(await one(...t));
   const bad=R.filter(x=>!x.ok),slow=R.filter(x=>x.ok&&x.sl);const s=document.getElementById('sum');s.style.display='block';
-  s.textContent=bad.length?'Не загрузилось: '+bad.map(x=>x.n).join('; ')+'. Это и есть причина.':slow.length?'Всё доходит, но медленно: '+slow.map(x=>x.n).join('; ')+'. Проблема в скорости интернета.':'Всё грузится быстро. Тогда причина в самом браузере или кэше — пришли скриншот этой страницы.'}
+  s.textContent=bad.length?'Проблема: '+bad.map(x=>x.n).join('; ')+'. Это и есть причина.':slow.length?'Всё доходит, но медленно: '+slow.map(x=>x.n).join('; ')+'. Проблема в скорости интернета.':'Всё грузится быстро. Тогда причина в самом браузере или кэше — пришли скриншот этой страницы.'}
 </script>
