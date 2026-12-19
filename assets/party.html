@@ -13,7 +13,7 @@ button:disabled{opacity:.4;cursor:default}
 .sl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .slot{width:150px;height:92px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8da0bf;font-size:13px}
 .slot.on{border:1px solid #4b92f0;background:rgba(47,123,229,.14);color:#e8eef9}
-.slot i{font-style:normal;font-size:22px}#shp{position:fixed;inset:44px 0 0 0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#shp h2{margin:0;font-size:22px;font-weight:650}
+.slot{position:relative}.slot i{font-style:normal;font-size:22px}.slot u{position:absolute;top:5px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:12px;color:#c9d6ea;background:rgba(255,255,255,.1);cursor:pointer}.slot u:hover{background:rgba(255,90,90,.55);color:#fff}#shp{position:fixed;inset:44px 0 0 0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#shp h2{margin:0;font-size:22px;font-weight:650}
 .sg{display:grid;grid-template-columns:repeat(5,150px);gap:10px}.sc{position:relative;height:128px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;text-align:center}.sc img{width:84px;height:64px;object-fit:contain}
 .sc .dots{position:absolute;left:6px;top:6px;display:flex;gap:3px}.sc .dots i{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}.sc .dots i.ok{box-shadow:0 0 0 2px #fff}
 .sc.cur{background:rgba(47,123,229,.16)}
@@ -75,9 +75,12 @@ button:disabled{opacity:.4;cursor:default}
 
   function drawSlots(){
     $('slots').innerHTML=[0,1,2,3].map(function(i){var s=slots[i];
-      return '<div class="slot'+(s?' on':'')+'" style="'+(s?'border-color:'+COL[i]:'')+'"><i>'+(s?(s.kb?'⌨️':'🎮'):'＋')+'</i>'+(s?NAMES[i]:'свободно')+'</div>'}).join('');
+      return '<div class="slot'+(s?' on':'')+'" style="'+(s?'border-color:'+COL[i]:'')+'"><i>'+(s?(s.kb?'⌨️':'🎮'):'＋')+'</i>'+(s?NAMES[i]:'свободно')+(s?'<u data-rm="'+i+'" title="Убрать игрока">✕</u>':'')+'</div>'}).join('');
     $('go').disabled=!slots.length||(mode==='coop'&&slots.length!==2);
   }
+  /* убрать игрока, добавленного случайно: ✕ на карточке, B на геймпаде, Backspace на клавиатуре (только на экране подключения) */
+  function rmSlot(i){if(stage!=='join'||!slots[i])return;slots.splice(i,1);drawSlots()}
+  $('slots').addEventListener('click',function(e){var u=e.target.closest('u[data-rm]');if(u)rmSlot(+u.dataset.rm)});
   function addSlot(o){
     if(slots.length>=4)return;
     if(slots.some(function(s){return o.kb?s.kb:(!s.kb&&s.pad===o.pad)}))return;
@@ -162,6 +165,7 @@ button:disabled{opacity:.4;cursor:default}
     var k=e.key;
     if(stage==='join'){
       if(k==='Enter'&&!slots.some(function(s){return s.kb})){addSlot({kb:1});e.preventDefault()}
+      else if(k==='Backspace'||k==='Delete'){var ki=slots.findIndex(function(s){return s.kb});if(ki>=0){rmSlot(ki);e.preventDefault()}}
       else if(k==='s'||k==='S'){showShips()}
       return;
     }
@@ -193,6 +197,7 @@ button:disabled{opacity:.4;cursor:default}
       if(pmPoll(g)){for(var kk=0;kk<B.length;kk++)p.b[kk]=pr(kk);continue}
       if(stage==='join'){
         if(edge(0))addSlot({pad:g.index});
+        if(edge(1)){var pi=slots.findIndex(function(s){return !s.kb&&s.pad===g.index});if(pi>=0)rmSlot(pi)}
         if(edge(9))showShips();
         // выбор игры: ◀ ▶ крестовины/стика или LB/RB переключают режим (гонка / заплыв / кооп)
         var mx=g.axes[0]||0,mh=pr(14)||pr(4)||mx<-.6?-1:pr(15)||pr(5)||mx>.6?1:0;

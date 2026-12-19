@@ -52,6 +52,9 @@
    X+' .lbmain .seat .lvl button{flex:1;padding:7u 4u!important;font-size:12u!important;white-space:nowrap}',
    X+' .lbmain .seat .padb{grid-column:1/-1;grid-row:3;margin:0;padding:10u 12u;border-radius:10u;font:600 12.5u/1 system-ui,sans-serif}',
    X+' .lbmain .seatph{appearance:none;display:grid;place-items:center;min-height:120u;border-radius:14u;border:1.5px dashed rgba(255,255,255,.16);background:none;color:#7d8fa3;font:600 13u/1.3 system-ui,sans-serif;cursor:pointer}',
+   X+' .lbmain .seat{position:relative}',
+   X+' .lbmain .seatx{position:absolute;top:8u;right:8u;width:28u;height:28u;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#c9d6ea;font-size:13u;cursor:pointer;display:grid;place-items:center;padding:0}',
+   X+' .lbmain .seatx:hover{background:rgba(255,90,90,.55);color:#fff}',
    X+' .lbmain .seatph:hover{border-color:rgba(82,190,234,.55);color:#cfe6f5}',
    X+' .lbmain .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14u;margin-top:12u}',
    X+' .lbmain .mode{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12u!important;min-height:150u;padding:20u 18u!important;border-radius:14u;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);box-shadow:none;transform:none;text-align:left!important}',
@@ -106,6 +109,9 @@
     var h1=pl.querySelector('.lbh b'),h2=md.querySelector('.lbh b');if(h1)h1.textContent='Игроки';if(h2)h2.textContent='Режим партии';
     var seats=pl.querySelector('.seats'),n=seats?seats.querySelectorAll('.seat').length:0;
     if(seats)for(var k=n+1;k<=4;k++){(function(k){var ph=mk('button','seatph','+ Добавить игрока');ph.type='button';ph.addEventListener('click',function(){var t=m.querySelector('.lbcnt [data-n="'+k+'"]');if(t)t.click()});seats.appendChild(ph)})(k)}
+    /* убрать последнего добавленного игрока (✕ в его карточке): нажатие на кнопку «число игроков» на одного меньше */
+    try{var cb=[].slice.call(m.querySelectorAll('.lbcnt [data-n]')).map(function(b){return +b.dataset.n}),mn=cb.length?Math.min.apply(null,cb):2,sl=seats?seats.querySelectorAll('.seat'):[];
+      if(seats&&n>mn&&sl[n-1]){var rx=mk('button','seatx','✕');rx.type='button';rx.title='Убрать игрока';rx.addEventListener('click',function(ev){ev.stopPropagation();var t=m.querySelector('.lbcnt [data-n="'+(n-1)+'"]');if(t)t.click()});sl[n-1].appendChild(rx)}}catch(e){}
     main.appendChild(pl);main.appendChild(md);
     var foot=mk('div','lbfoot','<div class="lbhint"><b>Стрелки / стик</b> — выбор &nbsp;·&nbsp; <b>✕</b> — нажать &nbsp;·&nbsp; <b>○</b> — назад</div>');
     m.removeChild(go);foot.appendChild(go);main.appendChild(foot);
