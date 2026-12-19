@@ -426,6 +426,10 @@ async function spawnEnemy(key,x,z,hp,chase,boss){
   e.hit=(d,p)=>{e.hp-=d;boom(p,2.4);{const w=Math.max(.001,e.bw*Math.max(0,e.hp)/e.max);bf.scale.x=w;bf.center.set(3.5*BW/w,.5)}if(e.hp<=0){G.kills++;if(e.boss){G.bossDead=true;setTimeout(()=>{if(G.state==='play')gameOver(true)},2200);boom(e.g.position.clone().setY(6),16);boom(e.g.position.clone().setY(3),12)}if(Math.random()<CFG.pu.drop)mkPU(Math.random()<.35?'shield':'repair',e.x,e.z);killEnemy(e)}};
   e.center=o=>o.set(e.x,2,e.z);TG.push(e);EN.push(e)}
 function killEnemy(e,quiet){if(!quiet){boom(e.g.position.clone().setY(3),9);splash(e.g.position)}sc.remove(e.g);let k=TG.indexOf(e);if(k>=0)TG.splice(k,1);k=EN.indexOf(e);if(k>=0)EN.splice(k,1)}
+/* автоматический рост корабля за каждый пройденный уровень (поверх выбора улучшений): корпус +2, урон ядер и лазера +4%. Откат: ?grow=0 */
+CFG.grow={hp:2,dm:.04};const GROW=LV20&&Q.get('grow')!=='0';
+function lvGrow(){if(!GROW||G.state!=='play')return;G.maxhp+=CFG.grow.hp;G.hp=Math.min(G.maxhp,G.hp+CFG.grow.hp);G.U.bdm*=1+CFG.grow.dm;G.U.ldm*=1+CFG.grow.dm;setTimeout(()=>say('⬆ Корабль усилен: корпус +'+CFG.grow.hp+', урон +'+Math.round(CFG.grow.dm*100)+'%',2.6),GROWDLY)}
+let GROWDLY=1800;
 function lvNow(){return G.boss?LVN:G.mode==='swim'||G.mode==='swimend'?G.wave+G.stage+1:Math.max(1,G.wave+G.stage)}
 function spawnWave(){if(LV20&&G.toBoss){G.toBoss=false;G.boss=true;say('⚔ Уровень 20 · Финал: Корабль Рубежа',4.5);const a=Math.random()*6.28;spawnEnemy(CFG.boss.key,ship.x+Math.sin(a)*150,ship.z+Math.cos(a)*150,CFG.boss.hp,null,true);return}
   G.wave++;const n=LV20?Math.min(6,1+Math.floor(G.wave/2)):Math.min(6,G.wave),keys=Object.keys(window.COOP_SM);say((LV20?'Уровень '+lvNow()+'/'+LVN:'Волна '+G.wave)+' · кораблей: '+n,3);
@@ -456,7 +460,7 @@ function updEnemies(dt){
     if(ok&&gn.lz<=0&&dist<260&&Math.random()<dt*1.2){gn.p[m]=Math.atan2(P.g.position.y+2-(e.g.position.y+2.6),R)/D2R;shootLaser(m,e,gn,'e');gn.lz=CFG.laser.cd*(e.rf||1)*(1+Math.random()*.3)}
   });
   if(G.state==='play'){
-    if(G.mode==='arena'&&ENEMIES_ON&&!EN.length&&!G.pend){if(G.upO){}else if(G.spawnT>0){G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=0;if(G.nextSwim)startSwim();else spawnWave()}}else if(G.wave>0&&!G.clearT){G.clearT=1;say((LV20?'Уровень '+lvNow()+' пройден':'Волна '+G.wave+' зачищена'),3.5);G.spawnT=4.5;G.nextSwim=true;if(LV20&&G.wave>=10){G.nextSwim=false;G.toBoss=true}upOpen()}}
+    if(G.mode==='arena'&&ENEMIES_ON&&!EN.length&&!G.pend){if(G.upO){}else if(G.spawnT>0){G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=0;if(G.nextSwim)startSwim();else spawnWave()}}else if(G.wave>0&&!G.clearT){G.clearT=1;say((LV20?'Уровень '+lvNow()+' пройден':'Волна '+G.wave+' зачищена'),3.5);lvGrow();G.spawnT=4.5;G.nextSwim=true;if(LV20&&G.wave>=10){G.nextSwim=false;G.toBoss=true}upOpen()}}
     else if(EN.length)G.clearT=0;
   }
   G.flash=Math.max(0,G.flash-dt*2.2);G.bt=Math.max(0,G.bt-dt);
@@ -531,7 +535,7 @@ function startSwim(){
     Object.assign(SW,{z0:C.z0,goal:Math.min(LV20?1900:1e9,C.goal+C.goalInc*G.stage),v:C.baseV+C.vInc*G.stage,nextZ:C.z0+120,chT:1.5});gun.a=[0,0,0,0];gun.p=[4,4,4,4];
     say((LV20?'Уровень '+lvNow()+'/'+LVN+' · ':'')+'Прорыв! Рулевой — уклоняйся, Канонир — расчищай путь',3.5);fade(false)},450)}
 function endSwim(){
-  G.stage++;say('Прорыв пройден!',3);fade(true);setTimeout(()=>{
+  G.stage++;say('Прорыв пройден!',3);lvGrow();fade(true);setTimeout(()=>{
     SW.obs.slice().forEach(rm);EN.slice().forEach(e=>killEnemy(e,true));BALLS.forEach(b=>sc.remove(b.m));BALLS.length=0;
     G.mode='arena';Object.assign(ship,{x:0,z:0,h:0,vx:0,vz:0,sp:0,om:0,lever:0,lv:0});G.spawnT=1.5;G.clearT=0;fade(false)},500);G.mode='swimend'}
 function swimStep(dt){
@@ -706,5 +710,5 @@ function frame(now){
   radar();gunHud(dt);renderSplit();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__coop={lvNow,gameOver,upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+window.__coop={lvGrow,lvNow,gameOver,upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 </script></body></html>
