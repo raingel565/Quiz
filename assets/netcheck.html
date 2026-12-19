@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Бездна — проверка загрузки</title>
+<style>body{margin:0;background:#0b1220;color:#e8f0f8;font:15px system-ui;padding:20px;max-width:640px}h1{font:600 18px system-ui;margin:0 0 4px}p{color:#8da0b4;margin:2px 0 14px;font-size:13px}
+.r{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.05);margin:5px 0}.r b{flex:1;font-weight:500}.r i{font-style:normal;color:#8da0b4;font-size:12px}.ok{color:#5fd98a}.bad{color:#ff6b6b}.slow{color:#ffc857}
+button{margin-top:10px;padding:9px 18px;border-radius:10px;border:1px solid #2a3a52;background:#16243a;color:#e8f0f8;font:500 14px system-ui;cursor:pointer}#sum{margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,255,255,.07);line-height:1.5}</style>
+<h1>Проверка загрузки игры</h1><p>Открой эту страницу на том же устройстве и в том же браузере, где игра не грузится. Нажми «Проверить» и пришли мне скриншот.</p>
+<button id="go">Проверить</button><div id="out"></div><div id="sum" style="display:none"></div>
+<script>
+const base=location.href.replace(/assets\/netcheck\.html.*$/,'');
+const T=[
+ ['Сама игра (index.html)',base+'index.html',false],
+ ['Корабль (3D-модель)',base+'assets/ships/base_parts.glb',false],
+ ['Арка кооператива (3,6 МБ)',base+'assets/coopship/arch.glb',false],
+ ['Звук (море/выстрел)',base+'assets/sfx_coin.mp3',false],
+ ['three.js — библиотека 3D (jsdelivr)','https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js',true],
+ ['Firebase (онлайн-режим, gstatic)','https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js',true],
+ ['Шрифты Google','https://fonts.googleapis.com/css2?family=Inter&display=swap',true]];
+const out=document.getElementById('out');
+async function one(n,u,ext){const row=document.createElement('div');row.className='r';row.innerHTML='<b>'+n+'</b><i>…</i>';out.appendChild(row);
+  const t0=performance.now();let ok=false,sz=0,msg='';
+  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(u+(u.includes('?')?'&':'?')+'nc='+Date.now(),{mode:ext?'no-cors':'cors',cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(ext){ok=true}else{if(!r.ok)msg='ошибка '+r.status;else{const b=await r.arrayBuffer();sz=b.byteLength;ok=true}}
+  }catch(e){msg=e.name==='AbortError'?'не ответил за 20 с':'нет соединения'}
+  const s=(performance.now()-t0)/1000,sl=s>6;
+  const cls=!ok?'bad':sl?'slow':'ok';row.innerHTML='<b>'+n+'</b><i>'+(ok?(sz?(sz/1048576).toFixed(1)+' МБ · ':'')+s.toFixed(1)+' с':msg)+'</i><span class="'+cls+'">'+(!ok?'✖':sl?'●':'✔')+'</span>';
+  return{n,ok,sl,ext}}
+function gl(){const row=document.createElement('div');row.className='r';let t='',cls='ok',mark='✔';
+  try{const c=document.createElement('canvas');const g=c.getContext('webgl2')||c.getContext('webgl');
+    if(!g){t='WebGL недоступен — 3D-модели не покажутся';cls='bad';mark='✖'}
+    else{const e=g.getExtension('WEBGL_debug_renderer_info');const r=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'неизвестно';t=r;if(/swiftshader|llvmpipe|software|basic render/i.test(r)){cls='bad';mark='✖';t+=' — это ПРОГРАММНАЯ отрисовка, видеокарта не используется'}}
+  }catch(e){t='ошибка WebGL';cls='bad';mark='✖'}
+  row.innerHTML='<b>3D / видеокарта в браузере</b><i>'+t+'</i><span class="'+cls+'">'+mark+'</span>';out.appendChild(row);return{n:'WebGL (видеокарта)',ok:cls==='ok'}}
+function eco(){const row=document.createElement('div');row.className='r';let sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+  let se=null;try{se=(JSON.parse(localStorage.getItem('gl_set')||'{}')||{}).eco}catch(e){}
+  const on=sd||se===true;row.innerHTML='<b>Режим экономии (отключает 3D на палубе)</b><i>'+(sd?'включена «экономия трафика» в браузере':se===true?'включён в настройках игры':'выключен')+'</i><span class="'+(on?'bad':'ok')+'">'+(on?'✖':'✔')+'</span>';out.appendChild(row);return{n:'Режим экономии',ok:!on}}
+document.getElementById('go').onclick=async()=>{out.innerHTML='';const R=[gl(),eco()];for(const t of T)R.push(await one(...t));
+  const bad=R.filter(x=>!x.ok),slow=R.filter(x=>x.ok&&x.sl);const s=document.getElementById('sum');s.style.display='block';
+  s.textContent=bad.length?'Проблема: '+bad.map(x=>x.n).join('; ')+'. Это и есть причина.':slow.length?'Всё доходит, но медленно: '+slow.map(x=>x.n).join('; ')+'. Проблема в скорости интернета.':'Всё грузится быстро. Тогда причина в самом браузере или кэше — пришли скриншот этой страницы.'}
+</script>
