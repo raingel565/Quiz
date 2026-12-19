@@ -66,7 +66,11 @@ button:disabled{opacity:.4;cursor:default}
     if(dx)c=(c+dx+n)%n;else if(dy){var t=c+dy*COLS;if(t>=0&&t<n)c=t;else if(dy>0)c=c%COLS;else{var r=Math.floor((n-1)/COLS)*COLS+(c%COLS);c=r<n?r:n-1}}
     o.ci=c;o.ship=SL[c].id;if(mode==='coop')slots.forEach(function(x){x.ci=c;x.ship=o.ship});drawShips()}
   function shipOk(si){var o=slots[si];if(!o)return;o.ok=!o.ok;if(mode==='coop')slots.forEach(function(x){x.ok=o.ok});drawShips()}
-  function showShips(){if(!slots.length)return;stage='ships';wxDraw();slots.forEach(function(o){if(o.ci==null)o.ci=shipIdx(o);o.ok=false});if(mode==='coop'&&slots[0])slots.forEach(function(o){o.ci=slots[0].ci;o.ship=slots[0].ship});$('join').style.display='none';$('res').style.display='none';$('arena').style.display='none';$('shp').style.display='flex';drawShips();$('st').textContent=''}
+  /* пока игроки выбирают корабль — тихо подгружаем тяжёлые модели в кэш браузера (игра потом открывается быстрее). Откат: ?warm=0 */
+  var WARMED=false;function warm(){if(WARMED||/[?&]warm=0\b/.test(location.search))return;WARMED=true;
+    var L=mode==='coop'?['coopship/cannon.glb','ships/laser3d_beam.glb','coopship/arch.glb?v=1','coopship/statue.glb?v=1','deck/aspid.glb','deck/rex_parts.glb']:[];
+    L.forEach(function(u,i){setTimeout(function(){try{fetch(u,{priority:'low'}).then(function(r){return r.arrayBuffer()}).catch(function(){})}catch(e){}},400+i*700)})}
+  function showShips(){if(!slots.length)return;stage='ships';warm();wxDraw();slots.forEach(function(o){if(o.ci==null)o.ci=shipIdx(o);o.ok=false});if(mode==='coop'&&slots[0])slots.forEach(function(o){o.ci=slots[0].ci;o.ship=slots[0].ship});$('join').style.display='none';$('res').style.display='none';$('arena').style.display='none';$('shp').style.display='flex';drawShips();$('st').textContent=''}
   var slots=[],mode='race',seed=0,panes=[],res=[],running=false,prev={};
 
   function drawSlots(){
