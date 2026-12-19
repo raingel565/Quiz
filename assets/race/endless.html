@@ -841,7 +841,7 @@ function g3Draw(sh,tt){
   var th=pv.rotation.y+Math.PI/2,hw=(Math.abs(M.HL*Math.sin(th))+Math.abs(M.HW*Math.cos(th))+.05),tf=Math.tan(12*Math.PI/180);
   var d=Math.max(M.R*3.5,hw/tf*1.17)*G3.dm*M.dm;
   var el0=(FP.act&&!sh.me)?.07:.28;cam.position.set(0,Math.sin(el0)*d,Math.cos(el0)*d);cam.lookAt(0,M.R*(M.ly!=null?M.ly:G3.ly),0);cam.updateProjectionMatrix();
-  G3.r.toneMappingExposure=1.9*(M.lt||1);  G3.r.render(G3.sc,cam);
+  G3.r.toneMappingExposure=1.9*.93*(M.lt||1);  G3.r.render(G3.sc,cam);
   ctx.clearRect(0,0,G3.S,G3.S);ctx.globalCompositeOperation='source-over';ctx.drawImage(G3.r.domElement,0,0);
   // ватерлиния: низ корпуса уходит в воду волнистой линией + пена
   var S=G3.S,y0=S*(.775+Math.sin(ph)*.006*(.5+spf)),amp=2.2+2.5*spf,i2;
