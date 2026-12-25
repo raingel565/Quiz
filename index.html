@@ -107,6 +107,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:8px;flex:1;min-h
 .ov.solid{background:var(--bg)}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .modal h2{font-size:21px}
+.console .m-inv{display:flex;flex-direction:column}.console .m-inv>.blk:not(.tkb),.console .m-inv>.small{order:2}/* консоль: «Задания» сразу под статами, а не в самом низу колонки (откат: убрать эту строку) */
+
 table.t{border-collapse:collapse;width:100%;font-size:13px}
 table.t td,table.t th{border:1px solid var(--line);padding:3px 6px;text-align:center}
 .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
@@ -5840,7 +5842,7 @@ function handHtml(p){
   h+='<div class="blk"><div class="bt">Сокровища <em>'+p.tre.length+'/3</em></div>'+(p.tre.length?p.tre.map(c=>mc(TRE[c.key].n,TRE[c.key].d,activeC(c)?'':'не активна')).join(''):'<span class="small">нет карт</span>')+'</div>';
   h+='<div class="blk"><div class="bt">Корабль</div>'+mc(shipName(shipOf(p)),shipInfo(p))+'</div>';
   const tk=[p.task&&['Задание',p.task],p.etask&&['Ивент',p.etask]].filter(Boolean);
-  h+='<div class="blk"><div class="bt">Задания'+(G.tb?': <em>'+Math.min(5,p.td|0)+' из 5'+(p.mile===2?' ✓':'')+'</em>':'')+'</div>'+(tk.length?tk.map(([n,t])=>(t.def.k==='world'&&t.target?'<div data-wroll="'+p.i+'" style="cursor:pointer">'+mc(n+': '+t.def.t,t.def.d+(t.def.rt?' · награда: '+t.def.rt:''),'🎲 выпало '+t.target)+'<div class="small" style="padding:0 4px 6px">Нужны 2 флага на локациях №'+t.target+' в двух морях. Нажмите, чтобы показать бросок ещё раз.</div></div>':mc(n+': '+t.def.t,t.def.d+(t.target?' (цель №'+t.target+')':'')+(t.def.rt?' · награда: '+t.def.rt:'')+(t.paid?' [куб сброшен]':'')+(t.moved?' [Рексус переместился]':'')))).join(''):'<span class="small">нет активного задания</span>')+'</div>';
+  h+='<div class="blk tkb"><div class="bt">Задания'+(G.tb?': <em>'+Math.min(5,p.td|0)+' из 5'+(p.mile===2?' ✓':'')+'</em>':'')+'</div>'+(tk.length?tk.map(([n,t])=>(t.def.k==='world'&&t.target?'<div data-wroll="'+p.i+'" style="cursor:pointer">'+mc(n+': '+t.def.t,t.def.d+(t.def.rt?' · награда: '+t.def.rt:''),'🎲 выпало '+t.target)+'<div class="small" style="padding:0 4px 6px">Нужны 2 флага на локациях №'+t.target+' в двух морях. Нажмите, чтобы показать бросок ещё раз.</div></div>':mc(n+': '+t.def.t,t.def.d+(t.target?' (цель №'+t.target+')':'')+(t.def.rt?' · награда: '+t.def.rt:'')+(t.paid?' [куб сброшен]':'')+(t.moved?' [Рексус переместился]':'')))).join(''):'<span class="small">нет активного задания</span>')+'</div>';
   h+='<div class="small" style="padding:2px 4px">Особые ходы: нажмите на соседнюю локацию на карте.</div></div>';
   return h;
 }
