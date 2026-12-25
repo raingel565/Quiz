@@ -107,6 +107,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:8px;flex:1;min-h
 .ov.solid{background:var(--bg)}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .modal h2{font-size:21px}
+/* окно подготовки к дуэли: шапка всегда видна, карты компактнее (откат: убрать класс prepm) */
+.prepm{padding:12px 14px;gap:6px}.prepm .phead{position:sticky;top:-12px;z-index:3;background:inherit;margin:-12px -14px 0;padding:12px 14px 6px;border-bottom:1px solid var(--line)}
+.console .ov:has(.prepm){align-items:flex-start;padding-top:74px}.console .prepm{max-height:calc(100vh - 86px)}
+.prepm h2{font-size:17px}.prepm .grp{gap:4px}.prepm .row{gap:4px}.prepm .crd{padding:3px 8px;border-radius:10px}.prepm .crd.pc{flex-direction:column;align-items:flex-start;gap:0;max-width:calc(50% - 4px);min-width:150px}
+.prepm .crd.pc small{font-size:10.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.prepm .crd .num{font-size:15px}.prepm .slot{padding:4px 8px}
+
 table.t{border-collapse:collapse;width:100%;font-size:13px}
 table.t td,table.t th{border:1px solid var(--line);padding:3px 6px;text-align:center}
 .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
@@ -5876,10 +5882,10 @@ function prepHtml(pe){
   const S=UI.prep,per=p.ch==='zoro'?2:1;
   const used=new Set(S.slots.flat());
   const opp=pe.opp;
-  let h='<div class="ov"><div class="modal"><h2>'+esc(pe.title)+'</h2>';
+  let h='<div class="ov"><div class="modal prepm"><div class="phead"><h2>'+esc(pe.title)+'</h2>';
   h+='<div class="small">Соперник: '+esc(opp.name)+(opp.npc?' (босс: атака '+opp.A+', уклонение '+opp.U+')':' — '+esc(CH[opp.ch].n)+', атака '+stats(opp).A+' / уклонение '+stats(opp).U)+'. Серия до 2 побед, максимум 3 раунда. Раунд: атака + карта + 1d12 + пассивки − уклонение соперника.</div>';
   const st=stats(p);
-  h+='<div class="small">Вы: атака '+st.A+' / уклонение '+st.U+'.</div>';
+  h+='<div class="small">Вы: атака '+st.A+' / уклонение '+st.U+'.</div></div>';
   h+='<div class="grp"><b>Пассивные способности (до 2 + одна карта сокровищ как 3-я)</b><div class="row">';
   const pl=p.pas.concat(p.tre.filter(c=>TRE[c.key].pas&&activeC(c)));
   const pcount=S.pas.length;
@@ -8953,7 +8959,7 @@ function backStep(){
   });
 })();
 window.PADTURN=()=>{try{return G?G.cur:-1}catch(e){return -1}};
-window.__acts=()=>ACTS;window.__g={setSeed:v=>{seedv=v},doMove,saveRestore,saveGet:()=>SAVE,hashState,decMove,saveClear,dbg:()=>({q:FXQ.map(r=>[r.t,r.who,r.gate,r.inc,r.title||r.cat||'']).slice(0,4),fxq:FXQ.length,fxb:FXBUSY,bt:!!BOTTIMER,cc:G&&G.cc}),shipRange,dockUp,newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
+window.__acts=()=>ACTS;window.__g={setSeed:v=>{seedv=v},getG:()=>G,ask:(t,o)=>ask(t,o),doMove,saveRestore,saveGet:()=>SAVE,hashState,decMove,saveClear,dbg:()=>({q:FXQ.map(r=>[r.t,r.who,r.gate,r.inc,r.title||r.cat||'']).slice(0,4),fxq:FXQ.length,fxb:FXBUSY,bt:!!BOTTIMER,cc:G&&G.cc}),shipRange,dockUp,newGame,swReveal,swForecast,swOn,swCur,ponFx,ponGotFx,incLock,submit,guardTrial,dkNeigh,guardMove,guardNext,imuFight,grFx,fxGuard,endRound,SFX,fxSnd,kwFx,diceFx,eventFx,cardFx,fxCard,fxAnchor,randomPrep,sideFromPrep,runDuel,stats,outStorm,outAt,outOf,ponN,spawnMonster,startMonsterFight,monsterReward,dkCine:(k,o)=>{DK.cq=DK.cq||[];DK.cq.push(Object.assign({k},o||{}));dkPlay()},navOpen,navPlan,navBfs,dkRender,dkReveal,get DK(){return DK},galOpen,galClose,galHtml,botMove:()=>botMove(),huntPhase,huntResolve,dealAsk,dealOpen,dealCan,pactOn,duelSpect,akFx,smokerArrest,smokerDeliver,runDuel,akainuPhase,actions:()=>actions(),setGuard:(a,u)=>{GUARD_A3=a;GUARD_U3=u},startTutorial,tutIntro,backStep,devInfo,logRec,logCsv,logLocalGet,logSave,logLoad,hallHtml,LOGH,giveTask,stats,statRoom,completeTask,checkTasks,eventFx,SFX,useTre,akScene,NET,STREAM,hashState,encMove,doMove,netWatch,streamLeave,gen:(meta,n)=>{window.__nor=true;seedv=meta.seed|0;newGame({players:meta.players.map(p=>({name:p.name,ch:p.ch,sea:p.sea})),wseed:meta.wseed,mode:meta.mode,tb:meta.tb});const out=[];for(let i=0;i<n&&G.winner==null;i++){const m=botMove();if(!m)break;doMove(m,true);out.push(encMove(m,hashState()))}window.__nor=false;return out},devInfo,ADJ,akPath,actions,link,endTurn,beginTurn,lavaRain,akainuPhase,fxAkainu,kizaruBlind,fujiMarks,admDefeat,startNpcFight,startPvp,ADMS,statLine,achCheck,statsHtml,ACH,reactSub,reactSend,
   botMove,bGoal,bPrep,bPrepFor,bTurn,botSchedule,bStepToward,bMap,bFreePons,bUnknown,
   netJoin,netRollOrder,netStart,setSeat,genWorld,worldDist,segX,MAPD0:BASEN,setWorld,worldPreviewHtml,render:()=>render(),setViewer:v=>{UI.viewer=v},seed:n=>{seedv=n|0},noRender:v=>{window.__nor=v},
   start:(n,seed)=>{if(seed!=null)seedv=seed|0;const names=['A','B','C','D'].slice(0,n);const chs=shuffle(Object.keys(CH));const seas=shuffle(SEAK.slice());newGame({players:names.map((nm,i)=>({name:nm,ch:chs[i],sea:seas[i]}))});},
