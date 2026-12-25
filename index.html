@@ -7129,7 +7129,7 @@ function dkRender(){
   if(sig===DK.sig)return;
   const fresh=DK.sig.split('#')[0]!==p.loc;DK.sig=sig;
   // геометрия
-  const wk2=kwOn?'kw':wk,wide=DK_CONS&&!kwOn&&DK_WIDE[wk]?1:0,hf=wide?DK_WIDE[wk]:DK_BG[wk2],iw0=wide?2576:1080,ih0=wide?1449:1935,bs=Math.max(W/iw0,H/ih0),bw=iw0*bs,bh=ih0*bs;
+  const wk2=kwOn?'kw':wk,wide=DK_CONS&&!kwOn&&DK_WIDE[wk]?1:0,hf=wide?DK_WIDE[wk]:DK_BG[wk2],wz=wide&&wk==='tarai'&&!/[?&]tz=0/.test(location.search)?1.52:1/*Длань: горизонт в фото на 63%, приближаем, чтобы он встал на ~44% как у остальных погод (откат ?tz=0)*/,iw0=wide?2576:1080,ih0=wide?1449:1935,bs=Math.max(W/iw0,H/ih0)*wz,bw=iw0*bs,bh=ih0*bs;
   let Yh=H*0.40;let top=Yh-hf*bh;top=Math.min(0,Math.max(H-bh,top));Yh=top+hf*bh;
   const two=far.length>0;
   const rowNear=two?Yh+H*0.15:Yh+H*0.012,rowFar=Yh+H*0.004;
