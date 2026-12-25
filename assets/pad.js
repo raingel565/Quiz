@@ -39,6 +39,8 @@
     if(s.visibility==='hidden'||s.display==='none'||s.pointerEvents==='none'||+s.opacity<0.05)return false;
     var cx=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),cy=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
     var t=document.elementFromPoint(cx,cy);
+    // острова на палубе: хитбокс ближнего острова перекрывает дальний (переход за ним) — оба достижимы курсором (откат: window.PADISL=0)
+    if(t&&window.PADISL!==0&&e.classList.contains('dkhit')&&t.classList&&t.classList.contains('dkhit'))return true;
     return !!t&&(t===e||e.contains(t)||t.contains(e));
   }
   function cands(){return [].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.classList.contains('dmore')}).filter(vis)} // «Показать больше» у описаний курсором не выбираем
