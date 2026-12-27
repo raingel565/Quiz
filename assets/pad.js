@@ -43,7 +43,12 @@
     if(t&&window.PADISL!==0&&e.classList.contains('dkhit')&&t.classList&&t.classList.contains('dkhit'))return true;
     return !!t&&(t===e||e.contains(t)||t.contains(e));
   }
-  function cands(){return [].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.classList.contains('dmore')}).filter(vis)} // «Показать больше» у описаний курсором не выбираем
+  // открытое меню ☰: курсор ходит только по его пунктам (раньше меню закрывало «Действия», а внутрь было не попасть); в партии кнопки верхней панели курсором не выбираем — они в круговом меню. Откат: window.PADMNU=0
+  function mnuOpen(){var m=document.getElementById('mnu');return window.PADMNU!==0&&m&&m.classList.contains('open')&&m.offsetParent!==null?m:null}
+  function cands(){var l=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.classList.contains('dmore')}).filter(vis),m=mnuOpen();
+    if(m){var in_=l.filter(function(e){return m.contains(e)});if(in_.length)return in_}
+    if(window.PADMNU!==0&&window.PADZONE!==0&&window.CMENU&&!/[?&]nav=0/.test(location.search)&&document.body.classList.contains('ingame'))l=l.filter(function(e){return !e.closest('#top')});
+    return l} // «Показать больше» у описаний курсором не выбираем
 
   // контур острова: рамка по альфа-каналу спрайта (канвас-кольцо), следует за покачиванием острова
   var oc=document.createElement('canvas');oc.id='padoc';oc.style.cssText='position:fixed;z-index:2147482999;pointer-events:none;display:none;filter:drop-shadow(0 0 2px rgba(127,208,255,.8))';
@@ -76,7 +81,7 @@
   /* ЗОНЫ (в партии, не в модалках): курсор ходит только внутри зоны — «Действия» (#side .pr1), «Игроки/инвентарь» (#side), «Карта» (#mapwrap).
      Верх (журнал/звук/меню) из навигации убран — он в круговом меню (Y). LB/RB — смена зоны; влево/вправо/вниз/вверх за край зоны — в соседнюю. Откат: ?nav=0 или window.PADZONE=0 */
   var ZN='act',zl={},ZORD=['act','side','map'];
-  function zoneOf(e){return e.closest('#side .pr1,#side .endfab')?'act':e.closest('#side')?'side':e.closest('#mapwrap')?'map':e.closest('#top,#now,#bnav,#ver')?'top':null}
+  function zoneOf(e){if(e.closest('#mnu'))return null;return e.closest('#side .pr1,#side .endfab')?'act':e.closest('#side')?'side':e.closest('#mapwrap')?'map':e.closest('#top,#now,#bnav,#ver')?'top':null}
   function zOn(list){if(window.PADZONE===0||/[?&]nav=0/.test(location.search)||!document.body.classList.contains('ingame')||!document.getElementById('side'))return false;return list.every(function(e){return zoneOf(e)!==null})}
   function zIn(list,z){return list.filter(function(e){return zoneOf(e)===z})}
   function zFirst(l){return l.slice().sort(function(a,b){var p=a.getBoundingClientRect(),q=b.getBoundingClientRect();var ea=a.closest('.endfab')?1:0,eb=b.closest('.endfab')?1:0;return (ea-eb)||(p.top-q.top)||(p.left-q.left)})[0]||null}
@@ -98,6 +103,7 @@
   }
   function move(dir){
     var list=cands();if(!list.length)return;
+    var mo=mnuOpen();if(mo&&(!cur||!mo.contains(cur))&&mo.contains(list[0])){show(list[0]);return} // меню открылось — встаём на первый пункт
     var zoned=zOn(list);
     if(zoned){
       if(cur&&cur.isConnected){var cz=zoneOf(cur);if(cz&&cz!=='top')ZN=cz}else ZN='act';
@@ -180,6 +186,7 @@
     return false;
   }
   function back(){
+    if(mnuOpen()){var mb=document.getElementById('mnubtn');if(mb){mb.click();show(null);return}}
     var b=[].slice.call(document.querySelectorAll('button,[role=button]')).filter(function(e){
       return /^(✕|×|Назад|Закрыть|Отмена|✕ Закрыть|Нет)/.test((e.textContent||'').trim())&&vis(e)});
     if(b.length)b[b.length-1].click();
