@@ -157,7 +157,11 @@ html,body{margin:0;height:100%;background:#0b0708;color:#f4ece4;font:15px/1.35 s
 #res button{width:100%;margin:0!important;border-radius:2px;padding:13px 14px;font:600 13px system-ui;letter-spacing:.12em;text-transform:uppercase;box-shadow:none;cursor:pointer}
 #res .qb{background:rgba(90,209,255,.05);color:#cfeeff;border:1px solid rgba(110,200,245,.45);font-weight:500;letter-spacing:.06em;text-transform:none;font-size:13px}
 #res .qb:active{background:rgba(90,209,255,.18)}
-html.wide #go,html.wide #fb{display:none!important}html.wide #lzb::after{content:'L · □';position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:600 12px system-ui;color:#cfe0ff;white-space:nowrap;text-shadow:0 1px 2px #000}html.wide #wheelw,html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide,html.wide body{height:100%;margin:0}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}</style></head><script>try{if(/[?&]pad=1/.test(location.search)||(parent!==window&&/[?&]console=1/.test(parent.location.search)))document.documentElement.classList.add('wide')}catch(e){}</script><body><div id="wrap">
+html.wide #go,html.wide #fb{display:none!important}html.wide #lzb::after{content:'L · □';position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:600 12px system-ui;color:#cfe0ff;white-space:nowrap;text-shadow:0 1px 2px #000}html.wide #wheelw,html.wide #lzb,html.wide #lzb2{pointer-events:none;width:72px;left:24px;bottom:24px}html.wide,html.wide body{height:100%;margin:0}html.wide #ar{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;max-width:none}/* свечение снарядов и взрывов (откат: ?sea3=0) */
+html.sea3 .shell::before,html.sea3 .ex::before,html.sea3 .se::before{content:"";position:absolute;left:50%;top:50%;width:260%;height:260%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(120,210,255,.55) 0,rgba(70,160,255,.2) 32%,transparent 68%)}
+html.sea3 .shell.sred::before{background:radial-gradient(circle,rgba(255,130,110,.6) 0,rgba(255,60,50,.22) 32%,transparent 68%)}
+html.sea3 .ex::before{width:210%;height:210%;top:62%;background:radial-gradient(circle,rgba(255,190,110,.7) 0,rgba(255,110,40,.28) 34%,transparent 68%);animation:exgl .6s ease-out forwards}@keyframes exgl{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+</style></head><script>try{if(/[?&]pad=1/.test(location.search)||(parent!==window&&/[?&]console=1/.test(parent.location.search)))document.documentElement.classList.add('wide')}catch(e){}</script><body><div id="wrap">
 <div id="ar">
 <video id="bg" src="buster.mp4" autoplay muted loop playsinline></video>
 <div id="seaz" style="position:absolute;inset:0;pointer-events:none"></div><div id="dbl" style="position:absolute;inset:0;pointer-events:none;z-index:0"></div><div class="vig"></div><canvas id="em"></canvas>
@@ -520,6 +524,20 @@ var LIT=!/[?&]lit=0/.test(location.search);
 if(LIT){try{var es=new T.Scene(),em=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 sky=mix(vec3(.55,.32,.2),vec3(.16,.2,.32),smoothstep(.0,.8,y));vec3 sea=mix(vec3(.5,.28,.16),vec3(.03,.05,.09),smoothstep(.0,-.5,y));vec3 c=y>0.?sky:sea;c+=vec3(1.,.55,.2)*exp(-abs(y)*9.)*1.3;float sun=pow(max(dot(vD,normalize(vec3(.4,.35,-.85))),0.),60.);c+=vec3(1.,.7,.4)*sun*4.;gl_FragColor=vec4(c,1.);}'});
 es.add(new T.Mesh(new T.SphereGeometry(50,32,16),em));var pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(es,.03).texture;sc.environmentIntensity=.9;pm.dispose();
 sc.children[0].intensity=1.7;var wb=new T.DirectionalLight(0x5a8aaa,1.1);wb.position.set(0,-3,2);sc.add(wb)}catch(e){}}
+// СВЕТ И ВОДА (N392): линия воды по форме корпуса, тень и пена у борта, свет под цвет неба, отсвет выстрелов. Откат: ?sea3=0 или localStorage.sea3=0
+var SEA3=true;try{SEA3=!/[?&]sea3=0/.test(location.search)&&localStorage.getItem('sea3')!=='0'}catch(e){}
+// строка холста, по которой корпус садится в воду: ищем снизу место, где корпус уже широкий (один раз на модель)
+function hullLine(cv,w,h){try{var t=document.createElement('canvas');t.width=w;t.height=h;var x=t.getContext('2d',{willReadFrequently:true});x.drawImage(cv,0,0);var d=x.getImageData(0,0,w,h).data,W=[],bt=-1,tp=h,j,i;
+  for(j=0;j<h;j++){var a=w,b=-1;for(i=0;i<w;i++)if(d[(j*w+i)*4+3]>90){if(i<a)a=i;b=i}W[j]=b<0?0:b-a+1;if(b>=0){bt=j;if(j<tp)tp=j}}
+  if(bt<0)return null;var H=bt-tp+1,mx=0;for(j=Math.round(bt-H*.35);j<=bt;j++)mx=Math.max(mx,W[j]||0);
+  var y=bt;while(y>bt-H*.13&&W[y]<mx*.5)y--;y=Math.min(y,bt-H*.045);var x0=w,x1=0;for(j=Math.round(y-H*.05);j<=y;j++)for(i=0;i<w;i++)if(d[(j*w+i)*4+3]>90){if(i<x0)x0=i;if(i>x1)x1=i}
+  return{y:y,x0:x0,x1:x1}}catch(e){return null}}
+if(SEA3){document.documentElement.classList.add('sea3');try{ // пожар на горизонте: тёплый контровой и отсвет огня от воды
+sc.children[0].color.set(0xffa070);sc.children[0].groundColor.set(0x2c1612);k.color.set(0xff8038);k.position.set(1.5,2.5,-4);k.intensity=5.4;f.color.set(0xb06050);f.intensity=1.3;cf.color.set(0xffdcc4);cf.intensity=1.7;if(typeof wb!=='undefined'&&wb){wb.color.set(0xa04a28);wb.intensity=1.3}}catch(e){}}
+var HF=new T.PointLight(0xff8a3a,0,0,1.2);HF.position.set(0,.5,1.6);sc.add(HF);
+// мягкая пена у борта: россыпь размытых пятен вместо линии
+function foamAt(x,hc,hr,wv,tt,sp,rgb,n){var i;n=n||26;for(i=0;i<n;i++){var h=Math.sin(i*127.1)*43758.5;h-=Math.floor(h);var ph=(tt*(.5+sp*.9)+h)%1,u=(i+.5)/n*2-1,px=hc+u*hr*(1.02+.16*ph),ed=.45+.55*Math.abs(u),rr=(3+5*h+6*ph)*(.8+.5*sp),py=wv(px)+1+(1-u*u)*2+ph*6;
+  var a=(1-ph)*Math.min(1,ph*6)*ed*(.42+.4*sp);x.save();x.translate(px,py);x.scale(1.5,.5);var g=x.createRadialGradient(0,0,0,0,0,rr);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=g;x.beginPath();x.arc(0,0,rr,0,7);x.fill();x.restore()}}
 var cam=new T.PerspectiveCamera(24,SW/SH_,.05,300),LY=-.12,TF=Math.tan(12*Math.PI/180);
 // ---------- 3D-лазер (Meshy): луч со спиралью, кольца-волны, вспышка и свечение; window.D3LZ.draw(ctx,t) рисует кадр выстрела на 2D-холст ----------
 var LZ={st:0,r:null,sc:null,cam:null,pv:null,beam:null,rings:[],flare:null,bg:null,fg:null};
@@ -581,6 +599,12 @@ function ldgTick(now){
   if(!LDG.el){var st=document.createElement('style');st.textContent='#ldg{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#12304a,#05101c);color:#dff1ff;font:700 15px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}#ldg .ldb{width:min(60vw,260px);height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}#ldg .ldb i{display:block;height:100%;width:8%;border-radius:9px;background:linear-gradient(90deg,#5ad1ff,#bff0ff);transition:width .35s ease}#ldg small{opacity:.6;font-size:11px;letter-spacing:.1em}';document.head.appendChild(st);
     var e=document.createElement('div');e.id='ldg';e.innerHTML='<div>⚓ Готовим корабли…</div><div class="ldb"><i></i></div><small></small>';document.body.appendChild(e);LDG.el=e}
   LDG.el.querySelector('i').style.width=Math.max(8,Math.round(ok/tot*100))+'%';LDG.el.querySelector('small').textContent=ok+' из '+tot}
+// корпус сидит в воде: сдвиг к линии воды, волнистый срез, тень и пена
+function seaDraw(x,w,tt,si){var Y=SH_*.965,dy=Math.max(-10,Y-w.y),hc=(w.x0+w.x1)/2,hr=Math.max(18,(w.x1-w.x0)/2),i;
+  function wv(px){return Y+Math.sin(px*.07+tt*2.2+si)*1.2+Math.sin(px*.19-tt*3.3)*.6}
+  x.drawImage(r.domElement,0,dy);x.globalCompositeOperation='destination-out';x.beginPath();x.moveTo(0,SH_);for(i=0;i<=SW;i+=8)x.lineTo(i,wv(i));x.lineTo(SW,SH_);x.closePath();x.fill();
+  x.globalCompositeOperation='destination-over';x.save();x.translate(hc,Y+3);x.scale(1,.17);var g=x.createRadialGradient(0,0,hr*.3,0,0,hr*1.35);g.addColorStop(0,'rgba(14,5,4,.75)');g.addColorStop(.6,'rgba(14,5,4,.42)');g.addColorStop(1,'rgba(14,5,4,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,hr*1.35,0,7);x.fill();x.restore();
+  x.globalCompositeOperation='source-over';foamAt(x,hc,hr,wv,tt+si*3,.35,'255,226,206')}
 function frame(now){ldgTick(now);
  requestAnimationFrame(frame);
  if(!window.D3H)return;
@@ -605,7 +629,11 @@ function frame(now){ldgTick(now);
   slots.forEach(function(o){if(o!==d)for(var k3 in o.inst)o.inst[k3].g.visible=false});
   var sz=GL[key].sz,dd=Math.max(sz.y*1.12/(2*TF),sz.z*1.2/(2*TF*SW/SH_));
   cam.position.set(0,Math.sin(.2)*dd,Math.cos(.2)*dd);cam.lookAt(0,sz.y*SM[key].ly,0);
-  r.toneMappingExposure=1.9*.93*(LT[key]||1);  r.render(sc,cam);d.cx.clearRect(0,0,SW,SH_);d.cx.drawImage(r.domElement,0,0);
+  if(d.hp0!=null&&fr<d.hp0)d.hitT=now;d.hp0=fr;var hfl=d.hitT?Math.exp(-(now-d.hitT)/200):0;HF.intensity=SEA3&&hfl>.02?hfl*9/(LT[key]||1):0;
+  r.toneMappingExposure=1.9*.93*(LT[key]||1);  r.render(sc,cam);
+  if(SEA3&&S.wl===undefined&&fr>.99)S.wl=hullLine(r.domElement,SW,SH_);
+  d.cx.globalCompositeOperation='source-over';d.cx.globalAlpha=1;d.cx.clearRect(0,0,SW,SH_);
+  if(SEA3&&S.wl)seaDraw(d.cx,S.wl,tt,si);else d.cx.drawImage(r.domElement,0,0);
   if(d.rx){d.rx.clearRect(0,0,SW,SH_);d.rx.drawImage(d.cv,0,0)}})}
 window.__d3={slots:slots,GL:GL};requestAnimationFrame(frame);
 })();
