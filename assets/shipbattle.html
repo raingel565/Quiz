@@ -202,7 +202,7 @@ var ART={}; // индекс цвета игрока для базового ко
 function baseArt(o,k){if(ART[k]!=null&&window.GLSHIPS){o.rear=GLSHIPS.img('base','rear',ART[k]);o.front=GLSHIPS.img('base','front',ART[k]);o.n='Базовый корабль'}return o}
 function stat(k){var c=CSS[k];if(c)return Object.assign({},SH[k],{n:c.n,man:c.dod,pow:c.pow,fly:c.fly,rear:GLSHIPS.img(c.id,'rear'),front:GLSHIPS.img(c.id,'front')});var l=lvOf(k);return baseArt(Object.assign({},SH[k],{man:MAN[l.dod],pow:POW[l.pow],fly:FLY[l.spd]}),k)}
 function pS(k){return NAMES[k]||(k===me?'И1':'И2')}
-function mkBoss(i){var o=Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]}),qq=new URLSearchParams(location.search),es=qq.get('es');
+function mkBoss(i){var o=Object.assign({},BOSS[i],{front:SH[foe].front,rear:SH[foe].rear,idx:i,fly:FLY[BOSS[i].spd]}),qq=new URLSearchParams(location.search),es=qq.get('es'),bk=Math.max(.3,Math.min(1,+qq.get('bk')||1));if(bk<1){o.hp*=bk;o.dk=bk} // bk — ослабленный хранитель: меньше прочности и урона
  // дуэль с ботом из основной игры: враг выглядит как корабль самого бота и носит его имя (сложность — по уровню бота)
  if(es&&window.GLSHIPS&&GLSHIPS.get(es)&&GLSHIPS.get(es).art){var ec=qq.get('ec'),cc=es==='base'&&ec!=null&&ec!==''?(+ec)%6:null;o.front=GLSHIPS.img(es,'front',cc);o.rear=GLSHIPS.img(es,'rear',cc);if(qq.get('en'))o.n=qq.get('en').slice(0,18);
   // показатели врага — только от его корабля (мощность, уклонение, скорость снаряда, прочность); от босса остаётся лишь «характер» ИИ (точность, задержка)
@@ -238,7 +238,7 @@ function applyAll(){foe=me==='r'?'g':'r';A=stat(me);
  var ie=new Image();ie.onload=function(){ew=eh*ie.naturalWidth/ie.naturalHeight};ie.src=B.front;drawSel();
  say(mode==='hot'?'Один телефон: игроки по очереди стреляют вслепую и уклоняются от записанных выстрелов. «К бою»':'Операция «Рубеж»: бой с боссом Рубежа. Через 8 раундов побеждает тот, у кого больше прочности. «К бою»'.replace(MINI?'Операция «Рубеж»: бой с боссом Рубежа':'~~','Морская дуэль: бой с кораблём Рубежа'))}
 function dmgOf(d,who){ // d = расстояние от центра в долях HW; возврат [урон, текст]
- var m=.7+who.pow*.15;if(d<.3)return[Math.round(10*m),'Центр'];if(d<.65)return[Math.round(5*m),'Борт'];if(d<1)return[Math.round(2*m),'Касание'];return[0,'Мимо']}
+ var m=(.7+who.pow*.15)*(who.dk||1);if(d<.3)return[Math.round(10*m),'Центр'];if(d<.65)return[Math.round(5*m),'Борт'];if(d<1)return[Math.round(2*m),'Касание'];return[0,'Мимо']}
 function fl(txt,x,y){var e=document.createElement('div');e.className='fl';e.textContent=txt;e.style.left=(x-20)+'px';e.style.top=y+'px';ar.appendChild(e);setTimeout(function(){e.remove()},1100)}
 (function(){var i=new Image();i.src='race/explosion.webp'})();
 function fx(cls,x,y){var e=document.createElement('div'),ms=700;if(cls==='ex'){var z=Math.round(W*.21);e.className='exv';e.style.width=e.style.height=z+'px';e.style.left=(x-z/2)+'px';e.style.top=(y-z*.7)+'px';ms=900}else{e.className=cls;e.style.left=x+'px';e.style.top=y+'px'}ar.appendChild(e);setTimeout(function(){e.remove()},ms)}
