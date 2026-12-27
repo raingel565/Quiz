@@ -1441,6 +1441,36 @@ body.console.ingame #side{min-height:0;overflow-y:auto;overscroll-behavior:conta
 /* консоль на ТВ: мелкий шрифт плохо читается — правая колонка и верхняя панель крупнее (?fs=1 — как раньше, ?fs=1.5 — ещё крупнее) */
 body.console.ingame #side,body.console.ingame #top{zoom:var(--cfs,1.3)}
 body.console .m-pl{display:none!important}
+/* ТВ-вид партии (консоль, широкий экран): палуба на всю высоту, крупный текст, пассивки названиями, описания — в окне «Мои карты» (откат: ?tvx=0 или localStorage.tvx=0) */
+@media(min-width:1200px){
+body.tvx.ingame main{grid-template-columns:minmax(0,1fr) clamp(400px,24.5vw,620px);gap:12px;align-items:stretch}
+body.tvx.ingame #mapwrap.dk{align-self:stretch;display:flex;min-height:0;padding:0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;box-shadow:none!important;background:transparent!important;overflow:hidden}
+body.tvx.ingame #mapwrap.dk #deck{flex:1;height:100%;min-height:0;border-radius:15px}
+body.tvx.ingame #side .bt{font-size:12px}
+body.tvx.ingame #side .bt em,body.tvx.ingame #side .chip,body.tvx.ingame #side .small{font-size:12.5px}
+body.tvx.ingame #side .btn.act{font-size:12.5px;line-height:1.2}body.tvx.ingame #side .btn.act *{font-size:inherit}
+body.tvx.ingame #side .pr1 .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.tvx.ingame #side .mc-t b{font-size:13.5px}body.tvx.ingame #side .mc-d{font-size:12.5px;line-height:1.35}
+body.tvx.ingame #side .pc small{font-size:11.5px}
+body.tvx.ingame .m-inv .invst .chip{height:28px}
+body.tvx.ingame .m-inv .pcs{display:flex;flex-wrap:nowrap;gap:5px}body.tvx.ingame .m-inv .pcs .pc{flex:0 1 38px;min-width:0;width:auto;height:46px}
+body.tvx.ingame .m-inv .invst{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}body.tvx.ingame #side .blk{padding-top:7px;padding-bottom:8px}
+body.tvx.ingame .endfab{position:static!important;width:100%;height:42px!important;margin-top:8px;font-size:13px!important;justify-content:center;box-shadow:none!important}
+body.tvx.ingame #top .tp-r .logbtn{align-items:center;line-height:1}
+body.tvx.ingame #side .dealb{height:auto!important;margin:0;align-self:stretch;width:100%!important}
+body.tvx.ingame .m-inv .tkb.none>:not(.bt){display:none}body.tvx.ingame .m-inv .tkb.none .bt{margin:0}
+body.tvx.ingame .tvmore{text-align:center}
+body.tvx.ingame #deck .dklb{font-size:18px}body.tvx.ingame #deck .dklb *{font-size:15px}
+body.tvx.ingame #deck .dkcur{font-size:17px}
+}
+.tvps{display:flex;flex-wrap:wrap;gap:6px}.tvps span{padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.06);font-size:12.5px;font-weight:600;line-height:1.2}
+.tvps span.ab{background:rgba(82,182,225,.18)}.tvps span.off{opacity:.5}
+.tvmore{width:100%;justify-content:center;font-size:12.5px!important;min-height:34px}.console .m-inv>.tvmore{order:3}
+#tvinv{z-index:9000}#tvinv .modal{width:min(1240px,94vw);max-width:none;max-height:90vh;overflow:auto;padding:18px 20px}
+#tvinv .tvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#tvinv h2{font-size:22px;margin:0}
+#tvinv h3{font-size:14px;margin:14px 0 8px;opacity:.65;font-weight:600}
+#tvinv .tvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+#tvinv .tvc{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.055)}#tvinv .tvc b{display:block;font-size:17px;margin-bottom:3px}#tvinv .tvc p{margin:0;font-size:16px;line-height:1.35;opacity:.82}
 /* V164: сделки и охотники */
 .dealb{height:28px!important;min-height:0!important;padding:0 10px!important;font-size:12.5px!important;margin-top:4px;align-self:flex-start;width:auto!important}
 .dealm .dk{display:flex;flex-wrap:wrap;gap:6px}.dealm .dk .btn.on{background:#52b6e1;color:#071f28}
@@ -2145,7 +2175,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N390</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N391</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/duel-scene.js?v=25"></script>
@@ -2775,7 +2805,7 @@ function newGame(cfg){
   log('Игра началась. Первым ходит '+pname(G.players[G.cur])+'.');
   UI.viewer=-1;UI.pp={};UI.nav=null;UI.navs={};
   beginTurn();
-  if(!window.__nor&&!window.__rep)setTimeout(()=>{try{toastPush('👆👆 Двойной тап по палубе — пропустить заставку погоды')}catch(e){}},2500);
+  if(!window.__nor&&!window.__rep&&!DK_CONS)setTimeout(()=>{try{toastPush('👆👆 Двойной тап по палубе — пропустить заставку погоды')}catch(e){}},2500);
 }
 // ---------- helpers ----------
 function pay(p,n){p.berries-=n}
@@ -5808,8 +5838,9 @@ function sideHtml(){
       const B=([a,i],cl)=>'<button class="btn act'+(cl||'')+'" data-a="'+i+'"'+(a.dis?' disabled':'')+'>'+actLbl(a.label)+'</button>';
       const mv=all.filter(([a])=>a.g==='move'),oth=all.filter(([a])=>a.g!=='move'&&a.g!=='end'&&!(ABL&&a.g==='fire')),en=all.filter(([a])=>a.g==='end');
       if(mv.length)h+='<div class="blk g-move"><div class="bt">Куда плыть</div><div class="mrow">'+mv.map(x=>B(x)).join('')+'</div></div>';
-      if(oth.length)h+='<div class="blk g-acts"><div class="mgrid">'+oth.map(x=>B(x,' k-'+x[0].g)).join('')+'</div></div>';
-      if(document.body.classList.contains('console')&&dealCan()>=0&&!G.coop){const dl=G.players.filter(q=>q.i!==dealCan());if(dl.length)h+='<div class="blk g-deal"><div class="mgrid">'+dl.map(q=>'<button class="btn act dealb" data-deal="'+q.i+'">🤝 Сделка: '+esc(q.name)+'</button>').join('')+'</div></div>'}
+      const dlT=tvWide()&&dealCan()>=0&&!G.coop?G.players.filter(q=>q.i!==dealCan()).map(q=>'<button class="btn act dealb" data-deal="'+q.i+'">🤝 Сделка: '+esc(q.name)+'</button>').join(''):'';
+      if(oth.length||dlT)h+='<div class="blk g-acts"><div class="mgrid">'+oth.map(x=>B(x,' k-'+x[0].g)).join('')+dlT+'</div></div>';
+      if(!tvWide()&&document.body.classList.contains('console')&&dealCan()>=0&&!G.coop){const dl=G.players.filter(q=>q.i!==dealCan());if(dl.length)h+='<div class="blk g-deal"><div class="mgrid">'+dl.map(q=>'<button class="btn act dealb" data-deal="'+q.i+'">🤝 Сделка: '+esc(q.name)+'</button>').join('')+'</div></div>'}
       if(en.length)h+='<button class="endfab'+(G.ap===0?' hot':'')+'" data-a="'+en[0][1]+'"'+(en[0][0].dis?' disabled':'')+' aria-label="Закончить ход" title="Закончить ход"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/></svg><span>Конец хода</span></button>';
     }else
     for(const g of Object.keys(groups)){
@@ -5842,7 +5873,7 @@ function handHtml(p){
     m+='<div class="invst"><span class="chip gold"><i class="coin"></i>'+p.berries+' Б</span><span class="chip">Флаги '+flagCount(p)+'/4</span>'+(outOf(p)?'<span class="chip">🏰 '+esc(locName(outOf(p)))+(ponStored(p)?' · 🗿'+ponStored(p):'')+'</span>':'')+(p.ch==='smoker'?'<span class="chip">⚓ Улики '+(p.cpon||[]).length+' · на базах '+vaultCount()+'/3</span>':'<span class="chip">Первоисточники '+p.pon.length+'</span>')+'<span class="chip">Карты '+(p.atk.length+p.pas.length+p.tre.length)+'</span><span class="chip">⚔ Атака '+st.A+'</span><span class="chip">🛡 Уклонение '+st.U+'</span></div>';
     m+='<div class="blk"><div class="bt">Карты атаки <em>'+p.atk.length+'/10</em></div><div class="pcs">'+(Object.keys(cnt).length?Object.keys(cnt).sort((a,b)=>a-b).map(v=>'<div class="pc"><b>'+v+'</b><small>×'+cnt[v]+'</small></div>').join(''):'<span class="small">нет карт</span>')+'</div></div>';
     const cg=(t,d,cl)=>'<div class="mgc'+(cl||'')+'"><b>'+esc(t)+'</b>'+dmore(d,'span','mgd')+'</div>';
-    m+='<div class="blk"><div class="bt">Способность и пассивки <em>'+p.pas.length+'/10</em></div><div class="mgcs">'+cg(CH[p.ch].n,CH[p.ch].d,' ab')+p.pas.map(c=>cg(PAS[c.key].n,PAS[c.key].d)).join('')+'</div></div>';
+    if(tvWide())m+='<div class="blk"><div class="bt">Способность и пассивки <em>'+p.pas.length+'/10</em></div><div class="tvps"><span class="ab">'+esc(CH[p.ch].n)+'</span>'+p.pas.map(c=>'<span>'+esc(PAS[c.key].n)+'</span>').join('')+'</div></div>';else m+='<div class="blk"><div class="bt">Способность и пассивки <em>'+p.pas.length+'/10</em></div><div class="mgcs">'+cg(CH[p.ch].n,CH[p.ch].d,' ab')+p.pas.map(c=>cg(PAS[c.key].n,PAS[c.key].d)).join('')+'</div></div>';
     h0=m;
   }
   let h='<div class="card hand pr2"><div class="hdr"><span class="avw big" style="--pc:'+p.color+'">'+av(p.ch)+'</span><div style="flex:1"><h3><span class="pn">2</span>Рука: '+esc(p.name)+'</h3><div class="small">'+esc(CH[p.ch].n)+'</div></div><div class="bal"><i class="coin"></i><b>'+p.berries+'</b><span>Токены</span></div></div>';
@@ -5851,11 +5882,13 @@ function handHtml(p){
   h+='<div class="blk"><div class="bt">Карты атаки <em>'+p.atk.length+'/10</em></div><div class="pcs">'+(Object.keys(cnt).length?Object.keys(cnt).sort((a,b)=>a-b).map(v=>'<div class="pc"><b>'+v+'</b><small>×'+cnt[v]+'</small></div>').join(''):'<span class="small">нет карт</span>')+'</div></div>';
   h+='<div class="blk"><div class="bt">Пассивные способности <em>'+p.pas.length+'/10</em></div>'+(p.pas.length?p.pas.map(c=>mc(PAS[c.key].n,PAS[c.key].d)).join(''):'<span class="small">нет карт</span>')+'</div>';
   if(h0)h=h0;
+  if(tvWide()){if(p.tre.length)h+='<div class="blk"><div class="bt">Сокровища <em>'+p.tre.length+'/3</em></div><div class="tvps">'+p.tre.map(c=>'<span'+(activeC(c)?'':' class="off"')+'>'+esc(TRE[c.key].n)+'</span>').join('')+'</div></div>';h+='<button class="btn tvmore" data-tvinv="'+p.i+'">Мои карты и корабль</button>'}else{
   h+='<div class="blk"><div class="bt">Сокровища <em>'+p.tre.length+'/3</em></div>'+(p.tre.length?p.tre.map(c=>mc(TRE[c.key].n,TRE[c.key].d,activeC(c)?'':'не активна')).join(''):'<span class="small">нет карт</span>')+'</div>';
   h+='<div class="blk"><div class="bt">Корабль</div>'+mc(shipName(shipOf(p)),shipInfo(p))+'</div>';
+  }
   const tk=[p.task&&['Задание',p.task],p.etask&&['Ивент',p.etask]].filter(Boolean);
-  h+='<div class="blk tkb"><div class="bt">Задания'+(G.tb?': <em>'+Math.min(5,p.td|0)+' из 5'+(p.mile===2?' ✓':'')+'</em>':'')+'</div>'+(tk.length?tk.map(([n,t])=>(t.def.k==='world'&&t.target?'<div data-wroll="'+p.i+'" style="cursor:pointer">'+mc(n+': '+t.def.t,t.def.d+(t.def.rt?' · награда: '+t.def.rt:''),'🎲 выпало '+t.target)+'<div class="small" style="padding:0 4px 6px">Нужны 2 флага на локациях №'+t.target+' в двух морях. Нажмите, чтобы показать бросок ещё раз.</div></div>':mc(n+': '+t.def.t,t.def.d+(t.target?' (цель №'+t.target+')':'')+(t.def.rt?' · награда: '+t.def.rt:'')+(t.paid?' [куб сброшен]':'')+(t.moved?' [Рексус переместился]':'')))).join(''):'<span class="small">нет активного задания</span>')+'</div>';
-  h+='<div class="small" style="padding:2px 4px">Особые ходы: нажмите на соседнюю локацию на карте.</div></div>';
+  h+='<div class="blk tkb'+(tk.length?'':' none')+'"><div class="bt">Задания'+(G.tb?': <em>'+Math.min(5,p.td|0)+' из 5'+(p.mile===2?' ✓':'')+'</em>':'')+'</div>'+(tk.length?tk.map(([n,t])=>(t.def.k==='world'&&t.target?'<div data-wroll="'+p.i+'" style="cursor:pointer">'+mc(n+': '+t.def.t,t.def.d+(t.def.rt?' · награда: '+t.def.rt:''),'🎲 выпало '+t.target)+'<div class="small" style="padding:0 4px 6px">Нужны 2 флага на локациях №'+t.target+' в двух морях. Нажмите, чтобы показать бросок ещё раз.</div></div>':mc(n+': '+t.def.t,t.def.d+(t.target?' (цель №'+t.target+')':'')+(t.def.rt?' · награда: '+t.def.rt:'')+(t.paid?' [куб сброшен]':'')+(t.moved?' [Рексус переместился]':'')))).join(''):'<span class="small">нет активного задания</span>')+'</div>';
+  h+=(tvWide()?'':'<div class="small" style="padding:2px 4px">Особые ходы: нажмите на соседнюю локацию на карте.</div>')+'</div>';
   return h;
 }
 function curtainHtml(need){
@@ -6951,6 +6984,21 @@ function smokerSees(){const sm=G.players.find(q=>q.ch==='smoker');if(!sm)return 
 const DK_BG={kw:.4,still:.4037,storm:.4037,aqua:.4262,buster:.4425,belt:.3785,tarai:.44};
 /* консоль (?console=1): горизонтальные фоны 2576×1449, hf — доля высоты, где горизонт */
 const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={belt:.378,still:.4389,storm:.405,aqua:.4438,buster:.5066,tarai:.6294};
+// ТВ-вид партии: см. CSS body.tvx (откат: ?tvx=0 или localStorage.tvx=0)
+const TVX=DK_CONS&&!/[?&]tvx=0/.test(location.search)&&(()=>{try{return localStorage.getItem('tvx')!=='0'}catch(e){return true}})();
+if(TVX)document.body.classList.add('tvx');
+const tvWide=()=>TVX&&innerWidth>=1200;
+function tvInvOpen(i){
+  const p=G&&G.players[i];if(!p)return;tvInvClose();
+  const c=(n,d,off)=>'<div class="tvc"><b>'+esc(n)+(off?' · не активна':'')+'</b><p>'+esc(d||'')+'</p></div>',sec=(t,l)=>l.length?'<h3>'+t+'</h3><div class="tvg">'+l.join('')+'</div>':'';
+  const o=document.createElement('div');o.className='ov';o.id='tvinv';
+  o.innerHTML='<div class="modal"><div class="tvh"><h2>Мои карты</h2><button class="btn" data-tvclose>Закрыть</button></div>'
+    +sec('Способность',[c(CH[p.ch].n,CH[p.ch].d)])+sec('Пассивки · '+p.pas.length+' из 10',p.pas.map(x=>c(PAS[x.key].n,PAS[x.key].d)))
+    +sec('Сокровища · '+p.tre.length+' из 3',p.tre.map(x=>c(TRE[x.key].n,TRE[x.key].d,!activeC(x))))+sec('Корабль',[c(shipName(shipOf(p)),shipInfo(p))])+'</div>';
+  document.body.appendChild(o);
+}
+function tvInvClose(){const o=document.getElementById('tvinv');if(o)o.remove()}
+document.addEventListener('click',e=>{const t=e.target,b=t.closest&&t.closest('[data-tvinv]');if(b){tvInvOpen(+b.dataset.tvinv);return}if(t.id==='tvinv'||(t.closest&&t.closest('[data-tvclose]')))tvInvClose()});
 // консоль: правая колонка сама подбирает масштаб, чтобы влезть в экран без прокрутки (откат: ?sidefit=0 или localStorage.sidefit=0)
 if(DK_CONS&&!/[?&]sidefit=0/.test(location.search)&&(()=>{try{return localStorage.getItem('sidefit')!=='0'}catch(e){return true}})()){
   let raf=0,busy=false;
