@@ -1,6 +1,7 @@
 // Живая 3D-модель корабля игрока на палубе (основная игра, ход игрока): базовый и все купленные корабли.
 // index.html кладёт в .dkship <canvas class="dk3d" data-ship="id" data-col="0..5">; здесь рисуем туда модель.
 // Если WebGL/модель недоступны или включён «эко» — остаётся обычная картинка (canvas скрыт).
+import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const COL=[[1.9,.8,.7],[.7,1.1,2.1],[2.1,1.6,.45],[1.35,.8,2],[.65,1.6,1.3],[1.9,.9,1.3]]; // красный, синий, жёлтый, фиолетовый, зелёный, розовый
@@ -39,7 +40,7 @@ function init(){
     sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffe8d0,0x5a6a9a,2.2));
     const k=new THREE.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);
     const f=new THREE.DirectionalLight(0x8fb4e8,1.2);f.position.set(-4,2,3);sc.add(f);const cf=new THREE.DirectionalLight(0xfff0e0,2);cf.position.set(0,3,6);sc.add(cf);
-    cam=new THREE.PerspectiveCamera(24,400/779,.1,100);LD=new GLTFLoader();
+    addEnv(THREE,R,sc,{hor:0xe0966a,top:0x3c4a78,sea:0x101c30,sun:0xffc890,dir:[.5,.45,-.8],k:.75,hemi:.65});cam=new THREE.PerspectiveCamera(24,400/779,.1,100);LD=new GLTFLoader();
   }catch(e){D.fail=true;window.DK3DFAIL=1}
 }
 function load(id){

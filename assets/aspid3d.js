@@ -1,5 +1,6 @@
 // Живой 3D-Аспид на палубе (вместо картинки seaking.webp): поднимается из воды по пояс, качается и поводит головой.
 // index.html кладёт в .dkmon <canvas class="dkasp">; без WebGL/модели остаётся картинка.
+import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 let R,sc,cam,LD,S=null,raf=0,last=0,fail=false;
@@ -12,7 +13,7 @@ function init(){
     R.localClippingEnabled=true;sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xd8f4f2,0x2a4a5a,1.6));
     const k=new THREE.DirectionalLight(0xffe2c0,2.8);k.position.set(3,4,3);sc.add(k);
     const f=new THREE.DirectionalLight(0x8fb4e8,1.1);f.position.set(-4,2,-2);sc.add(f);
-    cam=new THREE.PerspectiveCamera(24,1,.1,100);LD=new GLTFLoader();
+    addEnv(THREE,R,sc,{hor:0xd0a888,top:0x34506c,sea:0x0c2028,sun:0xffe2c0,dir:[.5,.6,.5],k:.7,hemi:.7});cam=new THREE.PerspectiveCamera(24,1,.1,100);LD=new GLTFLoader();
   }catch(e){fail=true}
 }
 function load(){
