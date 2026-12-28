@@ -35,6 +35,17 @@ void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  foam+=(core*smoothstep(.34,.68,n2)*.95+arm*smoothstep(.3,.6,n2+.2))*(.3+.7*uS);
  foam=clamp(foam,0.,1.);
  gl_FragColor=vec4(vec3(.8,.9,.97),foam*.6);}`;
+// вымпел в цвете игрока на верхушке мачты: у купленных кораблей паруса свои, иначе не понять, чей он. Базовому не нужен — у него цветной парус. Откат: ?vym=0 или localStorage vym=0
+const VYM=(()=>{try{return !(/[?&]vym=0/.test(location.search)||localStorage.getItem('vym')==='0')}catch(e){return true}})(),VC=['#e0301f','#2f74ff','#ffb814','#8a40f0','#12b37c','#f247a8'];
+function pennant(pv,model){
+  pv.updateMatrixWorld(true);const iv=pv.matrixWorld.clone().invert(),v=new THREE.Vector3(),t=new THREE.Vector3(0,-9,0);
+  model.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,m=iv.clone().multiply(o.matrixWorld);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);if(v.y>t.y)t.copy(v)}});
+  const L=.36,H=.17,g=new THREE.PlaneGeometry(L,H,18,4),q=g.attributes.position;for(let i=0;i<q.count;i++){const k=q.getX(i)/L+.5,y=q.getY(i);q.setXYZ(i,k*L,y*(1-.28*k),k)} // z хранит долю длины
+  const f=new THREE.Mesh(g,new THREE.ShaderMaterial({side:THREE.DoubleSide,transparent:true,uniforms:{uT:{value:0},uC:{value:new THREE.Color()}},
+    vertexShader:'uniform float uT;varying vec2 k;varying float s;void main(){float a=position.z,w=a*9.-uT*6.5;k=vec2(a,position.y/'+(H/2).toFixed(4)+'/(1.-.28*a));s=cos(w);vec3 p=vec3(-position.x*.25+sin(w)*.035*a,position.y+sin(w*.8+1.)*.016*a-.03*a*a,-position.x);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+    fragmentShader:'uniform vec3 uC;varying vec2 k;varying float s;void main(){if(k.x>1.-.24*(1.-abs(k.y)))discard;float e=smoothstep(.80,.9,abs(k.y));vec3 c=uC*(.86+.24*s*min(1.,k.x*3.));c=mix(c,c*.62,e);gl_FragColor=vec4(c,1.);}'}));
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.007,.009,.26,6),new THREE.MeshBasicMaterial({color:0x2a211c,toneMapped:false}));
+  const n=new THREE.Group();f.position.y=-H/2-.012;pole.position.y=-.13;n.add(f,pole);n.position.copy(t);n.visible=false;pv.add(n);return{n,f}}
 function init(){
   try{
     R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;
@@ -57,6 +68,7 @@ function load(id){
     const fv=FOAMV[id]||[Math.min(.5,(hb.max.z-hb.min.z)/2*.82),YW[id]!=null?YW[id]:hb.min.y+(hb.max.y-hb.min.y)*(FRAC[id]||.30)-c.y];
     const foam=new THREE.Mesh(new THREE.PlaneGeometry(5,3.4),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{NZ:{value:NZT},uT:{value:0},uS:{value:.18},uB:{value:fv[0]}}}));
     foam.rotation.x=-Math.PI/2;foam.position.set(.85,fv[1],0);foam.renderOrder=2;pv.add(foam);
+    if(VYM&&id!=='base')m.vym=pennant(pv,model);
     Object.assign(m,{model,pv,mg,foam,yw:fv[1],ready:true});
   },undefined,()=>{m.fail=true;m.ready=false;if(id==='base')window.DK3DFAIL=1});
 }
@@ -102,6 +114,7 @@ function draw(cv,now){
   const id=cv.dataset.ship||'base',m=M[id];if(!m||!m.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
   const col=COL[(+cv.dataset.col||0)%6];if(m.mat){m.mat.color.setRGB(col[0]*1.35,col[1]*1.35,col[2]*1.35);m.mat.emissive.setRGB(col[0]*.05,col[1]*.05,col[2]*.05)}
+  if(m.vym){const u=m.vym.f.material.uniforms;m.vym.n.visible=true;const h=parseInt(VC[(+cv.dataset.col||0)%6].slice(1),16);u.uC.value.setRGB((h>>16)/255,(h>>8&255)/255,(h&255)/255,THREE.LinearSRGBColorSpace);u.uT.value=(now-D.t0)/1000}
   const t=(now-D.t0)/1000;let yaw=0,u=.18;if(SAIL){const q=(now-SAIL.t0)/SAIL.dur;if(q>=1){SAIL=null}else if(SAIL.fn){const c=Math.max(0,q);u=.18+.82*Math.pow(Math.sin(Math.PI*c),.6);yaw=SAIL.fn(c)}else{u=.18+.82*Math.pow(Math.sin(Math.PI*Math.max(0,q)),.6);const e=Math.min(1,Math.max(0,q)/.3);yaw=SAIL.yaw*e*e*(3-2*e)}} // при плавании к острову корабль разворачивается носом к цели
   const zk=1+Math.min(.8,Math.abs(yaw)*1.1);frame(m,w,h,zk);cv.style.scale=zk>1.001?zk.toFixed(3):''; // боком корабль длиннее кадра: камеру отодвигаем, холст растягиваем обратно
   m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;

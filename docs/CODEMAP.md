@@ -114,7 +114,7 @@ backStep:9076, saveWrite:9243, saveClear:9244, saveBegin:9245, saveMove:9246, re
 - `assets/col.html` (21 стр.) 
 - `assets/conlobby.js` (136 стр.) U:8, setU:9, mk:89, take:90, build:93, arrange:122, start:130
 - `assets/conmenu.js` (118 стр.) txt:36, esc:37, splitCost:38, acts:39, infos:47, islandActs:53, items:61, pos:67, paint:71, can:87, openM:88, closeM:89
-- `assets/deck3d.js` (124 стр.) init:38, load:48, points:64, frame:68, dkPhys:82, mirror:91, drawMirror:97, draw:101, loop:116
+- `assets/deck3d.js` (137 стр.) pennant:40, init:49, load:59, points:76, frame:80, dkPhys:94, mirror:103, drawMirror:109, draw:113, loop:129
 - `assets/duel-scene.js` (1264 стр.) hitstop:58, frame:59, startClock:61, stopClock:62, run:65, lagAng:70, mix:94, solve:95, bone:112, circ:114, attachSword:155, el:164, burst:165, ring:167, flash:168, shake:169, hitFx:170, tdot:347, flyer:348, boom:354, cutAt:355, bolt:356, hearts:372, cloud:373, sphere:375, legFlame:377, stretchArm:381, rubberArms:386, zap:561, cloud2:563, bladeFollow:565, crackTo:567, groundRings:571, attachCrown:722, legFlameC:759, bodyFlame:764, shade:766, shadeIn:768, shadeOut:769, bodyAura:824
 - `assets/duelrocks.js` (116 стр.) noiseTex:10, rockGeo:19, plankGeo:27, sailGeo:28, buildRock:31, buildWreck:35, mat:55, start:82, step:100
 - `assets/env3d.js` (12 стр.) 
