@@ -46,6 +46,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import '../neon.js?v=3';
+import {U as RXU,sculpt as rexSculpt} from '../rexlook.js?v=1';
 import {Sea,SEA_VS,seaGrid} from '../sea3d.js?v=1';
 import {BoomFX,BOOM,boomOn} from '../boomfx.js?v=2';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -554,6 +555,8 @@ function vmUpd(dt){if(!vm.ok||!dt)return;const m=gun.m,a=gun.a[m],p=gun.p[m];
   VMH.color.copy(HEMI.color);VMH.groundColor.copy(HEMI.groundColor);VMH.intensity=HEMI.intensity;VMD.color.copy(sun.color);VMD.intensity=sun.intensity}
 /* Рексус: огромный (в 5 раз больше корабля), стоит по грудь в воде, шагает на месте и поворачивается за кораблём; ?rex=0 — выключить, ?rexflip=1 — развернуть */
 let REXO=null;const REXK=CFG.shipLen*5;
+/* объёмный Рексус, как на палубе: рельеф, затенение, контровой край от солнца и настоящие тени на самом себе. Откат: ?rexl=0 или localStorage rexl=0; тени отдельно ?rexsh=0/1 (на телефоне выключены) */
+const REXL=(()=>{try{const q=Q.get('rexl');return q!=null?q!=='0':localStorage.getItem('rexl')!=='0'}catch(e){return true}})(),REXSH=REXL&&(Q.get('rexsh')!=null?Q.get('rexsh')!=='0':!TOUCH);
 if(Q.get('rex')!=='0')new LGLTF().load('../deck/rex_parts.glb',g=>{try{
   const model=g.scene;model.updateMatrixWorld(true);const byN={};model.traverse(o=>{if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
   const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
@@ -562,14 +565,20 @@ if(Q.get('rex')!=='0')new LGLTF().load('../deck/rex_parts.glb',g=>{try{
   const top=bb=>new T.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.03,(bb.min.z+bb.max.z)/2);
   const L={legL:mk(0,top),legR:mk(3,top),arm:mk(2,top),tail:mk(1,bb=>new T.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-.06,bb.max.z-.16)),head:mk(5,bb=>new T.Vector3((bb.min.x+bb.max.x)/2,bb.min.y+.12,bb.min.z+.02))};
   [4,6].forEach(n=>{const o=byN[n];o.removeFromParent();body.add(o)});
-  body.position.sub(c);body.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.setRGB(.8,1.15,1.1)}});
-  const k=REXK/sz.y;root.scale.setScalar(k);const y0=b.min.y-c.y;
-  const holder=new T.Group();holder.add(root);root.position.y=-y0*k-k*.2; // ноги по колено в воде
+  body.position.sub(c);const k=REXK/sz.y,rexMt=[];
+  body.traverse(o=>{if(!o.isMesh)return;const m=o.material=REXL?rexSculpt(o.material.clone()):o.material.clone();if(!REXL){m.color.setRGB(.8,1.15,1.1);return}rexMt.push(m);if(m.normalScale)m.normalScale.set(1.15,1.15);m.metalness=.18;m.roughness=1;if(REXSH){m.shadowSide=T.DoubleSide;o.castShadow=o.receiveShadow=true}});
+  if(REXL){RXU.uBs.value=k;RXU.uYb.value.set(-k*.03,k*.52);RXU.uHz.value.set(0,0,0,0)}
+  if(REXSH){R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;sun.castShadow=true;const w=sun.shadow;w.mapSize.set(1024,1024);w.bias=-.0012;w.normalBias=k*.014;w.radius=3;const q=w.camera;q.left=q.bottom=-k*1.15;q.right=q.top=k*1.15;q.near=k*.5;q.far=k*6;q.updateProjectionMatrix();sc.add(sun.target)}
+  root.scale.setScalar(k);const y0=b.min.y-c.y;
+  const holder=new T.Group();holder.add(root);root.position.y=-y0*k-k*(REXL?.1:.2); // обе лапы видны, вода чуть выше щиколотки
   holder.position.set(110,0,260);sc.add(holder);
   const rings=[0,1].map(()=>{const m=new T.Mesh(new T.RingGeometry(.7,1,32).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false}));m.position.y=.25;sc.add(m);return m});
-  REXO=window.__rex={holder,root,body,L,k,rings,ph:0,yaw:null,r:Math.max(sz.x,sz.z)*k*.28,sz};
+  REXO=window.__rex={mt:rexMt,holder,root,body,L,k,rings,ph:0,yaw:null,r:Math.max(sz.x,sz.z)*k*.28,sz};
   OB.push({pos:holder.position,r:REXO.r,m:holder});
 }catch(e){console.error('rex',e.message)}},undefined,()=>{});
+/* свет для Рексуса после того, как камера и солнце уже на месте: солнце светит с той же стороны, но его карта теней накрывает зверя; тени — через кадр и только вблизи */
+let rexFr=0;const rexRm=new T.Vector3(.2,.34,.42);function rexLight(){const R0=REXO;if(!REXL||!R0)return;const c=CU.sunCol.value,v=1-LK.storm*.72,g=LK.storm>.5?.55:1.5;const st=LK.storm;RXU.uRm.value.set(c.r,c.g,c.b).multiplyScalar(g*v).addScaledVector(rexRm,st*.8+LK.flash*2);const br=(LKN==='sunset'?1.15:1.3)+st*.6;for(const m of R0.mt)m.color.setRGB(br,br,br);RXU.uRd.value.copy(SUND);if(RXU.uRd.value.y<.25)RXU.uRd.value.y=.25;RXU.uRd.value.normalize();RXU.uTn.value=LKN==='sunset'?1:0;
+  if(!REXSH)return;const p=R0.holder.position,d=Math.hypot(p.x-ship.x,p.z-ship.z);sun.target.position.set(p.x,R0.k*.55,p.z);sun.position.copy(sun.target.position).addScaledVector(LD,R0.k*3);if(d<420&&(++rexFr&1))R.shadowMap.needsUpdate=true}
 const REXF=Q.get('rexflip')==='1'?Math.PI:0,REXSP=+(Q.get('rexsp')||2.5); // скорость шага, ед/с
 function rexUpd(dt){const R0=REXO;if(!R0)return;window.__rexstep=rexUpd;
   const hp=R0.holder.position,L=R0.L;
@@ -582,7 +591,9 @@ function rexUpd(dt){const R0=REXO;if(!R0)return;window.__rexstep=rexUpd;
   L.legL.g.rotation.x=Math.sin(ph)*.3;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.3;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
   L.tail.g.rotation.y=Math.sin(ph*.5-.9)*.09;L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1;L.head.g.rotation.x=Math.sin(ph-.8)*.035;
   R0.body.position.y=-.004+Math.pow(Math.abs(Math.cos(ph)),1.6)*.016;R0.body.rotation.z=Math.sin(ph)*.026;
-  [L.legL,L.legR].forEach((l,i)=>{const r=R0.rings[i],p=R0.body.localToWorld(l.p0.clone());const u=(ph/(Math.PI)+i*.5)%1,sc_=R0.k*(.18+.5*u);r.position.set(p.x,.25,p.z);r.scale.setScalar(sc_);r.material.opacity=.45*(1-u)})}
+  [L.legL,L.legR].forEach((l,i)=>{const r=R0.rings[i],p=R0.body.localToWorld(l.p0.clone());const u=(ph/(Math.PI)+i*.5)%1,sc_=R0.k*(.18+.5*u);r.position.set(p.x,.25,p.z);r.scale.setScalar(sc_);r.material.opacity=.45*(1-u);r.visible=!(REXL&&FOAM.on);
+    // лапа опустилась — круг по воде; пена вокруг лап — в общей карте пены (foamStep)
+    if(REXL){l.fw=p;const dn=Math.cos(ph+i*Math.PI)>0;if(l.dn===false&&dn&&sea&&sp>.6&&Math.hypot(p.x-ship.x,p.z-ship.z)<260)sea.spawnWave(p.x,p.z,.8,46);l.dn=dn}})}
 /* ───── этап «Прорыв»: заплыв по полосам, Канонир расчищает путь и отбивается от преследователей ───── */
 CFG.swim={lanes:5,laneW:14,baseV:34,vInc:2,goal:650,goalInc:220,rowGap:48,mineHp:1,hitRock:5,hitMine:6,z0:3000};
 const SW={obs:[],z0:0,goal:0,v:0,nextZ:0,chT:0};let fadeT=0;
@@ -766,7 +777,8 @@ for(int i=0;i<${F.N};i++){if(i>=cnt)break;vec2 d=w-P[i].xy;float L=P[i].w,W=V[i]
   const L=CFG.shipLen;add(ship.x,ship.z,ship.h+(ship.spd<0?Math.PI:0),L*.94,FOAM.hw||L*.15,Math.min(1,Math.abs(ship.spd)/CFG.vMax*1.05));
   EN.forEach(e=>{const v=dt>0?Math.hypot(e.x-(e._fx==null?e.x:e._fx),e.z-(e._fz==null?e.z:e._fz))/dt:0;e._fx=e.x;e._fz=e.z;e._fs=(e._fs||0)+((Math.min(v,40))-(e._fs||0))*Math.min(1,dt*4);const k=e.boss?1.6:1;add(e.x,e.z,e.h,CFG.enemyLen*.94*k,CFG.enemyLen*.15*k,Math.min(1,e._fs/CFG.vMax*1.1))});
   if(sea)for(const e of sea.I)if(e.on&&e.c>.05&&n<F.N){F.P[n].set(e.x,e.z,0,e.r+5);F.V[n].set(Math.min(1,e.c*.9),e.r,2,0);n++}
-  OB.forEach(o=>add(o.pos.x,o.pos.z,0,o.r*2.05,o.r*1.02,0,1));
+  if(REXL&&REXO)for(const l of[REXO.L.legL,REXO.L.legR])if(l.fw)add(l.fw.x,l.fw.z,0,REXO.k*.36,REXO.k*.18,0,1);
+  OB.forEach(o=>(REXL&&REXO&&o.m===REXO.holder)||add(o.pos.x,o.pos.z,0,o.r*2.05,o.r*1.02,0,1));
   const U=F.u;U.o.value=F.a.texture;U.of.value.set((nx-F.x)/F.A,(nz-F.z)/F.A);U.c.value.set(nx,nz);U.dt.value=dt;U.t.value=tt;U.k.value=j?0:1;U.cnt.value=n;F.x=nx;F.z=nz;
   const ac=R.autoClear,old=R.getRenderTarget();R.setScissorTest(false);R.setRenderTarget(F.b);R.render(F.s,F.cam);R.setRenderTarget(old);R.autoClear=ac;const q=F.a;F.a=F.b;F.b=q;WU.fT.value=F.a.texture;WU.fC.value.set(nx,nz,F.A,1)}
 function mirTune(ms){if(Q.get('mirror')==='1'||document.hidden)return;if(!MIR.on||MIR.q<=0){ /* отражение уже выключено, а кадр всё ещё долгий — убираем bloom, цвет остаётся */ if(POST.bl||POST.vl){MIR.ema+=(Math.min(ms,100)-MIR.ema)*.03;if(MIR.ema>27){if((POST.bad+=ms)>2500)POST.bl=POST.vl=0}else POST.bad=0}return}MIR.t+=ms;if(MIR.t<4000)return;MIR.ema+=(Math.min(ms,100)-MIR.ema)*.03;if(MIR.ema>27){if((MIR.bad+=ms)>2500){MIR.bad=0;MIR.ema=16;MIR.t=1500;MIR.q=MIR.q>.35?.3:0}}else MIR.bad=0}
@@ -852,7 +864,7 @@ function frame(now){
   const back=CFG.shipLen*1.15,up=CFG.shipLen*.5;
   cam.position.set(ship.x-Math.sin(camH)*back,up+(sr?sr.y*.55:waveH(ship.x,ship.z)*.3),ship.z-Math.cos(camH)*back);
   cam.lookAt(ship.x+Math.sin(camH)*CFG.shipLen*.5,3.2,ship.z+Math.cos(camH)*CFG.shipLen*.5);
-  water.position.set(sea?ship.x:Math.round(ship.x/10)*10,0,sea?ship.z:Math.round(ship.z/10)*10);sun.position.set(ship.x+LD.x*100,LD.y*100,ship.z+LD.z*100);sun.target.position.set(ship.x,0,ship.z);
+  water.position.set(sea?ship.x:Math.round(ship.x/10)*10,0,sea?ship.z:Math.round(ship.z/10)*10);sun.position.set(ship.x+LD.x*100,LD.y*100,ship.z+LD.z*100);sun.target.position.set(ship.x,0,ship.z);rexLight();
   camPos();cam.position.x+=(Math.random()-.5)*G.flash*1.2;cam.position.y+=(Math.random()-.5)*G.flash*1.2;
   for(let i=WK.length-1;i>=0;i--){const m=WK[i];m.userData.a+=dt;const k=m.userData.a/2.4;m.scale.setScalar(2.2+k*5);m.material.opacity=.5*(1-k);if(k>=1){sc.remove(m);m.material.dispose();WK.splice(i,1)}}
   // HUD
@@ -870,5 +882,5 @@ function frame(now){
 requestAnimationFrame(frame);
 window.__fs=d=>{tt+=d;foamStep(d)};if(sea&&Q.get('seadbg')==='1'){const rc=new T.Raycaster(),pl=new T.Plane(new T.Vector3(0,1,0),0),hp=new T.Vector3();addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button'))return;const lf=TOUCH||e.clientX<innerWidth/2,w=TOUCH?innerWidth:innerWidth/2;rc.setFromCamera(new T.Vector2(((e.clientX-(lf?0:w))/w)*2-1,1-e.clientY/innerHeight*2),lf?cam:camG);if(rc.ray.intersectPlane(pl,hp))sea.spawnWave(hp.x,hp.z,1.8,40)},true);
   addEventListener('keydown',e=>{const n={Digit1:'calm',Digit2:'choppy',Digit3:'storm'}[e.code];if(n)sea.setPreset(n,4);if(e.code==='Digit4')sea.setWind(sea.wind+60)})}
-window.__coop={sea,SKYU,POST,LK,WU,boom,splash,get BFX(){return BFX},FOAM,MIR,cam,R,sc,lvGrow,lvNow,gameOver,upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
+window.__coop={look:n=>{setLook(n);lookStep(0,true)},sea,SKYU,POST,LK,WU,boom,splash,get BFX(){return BFX},FOAM,MIR,cam,R,sc,lvGrow,lvNow,gameOver,upOpen,upPick,UPS,PU,mkPU,puStep,statueHit,FX,EN,bump,G,SHK,vm,ship,CFG,roles,step,SW,startSwim,endSwim,G,EN,spawnWave,hurt,resetGame,gun,TG,OB,BALLS,shootBall,shootLaser,aimDir,mountPos,get started(){return started},keys};
 </script></body></html>

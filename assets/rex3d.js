@@ -4,6 +4,7 @@ import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import './neon.js?v=3';
+import {U,sculpt} from './rexlook.js?v=1';
 let R,sc,cam,LD,LT={},ENV={},wxk='',S=null,raf=0,last=0,fail=false,skip=0,WL=0;const T0=performance.now();
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 // ---- свет и цвет по погоде. sun — ключевой свет (цвет, сила, откуда), rim — контровой от солнца у горизонта, sky/gnd — рассеянный сверху и снизу, haze — воздух между нами и зверем ----
@@ -16,22 +17,6 @@ const WX={
 WX.tarai=WX.aqua;
 // откат объёмного света: ?rexl=0 или localStorage rexl=0 — прежний ровный мятный цвет без теней и лучей
 const VOL=(()=>{try{return !(/[?&]rexl=0/.test(location.search)||localStorage.getItem('rexl')==='0')}catch(e){return true}})();
-const U={uHz:{value:new THREE.Vector4()},uRm:{value:new THREE.Vector3()},uRd:{value:new THREE.Vector3()},uYb:{value:new THREE.Vector2()},uT:{value:0},uTn:{value:1}};
-// лепка формы: рельеф из текстуры, затенение снизу и в складках, холодные тени и тёплый свет, контровой край, воздух у воды
-function sculpt(m){const ob=m.onBeforeCompile,kk=m.customProgramCacheKey();
-  m.onBeforeCompile=function(sh,re){ob&&ob.call(this,sh,re);Object.assign(sh.uniforms,U);
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform vec4 uHz;uniform vec3 uRm,uRd;uniform vec2 uYb;uniform float uTn;')
-     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-{float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);vec3 g=sign(dt)*(dFdx(l)*r1+dFdy(l)*r2);normal=normalize(max(abs(dt),1e-9)*normal-clamp(g*.016,-abs(dt)*.9,abs(dt)*.9));}`)
-     .replace('#include <lights_physical_fragment>',`{float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,1.12);diffuseColor.rgb*=mix(.78,1.,smoothstep(.02,.20,l))*1.3;}
-#include <lights_physical_fragment>`)
-     .replace('#include <opaque_fragment>',`{vec3 wn=inverseTransformDirection(normal,viewMatrix);float h=smoothstep(uYb.x,uYb.y,vWp.y),ao=mix(.50,1.,h)*mix(.60,1.,smoothstep(-.9,.35,wn.y));outgoingLight=(outgoingLight-totalEmissiveRadiance)*ao;
-float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);outgoingLight+=uRm*pow(1.-nv,3.2)*smoothstep(-.15,.75,dot(wn,uRd))*.55;
-float L=dot(outgoingLight,vec3(.3,.59,.11));outgoingLight*=mix(mix(vec3(1.02,.98,1.),vec3(.80,.86,1.22),uTn),vec3(1.05,1.,.95),smoothstep(.02,.42,L));outgoingLight+=totalEmissiveRadiance*.62;
-outgoingLight=mix(outgoingLight,uHz.rgb,uHz.a*mix(2.3,.75,smoothstep(uYb.x,uYb.x+.42,vWp.y)));}
-#include <opaque_fragment>`)};
-  m.customProgramCacheKey=()=>'rexs-'+kk;m.needsUpdate=true;return m}
 // пена вокруг каждой лапы (вместо прежнего круга-ореола)
 const FS=`precision highp float;varying vec2 vP;uniform float uT;uniform vec3 uF;uniform vec4 uL;float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){float a=0.,d=0.;for(int k=0;k<2;k++){vec2 q=vP-(k==0?uL.xy:uL.zw);float r=length(q*vec2(1.,1.25)),n=ns(q*22.+uT*vec2(.7,.4))*.6+ns(q*47.-uT*.9)*.4,w=.15+.03*sin(uT*1.4+float(k)*2.);a=max(a,smoothstep(.10,.0,abs(r-w)-.02*n)*smoothstep(.34,.62,n+.18*smoothstep(.22,.1,r)));d=max(d,smoothstep(.24,.05,r)*.45);}
