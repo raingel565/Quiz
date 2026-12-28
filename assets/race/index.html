@@ -603,7 +603,8 @@ function beam(sh){var z0=sh.s-A.s;if(z0<-6||z0>ZMAX)return;var p0=sh.me?P0:Math.
   if(sh.me&&ar.animate)ar.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(7px) scale(1.014)',offset:.18},{transform:'translateY(-2px) scale(1.004)',offset:.5},{transform:'none'}],{duration:340,easing:'ease-out'});
   clearTimeout(b.t);b.t=setTimeout(function(){v.style.transition='opacity .3s';v.style.opacity=0},1150);setTimeout(function(){if(v.style.opacity==='0'){b.on=false;try{b.v.pause()}catch(e){}}},1600)}
 // ---------- эффекты ----------
-function boom(x,z,big){var p=proj(z),e=mkEl('ex'),k=sc(p)*(big?1.6:1.15),sz=190*k;e.style.width=e.style.height=sz+'px';e.style.left=(sx(p,x)-sz/2)+'px';e.style.top=(sy(p)-sz*.7)+'px';setTimeout(function(){e.remove()},900)}
+var BMF=null;window.__bm=function(){return BMF};setTimeout(function(){import('../boomfx.js?v=1').then(function(m){if(m.boomOn)BMF=m.overlay(world,400)}).catch(function(){})},1200); /* новые взрывы: boomfx.js; пока не загрузились или ?boom=0 — прежний спрайт */
+function boom(x,z,big){if(BMF){var p1=proj(z),k1=sc(p1)*(big?1.45:1);if(k1>.02)BMF.boom(sx(p1,x),sy(p1)-34*k1,46*k1,big?'big':'hit',sy(p1)+4*k1);return}var p=proj(z),e=mkEl('ex'),k=sc(p)*(big?1.6:1.15),sz=190*k;e.style.width=e.style.height=sz+'px';e.style.left=(sx(p,x)-sz/2)+'px';e.style.top=(sy(p)-sz*.7)+'px';setTimeout(function(){e.remove()},900)}
 function txt(s,x,z){var p=proj(z),e=mkEl('fl');e.textContent=s;e.style.left=(sx(p,x)-20)+'px';e.style.top=(sy(p)-90)+'px';setTimeout(function(){e.remove()},1000)}
 function say(t){var m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(function(){m.style.opacity=0},1800)}
 function hurt(sh,d){if(sh.dead||sh.fin)return;if(sh.kkv!=null)sh.kkv-=1.4+d*.3;sh.hp-=d;

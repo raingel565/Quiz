@@ -108,25 +108,27 @@ backStep:9041, saveWrite:9208, saveClear:9209, saveBegin:9210, saveMove:9211, re
 
 ## Прочие файлы
 
-- `assets/aspid3d.js` (60 стр.) init:9, load:19, draw:39, loop:52
+- `assets/aspid3d.js` (61 стр.) init:10, load:20, draw:40, loop:53
+- `assets/boomfx.js` (88 стр.) 
 - `assets/cine.js` (30 стр.) on:6, tick:13
 - `assets/col.html` (21 стр.) 
 - `assets/conlobby.js` (136 стр.) U:8, setU:9, mk:89, take:90, build:93, arrange:122, start:130
 - `assets/conmenu.js` (118 стр.) txt:36, esc:37, splitCost:38, acts:39, infos:47, islandActs:53, items:61, pos:67, paint:71, can:87, openM:88, closeM:89
 - `assets/deck3d.js` (123 стр.) init:37, load:47, points:63, frame:67, dkPhys:81, mirror:90, drawMirror:96, draw:100, loop:115
 - `assets/duel-scene.js` (1264 стр.) hitstop:58, frame:59, startClock:61, stopClock:62, run:65, lagAng:70, mix:94, solve:95, bone:112, circ:114, attachSword:155, el:164, burst:165, ring:167, flash:168, shake:169, hitFx:170, tdot:347, flyer:348, boom:354, cutAt:355, bolt:356, hearts:372, cloud:373, sphere:375, legFlame:377, stretchArm:381, rubberArms:386, zap:561, cloud2:563, bladeFollow:565, crackTo:567, groundRings:571, attachCrown:722, legFlameC:759, bodyFlame:764, shade:766, shadeIn:768, shadeOut:769, bodyAura:824
+- `assets/duelrocks.js` (116 стр.) noiseTex:10, rockGeo:19, plankGeo:27, sailGeo:28, buildRock:31, buildWreck:35, mat:55, start:82, step:100
 - `assets/env3d.js` (12 стр.) 
-- `assets/neon.js` (57 стр.) patch:24
+- `assets/neon.js` (62 стр.) patch:28
 - `assets/netcheck.html` (45 стр.) one:18, gl:27, eco:33
 - `assets/pad.js` (299 стр.) scrollAnc:20, vis:29, mnuOpen:47, cands:48, ocBuild:57, ocTick:67, ocOff:74, islandImg:75, zoneOf:84, zOn:85, zIn:86, zFirst:87, zEnter:88, zHint:89, zCycle:90, show:92, move:104, sig:156, find:162, ok:168, skip:182, back:188, kbOk:227, labels:228, gameFrame:233, toGame:235, padGame:236, poll:248, pr:255, edge:266, relax:290, padToast:293
 - `assets/padnav.js` (34 стр.) vis:8, btns:9, mark:11, exitGame:14
 - `assets/party.html` (236 стр.) shipIdx:55, drawShips:57, shipMove:64, shipOk:68, showShips:73, drawSlots:76, rmSlot:82, addSlot:84, wxKey:94, wxDraw:95, wxSet:96, startMatch:98, send:116, finish:131, homeUrl:147, pmSel:150, pmShow:151, pmDo:152, pmPoll:156, poll:190, pr:195, edge:196
-- `assets/rex3d.js` (73 стр.) init:10, load:20, draw:45, loop:65
-- `assets/shipbattle.html` (653 стр.) pn:202, updLZ:204, lvOf:205, baseArt:208, stat:209, pS:210, mkBoss:211, nx:217, fxm:218, seaUp:219, lowfx:220, say:222, later:223, setHp:224, dots:225, drawSel:226, layout:238, applyAll:239, dmgOf:246, fl:248, fx:250, dbSvg:256, poly:257, dbInit:267, dbPlace:271, dbLayout:274, dbBreak:276, dbBeam:281, beam:282, mz:288, shake:289, hitFlash:290, flick:291, anim:292, hb:295, tick:296, aim:307, fire:309, defend:317, showEnd:322
+- `assets/rex3d.js` (74 стр.) init:11, load:21, draw:46, loop:66
+- `assets/shipbattle.html` (655 стр.) pn:202, updLZ:204, lvOf:205, baseArt:208, stat:209, pS:210, mkBoss:211, nx:217, fxm:218, seaUp:219, lowfx:220, say:222, later:223, setHp:224, dots:225, drawSel:226, layout:238, applyAll:239, dmgOf:246, fl:248, fx:252, dbSvg:258, poly:259, dbInit:269, dbPlace:273, dbLayout:276, dbBreak:278, dbBeam:283, beam:284, mz:290, shake:291, hitFlash:292, flick:293, anim:294, hb:297, tick:298, aim:309, fire:311, defend:319, showEnd:324
 - `assets/ships.js` (51 стр.) by:24, rnd:25, at:27, hpLv:38, atLv:39, upCost:44
 - `assets/shipview.js` (63 стр.) css:8, close:17, open:19
 - `assets/test3d.html` (118 стр.) resize:62, setView:70, setMode:73, loop:93
 - `assets/test3d_parts.html` (157 стр.) rs:38, placeCam:45, add:75, splash:78, wl:80, explode:115, loop:141
 - `assets/vkb.js` (81 стр.) esc:28, put:29, type:33, back:34, close:35, rows:43, onKey:50, open:57
-- `assets/race/index.html` (994 стр.) sh:311, sh:347, rng:373, mkObs:380, mineBoom:388, end:395, fb:396, addO:404, genTo:405, genTrack:436, mkShip:439, liveShips:441, liveNet:450, liveRecv:455, liveSend:463, pk:464, liveFx:467, liveShip:468, liveBoard:469, liveBegin:476, reset:479, proj:496, sy:497, lvlTxt:500, toggleLvl:501, dlTxt:504, toggleDl:505, kap:506, crvUpd:507, crvOff:508, sx:509, sc:510, wheelPt:513, wend:517, SSM:524, TURNK:525, dirNow:526, mkEl:527, fire:528, pkCtx:531, pkTone:532, pkNoise:534, pick:537, shoot:549, useLaser:551, updLZ:552, bossHit:553, laser:556, lzInit:563, prep:570
-- `assets/race/endless.html` (920 стр.) sh:311, sh:347, rng:371, mkObs:378, mineBoom:386, end:393, fb:394, addO:402, genTo:403, genTrack:434, mkShip:437, reset:438, proj:453, sy:454, lvlTxt:457, toggleLvl:458, kap:459, crvUpd:460, crvOff:461, sx:462, sc:463, wheelPt:466, wend:470, SSM:477, TURNK:478, dirNow:479, mkEl:480, fire:481, pkCtx:485, pkTone:486, pkNoise:488, pick:491, shoot:503, useLaser:505, updLZ:506, bossRam:507, bossHit:508, laser:511, lzInit:517, prep:524, lzOk:534, lzDraw:535, bvInit:546, bvDraw:550, beam:551, boom:560, txt:561, say:562, hurt:563, step:568
+- `assets/race/index.html` (995 стр.) sh:311, sh:347, rng:373, mkObs:380, mineBoom:388, end:395, fb:396, addO:404, genTo:405, genTrack:436, mkShip:439, liveShips:441, liveNet:450, liveRecv:455, liveSend:463, pk:464, liveFx:467, liveShip:468, liveBoard:469, liveBegin:476, reset:479, proj:496, sy:497, lvlTxt:500, toggleLvl:501, dlTxt:504, toggleDl:505, kap:506, crvUpd:507, crvOff:508, sx:509, sc:510, wheelPt:513, wend:517, SSM:524, TURNK:525, dirNow:526, mkEl:527, fire:528, pkCtx:531, pkTone:532, pkNoise:534, pick:537, shoot:549, useLaser:551, updLZ:552, bossHit:553, laser:556, lzInit:563, prep:570
+- `assets/race/endless.html` (921 стр.) sh:311, sh:347, rng:371, mkObs:378, mineBoom:386, end:393, fb:394, addO:402, genTo:403, genTrack:434, mkShip:437, reset:438, proj:453, sy:454, lvlTxt:457, toggleLvl:458, kap:459, crvUpd:460, crvOff:461, sx:462, sc:463, wheelPt:466, wend:470, SSM:477, TURNK:478, dirNow:479, mkEl:480, fire:481, pkCtx:485, pkTone:486, pkNoise:488, pick:491, shoot:503, useLaser:505, updLZ:506, bossRam:507, bossHit:508, laser:511, lzInit:517, prep:524, lzOk:534, lzDraw:535, bvInit:546, bvDraw:550, beam:551, boom:561, txt:562, say:563, hurt:564, step:569
