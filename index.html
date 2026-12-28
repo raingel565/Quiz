@@ -7,7 +7,7 @@
 <script>try{if(/[?&]gal=1/.test(location.search)||localStorage.getItem('gal')==='1')document.documentElement.classList.add('galon')}catch(e){}</script>
 <script>try{if(/[?&]dsold=1/.test(location.search)||localStorage.getItem('dsold')==='1')document.documentElement.classList.add('dsold')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="assets/deck3d.js?v=14"></script><script type="module" src="assets/shipview.js?v=2"></script><script type="module" src="assets/rex3d.js?v=7"></script><script type="module" src="assets/aspid3d.js?v=2"></script>
+<script type="module" src="assets/deck3d.js?v=15"></script><script type="module" src="assets/shipview.js?v=2"></script><script type="module" src="assets/rex3d.js?v=7"></script><script type="module" src="assets/aspid3d.js?v=2"></script>
 <script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=19"></script><script src="assets/conlobby.js?v=8"></script><script src="assets/vkb.js?v=2"></script><script src="assets/conmenu.js?v=10"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
@@ -2178,12 +2178,12 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N402</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N403</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/cine.js?v=1"></script>
 <script src="assets/duel-scene.js?v=25"></script>
-<script src="assets/deck/sea.js?v=3"></script>
+<script src="assets/deck/sea.js?v=4"></script>
 <script>
 (function(){
 'use strict';
@@ -7464,6 +7464,25 @@ function deckLoader(){
     if(dt>350&&!DKLD.el){const e=document.createElement('div');e.id='dkld';e.innerHTML='<div>⚓ Готовим корабли…</div><div class="ldb"><i></i></div>';document.body.appendChild(e);DKLD.el=e}
     if(DKLD.el){DKLD.tot=Math.max(DKLD.tot,n);DKLD.el.querySelector('i').style.width=Math.max(8,Math.round((1-n/DKLD.tot)*100))+'%'}},150);
 }
+// Плавание к острову по воде (N403): точка ватерлинии идёт по плоскости моря в перспективе — корабль уменьшается ровно настолько, насколько ушёл вдаль,
+// сначала набирает ход прямо, потом доворачивает к берегу и встаёт у кромки воды. Откат: ?sl=0 или localStorage sl=0
+const SLN=(()=>{try{return!/[?&]sl=0/.test(location.search)&&localStorage.sl!=='0'}catch(e){return true}})();
+function dkSailPath(el,b,sh){
+  const W=el.clientWidth,H=el.clientHeight,sw=sh.offsetWidth,shh=sh.offsetHeight,x0=parseFloat(sh.style.left)+sw/2,y0=parseFloat(sh.style.top)+shh*.86;
+  const bw=parseFloat(b.style.width),bx=parseFloat(b.style.left)+bw/2,shore=parseFloat(b.style.top)+(parseFloat(b.style.height)-30)*.95;
+  const s1=Math.max(.2,Math.min(.42,bw*.37/sw)),side=Math.abs(bx-x0)<W*.06?0:Math.sign(bx-x0),x1=Math.max(sw*s1*.6,Math.min(W-sw*s1*.6,bx-side*bw*.16)),y1=Math.min(y0-H*.05,shore+H*.02);
+  const Z=1/s1-1,X=(x1-x0)/s1,D=W*.95*Z,h=q=>q*q*(3-2*q),dh=q=>6*q*(1-q);
+  return{y0,o:'50% 86%',yaw:q=>Math.max(-.7,Math.min(.7,Math.atan2(dh(q)*X,D)*.8)),
+    at(t){const q=t<.5?2*t*t:1-2*(1-t)*(1-t),k=1/(1+Z*q),f=(1-k)/(1-s1);return{q,x:X*h(q)*k,y:(y1-y0)*f+Math.sin(t*15)*1.6*k,s:k}},x0,x1,y1}
+}
+function dkSailGo(el,b,sh,z,dur){
+  const P=dkSailPath(el,b,sh),c3=!!sh.querySelector('canvas.dk3d.on'),kf=[],N=36;
+  for(let i=0;i<=N;i++){const t=i/N,a=P.at(t);kf.push({offset:t,transform:'translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px) rotate('+(P.yaw(a.q)*(c3?1.5:5)).toFixed(2)+'deg) scale('+a.s.toFixed(4)+')'})}
+  const op={duration:dur,easing:'linear',fill:'forwards'},ox=sh.offsetLeft+sh.offsetWidth/2,oy=sh.offsetTop+sh.offsetHeight*.86;
+  sh.style.transformOrigin=P.o;sh.animate(kf,op);
+  z.querySelectorAll('.dkdolf').forEach(q=>{q.style.transformOrigin=(ox-q.offsetLeft).toFixed(0)+'px '+(oy-q.offsetTop).toFixed(0)+'px';q.animate(kf,op)});
+  if(c3&&window.DK3D)DK3D.sail(dur,0,t=>P.yaw(P.at(t).q));if(window.DKSEA)DKSEA.sail({dur,x0:P.x0,y0:P.y0,x1:P.x1,y1:P.y1,at:P.at});
+}
 function dkSail(b,done){
   const el=document.getElementById('deck');
   if(!el||!b||el.classList.contains('sail')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return false;
@@ -7473,6 +7492,7 @@ function dkSail(b,done){
     const z=el.querySelector('.dkz'),sh=el.querySelector('.dkship'),im=sh&&sh.querySelector('img');DK.z={s:1,x:0,y:0};
     el.classList.add('sail');try{SFX.play('move',250)}catch(e){}
     if(z){z.style.transformOrigin=bx.toFixed(0)+'px '+by.toFixed(0)+'px';z.classList.add('sz')} // камера неподвижна: корабль плывёт к острову и уменьшается
+    if(SLN&&im&&sh&&z){try{z.classList.remove('sz');dkSailGo(el,b,sh,z,2100)}catch(_){}setTimeout(()=>z.classList.add('so'),1750);setTimeout(()=>{el.classList.remove('sail');DK.arv=Date.now();DK.sig='';done()},2150);return true}
     if(im&&sh){const sx=parseFloat(sh.style.left)+parseFloat(sh.style.width)/2,sy=parseFloat(sh.style.top),dx=Math.max(-W*.4,Math.min(W*.4,(bx-sx)*.85)),dy=Math.max(-H*.4,Math.min(-H*.06,(by-(sy+sh.offsetHeight*.45))*.8)),k=dx<0?-1:1;
       const c3=!!sh.querySelector('canvas.dk3d.on');
       try{const kf=[{transform:'translate(0,0) rotate(0) scale(1)',offset:0},{transform:'translate(0,0) rotate('+(-2*k)+'deg) scale(1)',offset:.12},{transform:'translate('+(dx*.5).toFixed(0)+'px,'+(dy*.5).toFixed(0)+'px) rotate('+(2.5*k)+'deg) scale(.66)',offset:.55},{transform:'translate('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px) rotate('+(1*k)+'deg) scale(.36)',offset:1}],op={duration:1800,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'};im.animate(kf,op);[...sh.querySelectorAll('canvas.dk3d')].forEach(q=>q.animate(kf,op));if(c3&&window.DK3D)DK3D.sail(1800,(bx-sx)/W);const cx=sh.offsetLeft+sh.offsetWidth/2,cy=sh.offsetTop+im.offsetHeight/2;[...sh.querySelectorAll('.dkcw')].forEach(q=>{q.style.transformOrigin=(sh.offsetWidth/2).toFixed(0)+'px '+(im.offsetHeight/2).toFixed(0)+'px';q.animate(kf,op)});[...sh.querySelectorAll('.dkpeng')].forEach(q=>{q.style.transformOrigin=(sh.offsetWidth/2-q.offsetLeft).toFixed(0)+'px '+(im.offsetHeight/2-q.offsetTop).toFixed(0)+'px';q.animate(kf,op)});z.querySelectorAll('.dkdolf').forEach(q=>{q.style.transformOrigin=(cx-q.offsetLeft).toFixed(0)+'px '+(cy-q.offsetTop).toFixed(0)+'px';q.animate(kf,op)})}catch(_){}
