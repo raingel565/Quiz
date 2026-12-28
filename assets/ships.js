@@ -42,7 +42,7 @@ function atLv(id,lv){
   return{id:s.id,n:s.n,pow:p.pow,dod:d.dod,kmh:v.kmh,fly:v.fly,hp:h.hp,price:s.price,art:s.art}}
 // цена улучшения с ступени lv на lv+1: 11% / 17% / 22% цены корабля, кратно 5, не меньше 5
 function upCost(id,lv){var s=by(id);if(!s)return 0;var k=[.11,.17,.22][lv|0]||.22;return Math.max(5,Math.round(s.price*k/5)*5)}
-g.GLSHIPS={list:SHIPS,atLv:atLv,upCost:upCost,hpLv:hpLv,img:function(id,k,c){return BASE+id+'_'+k+(c==null?'':c)+'.webp'},get:by,at:at,PCT:PCT,
+g.GLSHIPS={list:SHIPS,atLv:atLv,upCost:upCost,hpLv:hpLv,img:function(id,k,c){return BASE+id+'_'+k+(c==null?'.webp':c+'.webp?v=2')},get:by,at:at,PCT:PCT,
   // с картинкой (доступны для выбора); остальные в списке показываются закрытыми
   ready:function(){return SHIPS.filter(function(s){return s.art&&!s.base})},
   // «ценность» для подсказок: сумма долей от максимума по всем 4 показателям
