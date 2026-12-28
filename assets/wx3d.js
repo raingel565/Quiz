@@ -1,5 +1,6 @@
 // Заставки погоды в 3D поверх экрана (вместо видео): Аквапояс, Длань Морей, Шторм, Затишье, Рубеж. Откат: ?wx3=0 или localStorage wx3=0.
 // На палубе сцена — живой фон вместо видео (WX3.deck): корабль палубы остаётся и качается на 3D-волне. На карте — слой на весь экран со своим кораблём (WX3.play).
+// WX3.amb — постоянное живое море палубы между заставками (облегчённое: 30 кадров, меньше чёткость). Откат: ?wx3sea=0 или localStorage wx3sea=0.
 // WX3.warm(корабль) готовит сцену заранее, в фоне; WX3.ready(погода, корабль) — можно ли показать прямо сейчас; если нет, игра показывает обычное видео.
 // Прорыв Бездны (belt) и Рексус (zun) в wxmore.js готовы, но пока не включены: решение Максима 28.12.2026.
 import * as T from 'three';
@@ -45,10 +46,10 @@ function mix(k,s,U){const t=A.c.currentTime,to=(p,v)=>p.setTargetAtTime(v,t,.07)
   else if(k==='tarai'){const b=e(.4,2.3,s),h=e(2.3,2.6,s),z=h*(1-.45*e(4,8.8,s));v=[.10+b*.12+z*.42,480+z*700,b*.9*(1-h)+z*1.9,z*.16]}
   else v=S.B.act().snd(s,U);to(A.sea.g,v[0]);to(A.sea.f,v[1]);to(A.low.g,v[2]);to(A.hiss.g,v[3])}
 // общий показ: size()→[ширина,высота], alive() — холст ещё на экране, each(B) — после кадра, over() — сценарий закончился. Возвращает stop()
-function run(k,o,size,alive,each,over){const B=S.B;S.on=true;B.onEnd=null;B.setMode(k);const P=(B.act()||B).p,H0=P.height;P.length=o.short?7.6:9;if(o.height)P.height=o.height;let w=0,h=0,pr=0,ema=16,n=0,last=performance.now(),raf=0,off=0,fin=false;const t0=last,DP=[0,1,.75,.6];
+function run(k,o,size,alive,each,over){ambStop();const B=S.B;S.on=true;B.onEnd=null;B.setMode(k);const P=(B.act()||B).p,H0=P.height;P.length=o.short?7.6:9;if(o.height)P.height=o.height;let w=0,h=0,pr=0,ema=16,n=0,last=performance.now(),raf=0,off=0,fin=false;const t0=last,DP=[0,1,.75,.6];
   const fit=()=>{[w,h]=size();B.size(Math.max(2,w),Math.max(2,h),DP[pr])};fit();
   const lag=()=>{if(S.slow||FORCE)return;S.slow=true;try{sessionStorage.setItem('wx3slow','1')}catch(q){}};
-  const stop=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);P.height=H0;S.on=false;S.done=null;if(A){A.out.setTargetAtTime(0,A.c.currentTime,.1);setTimeout(()=>{if(!S.on)A.c.suspend().catch(()=>{})},600)}if(S.slow)drop()};
+  const stop=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);P.height=H0;S.on=false;S.done=null;S.tail={k,t:performance.now(),end:B.T/P.length*9>8.4};if(A){A.out.setTargetAtTime(0,A.c.currentTime,.1);setTimeout(()=>{if(!S.on)A.c.suspend().catch(()=>{})},600)}if(S.slow)drop()};
   if(o.sound)try{audio();A.c.resume().catch(()=>{});A.out.cancelScheduledValues(0);A.out.setValueAtTime(0,A.c.currentTime);A.out.setTargetAtTime(.9,A.c.currentTime,.15)}catch(q){A=null}
   S.done=over;B.onEnd=()=>{if(A)A.out.setTargetAtTime(0,A.c.currentTime,.25);over()};B.play(o.short?KINDS[k]:0);
   const loop=t=>{if(fin)return;raf=requestAnimationFrame(loop);if(!alive()){if(!off)off=t;else if(t-off>1500){stop();over()}return}off=0;if(document.hidden){last=t;return}const ms=t-last;last=t;{const q=size();if(q[0]!==w||q[1]!==h)fit()}
@@ -58,16 +59,37 @@ function run(k,o,size,alive,each,over){const B=S.B;S.on=true;B.onEnd=null;B.setM
     if(n>12){ema+=(Math.min(ms,200)-ema)*.08;if(ema>34&&n>30){if(pr<3){pr++;fit()}else if(B.gfx.fxaa)B.gfx.fxaa=false;else if(ema>70)lag();ema=16;n=17}}};
   raf=requestAnimationFrame(t=>{last=t;loop(t)});return stop}
 // слой на весь экран (карта, палубы нет): o.short — повтор за партию (~5 с вместо 9), o.sound — звук игры включён, done — что делать после
-function play(k,o,done){css();S.B.deck=null;const box=document.createElement('div');box.id='akvid';box.className='wx3';box.innerHTML='<button class="avx" aria-label="Пропустить заставку">Пропустить</button>';S.cv.className='';S.cv.removeAttribute('style');box.prepend(S.cv);document.body.appendChild(box);
+function play(k,o,done){css();ambStop();S.B.deck=null;const box=document.createElement('div');box.id='akvid';box.className='wx3';box.innerHTML='<button class="avx" aria-label="Пропустить заставку">Пропустить</button>';S.cv.className='';S.cv.removeAttribute('style');box.prepend(S.cv);document.body.appendChild(box);
   window.WX3ON=1;let fin=false,stop=null;
   const end=()=>{if(fin)return;fin=true;const gone=!box.isConnected;document.body.classList.remove('wx3on');window.WX3ON=0;box.classList.add('out');setTimeout(()=>{stop&&stop();box.remove();gone||(done&&done())},560)};
   box.querySelector('.avx').onclick=q=>{q.stopPropagation();end()};let tap=0;box.addEventListener('pointerup',()=>{const t=Date.now();if(t-tap<400)end();tap=t});
   stop=run(k,o,()=>[innerWidth,innerHeight],()=>box.isConnected,null,end);requestAnimationFrame(()=>box.classList.add('in'));setTimeout(()=>{if(!fin)document.body.classList.add('wx3on')},450);setTimeout(end,o.short?9500:14000);return true}
 // живой фон палубы. o.geo()→{W,H,hor,sy}: размеры, горизонт и ватерлиния корабля в пикселях; o.ship()→узел корабля; over — конец сценария. Возвращает {el,stop}
-function deck(k,o,over){const B=S.B,cv=S.cv,g=o.geo();cv.className='dkbg wv wx3d';cv.removeAttribute('style');B.deck={hor:g.hor/g.H,sy:g.sy/g.H};window.WX3ON=2;let last=null,e=0;
+function deck(k,o,over){ambStop();const B=S.B,cv=S.cv,g=o.geo();cv.className='dkbg wv wx3d';cv.removeAttribute('style');B.deck={hor:g.hor/g.H,sy:g.sy/g.H};window.WX3ON=2;let last=null,e=0;
   const clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);if(last){last.style.translate='';last.style.rotate='';last.style.opacity=''}};
   const st=run(k,{...o,height:k==='tarai'?112:0},()=>{const q=o.geo();return[q.W,q.H]},()=>cv.isConnected&&!!cv.offsetParent,()=>{const q=o.geo();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;const p=B.deckPose,s=o.ship();if(!p||!s)return;if(s!==last){clean();last=s}
     e+=((cv.classList.contains('wout')?0:1)-e)*.12;s.style.translate='0 '+(Math.max(-.22,Math.min(Math.max(.01,.93-B.deck.sy),p.y))*q.H*e).toFixed(1)+'px';s.style.rotate=(-p.r*57.3*e*.85).toFixed(2)+'deg';s.style.opacity=p.a.toFixed(2);if(window.DK3D&&DK3D.fx)DK3D.fx(p.p*.7*e,0)},over);
   return{el:cv,stop(){st();clean();B.deck=null;window.WX3ON=0;cv.className=''}}}
-function drop(){try{for(const g of S.ships.values())g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});S.ships.clear();S.B.dispose()}catch(q){}S.B=null;S.cur=null}
-window.WX3={warm,ready,play,deck,state:S};
+// ---------- постоянное море палубы ----------
+// o: slot — узел, на место которого встаёт холст; geo(), ship() — как в deck(); pause() — игра занята окнами; fail() — устройство не тянет, вернуть обычную палубу
+const AMB={aqua:['choppy',.95],tarai:['choppy',.95],storm:['storm',1.75],still:['calm',.5],buster:['choppy',.8],belt:['calm',.45]},AH={tarai:112,storm:1.75};
+let AM=null,ambSlow=false;try{ambSlow=!FORCE&&sessionStorage.getItem('wx3amb0')==='1'}catch(e){}
+const ambReady=k=>!!(AMB[k]&&S.B&&!S.fail&&!S.slow&&!S.on&&!ambSlow&&(!S.busy||AM));
+function ambStop(){if(!AM)return;const a=AM;AM=null;cancelAnimationFrame(a.raf);a.P.height=a.h0;a.clean();S.B.deck=null;S.cv.className='';S.cv.remove()}
+function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end&&performance.now()-S.tail.t<500&&B.mode===k;S.tail=null;if(AM&&AM.k!==k)ambStop();const g=o.geo(),fresh=!AM;B.deck={hor:g.hor/g.H,sy:g.sy/g.H};
+  if(fresh){if(!keep)B.setMode(k);const P=(B.act()||B).p,a=AM={k,P,h0:P.height,raf:0,w:0,h:0,q:0,ema:33,n:0,last:0,off:0,ship:null,sail:null,wk:0};if(AH[k])P.height=AH[k];P.length=9;
+    const[pre,wh]=AMB[k],sec=keep?4:0;B.sea.setPreset(pre,sec);B.sea.set({...B.sea.tw?B.sea.tw.b:{},waveHeight:wh},sec);if(!keep||k==='belt')B.T=k==='belt'?-1:12.7;B.hit=B.ended=true;B.onEnd=null;if(B.acts.tarai)B.acts.tarai.w2=true;if(!keep){B.apply(0);cv.animate&&setTimeout(()=>{try{cv.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})}catch(q){}},0)}
+    a.clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);const e=a.ship;if(e){e.style.translate='';e.style.rotate='';e.style.opacity=''}a.ship=null};
+    a.fit=()=>{const q=a.o.geo();a.w=q.W;a.h=q.H;B.size(Math.max(2,q.W),Math.max(2,q.H),Math.min(devicePixelRatio||1,B.lite?1:1.25)*[1,.8,.65][a.q])};
+    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};try{B.frame(dt)}finally{delete B.apply}
+      const p=B.deckPose,e=a.o.ship();if(!p||!e)return;if(e!==a.ship){a.clean();a.ship=e}const f=a.sail?.25:.7;e.style.translate='0 '+(Math.max(-.05,Math.min(.03,p.y))*q.H*f).toFixed(1)+'px';e.style.rotate=(-p.r*57.3*f*.7).toFixed(2)+'deg';if(window.DK3D&&DK3D.fx)DK3D.fx(p.p*.5*f,0)};
+    a.loop=t=>{if(AM!==a)return;a.raf=requestAnimationFrame(a.loop);if(!cv.isConnected){if(!a.off)a.off=t;else if(t-a.off>2500)ambStop();return}a.off=0;const ms=t-a.last;if(ms<30)return;a.last=t;if(document.hidden||!cv.offsetParent||S.on||a.o.pause()){a.n=0;return}
+      if(a.sail)wake(a,t);try{a.draw(Math.max(0,Math.min(.066,ms/1000)))}catch(q){console.warn('wx3',q);S.fail=true;ambStop();a.o.fail();return}
+      if(++a.n>8&&ms<400){a.ema+=(ms-a.ema)*.06;if(a.ema>50&&a.n>40&&!FORCE){if(a.q<2){a.q++;a.fit()}else if(a.ema>75){ambSlow=true;try{sessionStorage.setItem('wx3amb0','1')}catch(q){}ambStop();a.o.fail();return}a.ema=33;a.n=9}}}}
+  AM.o=o;cv.className='dkbg wx3d amb';o.slot.replaceWith(cv);try{AM.fit();AM.draw(0)}catch(q){console.warn('wx3',q);S.fail=true;ambStop();return false}
+  if(!AM.raf){AM.last=performance.now();AM.raf=requestAnimationFrame(AM.loop)}return true}
+// след плывущего корабля: круги на воде под его ватерлинией; o.at(t) — сдвиг в пикселях от (x0,y0) за dur мс
+function wake(a,t){const o=a.sail,k=(t-o.t0)/o.dur;if(k>=1||k<0){a.sail=null;return}if(t-a.wk<150)return;a.wk=t;const B=S.B,q=a.o.geo(),d=o.at(k),x=(o.x0+d.x)/q.W*2-1,y=1-(o.y0+d.y)/q.H*2,C=B.cam,v=new T.Vector3(x,Math.min(y,1-2*B.deck.hor-.05),.5).unproject(C).sub(C.position),m=-C.position.y/v.y;if(m>0){const X=C.position.x+v.x*m,Z=C.position.z+v.z*m;if(Z>-160)B.sea.spawnWave(X,Z,.42,20)}}
+function sail(o){if(!AM||!S.cv.isConnected)return false;AM.sail={...o,t0:performance.now()};return true}
+function drop(){ambStop();try{for(const g of S.ships.values())g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});S.ships.clear();S.B.dispose()}catch(q){}S.B=null;S.cur=null}
+window.WX3={warm,ready,play,deck,amb,ambReady,ambStop,sail,state:S};
