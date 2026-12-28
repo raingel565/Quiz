@@ -7193,12 +7193,13 @@ async function dkPlay(){
     finally{if(c.k==='flag'){const f=document.querySelector('#deck .dkflag[data-fid="'+c.id+'"]');if(f)f.classList.remove('pre');if(DK.flhold)DK.flhold.delete(c.id)}if(c.k==='laftel')DK.lrise=false}}
   }finally{DK.busy=false;const o=document.getElementById('dkcine');if(o&&!o.children.length)o.remove()}
 }
+const RIDARK=/[?&]ridark=1/.test(location.search); // затемнение палубы и тёмные волны рядом с всадником убраны; вернуть: ?ridark=1
 function dkEvents(p,neigh,show){
   const calm=window.__nor||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   const cur={g:G,out:Object.keys(G.out||{}).sort().join(','),mon:G.monster?G.monster.loc:'',fire:G.fire?G.fire.loc:'',laf:!!G.laftel,fl:Object.assign({},G.flags),po:{},jail:p?((p.jail|0)>0?1:0):0,ak:0};
   for(const id in G.ponAt)cur.po[id]=(G.ponAt[id].owner==null?'o':'c')+(G.type[id]?'r':'h');
   if(p&&G.akainu&&G.akainu.stun<=0&&(G.akainu.loc===p.loc||neigh.includes(G.akainu.loc)))cur.ak=1;
-  const pr=DK.ev;DK.ev=cur;DK.dark=!!cur.ak&&show;
+  const pr=DK.ev;DK.ev=cur;DK.dark=RIDARK&&!!cur.ak&&show;
   if(!pr||pr.g!==G||!show||calm||!p)return;
   DK.cq=DK.cq||[];
   if(cur.laf&&!pr.laf){DK.lrise=true;DK.cq.push({k:'laftel'});setTimeout(()=>{DK.lrise=false;DK.sig=''},4600)}
