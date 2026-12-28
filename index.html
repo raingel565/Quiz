@@ -2196,7 +2196,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N428</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N429</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=8"></script>
 <script src="assets/cine.js?v=1"></script>
@@ -2229,7 +2229,7 @@ const CH={
  law:{n:'Марк',A:5,U:4,d:'Раз в ход крадёт случайную карту у игрока из того же моря'},
  nami:{n:'Наоми',A:4,U:4,d:'Иммунитет к погоде; +5 к каждой выплате дохода'},
  olesya:{n:'Олеся Д. Моисей',A:4,U:4,d:'При взятии карты смотрит две верхние и выбирает одну'},
- robin:{n:'Роби',A:4,U:4,d:'Для победы по первоисточникам ей хватает трёх'},
+ robin:{n:'Роби',A:4,U:4,d:'Для победы ей нужно на один первоисточник меньше. «Предвидение» (1 ОД): видит остров, где появится следующий хранитель с первоисточником. Один раз на каждого хранителя'},
  ace:{n:'Кинг',A:6,U:3,d:'«Огненная стена»: раз за ход всех игроков (1 ОД) окружает огнём свой или соседний остров (в т.ч. первоисточник и Бездну). Другие игроки не могут туда войти, пока стена не погаснет в начале следующего хода Кинга'},
  roger:{n:'Джей Д. Денвер',A:15,U:8,d:'Покоритель Бездны. Старт: 5000 токенов, «Ключ от Тюрьмы» и «Восставший из Рая» (нужно победить Рейка). «Воля Владыки» без карты: 1 ОД, раз в 3 раунда. Хаки усиления: в дуэлях с игроками получает лишь половину урона. Ходит на любой остров любого моря за 1 ОД. Первый же первоисточник становится золотым: открывает Бездну, и в Бездне Денвер сразу побеждает. «Зона короля» раз за игру: барьер на острове, вход только за 100 токенов Денверу или после победы над ним в дуэли'},
  kid:{n:'Чилд',A:6,U:2,d:'Если Чилд и другой игрок оказываются на одном острове (кто бы ни пришёл), Чилд сразу начинает дуэль. В тюрьме нельзя откупиться или сбежать: вместо этого сразу начинается дуэль с бойцом Рубежа'},
@@ -2907,15 +2907,17 @@ function drawToken(loc){
   return t;
 }
 // ---------- хранители по очереди ----------
-function guardPlace(g,avoidSea,ok){
+function guardPick(avoidSea){
   const seas=(G.seas||['W','N','S']).filter(x=>x!==avoidSea),dm=G.players.map(q=>navBfs(q.loc==='Z'||q.loc==='L'?(G.zun&&q.loc==='Z'?G.zun.cell:'N1'):q.loc)),cand=[];
   for(const sk of seas)for(let n=2;n<=12;n++){const id=sk+n;
     if(!ADJ[id]||deadAt(id)||G.ponAt[id]||G.flags[id]!=null||(G.dock&&G.dock[sk]===id)||(G.fixT&&G.fixT[id])||(G.zun&&G.zun.cell===id)||RD(id)||G.players.some(q=>q.loc===id))continue;
     if(G.type[id]&&G.type[id]!=='base')continue;
     const md=Math.min(...dm.map(m=>m[id]==null?99:m[id]));cand.push({id,md})}
-  if(!cand.length)return false;
+  if(!cand.length)return null;
   let mx=Math.max(...cand.map(c=>c.md));const far=cand.filter(c=>c.md>=5),pool=far.length?far:cand.filter(c=>c.md===mx);
-  const id=pool[d(pool.length)-1].id;
+  return pool[d(pool.length)-1].id}
+function guardPlace(g,avoidSea,ok){const id=guardPick(avoidSea);if(!id)return false;return guardPut(id,g,ok)}
+function guardPut(id,g,ok){
   G.ponAt[id]={owner:null,g,ok:ok||[]};
   const sk=seaOf(id),gn=GUARD[g].n;
   if(!G.type[id]){G.gsp=1;try{drawToken(id)}finally{G.gsp=0}}
@@ -2925,10 +2927,37 @@ const GINT=()=>G&&G.coop?3:(G&&G.gi)||5; // как часто выходит н�
 function guardSpawn(){
   if(!(G.gq&&G.gq.length))return;
   if(G.tut){tutGuard();return}
+  if(G.nextPon&&visionSpawn())return;
   if(G.zun&&!G.ponAt.Z&&!G.zgDone){ // Рексус уже стоит на карте: следующий хранитель появляется на нём (один раз за партию)
     G.zgDone=1;const g=G.gq.shift();G.ponAt.Z={owner:null,g,ok:[]};
     log('Хранитель '+GUARD[g].n+' появился на Рексусе.');fxGuard(g,null,null,null,'Появился: Рексус');return}
   guardPlace(G.gq.shift(),null)}
+// ---------- Предвидение Роби (N429): место следующего хранителя решается в момент видения и потом не меняется ----------
+const VISION=!/[?&]vision=0/.test(location.search); // откат: ?vision=0
+const visionCan=p=>VISION&&p.ch==='robin'&&!G.tut&&!!(G.gq&&G.gq.length)&&!G.laftel;
+function visionRound(){return G.gdue?G.round:(Math.floor((G.round-1)/GINT())+1)*GINT()+1}
+function visionWhere(){const n=G.nextPon;return n?(n.id==='Z'?'Рексус':SEAS[seaOf(n.id)]+' '+numOf(n.id)):''}
+function visionUse(p){
+  if(!G.nextPon){
+    const id=G.zun&&!G.ponAt.Z&&!G.zgDone?'Z':guardPick(null); // Рексус на карте: по правилам следующий хранитель выйдет на нём
+    if(!id){log(p.name+' не видит будущего: свободных островов нет.');return}
+    G.ap-=1;G.nextPon={id,by:p.i};
+    logP(p.i,'🔮 '+p.name+' видит будущее: следующий хранитель появится здесь — '+visionWhere()+'.','🔮 '+p.name+' заглядывает в будущее и видит, где появится следующий первоисточник.')}
+  if(!p.bot&&!window.__nor)visionShow(p)}
+function visionShow(p){
+  const n=G.nextPon,g=GUARD[G.gq[0]],z=n.id==='Z',r=visionRound(),here=z&&G.zun?' Сейчас он стоит там, где '+SEAS[seaOf(G.zun.cell)]+' '+numOf(G.zun.cell)+', но может переплыть.':'';
+  const html='<div style="text-align:center;margin:4px 0 12px"><div style="font-size:12px;color:#9fb0c0">Следующий первоисточник</div><div style="font-size:24px;font-weight:700;margin:4px 0 2px">'+esc(visionWhere())+'</div><div style="font-size:13px;color:#c9d6e2">'+(guardOpen()?'после победы над нынешним хранителем, не раньше раунда '+r:'в начале раунда '+r)+'</div></div>'
+    +'<div class="small" style="text-align:center">Хранитель: '+esc(g.n)+' · '+({simon:'испытание рун',swim:'заплыв',naval:'морской бой',race:'гонка'})[g.tr]+'.'+here+'</div>';
+  const canNav=n.id!==p.loc&&navBfs(p.loc)[n.id]!=null;
+  ask('info',{who:p.i,title:'🔮 Предвидение',html,opts:[...(canNav?[{label:'🧭 Проложить курс',run:()=>{if((!NET.on||NET.me===p.i)&&!window.__rep)UI.nav={to:n.id,pi:p.i,sea:n.id==='Z'?undefined:seaOf(n.id)}}}]:[]),{label:'Понятно',run:()=>{}}]})}
+function visionSpawn(){ // хранитель выходит ровно там, где его увидели
+  const n=G.nextPon,g=G.gq[0];G.nextPon=null;
+  if(n.id==='Z'){if(!G.zun||G.ponAt.Z)return false;G.zgDone=1;G.gq.shift();G.ponAt.Z={owner:null,g,ok:[]};log('Хранитель '+GUARD[g].n+' появился на Рексусе.');fxGuard(g,null,null,null,'Появился: Рексус');return true}
+  const id=G.zun&&G.zun.cell===n.id?'Z':n.id; // Рексус заслонил этот остров: хранитель выходит на нём, место то же
+  if(id==='Z'){if(G.ponAt.Z)return false;G.zgDone=1;G.gq.shift();G.ponAt.Z={owner:null,g,ok:[]};log('Хранитель '+GUARD[g].n+' появился на Рексусе.');fxGuard(g,null,null,null,'Появился: Рексус');return true}
+  if(deadAt(id)||!ADJ[id]){log('🔮 Видение не сбылось: остров '+locName(id)+' уничтожен. Хранитель выйдет в другом месте.');return false}
+  const old=G.type[id];if(old&&old!=='base'){G.ptype=G.ptype||{};G.ptype[id]=old;G.type[id]='base'} // пока хранитель на острове, его обычная функция не работает (как при переезде)
+  G.gq.shift();guardPut(id,g,[]);return true}
 const guardOpen=()=>Object.values(G.ponAt).some(x=>x.owner==null);
 function guardDueNow(){ // новый первоисточник выходит раз в 5 раундов (1, 6, 11, …), на карте он один
   if(!(G.gdue&&G.gq&&G.gq.length)||guardOpen())return;
@@ -5132,6 +5161,7 @@ function actions(){
   if(G.type[p.loc]==='qloc'){for(let i=A.length-1;i>=0;i--)if(A[i].g==='duel'||A[i].g==='flag')A.splice(i,1)}
   if(qlAvail(p))add('qloc','❓ Мини-игра: заплыв или гонка ('+TKN(QL_COST)+')',()=>qlStart(p),p.berries<QL_COST);
   if(G.tut)tutRestrict(A,p);
+  if(visionCan(p)){const kn=!!G.nextPon;A.push({g:'fire',label:kn?'🔮 Видение: '+visionWhere()+' · раунд '+visionRound():'🔮 Предвидение: где появится следующий первоисточник (1 ОД)',dis:!kn&&ap<1,run:()=>visionUse(p)})}
   if(ponN(p)&&G.search&&G.search.veto!=null&&G.search.phase==='idle'&&!G.laftel)add('task','Предложить поиск Бездны заново (бесплатно)',()=>{G.search.veto=null;log(p.name+' предлагает снова запустить поиск Бездны.');searchStep(()=>{})});
   return A;
 }
@@ -7370,7 +7400,7 @@ function dkRender(){
     const opt=(i,ic,t)=>i<0?'':'<button class="dkgo'+(ACTS[i].dis?' dis':'')+'" data-a="'+i+'"'+(ACTS[i].dis?' disabled':'')+'><i>'+ic+'</i><span>'+esc(t)+'</span><b>'+(/\((\d+) токен/.exec(ACTS[i].label)||[])[1]+' ⓑ</b></button>';
     h+='<div class="dkgalp"><div class="dkgalh"><b>⛵ Торговый галеон</b><button class="dkgalx" data-galclose="1" aria-label="Закрыть">✕</button></div><small>Всё на 10 токенов дешевле, чем на рынке. Одна покупка за визит.</small><div class="dkgalo">'+opt(a1,'🃏','Карта сокровищ')+opt(a2,'🧑','Гостевой персонаж')+'</div></div>'}}
   {const qaOk=!bt&&G.winner==null&&!G.pending&&(!NET.on||viewerNeeded()===NET.me);
-   const SH=[[/Взять задание на ивентовой/,'📜 Задание'],[/Купить карту сокровищ/,'🃏 Карта сокровищ'],[/Купить гостевого/,'🧑 Гость'],[/Нанять охотника за головами на (.+?)(?: за|\s*\(|$)/,'🎯 Охотник: $1'],[/Вызвать хранителя/,'⚔ Хранитель'],[/Карта первоисточника/,'🗿 Задание первоисточника'],[/Выбрать задание Бездны/,'🏝 Задание Бездны'],[/Карта Бездны/,'🏝 Карта Бездны'],[/Последнее испытание|Бой с кораблём Рубежа|Починить корабль|Дуэль с Мергером/,'👑 Финал']];
+   const SH=[[/^🔮 Предвидение/,'🔮 Предвидение'],[/^🔮 (Видение: .+)$/,'🔮 $1'],[/Взять задание на ивентовой/,'📜 Задание'],[/Купить карту сокровищ/,'🃏 Карта сокровищ'],[/Купить гостевого/,'🧑 Гость'],[/Нанять охотника за головами на (.+?)(?: за|\s*\(|$)/,'🎯 Охотник: $1'],[/Вызвать хранителя/,'⚔ Хранитель'],[/Карта первоисточника/,'🗿 Задание первоисточника'],[/Выбрать задание Бездны/,'🏝 Задание Бездны'],[/Карта Бездны/,'🏝 Карта Бездны'],[/Последнее испытание|Бой с кораблём Рубежа|Починить корабль|Дуэль с Мергером/,'👑 Финал']];
    const pr=qaOk?ACTS.map((a,i)=>{const r=SH.find(x=>x[0].test(a.label));return r?[a,i,r[1].replace('$1',(r[0].exec(a.label)||[])[1]||'')]:null}).filter(x=>x&&!x[0].far):[];
    const chip=([a,i,t])=>'<button class="dkchip" data-a="'+i+'"'+(a.dis?' disabled':'')+' title="'+esc(a.label)+'">'+esc(t.replace(/^(.{26}).+$/,'$1…'))+'</button>';
    h+='<div class="dkui bot"><div class="dkqa">'+pr.map(chip).join('')+(G.winner==null?(()=>{const n=Math.max(3,G.apMax||3);return '<span class="dkap">ОД'+Array.from({length:n},(_,i)=>'<i class="'+(i<G.ap?'':'off')+'"></i>').join('')+(G.sim?'<span style="margin-left:6px;opacity:.85">шаги '+G.mv+'/'+G.mvMax+'</span>'+simPill('simdk'):'')+'</span>'})():'')+'</div>'
@@ -8737,6 +8767,7 @@ function bGoal(p){
   }
   const fpAll=!(tk&&tk.cat==='pon')?bFreePons(p):[];
   if(fpAll.length)return res(fpAll,'pon');
+  if(p.ch==='robin'&&G.nextPon&&!(tk&&tk.cat==='pon')&&!guardOpen()&&visionRound()-G.round<=2&&G.nextPon.id!==p.loc)return res([G.nextPon.id],'vision');
   if(bL(p)===3&&!(tk&&tk.cat==='pon')){
     // сложный бот: сначала доход (флаги на разных числах), затем подготовка к хранителю
     if(p.fl>0&&G.round<=14){const sp=Object.keys(MAPD.nodes).filter(l=>l!=='L'&&bFlagSpot(p,l));if(sp.length)return res(sp,'flag')}
@@ -8937,6 +8968,7 @@ function bTurn(p,A){
   }
   // 5. одноразовые бесплатные действия: карты
   if(p.ch==='law'){i=find(/Марк: украсть/);if(i>=0)return i}
+  if(p.ch==='robin'&&!G.nextPon&&ap>=1&&!guardOpen()&&visionRound()-G.round<=2){i=find(/^🔮 Предвидение/);if(i>=0)return i}
   let reserve=15;
   if(p.task&&p.task.def.k==='pay')reserve=85;
   if((G.cardBought|0)<(hasTre(p,'rearm')?2:1)&&p.berries-reserve>=10){
