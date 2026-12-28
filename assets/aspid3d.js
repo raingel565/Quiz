@@ -3,7 +3,7 @@
 import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=2';
+import './neon.js?v=3';
 let R,sc,cam,LD,S=null,raf=0,last=0,fail=false;
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const FS='precision highp float;varying vec2 vP;uniform float uT;void main(){float r=length(vP/vec2(1.,.8));float sh=(1.-smoothstep(.15,1.,r))*.3;float ring=smoothstep(.5,.8,r)*(1.-smoothstep(.8,1.1,r))*(.16+.06*sin(uT*1.6-r*7.));gl_FragColor=vec4(mix(vec3(.04,.07,.1),vec3(.9,.96,1.),step(.01,ring)),max(sh,ring));}';
