@@ -100,11 +100,12 @@ function dkPhys(m,u,now,yaw){
   return s}
 // отражение корабля в воде палубы: тот же корабль, перевёрнутый относительно ватерлинии, рисуется отдельно и рвётся волнами; подводная часть корпуса срезается. Откат: ?rfl=0 или localStorage rfl=0
 const RFL=(()=>{try{return !(/[?&]rfl=0/.test(location.search)||localStorage.getItem('rfl')==='0')}catch(e){return true}})(),PU=new THREE.Plane(new THREE.Vector3(0,1,0),0),PD=new THREE.Plane(new THREE.Vector3(0,-1,0),0);let RN=0;
+const SFOAM=/[?&]sfoam=1/.test(location.search); // белая пена под кораблём: рядом с живым морем не нужна (оно само реагирует на корпус); вернуть: ?sfoam=1
 function mirror(cv,m,w,h){
   const c=cv._rc||(cv._rc=document.createElement('canvas'));if(c.width!==w>>1||c.height!==h>>1){c.width=w>>1;c.height=h>>1;cv._rk=''}
   const k=cv.dataset.ship+cv.dataset.col;if((RN++%3)&&cv._rk===k)return;cv._rk=k; // само отражение обновляем каждый третий кадр, рябь — каждый
-  m.mg.scale.y=-1;m.mg.position.y=2*m.yw;m.foam.visible=false;PD.constant=m.yw;R.clippingPlanes=[PD];R.render(sc,cam);
-  m.mg.scale.y=1;m.mg.position.y=0;m.foam.visible=true;R.clippingPlanes=[];
+  const fv=m.foam.visible;m.mg.scale.y=-1;m.mg.position.y=2*m.yw;m.foam.visible=false;PD.constant=m.yw;R.clippingPlanes=[PD];R.render(sc,cam);
+  m.mg.scale.y=1;m.mg.position.y=0;m.foam.visible=fv;R.clippingPlanes=[];
   const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(R.domElement,0,0,c.width,c.height)}
 function drawMirror(x,c,w,h,t){
   const st=4,y0=Math.floor(h*.45);x.globalAlpha=.5;
@@ -120,7 +121,7 @@ function draw(cv,now){
   m.pv.rotation.y=-Math.PI/2+Math.sin(t*.6)*.05-yaw;m.pv.rotation.z=Math.sin(t*.9)*.015-yaw*.12;
   if(PHYS){const s=dkPhys(m,u,now,yaw);m.pv.rotation.z+=s.rz;m.pv.rotation.x=s.pz+Math.sin(t*.7+1)*.012}else m.pv.rotation.x=0;
   if(FXR.p||FXR.s){const q=FXR.s,wob=Math.sin(now*.0026)*.7+Math.sin(now*.0041)*.3;m.pv.rotation.x+=FXR.p+q*Math.sin(now*.0033)*.4;m.pv.rotation.z+=q*wob*1.4;cv.style.translate=(q*wob*40).toFixed(1)+'px '+(q*Math.sin(now*.0029)*50).toFixed(1)+'px'}else if(cv.style.translate)cv.style.translate='';
-  m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
+  m.foam.visible=SFOAM||!document.querySelector('#deck canvas.wx3d');m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
   R.toneMappingExposure=1.9*(DL[id]||1);const x=cv._x||(cv._x=cv.getContext('2d'));if(RFL){mirror(cv,m,w,h);PU.constant=-m.yw+.012;R.clippingPlanes=[PU]}R.render(sc,cam);if(RFL)R.clippingPlanes=[];x.clearRect(0,0,w,h);if(RFL)drawMirror(x,cv._rc,w,h,t);x.drawImage(R.domElement,0,0);
   if(!cv.classList.contains('on')){cv.classList.add('on');const im=cv.parentNode&&cv.parentNode.querySelector('img');if(im)im.style.visibility='hidden'}
