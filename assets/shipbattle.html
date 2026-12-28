@@ -515,7 +515,7 @@ layout();try{dbInit()}catch(e){}rs();applyAll();updLZ();$('sel').style.display='
 // 3D-корабли в дуэли: канвас поверх спрайта; части (мачты, пушки, турбины) отваливаются по мере потери прочности (только визуал)
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=1';
+import './neon.js?v=2';
 (function(){
 var want=true;try{var Q3=new URLSearchParams(location.search);want=Q3.get('3d')!=null?Q3.get('3d')==='1':localStorage.getItem('rc_3d')!=='0'}catch(e){}
 if(!want)return;

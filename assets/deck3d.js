@@ -4,7 +4,7 @@
 import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=1';
+import './neon.js?v=2';
 const COL=[[1.9,.8,.7],[.7,1.1,2.1],[2.1,1.6,.45],[1.35,.8,2],[.65,1.6,1.3],[1.9,.9,1.3]]; // красный, синий, жёлтый, фиолетовый, зелёный, розовый
 // у базового корабля парус красится в цвет игрока (деталь part1); у остальных — свои цвета
 const TINT={base:1};

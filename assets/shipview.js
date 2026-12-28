@@ -2,7 +2,7 @@
 // Открытие: window.SHIPVIEW.open(id, название). Модели — assets/ships/<id>_parts.glb. Не влияет на игру.
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=1';
+import './neon.js?v=2';
 const LT={raid:.96,king:1.11,wave:.15,donat:.5,destr:1.38,shark:.62,neo:.23,renn:.25,hunt:.7,dozor:1.27,base:.45,love:.96};
 let ov=null,st=null;
 function css(){if(document.getElementById('svcss'))return;const s=document.createElement('style');s.id='svcss';
