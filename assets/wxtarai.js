@@ -1,5 +1,5 @@
 // «Длань Морей»: столб воды бьёт со дна моря в тучи. Живёт в сцене wxaqua.js: море, небо, корабль и пена общие.
-// belt.hand=new SeasHand(belt); belt.setMode('tarai'); belt.play()
+// new SeasHand(belt); belt.setMode('tarai'); belt.play()
 import * as T from 'three';
 import {cl,ss} from './wxaqua.js';
 export const HAND={height:150,length:9,radius:16,dist:84};
@@ -10,7 +10,7 @@ float hd=clamp((uCh-2.5-y)/(R*1.7),0.,1.);float tw=a+y*.020-t*sp;float r=R*(.80+
 r*=1.+1.15*exp(-max(y,0.)/6.5)-.14*smoothstep(.02,.3,v)+.30*smoothstep(.25,1.,v);r*=mix(sqrt(max(0.,1.-(1.-hd)*(1.-hd)))*(1.+.35*(1.-hd)),1.+1.7*pow(smoothstep(.40,1.,v),1.7),uCf);y+=(n2*.9+n3*.7)*R*(1.-hd)*(1.-uCf);r*=k;
 float bx=sin(y*.021+t*.7)*y*.018;return vec3(uJ.x+sin(a)*r+bx,y,uJ.y+cos(a)*r);}`;
 export class SeasHand{
-  constructor(B){this.B=B;const U=B.U,L=B.lite,mk=B.mk,sc=B.sc;this.p={...HAND};
+  constructor(B){this.B=B;B.acts.tarai=this;const U=B.U,L=B.lite,mk=B.mk,sc=B.sc;this.p={...HAND};
     const grid=(n,m)=>{const g=new T.PlaneGeometry(1,1,n,m),q=g.attributes.position;for(let i=0;i<q.count;i++)q.setXYZ(i,q.getX(i)*Math.PI*2,q.getY(i)+.5,0);return g};
     const VS=(k,sp)=>'uniform float t;'+COL+`varying vec3 w,n;varying float vA,vV;void main(){float a=position.x,v=position.y;vec3 p=col(a,v,${k},${sp}),b=col(a+.05,v,${k},${sp}),c=col(a,min(v+.006,1.),${k},${sp}),c0=col(a,max(v-.006,0.),${k},${sp});w=p;n=normalize(cross(b-p,c-c0)+vec3(0.,1e-5,0.));vA=a;vV=v;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
     // три вложенных слоя, каждый крутится со своей скоростью: тёмное ядро, пенное тело, пелена капель
@@ -70,7 +70,7 @@ export class SeasHand{
     // корабль на общей поверхности моря
     const bx=tall?2.6:5,h=(x,y)=>{const X=bx+x-jx,Z=y-jz,r=Math.hypot(X,Z),a=Math.atan2(X,Z),k=U.uWr.value*Math.exp(-Math.max(r-R,0)/(R*2.4)),t=B.time;return S.height(bx+x,y)+k*(Math.sin(r*.30+a*3+t*2.6)*1.9+Math.sin(r*.17-a*2-t*1.9)*1.5)},a=5.6,b=2.1,n=h(0,-a),f=h(0,a),r=h(b,0),l=h(-b,0),c=h(0,0),q=dt?1-Math.exp(-dt*6):1,w=B.rw;
     const kick=on&&s>3?Math.exp(-(s-3)*.55)*ss(3,3.8,s):0,ty=(n+f+r+l+2*c)/6,tp=Math.atan((n-f)/(2*a))*.85+Math.sin((s-3)*2.5)*.15*kick,tr=Math.atan((r-l)/(2*b))*.6+Math.sin((s-3)*2+.6)*.13*kick-(.055+.075*U.uWr.value)*(1+.35*Math.sin(B.time*.8)+.2*Math.sin(B.time*2.1));
-    w.y+=(ty-w.y)*q;w.p+=(tp-w.p)*q;w.r+=(tr-w.r)*q;B.boat.position.set(bx,w.y,0);B.boat.rotation.set(w.p,0,w.r);
+    w.y+=(ty-w.y)*q;w.p+=(tp-w.p)*q;w.r+=(tr-w.r)*q;B.boat.position.set(bx,w.y,0);B.boat.rotation.y=0;B.boat.rotation.set(w.p,0,w.r);
     // камера: дрожит перед ударом и поднимает взгляд за столбом
     const lk=ss(2.35,3.9,s)*(1-.22*ss(6.2,9,s)),sh=on?ss(.8,2.3,s)*.22+Math.exp(-Math.abs(s-2.75)*1.5)*.85+ss(3.2,4,s)*.10:0,j=(m,e)=>Math.sin(B.time*m+e)*sh*.32,back=tall?33:25,C=B.cam;
     C.position.set(3.5*Math.sin(B.time*.11)+j(23,1),5.2+w.y*.5+.9*lk+j(29,2),back+5*lk+j(19,4));if(C.position.y<2.1)C.position.y=2.1;
