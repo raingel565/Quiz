@@ -45,7 +45,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <script type="module">
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import '../neon.js?v=1';
+import '../neon.js?v=2';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 /* ───── конфиг (крутить здесь) ───── */
 const CFG=window.COOP_CFG={
@@ -711,7 +711,7 @@ function mirror(c,w,h){if(!MIR.on||MIR.q<=0){WU.mk.value=0;return}
   const st=R.getScissorTest(),ca=R.getClearAlpha();R.getClearColor(_mcol);R.setClearColor(0x000000,0);R.setRenderTarget(rt);R.clear();R.render(sc,m);R.setRenderTarget(null);R.setClearColor(_mcol,ca);R.setScissorTest(st);
   WU.mr.value=rt.texture;WU.mk.value=1;WU.mex.value=LK.exp/.6}
 /* ───── живая пена и кильватер: карта пены 200×200 м вокруг корабля. Каждый кадр старая пена чуть гаснет, расплывается и раздвигается бортами, а корабли (и камни — прибой) добавляют новую по своему месту, курсу и скорости. Откат: ?foam=0 или localStorage foam=0 ───── */
-const FOAM={on:(()=>{try{const q=Q.get('foam');return q!=null?q!=='0':localStorage.getItem('foam')!=='0'}catch(e){return true}})(),A:200,n:TOUCH?320:640,N:14,a:null};
+const FOAM={on:(()=>{try{const q=Q.get('foam');return q!=null?q!=='0':localStorage.getItem('foam')!=='0'}catch(e){return true}})(),A:200,n:TOUCH?320:640,N:22,a:null};
 function foamStep(dt){if(!FOAM.on)return;const F=FOAM,tx=F.A/F.n;
   if(!F.a){const o={type:T.HalfFloatType,format:T.RGBAFormat,depthBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter};F.a=new T.WebGLRenderTarget(F.n,F.n,o);F.b=new T.WebGLRenderTarget(F.n,F.n,o);F.P=[];F.V=[];for(let i=0;i<F.N;i++){F.P.push(new T.Vector4());F.V.push(new T.Vector4())}
     F.u={o:{value:null},of:{value:new T.Vector2()},c:{value:new T.Vector2()},A:{value:F.A},dt:{value:0},t:{value:0},k:{value:0},cnt:{value:0},P:{value:F.P},V:{value:F.V}};

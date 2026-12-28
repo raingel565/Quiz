@@ -726,7 +726,7 @@ function g3Init(){
   if(!G3.want||SIMPLE_||G3.T||G3.fail)return;
   try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0}catch(e){G3.fail=true;g3Txt();return}
   G3.T=1;
-  Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('../neon.js?v=1').catch(function(){})]).then(function(m){
+  Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('../neon.js?v=2').catch(function(){})]).then(function(m){
     var T=m[0];G3.T=T;G3.LD=new m[1].GLTFLoader();
     var r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
     r.setPixelRatio(1);r.setSize(G3.S,G3.S,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.9;
