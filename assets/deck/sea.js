@@ -58,7 +58,7 @@ function size(){
   var nw=Math.round(w*Q),nh=Math.round(h*Q);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}gl.viewport(0,0,cv.width,cv.height)}
 function draw(now){
   raf=0;if(!cv||!cv.isConnected||document.hidden||!cv.offsetParent){st.on=0;return}
-  raf=requestAnimationFrame(draw);if(now-last<1000/FPS)return;var dt=Math.min(.1,(now-last)/1000);last=now;S0+=dt*1.6;T0+=dt;
+  raf=requestAnimationFrame(draw);if(window.WX3ON||now-last<1000/FPS)return;var dt=Math.min(.1,(now-last)/1000);last=now;S0+=dt*1.6;T0+=dt;
   var k=Q,v=Math.max(.05,Math.min(1,(st.sy-st.Yh)/(st.H-st.Yh))),p=Math.pow(v,1/1.55),z=ZMAX*(1-p/P0);
   gl.uniform2f(U.R,cv.width,cv.height+st.Yh*k);gl.uniform1f(U.HZ,st.Yh*k);gl.uniform1f(U.YB,st.H*k);
   gl.uniform1f(U.S,S0);gl.uniform1f(U.CX,.5);gl.uniform1f(U.ZOOM,st.Z);gl.uniform1f(U.T,T0);gl.uniform1f(U.P0,P0);gl.uniform1f(U.ZMAX,ZMAX);
