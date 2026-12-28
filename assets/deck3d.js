@@ -15,10 +15,11 @@ const D={fail:false,t0:performance.now()};
 const M={};                    // id -> {ready,model,pv,foam,mat,PTS,FIT}
 let R,sc,cam,LD,SAIL=null,FXR={p:0,s:0};
 
+// шум из готовой текстуры: формула fract/sin на мобильных чипах давала квадраты
+const NZT=(()=>{const n=256,d=new Uint8Array(n*n*4);let s=1234567;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const FS=`precision highp float;varying vec2 vP;uniform float uT,uS,uB;
-float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+uniform sampler2D NZ;float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}
 float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+3.7)+.15*n(p*4.3+9.1);}
 void main(){float x=vP.x,z=vP.y;float a=.42,b=uB;
  float rr=pow(pow(abs(x/a),2.8)+pow(abs(z/b),2.),.5);
@@ -54,7 +55,7 @@ function load(id){
     const hb=new THREE.Box3().setFromObject(hull);
     model.position.sub(c);const pv=new THREE.Group();pv.add(model);pv.rotation.y=-Math.PI/2;const mg=new THREE.Group();mg.add(pv);sc.add(mg);pv.visible=false;
     const fv=FOAMV[id]||[Math.min(.5,(hb.max.z-hb.min.z)/2*.82),YW[id]!=null?YW[id]:hb.min.y+(hb.max.y-hb.min.y)*(FRAC[id]||.30)-c.y];
-    const foam=new THREE.Mesh(new THREE.PlaneGeometry(5,3.4),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uS:{value:.18},uB:{value:fv[0]}}}));
+    const foam=new THREE.Mesh(new THREE.PlaneGeometry(5,3.4),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{NZ:{value:NZT},uT:{value:0},uS:{value:.18},uB:{value:fv[0]}}}));
     foam.rotation.x=-Math.PI/2;foam.position.set(.85,fv[1],0);foam.renderOrder=2;pv.add(foam);
     Object.assign(m,{model,pv,mg,foam,yw:fv[1],ready:true});
   },undefined,()=>{m.fail=true;m.ready=false;if(id==='base')window.DK3DFAIL=1});

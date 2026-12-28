@@ -46,7 +46,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import '../neon.js?v=3';
-import {BoomFX,BOOM,boomOn} from '../boomfx.js?v=1';
+import {BoomFX,BOOM,boomOn} from '../boomfx.js?v=2';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 /* ───── конфиг (крутить здесь) ───── */
 const CFG=window.COOP_CFG={
@@ -88,7 +88,9 @@ const NU={};Object.keys(LOOKS.sunset.n).forEach(k=>{LK[k]=LOOKS[LKN].n[k]});
 const SUND=new T.Vector3(),LD=new T.Vector3();
 const SKYU=Object.assign({t:{value:0},cover:{value:.7},storm:{value:0},flash:{value:0},sunDir:{value:SUND}},CU);
 /* небо: градиент + солнце + облака (fbm), в шторм — тёмные тучи и вспышки */
-const NOISE='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}';
+// шум из готовой текстуры: формула fract/sin на мобильных чипах давала квадраты
+const NZT=(()=>{const n=256,d=new Uint8Array(n*n*4);let s=1234567;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})();SKYU.NZ={value:NZT};
+const NOISE='uniform sampler2D NZ;float hs(vec2 p){return texture2D(NZ,(floor(p)+.5)/256.).r;}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}';
 const SKY=new T.Mesh(new T.SphereGeometry(900,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:SKYU,
  vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform float t,cover,storm,flash;uniform vec3 hor,mid,top,sunCol,cl,cd,sunDir;varying vec3 d;'+NOISE+
@@ -101,11 +103,11 @@ const SKY=new T.Mesh(new T.SphereGeometry(900,32,16),new T.ShaderMaterial({side:
 sc.fog=new T.Fog(0x9fc6e0,120,620);
 const HEMI=new T.HemisphereLight(0xdcecff,0x2a4a66,1.6);sc.add(HEMI);const sun=new T.DirectionalLight(0xfff0d8,2.6);sc.add(sun);
 /* вода: волны привязаны к мировым координатам; нормали, отражение неба, блики солнца, пена на гребнях */
-const WU=Object.assign({t:{value:0},amp:{value:1},storm:{value:0},fogN:{value:120},fogF:{value:620},sunDir:{value:SUND},flash:{value:0}},CU);
+const WU=Object.assign({NZ:{value:NZT},t:{value:0},amp:{value:1},storm:{value:0},fogN:{value:120},fogF:{value:620},sunDir:{value:SUND},flash:{value:0}},CU);
 const waterMat=new T.ShaderMaterial({uniforms:WU,fog:false,transparent:false,
  vertexShader:'uniform float t,amp;varying vec3 w;varying vec3 n;float h(vec2 p){return sin(p.x*.11+t*.9)*.55+sin(p.y*.15-t*.7)*.4+sin((p.x+p.y)*.23+t*1.4)*.22;}void main(){vec4 p=modelMatrix*vec4(position,1.);float h0=h(p.xz)*amp,hx=h(p.xz+vec2(.7,0.))*amp,hz=h(p.xz+vec2(0.,.7))*amp;p.y+=h0;w=p.xyz;n=normalize(vec3(-(hx-h0)/.7,1.,-(hz-h0)/.7));gl_Position=projectionMatrix*viewMatrix*p;}',
  fragmentShader:'uniform float t,amp,storm,fogN,fogF,flash,mk,mex;uniform sampler2D mr,fT;uniform vec4 fC;uniform mat4 mM;uniform vec3 hor,mid,top,deep,shal,fog,sunCol,sunDir;varying vec3 w;varying vec3 n;vec3 tmA(vec3 x){x*=mex;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);return pow(x,vec3(1./2.2));}'+NOISE+
- 'vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}float lace(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=h2(i+g);o=.5+.42*sin(t*.35+6.283*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return 1.-smoothstep(.02,.26,b-a);}'+
+ 'vec2 h2(vec2 p){return texture2D(NZ,(floor(p)+.5)/256.).gb;}float lace(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=h2(i+g);o=.5+.42*sin(t*.35+6.283*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return 1.-smoothstep(.02,.26,b-a);}'+
  'void main(){vec3 V=normalize(cameraPosition-w);float k=1.+storm*1.2;'+
  'vec2 fu=(w.xz-fC.xy)/fC.z+.5;float fe=fC.w*smoothstep(.5,.42,max(abs(fu.x-.5),abs(fu.y-.5)));vec2 f0=fe>0.?texture2D(fT,fu).rg:vec2(0.);float fq=f0.r*fe;vec2 fg=fe>0.?vec2(texture2D(fT,fu+vec2(.004,0.)).r-texture2D(fT,fu-vec2(.004,0.)).r,texture2D(fT,fu+vec2(0.,.004)).r-texture2D(fT,fu-vec2(0.,.004)).r)*fe:vec2(0.);'+
  'vec3 N=normalize(vec3(-fg.x,0.,-fg.y)*.55+n+vec3(sin(w.x*1.3+t*2.)*.05+sin(w.z*2.3-t*1.7)*.04,0.,sin(w.z*1.1+t*1.9)*.05+sin(w.x*2.1+t*1.5)*.04)*k+vec3(ns(w.xz*.9+t*.6)-.5,0.,ns(w.zx*.9-t*.5)-.5)*.12*k);'+
@@ -723,7 +725,7 @@ function mirror(c,w,h){if(!MIR.on||MIR.q<=0){WU.mk.value=0;return}
 const FOAM={on:(()=>{try{const q=Q.get('foam');return q!=null?q!=='0':localStorage.getItem('foam')!=='0'}catch(e){return true}})(),A:200,n:TOUCH?320:640,N:22,a:null};
 function foamStep(dt){if(!FOAM.on)return;const F=FOAM,tx=F.A/F.n;
   if(!F.a){const o={type:T.HalfFloatType,format:T.RGBAFormat,depthBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter};F.a=new T.WebGLRenderTarget(F.n,F.n,o);F.b=new T.WebGLRenderTarget(F.n,F.n,o);F.P=[];F.V=[];for(let i=0;i<F.N;i++){F.P.push(new T.Vector4());F.V.push(new T.Vector4())}
-    F.u={o:{value:null},of:{value:new T.Vector2()},c:{value:new T.Vector2()},A:{value:F.A},dt:{value:0},t:{value:0},k:{value:0},cnt:{value:0},P:{value:F.P},V:{value:F.V}};
+    F.u={NZ:{value:NZT},o:{value:null},of:{value:new T.Vector2()},c:{value:new T.Vector2()},A:{value:F.A},dt:{value:0},t:{value:0},k:{value:0},cnt:{value:0},P:{value:F.P},V:{value:F.V}};
     F.s=new T.Scene();F.cam=new T.OrthographicCamera(-1,1,1,-1,0,1);
     const q=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:F.u,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
       fragmentShader:'varying vec2 u;uniform sampler2D o;uniform vec2 of,c;uniform float A,dt,t,k;uniform int cnt;uniform vec4 P['+F.N+'],V['+F.N+'];'+NOISE+`
