@@ -2178,9 +2178,10 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N401</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N402</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
+<script src="assets/cine.js?v=1"></script>
 <script src="assets/duel-scene.js?v=25"></script>
 <script src="assets/deck/sea.js?v=3"></script>
 <script>
@@ -2480,7 +2481,7 @@ const P=()=>G.players[G.cur];
 let LOGCAP=null;
 // ---------- звуки (синтез WebAudio, без файлов; на ход игры не влияют) ----------
 const MAPV='?v=5'; // менять при замене assets/map.webp
-const SBV='&sb=179'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
+const SBV='&sb=180'; // версия assets/shipbattle.html: менять при каждой правке дуэли, иначе браузер отдаёт старую копию
 const SFXV='?v=85'; // менять при замене любого звука: иначе браузер/GitHub Pages отдают старую копию из кэша
 const ENEMY_MP3='assets/sfx_enemy.mp3'+SFXV;
 const WTF_MP3='assets/sfx_wtf.mp3'+SFXV;
@@ -6242,7 +6243,7 @@ function installRow(){
   return '<div class="tgrow"><div><b>Приложение на телефон</b><div class="small">Иконка на экране, запуск без адресной строки, офлайн-запуск.</div></div><div style="text-align:right">'+body+'</div></div>';
 }
 // ---------- V21: настройки, повтор хода, статистика, достижения ----------
-const SET={theme:'dark',hints:false,adv:true,notif:false,music:true,toast:'one',quick:true}; // quick — быстрые показы: короче плашки, кубики и паузы ботов; повтор ролика погоды 4 с (выключается в настройках)
+const SET={theme:'dark',hints:false,adv:true,notif:false,music:true,toast:'one',quick:true,cineOn:true}; // quick — быстрые показы: короче плашки, кубики и паузы ботов; повтор ролика погоды 4 с (выключается в настройках)
 (function(){try{Object.assign(SET,JSON.parse(localStorage.getItem('gl_set')||'{}'))}catch(e){}})();
 function setSave(){try{localStorage.setItem('gl_set',JSON.stringify(SET))}catch(e){}}
 function applyTheme(){const r=document.documentElement;if(SET.theme==='light')r.setAttribute('data-theme','light');else r.setAttribute('data-theme','dark')}
@@ -6350,6 +6351,7 @@ function setHtml(){
    +'<div class="tgrow"><div><b>Уведомления в игре</b><div class="small">«Строка» — одна короткая строка внизу; полный список всегда в «📜 Что было».</div></div><div class="seg">'+seg('toast','off','Выкл')+seg('toast','one','Строка')+seg('toast','all','Все')+'</div></div>'
    +'<div class="tgrow"><div><b>Режим экономии</b><div class="small">Меньше анимаций, без размытия и фонового видео на палубе. Помогает, если телефон греется или быстро садится.</div></div><button class="btn tg'+(ecoOn()?' on':'')+'" data-qo="eco">'+(ecoOn()?'Вкл':'Выкл')+'</button></div>'
    +'<div class="tgrow"><div><b>Статичный пейзаж</b><div class="small">Море на палубе без живой воды и волн — как раньше. Включи, если вода тормозит.</div></div><button class="btn tg'+(SET.still?' on':'')+'" data-qo="still">'+(SET.still?'Вкл':'Выкл')+'</button></div>'
+   +tg('cineOn','Кино-эффекты','Кинематографичный цвет и мягкое свечение ярких мест (bloom) на палубе и в мини-играх. Выключи, если картинка тормозит.')
    +tg('quick','Быстрые показы','Кубики, плашки и ходы ботов короче, а ролик погоды целиком — только в первый раз за партию, потом 4 секунды.')
    +tg('adv','Совет хода','Строка «💡 Совет» подсказывает, что сейчас лучше сделать, и подсвечивает нужную кнопку и остров.')
    +tg('hints','Подсказка «что могу сделать»','Строка над картой подсказывает доступные действия и подсвечивает «Закончить ход».')
@@ -6857,6 +6859,7 @@ document.addEventListener('click',async ev=>{
   else if(k==='eco'){SET.eco=!ecoOn();setSave();ecoApply();try{DK.sig='';render()}catch(e){}}
   else if(k==='music'){SET.music=!(SET.music!==false);setSave();musicSync()}
   else if(k==='hints'){SET.hints=!SET.hints;setSave();try{render()}catch(e){}}
+  else if(k==='cineOn'){SET.cineOn=!SET.cineOn;setSave();try{for(const q of['grade','bloom'])SET.cineOn?localStorage.removeItem(q):localStorage.setItem(q,'0')}catch(e){}try{DK.sig='';render()}catch(e){}}
   else if(k==='quick'){SET.quick=!SET.quick;setSave()}
   else if(k==='adv'){SET.adv=SET.adv===false;setSave();try{render()}catch(e){}}
   else if(k==='notif'){
@@ -7247,7 +7250,7 @@ function dkRender(){
     else h+='<img data-i="'+o.id+'" class="dki'+(G.monster&&G.monster.loc===o.id?' mk':'')+(G.dead&&G.dead[o.id]&&a!=='portlava'?' dead':'')+(a==='fin'&&DK.lrise?' lrise':'')+'" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px">';
     if(a!=='fin')h+='<img class="dki rf" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+(ty+ih*({fort:.9,dock:.86,qloc:.89,zun:.95,fog:.9,portgrav:.91,portlava:.9}[a]||.94)).toFixed(1)+'px;width:'+o.w.toFixed(1)+'px;height:'+(ih*0.6).toFixed(1)+'px">';
     {const fw=o.w*1.12,fh=Math.max(14,o.w*0.2);h+='<i class="dkfoam" style="left:'+(o.cx-fw/2).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.55).toFixed(1)+'px;width:'+fw.toFixed(1)+'px;height:'+fh.toFixed(1)+'px;animation-delay:-'+(o.cx%3).toFixed(1)+'s"></i><i class="dkfoam b" style="left:'+(o.cx-fw*0.42).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.1).toFixed(1)+'px;width:'+(fw*0.84).toFixed(1)+'px;height:'+(fh*0.8).toFixed(1)+'px;animation-delay:-'+(o.cx%2+0.7).toFixed(1)+'s"></i>'}}
-  h+='</div>'+fwF;
+  h+='</div>'+fwF+(window.CINE&&!ecoOn()&&!SET.still?CINE.html():'');
   // эффекты островов, флаги, аватарки, подписи
   for(const o of isl){const a=dkArt(o.id),L=dkLabel(o.id,o.far&&!SKY.has(o.id)),pk=picks.includes(o.id)&&mine;
     if(SKY.has(o.id))L.sub=(L.sub&&L.sub!=='Неизвестно'?L.sub+' · ':'')+(p.ch==='smoker'?'через остров':'☁ перелёт');
