@@ -2884,7 +2884,7 @@ function drawToken(loc){
     const bx=G.boxes[s],i=bx.lastIndexOf('base');if(i>=0)bx.splice(i,1);t='base';
   }else if(G.fixT&&G.fixT[loc]){t=G.fixT[loc];delete G.fixT[loc]}else t=G.boxes[s].pop();
   G.type[loc]=t;try{dkReveal(loc,t)}catch(e){}
-  log('Фишка вскрыта на '+SEAS[s]+' '+numOf(loc)+': '+TYPES[t].n+'.');
+  log('Фишка вскрыта на '+SEAS[s]+' '+numOf(loc)+': '+(t==='base'&&isDock(loc)?'Док':TYPES[t].n)+'.');
   if(G.ponAt[loc]&&G.ponAt[loc].owner==null){const gn=GUARD[G.ponAt[loc].g].n;log(G.gsp?'Появился хранитель '+gn+'. Место видно всем.':'Под фишкой найден первоисточник! Его охраняет '+gn+'. Теперь место видно всем.');if(G.gsp)fxGuard(G.ponAt[loc].g,null,null,null,'Появился: '+SEAS[s]+' '+numOf(loc));else fxEvent({banner:true,tone:'good',icon:'🗿',title:'Найден первоисточник!',desc:SEAS[s]+' '+numOf(loc)+' · хранитель: '+gn,auto:3200})}
   return t;
 }
@@ -3183,7 +3183,7 @@ function resolveFog(p,cb){
   const loc=p.zfog;p.zfog=null;
   if(!loc||p.loc!==loc){cb&&cb();return}
   const t=drawToken(loc);
-  log(pname(p)+': фишка на '+locName(loc)+' вскрыта — '+TYPES[t].n+'.');
+  log(pname(p)+': фишка на '+locName(loc)+' вскрыта — '+(t==='base'&&isDock(loc)?'Док':TYPES[t].n)+'.');
   tokenFx(p,loc,t,cb);
 }
 function hasTre(p,k){return p.tre.some(c=>c.key===k&&activeC(c))}
@@ -7557,7 +7557,7 @@ window.addEventListener('resize',()=>{DK.sig='';if(G)try{dkRender()}catch(e){}})
 function dkReveal(loc,t){
   if(window.__nor||!G||!dkOn())return;const p=dkFocus();if(!p||p.loc!==loc)return;
   window.DKHOLD=Date.now()+2300;FXHOLD=Math.max(FXHOLD,window.DKHOLD);
-  const a=G.ponAt[loc]?'pon':(DK_ART[t]?t:'base');
+  const a=G.ponAt[loc]?'pon':t==='base'&&isDock(loc)?'dock':(DK_ART[t]?t:'base');
   setTimeout(()=>{let o=document.getElementById('dkrev');if(o)o.remove();o=document.createElement('div');o.id='dkrev';
     o.innerHTML='<div class="dkrc"><img src="assets/deck/'+dkImg(loc,a)+'.webp?v=13" alt=""></div><b>'+(isQ(loc)?'Загадочный остров':'Остров '+numOf(loc))+' — '+esc(DK_TN[a])+'</b>';
     document.body.appendChild(o);setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),500)},1700)},250);
