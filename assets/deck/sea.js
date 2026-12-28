@@ -62,7 +62,7 @@ function draw(now){
   gl.uniform2f(U.R,cv.width,cv.height+st.Yh*k);gl.uniform1f(U.HZ,st.Yh*k);gl.uniform1f(U.YB,st.H*k);
   gl.uniform1f(U.S,S0);gl.uniform1f(U.CX,.5);gl.uniform1f(U.ZOOM,st.Z);gl.uniform1f(U.T,T0);gl.uniform1f(U.P0,P0);gl.uniform1f(U.ZMAX,ZMAX);
   var sx=st.sx,sy=st.sy,f=st.sy>0?.6:0;
-  if(SAIL){var t=(performance.now()-SAIL.t0)/SAIL.dur;if(t>=1){SAIL=null}else{var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,py=SAIL.y0+(SAIL.y1-SAIL.y0)*e,px=SAIL.x0+(SAIL.x1-SAIL.x0)*e;
+  if(SAIL){var t=(performance.now()-SAIL.t0)/SAIL.dur;if(t>=1){SAIL=null}else{var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,py=SAIL.y0+(SAIL.y1-SAIL.y0)*e,px=SAIL.x0+(SAIL.x1-SAIL.x0)*e;if(SAIL.at){var a=SAIL.at(t);px=SAIL.x0+a.x;py=SAIL.y0+a.y}
     var vv=Math.max(.05,Math.min(1,(py-st.Yh)/(st.H-st.Yh))),pp=Math.pow(vv,1/1.55);sy=py;sx=.5+(px-st.W/2)/(st.W*st.Z*(.28+.72*pp));f=Math.min(1,.6+t*3)}}
   if(sy!==st.sy){var v2=Math.max(.05,Math.min(1,(sy-st.Yh)/(st.H-st.Yh))),p2=Math.pow(v2,1/1.55);z=ZMAX*(1-p2/P0)}
   gl.uniform3f(U.SH,sx,S0+z+.8,f);gl.uniform3fv(U.CD,cols.d);gl.uniform3fv(U.CM,cols.m);gl.uniform3fv(U.CH,cols.h);
@@ -79,7 +79,7 @@ g.DKSEA={
     if(!raf){st.on=1;last=0;raf=requestAnimationFrame(draw)}
     return true},
   // кильватер плывущего корабля: ватерлиния идёт из (x0,y0) в (x1,y1) за dur мс; true — вода включена и след рисует шейдер
-  sail:function(o){if(!ok||!cv||!cv.isConnected||!cv.offsetParent||!o)return false;SAIL={t0:performance.now(),dur:o.dur,x0:o.x0,y0:o.y0,x1:o.x1,y1:o.y1};return true},
+  sail:function(o){if(!ok||!cv||!cv.isConnected||!cv.offsetParent||!o)return false;SAIL={t0:performance.now(),dur:o.dur,x0:o.x0,y0:o.y0,x1:o.x1,y1:o.y1,at:o.at};return true},
   off:function(){if(cv&&cv.parentNode)cv.remove();if(raf){cancelAnimationFrame(raf);raf=0}},
   get ok(){return ok}};
 })(window);
