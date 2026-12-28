@@ -370,6 +370,7 @@ var LZS0=0;function gtPost(ok){try{if(window.parent!==window)window.parent.postM
 var NB=EN?0:GT?1:Math.max(0,Math.min(3,Q.has('bots')?+Q.get('bots'):3));
 var STAT={spd:+Q.get('spd')||0,dod:+Q.get('dod')||0,pow:+Q.get('pow')||0};
 var HP0=+Q.get('hp')||50;var SKM={raid:[550,70],shark:[650,40],renn:[600,50],neo:[650,45],donat:[550,65],destr:[500,65],love:[680,40],king:[670,42],wave:[690,40],dozor:[670,45],hunt:[650,45],base:[500,35]},MYSID=(Q.get('ship')||'raid').replace(/[^a-z]/g,''),KME=!Q.has('spd')&&SKM[MYSID]?SKM[MYSID][0]/650:1;if(!Q.get('hp')&&!Q.has('spd')&&SKM[MYSID])HP0=SKM[MYSID][1];
+var HAZEO=true;try{HAZEO=!/[?&]seafog=0/.test(location.search)&&localStorage.getItem('seafog')!=='0'}catch(e){}
 var TRACK=+Q.get('len')||1800,ZMAX=62,P0=.68,HZR=.36;
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var R=rng(SEED);
@@ -701,7 +702,7 @@ function draw(){
     var tt=performance.now()/1000,spf=Math.min(1,sh.v/30),bob=Math.sin(tt*1.9+sh.i*1.7)*h*.012*(.5+spf)+Math.sin(tt*3.1+sh.i)*h*.004*spf;sh.el.style.top=(sy(p)-h*.82+bob)+'px';sh.el.style.transform=sh.g3?'translateX(-50%)':'translateX(-50%) rotate('+(sh.vx*9+Math.sin(tt*1.3+sh.i*2.1)*(.8+1.4*spf)).toFixed(2)+'deg)';if(sh.g3)g3Draw(sh,tt);
   });
   obs.forEach(function(o){if(o.dead)return;var z=o.s-A.s;if(z<-6||z>ZMAX){o.el.style.display='none';return}
-    var p=proj(z);
+    var p=proj(z);if(HAZEO){var oq=z>40?Math.max(0,Math.min(1,(ZMAX-z)/(ZMAX-40))):1;oq=oq*(2-oq);if(o.oq!==oq){o.oq=oq;o.el.style.opacity=oq<1?oq.toFixed(2):''}} /* дальние скалы, мины и босс выступают из дымки, а не появляются сразу; откат ?seafog=0 */
     if(o.t==='wave'){var xl=sx(p,-.3),xr=sx(p,1.3),hh=Math.max(5,50*sc(p));o.el.style.display='block';o.el.style.left=xl+'px';o.el.style.width=(xr-xl)+'px';o.el.style.height=hh+'px';o.el.style.top=(sy(p)-hh*.55)+'px';o.el.style.zIndex=Math.round(p*100)-3;return}
     if(o.t==='boss'){var bw=Math.max(30,o.w*W*ZOOM*(.28+.72*p)*.62),bs=bw/600,bh=531*bs,bob=Math.sin(performance.now()/1000*1.4)*bh*.012;o.el.style.display='block';o.el.style.transform='translate3d('+(sx(p,o.x)-bw/2).toFixed(1)+'px,'+(sy(p)-bh*.9+bob).toFixed(1)+'px,0) scale('+bs.toFixed(4)+')';o.el.style.zIndex=Math.round(p*100)-1;
       var hb=o.el.querySelector('u');if(hb)hb.style.width=Math.max(0,o.hp/o.mhp*100)+'%';o.el.classList.toggle('hit',o.hf>0);if(o.hf>0)o.hf-=dtG;return}
