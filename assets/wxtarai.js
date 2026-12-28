@@ -1,7 +1,7 @@
 // «Длань Морей»: столб воды бьёт со дна моря в тучи. Живёт в сцене wxaqua.js: море, небо, корабль и пена общие.
 // new SeasHand(belt); belt.setMode('tarai'); belt.play()
 import * as T from 'three';
-import {cl,ss} from './wxaqua.js?v=1';
+import {cl,ss} from './wxaqua.js?v=2';
 export const HAND={height:150,length:9,radius:16,dist:84};
 // форма столба: a — угол (0 — к зрителю), v — 0 у воды … 1 у вершины
 const COL=`uniform float uCh,uCf;uniform vec4 uJ;uniform sampler2D NZ;float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}
@@ -60,19 +60,20 @@ export class SeasHand{
     this.near=inst(L?26:46,`float k=fract(r.y+t*(.35+.4*r.w)),d=1.6+3.4*r.z;vec3 w=cameraPosition+vec3((r.x-.62)*d*2.2+k*d*.9,(-.75+1.5*k-1.3*k*k+.5*r.w)*d*.8,-d);float s=.010+.034*r.w*r.w;al=smoothstep(0.,.2,k)*smoothstep(1.,.6,k)*(.10+.30*uWr)*mix(1.,.34,r.w);vec4 m=viewMatrix*vec4(w,1.);m.xy+=u.x*vec2(s,0.)+u.y*vec2(s*.7,s*1.25);gl_Position=projectionMatrix*m;`,
       `float q=length(u);gl_FragColor=vec4(cFoam*.92,al*smoothstep(1.,.35,q));`);
     this.all=[this.pre,this.core,this.col,this.ring,this.veil,this.mist,this.drops,this.haze,this.rain,this.near];[2,3,4,5,5.5,6,7,8,9,10].forEach((o,i)=>this.all[i].renderOrder=o);for(const m of this.all){m.frustumCulled=false;m.visible=false;sc.add(m)}}
+  lift(s){return ss(2.35,3.9,s)*(1-ss(7.2,8.9,s))}
   show(v){for(const m of this.all)m.visible=v;this.B.U.uSt.value=v?1:0}
   apply(dt){const B=this.B,p=this.p,U=B.U,on=B.T>=0,s=on?B.T/p.length*9:0,S=B.sea,tall=U.uAs.value<.8;
-    const jx=tall?-8:-25,jz=-p.dist,boil=on?ss(.3,2.3,s):0,go=on?cl((s-2.3)/1.35):0,rise=1-Math.pow(1-go,2.2),R=p.radius*(.55+.45*ss(2.3,3.6,s))*(1+.035*Math.sin(B.time*5));
+    const jx=B.deck?(tall?-3:-2):tall?-8:-25,jz=-p.dist,boil=on?ss(.3,2.3,s):0,go=on?cl((s-2.3)/1.35):0,rise=1-Math.pow(1-go,2.2),R=p.radius*(.55+.45*ss(2.3,3.6,s))*(1+.035*Math.sin(B.time*5));
     U.uJ.value.set(jx,jz,R,Math.min(1,boil*.55+ss(2.2,2.9,s)*.6));U.uJd.value=on?(ss(1.0,2.35,s)*(1+.12*Math.sin(s*19))*10*(1-ss(2.35,3.0,s))+ss(2.6,3.4,s)*2.2):0;
     U.uJg.value=on?ss(.4,2.2,s)*(1-.75*ss(2.4,3.4,s))*1.1:0;U.uJc.value=ss(2.35,3.2,s);U.uCh.value=Math.max(1,p.height*rise);U.uCf.value=ss(3.25,4.0,s);U.uHo.value=on?ss(1.4,5.2,s):0;
     U.uGl.value=1-.22*ss(.5,2.2,s)+.15*ss(3.,4.,s);U.uFl.value=0;U.uDr.value=on?ss(4.2,5.2,s)*.28*(1-.6*ss(7.,9.,s)):0;B.fx.visible=U.uDr.value>.002;
     this.col.visible=this.pre.visible=this.core.visible=go>0;this.ring.visible=s>2.3;U.uWr.value=ss(1.6,3.4,s);this.veil.visible=this.drops.visible=go>.2;this.mist.visible=on&&s>.6;
     // корабль на общей поверхности моря
-    const bx=tall?2.6:5,h=(x,y)=>{const X=bx+x-jx,Z=y-jz,r=Math.hypot(X,Z),a=Math.atan2(X,Z),k=U.uWr.value*Math.exp(-Math.max(r-R,0)/(R*2.4)),t=B.time;return S.height(bx+x,y)+k*(Math.sin(r*.30+a*3+t*2.6)*1.9+Math.sin(r*.17-a*2-t*1.9)*1.5)},a=5.6,b=2.1,n=h(0,-a),f=h(0,a),r=h(b,0),l=h(-b,0),c=h(0,0),q=dt?1-Math.exp(-dt*6):1,w=B.rw;
+    const bx=B.deck?0:tall?2.6:5,h=(x,y)=>{const X=bx+x-jx,Z=y-jz,r=Math.hypot(X,Z),a=Math.atan2(X,Z),k=U.uWr.value*Math.exp(-Math.max(r-R,0)/(R*2.4)),t=B.time;return S.height(bx+x,y)+k*(Math.sin(r*.30+a*3+t*2.6)*1.9+Math.sin(r*.17-a*2-t*1.9)*1.5)},a=5.6,b=2.1,n=h(0,-a),f=h(0,a),r=h(b,0),l=h(-b,0),c=h(0,0),q=dt?1-Math.exp(-dt*6):1,w=B.rw;
     const kick=on&&s>3?Math.exp(-(s-3)*.55)*ss(3,3.8,s):0,ty=(n+f+r+l+2*c)/6,tp=Math.atan((n-f)/(2*a))*.85+Math.sin((s-3)*2.5)*.15*kick,tr=Math.atan((r-l)/(2*b))*.6+Math.sin((s-3)*2+.6)*.13*kick-(.055+.075*U.uWr.value)*(1+.35*Math.sin(B.time*.8)+.2*Math.sin(B.time*2.1));
     w.y+=(ty-w.y)*q;w.p+=(tp-w.p)*q;w.r+=(tr-w.r)*q;B.boat.position.set(bx,w.y,0);B.boat.rotation.y=0;B.boat.rotation.set(w.p,0,w.r);
     // камера: дрожит перед ударом и поднимает взгляд за столбом
-    const lk=ss(2.35,3.9,s)*(1-.22*ss(6.2,9,s)),sh=on?ss(.8,2.3,s)*.22+Math.exp(-Math.abs(s-2.75)*1.5)*.85+ss(3.2,4,s)*.10:0,j=(m,e)=>Math.sin(B.time*m+e)*sh*.32,back=tall?33:25,C=B.cam;
+    const lk=ss(2.35,3.9,s)*(1-.22*ss(6.2,9,s)),sh=on?ss(.8,2.3,s)*.22+Math.exp(-Math.abs(s-2.75)*1.5)*.85+ss(3.2,4,s)*.10:0,_=B.shk=sh,j=(m,e)=>Math.sin(B.time*m+e)*sh*.32,back=tall?33:25,C=B.cam;
     C.position.set(3.5*Math.sin(B.time*.11)+j(23,1),5.2+w.y*.5+.9*lk+j(29,2),back+5*lk+j(19,4));if(C.position.y<2.1)C.position.y=2.1;
     C.lookAt(jx*.16*(1-lk*.2)+j(17,3)*.6,4.2+w.y*.4+lk*(tall?13.5:10),-6);C.rotation.z+=j(9,0)*.012;const fov=(tall?66:50)+(tall?10:14)*lk;if(Math.abs(fov-C.fov)>.01){C.fov=fov;C.updateProjectionMatrix()}
     U.uPx.value=B.R.domElement.height/(2*Math.tan(C.fov*Math.PI/360));B.hm.intensity=1.5;B.front.intensity=1.7;
