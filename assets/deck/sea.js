@@ -2,8 +2,8 @@
    DKSEA.update(o) вызывается после каждой отрисовки палубы; холст живёт между перерисовками. */
 (function(g){
 var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,S,CX,ZOOM,T,P0,ZMAX;uniform vec3 SH,CD,CM,CH;\n'+
-'float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}\n'+
-'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}\n'+
+'uniform sampler2D NZ;float hs(vec2 p){return texture2D(NZ,(floor(p)+.5)/256.).r;}\n'+ // шум из текстуры: формула на мобильных чипах давала квадраты
+'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}\n'+
 'float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(7.1,3.7);a*=.5;}return s;}\n'+
 'float H(vec2 q){return fb(q*vec2(3.2,.16))+.45*fb(q*vec2(7.,.5)+vec2(T*.15,0.));}\n'+
 'void main(){float y=R.y-gl_FragCoord.y;float v=(y-HZ)/(YB-HZ);if(v<=0.){gl_FragColor=vec4(CH,1.);return;}\n'+
@@ -38,6 +38,7 @@ function init(){
     function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
     var a=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),b=sh(gl.FRAGMENT_SHADER,FS);if(!a||!b)return ok=false;
     var pr=gl.createProgram();gl.attachShader(pr,a);gl.attachShader(pr,b);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return ok=false;gl.useProgram(pr);
+    (function(){var n=256,d=new Uint8Array(n*n),s=1234567,t=gl.createTexture();for(var i=0;i<n*n;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,n,n,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,d);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(f){gl.texParameteri(gl.TEXTURE_2D,f,gl.LINEAR)});[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(f){gl.texParameteri(gl.TEXTURE_2D,f,gl.REPEAT)});gl.uniform1i(gl.getUniformLocation(pr,'NZ'),0)})();
     var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
     U={};['R','HZ','YB','S','CX','ZOOM','T','P0','ZMAX','SH','CD','CM','CH'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ok=false;if(cv.parentNode)cv.remove()});

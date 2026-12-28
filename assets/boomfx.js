@@ -29,8 +29,8 @@ else if(ty==3.){float h=sin(3.1416*min(k*1.08,1.));m.xy+=vec2(position.x*s*(.42+
 else{float a=aD.z+aD.w*t;m.xy+=mat2(cos(a),sin(a),-sin(a),cos(a))*position.xy*s;}
 gl_Position=projectionMatrix*m;}`;
 const FSP=`precision highp float;varying vec2 u;varying float k,ty,sd;varying vec3 tc;uniform vec3 cC,cM,cE,sC,sL;uniform float dim;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+uniform sampler2D NZ;
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}
 float fb(vec2 p){return n(p)*.52+n(p*2.1+3.7)*.29+n(p*4.4+9.1)*.19;}
 void main(){float r=length(u),a=0.,add=0.;vec3 c=vec3(0.);
 if(ty<.5){float st=pow(max(0.,1.-abs(u.x*u.y)*9.),3.)*exp(-r*2.4);a=(exp(-r*r*5.5)+st*.55)*(1.-k)*smoothstep(1.,.75,r);c=mix(tc,vec3(1.,.97,.88),exp(-r*r*14.));add=1.;}
@@ -48,10 +48,12 @@ vec3 p=aA.xyz+aB.xyz*(1.-exp(-.6*t))/.6;p.y-=.5*aD.x*t*t;float a=aD.z+aD.w*t;vec
 vec3 q=position*vec3(1.,.45+.5*fract(aC.w*7.),.3+.5*fract(aC.w*13.))*aC.y*smoothstep(1.,.8,k);float c=cos(a),s=sin(a);q=q*c+cross(ax,q)*s+ax*dot(ax,q)*(1.-c);vec3 N=normal*c+cross(ax,normal)*s+ax*dot(ax,normal)*(1.-c);
 vN=N;vC=aE;gl_Position=projectionMatrix*viewMatrix*vec4(p+q,1.);}`;
 const FDB=`precision highp float;varying vec3 vN,vC;varying float k;uniform float dim;void main(){float l=.35+.65*max(0.,dot(normalize(vN),normalize(vec3(-.4,.8,.45))));vec3 c=vC*l*dim*1.5+vec3(1.,.36,.06)*pow(max(0.,1.-k*1.9),2.)*.9*(.4+.6*l);gl_FragColor=vec4(c,1.);}`;
+// шум из готовой текстуры: формула fract/sin на мобильных чипах давала квадраты
+const NZT=(()=>{const n=256,d=new Uint8Array(n*n*4);let s=1234567;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})();
 const C1=new T.Color();const rgb=h=>{C1.setHex(h,T.LinearSRGBColorSpace);return[C1.r,C1.g,C1.b]};
 export class BoomFX{
   constructor(scene,o={}){const S=this.S=Math.round(BOOM.pool.sprites*(o.lite?.5:1)),D=this.D=Math.round(BOOM.pool.debris*(o.lite?.5:1));this.q=o.lite?.6:1;this.t=0;this.end=0;this.si=0;this.di=0;
-    this.u={uT:{value:0},dim:{value:1},cC:{value:rgb(BOOM.fire.core)},cM:{value:rgb(BOOM.fire.mid)},cE:{value:rgb(BOOM.fire.edge)},sC:{value:rgb(BOOM.smoke.color)},sL:{value:rgb(BOOM.smoke.lit)}};
+    this.u={NZ:{value:NZT},uT:{value:0},dim:{value:1},cC:{value:rgb(BOOM.fire.core)},cM:{value:rgb(BOOM.fire.mid)},cE:{value:rgb(BOOM.fire.edge)},sC:{value:rgb(BOOM.smoke.color)},sL:{value:rgb(BOOM.smoke.lit)}};
     for(const k of['cC','cM','cE','sC','sL'])this.u[k].value=new T.Vector3(...this.u[k].value);
     const mk=(base,n,vs,fs,tr)=>{const g=new T.InstancedBufferGeometry();g.index=base.index;g.attributes.position=base.attributes.position;if(base.attributes.normal)g.attributes.normal=base.attributes.normal;g.instanceCount=n;const A={};for(const[k,c]of[['aA',4],['aB',4],['aC',4],['aD',4],['aE',3]]){const a=new T.InstancedBufferAttribute(new Float32Array(n*c),c);a.setUsage(T.DynamicDrawUsage);g.setAttribute(k,a);A[k]=a}for(let i=0;i<n;i++){A.aA.array[i*4+3]=-99;A.aB.array[i*4+3]=.01}
       const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:this.u,vertexShader:vs,fragmentShader:fs,transparent:tr,depthWrite:!tr,depthTest:o.depth!==false,side:T.DoubleSide,toneMapped:false,fog:false,...(tr?{blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendEquation:T.AddEquation}:{})}));m.frustumCulled=false;m.renderOrder=tr?8:7;m.visible=false;scene.add(m);return{m,A}};
