@@ -6,7 +6,7 @@ var LEN=[72,43,23,11],DIR=[.14,-.36,.62,-.95],MIX=[.50,.29,.14,.07],RUN=[.26,.40
 var LOOK={sunset:{deep:[.005,.012,.030],mid:[.016,.036,.064],thin:[.15,.105,.085],foam:[.96,.86,.80],sun:1},
  night:{deep:[.0015,.007,.017],mid:[.005,.022,.042],thin:[.018,.075,.115],foam:[.40,.54,.68],sun:1.5}};
 var K=LEN.map(function(l){return 2*Math.PI/l}),W4=new Float32Array(16),P4=new Float32Array(4),SK=new Float32Array(4);
-var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,HH,CX,ZOOM,T,SP,P0,ZMAX,ST,LOW,FL;uniform vec3 CK,SD,cS,cH,cM,cZ,cL,cD,cHz,cHf,wD,wM,wT,wF;uniform float EXPO,SUNK,FO,SX,SW,SB,SF;uniform vec3 SH[4];uniform vec4 OB[8];uniform vec4 WV[4];uniform vec4 PH;uniform sampler2D NZ,RT,FT;\n'+
+var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,HH,CX,ZOOM,T,SP,P0,ZMAX,ST,LOW,FL;uniform vec3 CK,SD,cS,cH,cM,cZ,cL,cD,cHz,cHf,wD,wM,wT,wF;uniform float EXPO,SUNK,FO,EY,SX,SW,SB,SF;uniform vec3 SH[4];uniform vec4 OB[8];uniform vec4 WV[4];uniform vec4 PH;uniform sampler2D NZ,RT,FT;\n'+
 'float hs(vec2 p){return texture2D(NZ,(floor(p)+.5)/256.).r;}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}\n'+
 'vec3 tone(vec3 x){x*=EXPO;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);return pow(x,vec3(1./2.2));}\n'+
 'vec3 hazeAt(float x){return mix(cHf,cHz,pow(1./sqrt(1.+x*x/.64),5.));}\n'+
@@ -18,7 +18,7 @@ var FS='precision highp float;uniform vec2 R;uniform float HZ,YB,HH,CX,ZOOM,T,SP
 'vec2 foam(vec2 q,float am,float lf){vec4 a=texture2D(FT,q),b=texture2D(FT,q*2.63+vec2(.37,.11));float h=a.g*.62+b.g*.38,k=1.02-am*1.08,d=smoothstep(k,k+.2,h*.72+a.b*.28),l=max(a.r,b.r*.55)*smoothstep(.04,.46,am)*(1.-d)*lf;return vec2(clamp(d+l*.78,0.,1.),.55+.45*h+.15*b.a);}\n'+
 'void main(){float y=R.y-gl_FragCoord.y,v=(y-HZ)/(YB-HZ);vec2 r0=vec2((gl_FragCoord.x-R.x*.5)/(HH*.5),-max(y-HZ,.35)/(HH*.5));vec3 d=vec3(r0,FO);float pan=(CX-.5)*9.;\n'+
 // луч взгляда встречает не плоскость, а саму волну: два шага уточнения дают рельеф и перекрытие гребней
-' float t0=14./-d.y;vec2 q=d.xz*t0;vec4 w=wave(q+vec2(pan,0.),q.y);for(int i=0;i<2;i++){q=d.xz*((14.-w.z)/-d.y);w=wave(q+vec2(pan,0.),q.y);}float D=q.y;vec2 g=q+vec2(pan,0.);vec3 V=-normalize(d);\n'+
+' float t0=EY/-d.y;vec2 q=d.xz*t0;vec4 w=wave(q+vec2(pan,0.),q.y);for(int i=0;i<2;i++){q=d.xz*((EY-w.z)/-d.y);w=wave(q+vec2(pan,0.),q.y);}float D=q.y;vec2 g=q+vec2(pan,0.);vec3 V=-normalize(d);\n'+
 ' float nr=1.-smoothstep(25.,260.,D);vec2 gz=vec2(g.x,g.y/(1.+SX)+FL);vec2 r1=texture2D(RT,gz*vec2(.041,.033)+vec2(T*.013,T*.02)).rg-.5,r2=texture2D(RT,vec2(gz.y,-gz.x)*vec2(.093,.107)+vec2(T*.03,-T*.02)).rg-.5,r3=texture2D(RT,gz*vec2(.27,.23)+vec2(-T*.05,T*.04)).rg-.5;\n'+
 ' vec2 rp=(r1*.95+vec2(-r2.y,r2.x)*.62+r3*.30*(1.-smoothstep(12.,60.,D)))*(.62+.5*ST)*mix(.30,1.,nr);\n'+
 // лодочные координаты: по ним стоят корабли, мины и скалы
@@ -72,10 +72,10 @@ function make(nm){
   size:function(W,H,hz,yb){cv.style.cssText='position:absolute;left:0;top:'+hz+'px;width:'+W+'px;height:'+(H-hz)+'px';var k=q;if(W*k>1400)k=1400/W;this.k=k;cv.width=Math.round(W*k);cv.height=Math.round((H-hz)*k);gl.viewport(0,0,cv.width,cv.height);fbSize(cv.width,cv.height);this.W=W;this.H=H;this.hz=hz;this.yb=yb},
   // высота воды (м) в точке: X — вбок, D — вперёд от глаз
   wh:function(X,D){for(var h=0,i=0;i<4;i++){var k=K[i],A=W4[i*4+3]*Math.max(0,Math.min(1,1.3-D*k*.018)),c=Math.cos(k*(W4[i*4]*X+W4[i*4+1]*D)+P4[i]);h+=A*(c+k*W4[i*4+3]*2.2*(c*c-.5))}return h},
-  at:function(x,y){var dy=(y-this.hz)/(this.H*.5);if(dy<.03||!amp)return null;var D=CAM*FC/dy;return{X:(x-this.W*.5)/(this.H*.5)*CAM/dy+((this.cx||.5)-.5)*9,D:D,px:FC/D*this.H*.5}},
+  at:function(x,y){var dy=(y-this.hz)/(this.H*.5);if(dy<.03||!amp)return null;var E=this.eye||CAM,D=E*FC/dy;return{X:(x-this.W*.5)/(this.H*.5)*E/dy+((this.cx||.5)-.5)*9,D:D,px:FC/D*this.H*.5}},
   // подъём воды в точке экрана (x,y), пиксели: по нему качается мелочь — мины и бочки
   lift:function(x,y){var q=this.at(x,y);return q?this.wh(q.X,q.D)*q.px:0},
-  draw:function(S,CX,ZOOM,T,SP,P0,ZMAX,SHP,ST,ob,fx){var k=this.k,X=fx&&fx.on?fx:NF;ST=ST||0;this.cx=CX;FC=X.foc;step(T,S,ST,X);f1('FO',FC);f1('SX',X.stretch);f1('SW',X.wake);f1('SB',Math.min(1.6,X.bow+(X.slam||0)));f1('SF',X.foam);for(var i=0;i<4;i++)SHP[i*3+1]-=S;gl.uniform3fv(u('SH[0]'),SHP);OBS.fill(0);if(ob)for(i=0;i<Math.min(8,ob.length);i++)OBS.set(ob[i],i*4);gl.uniform4fv(u('OB[0]'),OBS);gl.uniform4fv(u('WV[0]'),W4);gl.uniform4fv(u('PH'),P4);
+  draw:function(S,CX,ZOOM,T,SP,P0,ZMAX,SHP,ST,ob,fx){var k=this.k,X=fx&&fx.on?fx:NF;ST=ST||0;this.cx=CX;FC=X.foc;step(T,S,ST,X);f1('FO',FC);f1('EY',this.eye||CAM);f1('SX',X.stretch);f1('SW',X.wake);f1('SB',Math.min(1.6,X.bow+(X.slam||0)));f1('SF',X.foam);for(var i=0;i<4;i++)SHP[i*3+1]-=S;gl.uniform3fv(u('SH[0]'),SHP);OBS.fill(0);if(ob)for(i=0;i<Math.min(8,ob.length);i++)OBS.set(ob[i],i*4);gl.uniform4fv(u('OB[0]'),OBS);gl.uniform4fv(u('WV[0]'),W4);gl.uniform4fv(u('PH'),P4);
    gl.uniform2f(u('R'),cv.width,cv.height+this.hz*k);f1('HZ',this.hz*k);f1('YB',this.yb*k);f1('HH',this.H*k);f1('CX',CX);f1('ZOOM',ZOOM);f1('T',T%2000);f1('SP',SP);f1('P0',P0);f1('ZMAX',ZMAX);f1('ST',ST);f1('LOW',this.tier>=2?1:0);f1('FL',mv%2000);gl.uniform3f(u('CK'),CRV[0],CRV[1],CRV[2]);if(!bp||X.blur<.004){gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return}
    gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,ft);
    gl.useProgram(bp);gl.uniform1i(BU.S,3);gl.uniform1i(BU.NZ,0);gl.uniform2f(BU.R,cv.width,cv.height);gl.uniform2f(BU.VP,.5+X.vpx*this.H*.5/this.W,1);gl.uniform1f(BU.K,X.blur);gl.uniform1f(BU.SD,X.side*X.blur);gl.uniform1f(BU.AS,this.W/(this.H-this.hz));gl.uniform1f(BU.C0,X.clear);gl.uniform1f(BU.C1,X.full);gl.uniform1f(BU.TP,X.taps);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.useProgram(pr)}}}
