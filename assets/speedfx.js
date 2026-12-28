@@ -18,7 +18,7 @@ function cl(x,a,b){return Math.max(a,Math.min(b,x))}
 function part(x,from,ease){return E[ease||'linear'](cl((x-from)/(1-from),0,1))}
 var Q=new URLSearchParams(location.search),on=true;try{on=Q.get('speed')!=null?Q.get('speed')!=='0':localStorage.getItem('speed')!=='0'}catch(e){}
 var fix=Q.has('sr')?cl(+Q.get('sr')||0,0,1):null,fixT=Q.has('turn')?cl(+Q.get('turn')||0,-1,1):null,calm=false;try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-var S={on:on,cfg:CFG,r:0,turn:0,zoomK:1,foc:.8,sx:0,sy:0,roll:0,vpx:0,vpy:0,stretch:0,flow:0,wake:0,bow:0,foam:0,blur:0,taps:0,clear:CFG.blur.clear,full:CFG.blur.full,side:0,trail:0};
+var S={on:on,cfg:CFG,r:0,turn:0,zoomK:1,foc:.8,sx:0,sy:0,roll:0,vpx:0,vpy:0,stretch:0,flow:0,wake:0,bow:0,foam:0,blur:0,taps:0,clear:CFG.blur.clear,full:CFG.blur.full,side:0,trail:0,slam:null};
 var F0=Math.tan(CFG.camera.fovMin*Math.PI/360);
 // i: v — скорость, vm — полный ход, turn — руль −1…1, curve — изгиб трассы −1…1, run — гонка идёт, tier — уровень качества 0…2, T — время
 S.update=function(dt,i){if(!on)return S;var c=CFG,t=i.run?cl((i.v/i.vm-c.ratio.from)/(1-c.ratio.from),0,1):0;if(fix!=null)t=fix;
@@ -53,7 +53,7 @@ S.make=function(night){if(!on||P)return P&&P.cv;var cv=document.createElement('c
  cv.id='spdfx';P={cv:cv,gl:gl,U:U,clear:true,go:function(c){I?I.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP,0,4,c):gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,c)}};return cv};
 S.size=function(W,H,hz){if(!P)return;var k=Math.min(1.25,window.devicePixelRatio||1);if(W*k>1280)k=1280/W;P.W=W;P.H=H;P.hz=hz;P.cv.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;pointer-events:none;z-index:2';P.cv.width=Math.round(W*k);P.cv.height=Math.round(H*k);P.gl.viewport(0,0,P.cv.width,P.cv.height);P.clear=true};
 // b: x,y — нос корабля на экране, h — его высота, точки; hide — ничего не рисовать
-S.draw=function(T,b,hide){if(!P||!P.W)return;var gl=P.gl,U=P.U,c=CFG,q=Math.min(2,S.tier|0),r=S.r,H=P.H,W=P.W,d=part(r,c.drops.from,c.drops.ease),l=part(r,c.lines.from,c.lines.ease),w=part(r,c.bow.from,c.bow.ease);
+S.draw=function(T,b,hide){if(!P||!P.W)return;var gl=P.gl,U=P.U,c=CFG,q=Math.min(2,S.tier|0),r=S.r,H=P.H,W=P.W,d=part(r,c.drops.from,c.drops.ease),l=part(r,c.lines.from,c.lines.ease),w=Math.min(1.25,part(r,c.bow.from,c.bow.ease)*(S.slam==null?1:.55)+(S.slam||0)*.8);
  if(hide||d+l+w<.004){if(!P.clear){gl.clear(gl.COLOR_BUFFER_BIT);P.clear=true}return}P.clear=false;gl.clear(gl.COLOR_BUFFER_BIT);
  gl.uniform1f(U.T,T%1000);gl.uniform1f(U.TR,S.trail);gl.uniform1f(U.AS,W/H);gl.uniform1f(U.PX,2/P.cv.height);gl.uniform1f(U.R0,r);gl.uniform2f(U.VP,S.vpx,1-2*P.hz/H+S.vpy);gl.uniform4f(U.BW,(b.x-W/2)/(H/2),1-2*b.y/H,2*b.h/H,0);
  function go(k,x,n,clr){if(x<.004)return;gl.uniform1f(U.KIND,k);gl.uniform1f(U.A,x);gl.uniform1f(U.CLR,clr);P.go(n)}
