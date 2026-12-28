@@ -114,7 +114,7 @@ function draw(cv,now){
 }
 let raf=0,last=0;
 function loop(now){
-  raf=requestAnimationFrame(loop);if(document.hidden||window.WX3ON||now-last<33)return;last=now;
+  raf=requestAnimationFrame(loop);if(document.hidden||window.WX3ON===1||now-last<33)return;last=now;
   const l=[...document.querySelectorAll('canvas.dk3d')];if(!l.length)return;
   for(const cv of l){if(!cv.isConnected)continue;const id=cv.dataset.ship||'base';if(!M[id])load(id);draw(cv,now)}
 }

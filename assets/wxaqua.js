@@ -108,6 +108,12 @@ export class AquaBelt{
     this.acts={};this.envs={};this.setPal();
     this.an=Math.min(this.lite?this.gfx.anisoLite:this.gfx.aniso,R.capabilities.getMaxAnisotropy());for(const x of[U.FT.value,U.sT.value])x.anisotropy=this.an; // NZ — таблица случайных чисел, а не картинка: mipmaps ей нельзя, иначе на море появится сетка
     this.boat=new T.Group();sc.add(this.boat);if(o.ship)this.setShip(o.ship);this.rw={y:0,p:0,r:0};this.reset();R.compile(sc,this.cam)}
+  // режим палубы: deck={hor,sy} — горизонт и ватерлиния корабля в долях высоты экрана. Камера ровная, горизонт ставим сдвигом кадра, корабль сцены спрятан:
+  // вместо него корабль палубы, его качает deckPose (сдвиг в долях высоты, крен, дифферент, прозрачность под пеной)
+  deckCam(){const D=this.deck,C=this.cam,A=this.act(),k=this.T>=0?this.T/(A||this).p.length*9:0,tall=this.U.uAs.value<.8,w=this.rw,j=(m,q)=>Math.sin(this.time*m+q)*(this.shk||0)*.32;this.boat.visible=false;
+    const lift=A?(A.lift?A.lift(k):0):(k<5.6?ss(1.4,4.8,k):0),hor=D.hor+lift*(tall?.10:.13),fov=tall?68:54,p5=1/Math.tan(fov*Math.PI/360),hc=8,dist=Math.max(12,Math.min(40,hc*p5/(2*Math.max(.12,D.sy-D.hor))));
+    const y=hc+w.y*.6;C.fov=fov;C.position.set(j(23,1),Math.max(y+j(29,2),this.sea.height(0,dist)+2.2),dist+j(19,4));C.rotation.set(0,0,j(9,0)*.012);C.updateProjectionMatrix();C.projectionMatrix.elements[9]=2*hor-1;C.projectionMatrixInverse.copy(C.projectionMatrix).invert();C.updateMatrixWorld();
+    this.U.uPx.value=this.R.domElement.height/(2*Math.tan(fov*Math.PI/360));const n=p5*(w.y-C.position.y)/dist+1-2*hor;this.deckPose={y:(1-n)/2-D.sy,r:w.r,p:w.p,a:1-ss(.12,.6,this.U.uFl.value)}}
   setShip(m,dim=1){WET.dim.value=dim;this.boat.clear();this.boat.add(m);if(m.userData.wet)return;m.userData.wet=1;wet(m);let uv01=true;m.traverse(o=>{const a=o.isMesh&&o.geometry.attributes.uv;if(a)for(let i=0;i<a.count&&uv01;i++){const x=a.getX(i),y=a.getY(i);if(x<0||x>1||y<0||y>1)uv01=false}}); // развёртка без повторов — край текстуры зажимаем, иначе mipmaps подмешивают противоположный край
     m.traverse(o=>{for(const q of o.isMesh?[].concat(o.material):[])for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap']){const x=q[k];if(!x)continue;if(x.anisotropy!==this.an||!x.generateMipmaps){x.anisotropy=this.an;if(uv01)x.wrapS=x.wrapT=T.ClampToEdgeWrapping;x.generateMipmaps=true;x.minFilter=T.LinearMipmapLinearFilter;x.magFilter=T.LinearFilter;x.needsUpdate=true}}})}
   // кадр: сцена уже с ACES и цветокором, затем (если включено) копия экрана и один проход FXAA
@@ -127,7 +133,7 @@ export class AquaBelt{
   // высота лица волны и её наклон на расстоянии d перед основанием
   face(d,H){const s=d/H;if(s>=1.35)return[0,0];let lo=0,hi=1;for(let i=0;i<18;i++){const k=(lo+hi)/2;JB(1.35,.34,-.20,-.11,k)>s?lo=k:hi=k}const k=(lo+hi)/2,y=JB(0,0,.36,.72,k)*H,e=.01,dz=(JB(1.35,.34,-.20,-.11,k+e)-JB(1.35,.34,-.20,-.11,k-e))*H,dy=(JB(0,0,.36,.72,k+e)-JB(0,0,.36,.72,k-e))*H;return[y,Math.atan2(dy,Math.max(1e-3,-dz))]}
   // режим сцены: 'aqua' — стена воды, 'tarai' — Длань Морей (подключается из wxtarai.js через belt.hand)
-  setMode(m){for(const k in this.acts)this.acts[k].show(false);this.mode=m;const A=this.act(),U=this.U,h=!!A;U.uFl.value=U.uDr.value=0;this.fx.visible=false;this.boat.visible=true;this.boat.rotation.order='YXZ';U.uSt.value=U.uWr.value=U.uJ.value.w=U.uJd.value=U.uJg.value=U.uJc.value=U.uHo.value=0;this.setPal(A&&A.pal||{});if(A)A.show(true);if(h){this.wall.visible=this.mist.visible=this.drops.visible=false;U.uOn.value=U.uSk.value=U.uFo.value=0}else{U.uSt.value=U.uWr.value=U.uJ.value.w=U.uJd.value=U.uJg.value=U.uJc.value=U.uHo.value=0;this.boat.position.set(0,0,0);this.boat.rotation.y=0}this.sea.setPreset('choppy');this.reset()}
+  setMode(m){for(const k in this.acts)this.acts[k].show(false);this.mode=m;const A=this.act(),U=this.U,h=!!A;U.uFl.value=U.uDr.value=0;this.fx.visible=false;this.boat.visible=!this.deck;this.boat.rotation.order='YXZ';U.uSt.value=U.uWr.value=U.uJ.value.w=U.uJd.value=U.uJg.value=U.uJc.value=U.uHo.value=0;this.setPal(A&&A.pal||{});if(A)A.show(true);if(h){this.wall.visible=this.mist.visible=this.drops.visible=false;U.uOn.value=U.uSk.value=U.uFo.value=0}else{U.uSt.value=U.uWr.value=U.uJ.value.w=U.uJd.value=U.uJg.value=U.uJc.value=U.uHo.value=0;this.boat.position.set(0,0,0);this.boat.rotation.y=0}this.sea.setPreset('choppy');this.reset()}
   apply(dt){const A=this.act();if(A)return A.apply(dt);const p=this.p,U=this.U,on=this.T>=0,k=on?this.T/p.length:0,s=k*9; // s — время сценария в «секундах» девятисекундной версии
     const rise=ss(.7,4.7,s),pq=cl((s-.9)/4.55),H=on?Math.max(.4,p.height*(.05+.95*rise)):.4,z=-430+(430+4)*Math.pow(pq,1.45),flood=on?ss(5.24,5.56,s)*(1-ss(5.66,6.6,s)):0,after=on?ss(5.5,5.7,s):0,vis=on&&s>.6&&s<5.68;
     U.uH.value=H;U.uZ.value=z;U.uC.value=ss(2.9,5.15,s)*1.04;U.uOn.value=vis?1:0;U.uSk.value=vis?ss(1.0,3.0,s):0;U.uFl.value=flood;U.uDr.value=on?ss(5.7,6.2,s)*(1-ss(7.2,8.8,s)):0;U.uFo.value=after*(.72-ss(6.0,9.0,s)*.52);U.uGl.value=1-.25*ss(3.8,5.1,s)+.15*after;
@@ -139,7 +145,7 @@ export class AquaBelt{
     if(after)tp+=Math.sin((s-5.4)*3.4)*.26*Math.exp(-(s-5.4)*.9),tr+=Math.sin((s-5.4)*2.6+.7)*.30*Math.exp(-(s-5.4)*.8),ty-=2.2*Math.exp(-(s-5.6)*1.9)*ss(5.4,5.6,s);
     const q=dt?1-Math.exp(-dt*(vis&&s>4?24:5)):1,w=this.rw;w.y+=(ty-w.y)*q;w.p+=(tp-w.p)*q;w.r+=(tr-w.r)*q;this.boat.position.set(0,w.y,0);this.boat.rotation.set(w.p,0,w.r);
     // камера: сзади-снизу, поднимает взгляд вместе с волной
-    const as=U.uAs.value,tall=as<.8,lk=vis?ss(1.4,4.9,s):0,sh=(vis?ss(2.2,5.0,s)*.38:0)+flood*1.1+(on?Math.exp(-Math.max(0,s-5.2)*1.6)*after*.7:0),j=(m,q)=>Math.sin(this.time*m+q)*sh*.32;
+    const as=U.uAs.value,tall=as<.8,lk=vis?ss(1.4,4.9,s):0,sh=(vis?ss(2.2,5.0,s)*.38:0)+flood*1.1+(on?Math.exp(-Math.max(0,s-5.2)*1.6)*after*.7:0),_=this.shk=sh,j=(m,q)=>Math.sin(this.time*m+q)*sh*.32;
     const back=tall?33:25;this.cam.position.set(4.5*Math.sin(this.time*.11)+j(23,1),5.4+w.y*.55-.6*lk+j(29,2),back+3.5*lk+j(19,4));if(this.cam.position.y<2.2)this.cam.position.y=2.2;
     const top=vis?Math.atan2(H*1.02,back-z)*.52:0;this.cam.lookAt(j(17,3)*.6,4.2+w.y*.45+Math.tan(top)*back*1.05,-6);this.cam.rotation.z+=j(9,0)*.012;const fov=(tall?66:50)+8*lk;if(Math.abs(fov-this.cam.fov)>.01){this.cam.fov=fov;this.cam.updateProjectionMatrix()}
     U.uPx.value=this.R.domElement.height/(2*Math.tan(this.cam.fov*Math.PI/360));
@@ -147,6 +153,6 @@ export class AquaBelt{
     if(on&&!this.hit&&s>=5.3){this.hit=true;S.setPreset('storm');S.setPreset('choppy',3.6*p.length/9);S.spawnWave(0,0,1.1,90);this.onHit&&this.onHit()}
     if(on&&!this.ended&&k>=1){this.ended=true;this.onEnd&&this.onEnd()}}
   size(w,h,pr){this.R.setPixelRatio(pr||Math.min(devicePixelRatio||1,this.lite?this.gfx.maxDPRLite:this.gfx.maxDPR));this.R.setSize(w,h,false);this.cam.aspect=this.U.uAs.value=w/h;this.cam.updateProjectionMatrix()}
-  frame(dt){this.time+=dt;if(this.T>=0&&this.T<(this.act()||this).p.length*1.4)this.T+=dt;this.sea.step(dt);this.U.t.value=this.time;this.apply(dt);this.water.position.set(0,0,0);this.sky.position.copy(this.cam.position);this.draw()}
+  frame(dt){this.time+=dt;if(this.T>=0&&this.T<(this.act()||this).p.length*1.4)this.T+=dt;this.sea.step(dt);this.U.t.value=this.time;this.apply(dt);if(this.deck)this.deckCam();this.water.position.set(0,0,0);this.sky.position.copy(this.cam.position);this.draw()}
   dispose(){this.ft.dispose();if(this.aa){this.aa.t&&this.aa.t.dispose();this.aa.s.children[0].geometry.dispose();this.aa.s.children[0].material.dispose()}this.sc.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose()});this.R.dispose()}
 }
