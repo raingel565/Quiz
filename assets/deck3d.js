@@ -4,13 +4,13 @@
 import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=2';
+import './neon.js?v=3';
 const COL=[[1.9,.8,.7],[.7,1.1,2.1],[2.1,1.6,.45],[1.35,.8,2],[.65,1.6,1.3],[1.9,.9,1.3]]; // красный, синий, жёлтый, фиолетовый, зелёный, розовый
 // у базового корабля парус красится в цвет игрока (деталь part1); у остальных — свои цвета
 const TINT={base:1};
-const DL={neo:.3}; // яркость по кораблям на палубе (Неошторм был пересвечен); 1 = как у всех. Откат: убрать запись
+const DL={neo:.3,wave:.2,renn:.3,shark:.8,donat:.8}; // яркость по кораблям на палубе (Неошторм был пересвечен); 1 = как у всех. Откат: убрать запись
 // пена у ватерлинии: [полуширина b, высота y в системе центрированной модели]; не заданное считаем по корпусу
-const FOAMV={base:[.27,-.46]},FRAC={hunt:.42,dozor:.42};
+const FOAMV={base:[.27,-.46]},FRAC={hunt:.42,dozor:.42},YW={destr:-.44,shark:-.33}; // YW — ватерлиния вручную, если «самая тяжёлая» деталь не корпус
 const D={fail:false,t0:performance.now()};
 const M={};                    // id -> {ready,model,pv,foam,mat,PTS,FIT}
 let R,sc,cam,LD,SAIL=null,FXR={p:0,s:0};
@@ -53,7 +53,7 @@ function load(id){
     let hull=null,hv=0;model.traverse(o=>{if(o.isMesh){const n=o.geometry.attributes.position.count;if(n>hv){hv=n;hull=o}if(TINT[id]!=null&&new RegExp('part'+TINT[id]+'$').test(o.name)){m.mat=o.material=o.material.clone()}}});
     const hb=new THREE.Box3().setFromObject(hull);
     model.position.sub(c);const pv=new THREE.Group();pv.add(model);pv.rotation.y=-Math.PI/2;const mg=new THREE.Group();mg.add(pv);sc.add(mg);pv.visible=false;
-    const fv=FOAMV[id]||[Math.min(.5,(hb.max.z-hb.min.z)/2*.82),hb.min.y+(hb.max.y-hb.min.y)*(FRAC[id]||.30)-c.y];
+    const fv=FOAMV[id]||[Math.min(.5,(hb.max.z-hb.min.z)/2*.82),YW[id]!=null?YW[id]:hb.min.y+(hb.max.y-hb.min.y)*(FRAC[id]||.30)-c.y];
     const foam=new THREE.Mesh(new THREE.PlaneGeometry(5,3.4),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uS:{value:.18},uB:{value:fv[0]}}}));
     foam.rotation.x=-Math.PI/2;foam.position.set(.85,fv[1],0);foam.renderOrder=2;pv.add(foam);
     Object.assign(m,{model,pv,mg,foam,yw:fv[1],ready:true});
