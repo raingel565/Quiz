@@ -161,6 +161,12 @@ html.wide #go,html.wide #fb{display:none!important}html.wide #lzb::after{content
 html.sea3 .shell::before,html.sea3 .ex::before,html.sea3 .se::before{content:"";position:absolute;left:50%;top:50%;width:260%;height:260%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(120,210,255,.55) 0,rgba(70,160,255,.2) 32%,transparent 68%)}
 html.sea3 .shell.sred::before{background:radial-gradient(circle,rgba(255,130,110,.6) 0,rgba(255,60,50,.22) 32%,transparent 68%)}
 html.sea3 .ex::before{width:210%;height:210%;top:62%;background:radial-gradient(circle,rgba(255,190,110,.7) 0,rgba(255,110,40,.28) 34%,transparent 68%);animation:exgl .6s ease-out forwards}@keyframes exgl{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+/* ядра: свои голубые, вражеские красные, у обоих хвост по направлению полёта (откат: ?orbs=0) */
+html.orbs .sl,html.orbs .se{filter:none;background:none;animation:none;--o1:rgba(170,240,255,.95);--o2:rgba(40,165,255,.62);--o3:rgba(40,165,255,0);--im:url(orb.webp)}
+html.orbs .se{--o1:rgba(255,170,150,.95);--o2:rgba(255,26,48,.72);--o3:rgba(255,26,48,0);--im:url(orb_foe.webp)}
+html.orbs .lzo.foe{filter:sepia(1) hue-rotate(-50deg) saturate(5)}
+html.orbs .sl::before,html.orbs .se::before{content:"";position:absolute;left:50%;top:50%;width:170%;min-width:30px;aspect-ratio:1/2.6;height:auto;transform:translate(-50%,-19.2%);border-radius:0;pointer-events:none;mix-blend-mode:normal;background:radial-gradient(circle closest-side,var(--o1) 0,var(--o2) 62%,var(--o3) 100%) 50% 0/100% 38.46% no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,var(--o2) 0,var(--o2) 25%,var(--o3) 100%) 50% 100%/50% 80.8% no-repeat}
+html.orbs .sl::after,html.orbs .se::after{content:"";position:absolute;inset:0;background:var(--im) 0 0/600% 400% no-repeat;animation:orbsp .5s steps(1) infinite;filter:brightness(1.35)}
 </style></head><script>try{if(/[?&]pad=1/.test(location.search)||(parent!==window&&/[?&]console=1/.test(parent.location.search)))document.documentElement.classList.add('wide')}catch(e){}</script><body><div id="wrap">
 <div id="ar">
 <video id="bg" src="buster.mp4" autoplay muted loop playsinline></video>
@@ -284,7 +290,7 @@ function shake(){ar.classList.remove('shake');void ar.offsetWidth;ar.classList.a
 function hitFlash(){red.style.opacity=1;setTimeout(function(){red.style.opacity=0},220)}
 function flick(el){var n=0,iv=setInterval(function(){el.style.opacity=n%2?1:.35;n++;if(n>6){clearInterval(iv);el.style.opacity=1}},70)}
 function anim(ms,f,done){var s=Date.now();(function r(){if(!alive)return;var k=Math.min(1,(Date.now()-s)/ms);f(k);if(k<1)requestAnimationFrame(r);else done&&done()})()}
-(function(){var j=new Image();j.src='orb.webp'})();
+(function(){var on=!/[?&]orbs=0/.test(location.search);if(on)document.documentElement.classList.add('orbs');(on?['orb.webp','orb_foe.webp']:['orb.webp']).forEach(function(u){var j=new Image();j.src=u})})();
 var DBG=false;
 function hb(el,xc,w,top,h){el.style.display=DBG?'block':'none';if(!DBG)return;el.style.left=(xc-w/2)+'px';el.style.width=w+'px';el.style.top=top+'px';el.style.height=h+'px';var k=el.children;k[0].style.width=w+'px';k[1].style.width=(w*.65)+'px';k[2].style.width=(w*.3)+'px'}
 function tick(){var now=Date.now(),dt=Math.min(.05,(now-last)/1000);last=now;var t=(now-t0)/1000;
@@ -331,7 +337,7 @@ function hotTap(lz){var now=Date.now();if(now-HOT.t<250){if(lz===true)LZN++;retu
 function hotPass(){LZS[HOT.att]=LZN;HOT.marks.forEach(function(m){m.remove()});en.style.opacity=1;erf.style.opacity='';var def=HOT.def;showBrief('ПЕРЕДАЙТЕ ТЕЛЕФОН',pn(def)+' · '+stat(def).n,'Вам предстоит уклоняться от трёх выстрелов. Поворачивайте штурвал. Красная метка появляется только в момент выстрела.','Я готов',hotDodge)}
 function shell(L,fly,done){var m=document.createElement('div');m.className='mk';m.style.cssText='left:'+nx(L)+'px;top:'+(H*.86)+'px;display:block';ar.appendChild(m);var q=document.createElement('div');q.className='se';q.style.display='block';ar.appendChild(q);var x0=fxm(Le),y0=HZ-eh*.25;
  anim(fly,function(k){var e=Math.pow(k,1.7),x=x0+(nx(L)-x0)*e,y=y0+(H*.86-y0)*e,sz=10+44*e;q.style.width=q.style.height=sz+'px';q.style.left=(x-sz/2)+'px';q.style.top=(y-sz/2)+'px'},function(){q.remove();m.remove();done()})}
-function lzShot(L,fly,done){var m=document.createElement('div');m.className='mk';m.style.cssText='left:'+nx(L)+'px;top:'+(H*.86)+'px;display:block;border-color:#5fd8ff';ar.appendChild(m);beam(fxm(Le),nx(L),HZ-eh*.25,H*.86,pw*.6);setTimeout(function(){m.remove();done()},330)}
+function lzShot(L,fly,done){var m=document.createElement('div');m.className='mk';m.style.cssText='left:'+nx(L)+'px;top:'+(H*.86)+'px;display:block;border-color:#5fd8ff';ar.appendChild(m);beam(fxm(Le),nx(L),HZ-eh*.25,H*.86,pw*.6);ar.lastChild.classList.add('foe');setTimeout(function(){m.remove();done()},330)}
 function hotDodge(){var att=HOT.att,def=HOT.def;setView(def,att);phase='def';gol.textContent='—';say('Уклоняйтесь! Три выстрела');var t=900,n=0,tot=0;
  HOT.shots.forEach(function(sh,i){if(i)t+=sh.gap;later(function(){(sh.laser?lzShot:shell)(sh.L,stat(att).fly,function(){var d=Math.abs(sh.L-Lm)/HW,r=dmgOf(d,stat(att));if(sh.laser&&r[0])r=[r[0]*2,r[1]];tot+=r[0];if(r[0]){HP[def]-=r[0];hpM=HP[def];setHp();hitFlash();shake();fx('ex',nx(sh.L),H*.84);fl('−'+r[0],nx(sh.L),H*.72);if(r[1]==='Центр')HOT.hits[att]++}else{fx('sp',nx(sh.L),H*.88);fl('Мимо',nx(sh.L),H*.76)}
   say('Выстрел '+(n+1)+': '+r[1]+(r[0]?' −'+r[0]:''));if(++n===3)later(function(){say('Залп окончен: урон '+tot);later(hotNext,1200)},700)})},t)})}
@@ -363,7 +369,7 @@ var v=$('bg');try{v.play&&v.play().catch(function(){})}catch(e){}
 
 function shell(L,fly,cb){var m=mk.cloneNode(true),b=se.cloneNode(true);m.removeAttribute('id');b.removeAttribute('id');ar.appendChild(m);ar.appendChild(b);m.style.left=nx(L)+'px';m.style.top=(H*.86)+'px';m.style.display='block';b.style.display='block';var x0=fxm(Le),y0=HZ-eh*.25;
  anim(fly,function(k){var e=Math.pow(k,1.7),x=x0+(nx(L)-x0)*e,y=y0+(H*.86-y0)*e,sz=10+44*e;b.style.width=b.style.height=sz+'px';b.style.left=(x-sz/2)+'px';b.style.top=(y-sz/2)+'px'},function(){m.remove();b.remove();cb()})}
-function lzShot(L,fly,cb){beam(nx(L),fxm(Le),H*.86,HZ-eh*.3,pw*.4);setTimeout(cb,fly)}
+function lzShot(L,fly,cb){beam(nx(L),fxm(Le),H*.86,HZ-eh*.3,pw*.4);ar.lastChild.classList.add('foe');setTimeout(cb,fly)}
 
 /* ===== бой с ботом: тот же одновременный бой, что и онлайн, но соперник считается здесь ===== */
 var BR=[{dly:900,sk:.05,thr:1.7,err:.3,rl:1.6,lead:0},{dly:550,sk:.35,thr:1.25,err:.18,rl:1.3,lead:0},{dly:280,sk:.6,thr:.9,err:.09,rl:1.05,lead:1},{dly:150,sk:.8,thr:.7,err:.03,rl:.9,lead:1}];
