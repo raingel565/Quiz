@@ -123,7 +123,7 @@ backStep:9138, saveWrite:9305, saveClear:9306, saveBegin:9307, saveMove:9308, re
 - `assets/pad.js` (299 стр.) scrollAnc:20, vis:29, mnuOpen:47, cands:48, ocBuild:57, ocTick:67, ocOff:74, islandImg:75, zoneOf:84, zOn:85, zIn:86, zFirst:87, zEnter:88, zHint:89, zCycle:90, show:92, move:104, sig:156, find:162, ok:168, skip:182, back:188, kbOk:227, labels:228, gameFrame:233, toGame:235, padGame:236, poll:248, pr:255, edge:266, relax:290, padToast:293
 - `assets/padnav.js` (34 стр.) vis:8, btns:9, mark:11, exitGame:14
 - `assets/party.html` (236 стр.) shipIdx:55, drawShips:57, shipMove:64, shipOk:68, showShips:73, drawSlots:76, rmSlot:82, addSlot:84, wxKey:94, wxDraw:95, wxSet:96, startMatch:98, send:116, finish:131, homeUrl:147, pmSel:150, pmShow:151, pmDo:152, pmPoll:156, poll:190, pr:195, edge:196
-- `assets/racesea.js` (75 стр.) on:4, noise:44, ripple:45, foamT:48, cells:49, vn:50, make:55, sh:57, step:66
+- `assets/racesea.js` (81 стр.) on:4, noise:46, ripple:47, foamT:50, cells:51, vn:52, make:57, sh:59, fbSize:66, step:70
 - `assets/rex3d.js` (99 стр.) rays:25, light:26, init:31, load:40, draw:66, loop:91
 - `assets/rexlook.js` (20 стр.) 
 - `assets/sea3d.js` (44 стр.) rippleTex:38
@@ -131,6 +131,7 @@ backStep:9138, saveWrite:9305, saveClear:9306, saveBegin:9307, saveMove:9308, re
 - `assets/ships.js` (51 стр.) by:24, rnd:25, at:27, hpLv:38, atLv:39, upCost:44
 - `assets/shipview.js` (63 стр.) css:8, close:17, open:19
 - `assets/sky.js` (74 стр.) on:15, noiseTex:51, hazeU:54, sh:59, set:63
+- `assets/speedfx.js` (63 стр.) cl:17, part:18, sh:47, go:59
 - `assets/test3d.html` (118 стр.) resize:62, setView:70, setMode:73, loop:93
 - `assets/test3d_parts.html` (157 стр.) rs:38, placeCam:45, add:75, splash:78, wl:80, explode:115, loop:141
 - `assets/vkb.js` (81 стр.) esc:28, put:29, type:33, back:34, close:35, rows:43, onKey:50, open:57
@@ -138,5 +139,5 @@ backStep:9138, saveWrite:9305, saveClear:9306, saveBegin:9307, saveMove:9308, re
 - `assets/wxaqua.js` (159 стр.) 
 - `assets/wxmore.js` (93 стр.) 
 - `assets/wxtarai.js` (84 стр.) 
-- `assets/race/index.html` (1004 стр.) sh:314, sh:351, rng:378, mkObs:385, mineBoom:393, end:400, fb:401, addO:409, genTo:410, genTrack:441, mkShip:444, liveShips:446, liveNet:455, liveRecv:460, liveSend:468, pk:469, liveFx:472, liveShip:473, liveBoard:474, liveBegin:481, reset:484, proj:501, sy:502, lvlTxt:505, toggleLvl:506, dlTxt:509, toggleDl:510, kap:511, crvUpd:512, crvOff:513, sx:514, sc:515, wheelPt:518, wend:522, SSM:529, TURNK:530, dirNow:531, mkEl:532, fire:533, pkCtx:536, pkTone:537, pkNoise:539, pick:542, shoot:554, useLaser:556, updLZ:557, bossHit:558, laser:561, lzInit:568, prep:575
+- `assets/race/index.html` (1012 стр.) sh:315, sh:352, rng:379, mkObs:386, mineBoom:394, end:401, fb:402, addO:410, genTo:411, genTrack:442, mkShip:445, liveShips:447, liveNet:456, liveRecv:461, liveSend:469, pk:470, liveFx:473, liveShip:474, liveBoard:475, liveBegin:482, reset:485, proj:502, sy:503, lvlTxt:506, toggleLvl:507, dlTxt:510, toggleDl:511, kap:512, crvUpd:513, crvOff:514, sx:515, sc:516, wheelPt:519, wend:523, SSM:530, TURNK:531, dirNow:532, mkEl:533, fire:534, pkCtx:537, pkTone:538, pkNoise:540, pick:543, shoot:555, useLaser:557, updLZ:558, bossHit:559, laser:562, lzInit:569, prep:576
 - `assets/race/endless.html` (930 стр.) sh:314, sh:351, rng:376, mkObs:383, mineBoom:391, end:398, fb:399, addO:407, genTo:408, genTrack:439, mkShip:442, reset:443, proj:458, sy:459, lvlTxt:462, toggleLvl:463, kap:464, crvUpd:465, crvOff:466, sx:467, sc:468, wheelPt:471, wend:475, SSM:482, TURNK:483, dirNow:484, mkEl:485, fire:486, pkCtx:490, pkTone:491, pkNoise:493, pick:496, shoot:508, useLaser:510, updLZ:511, bossRam:512, bossHit:513, laser:516, lzInit:522, prep:529, lzOk:539, lzDraw:540, bvInit:551, bvDraw:555, beam:556, boom:566, txt:567, say:568, hurt:569, step:574
