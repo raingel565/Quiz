@@ -7,7 +7,7 @@
 <script>try{if(/[?&]gal=1/.test(location.search)||localStorage.getItem('gal')==='1')document.documentElement.classList.add('galon')}catch(e){}</script>
 <script>try{if(/[?&]dsold=1/.test(location.search)||localStorage.getItem('dsold')==='1')document.documentElement.classList.add('dsold')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="assets/deck3d.js?v=21"></script><script type="module" src="assets/shipview.js?v=5"></script><script type="module" src="assets/rex3d.js?v=10"></script><script type="module" src="assets/aspid3d.js?v=5"></script><script type="module" src="assets/wx3d.js?v=3"></script>
+<script type="module" src="assets/deck3d.js?v=22"></script><script type="module" src="assets/shipview.js?v=5"></script><script type="module" src="assets/rex3d.js?v=10"></script><script type="module" src="assets/aspid3d.js?v=5"></script><script type="module" src="assets/wx3d.js?v=4"></script>
 <script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=19"></script><script src="assets/conlobby.js?v=8"></script><script src="assets/vkb.js?v=2"></script><script src="assets/conmenu.js?v=10"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
@@ -1557,7 +1557,7 @@ body.wvk #botskip,body.wvk .dkcourse{display:none!important}
 #wvhint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);transform:translateX(-50%);z-index:99990;max-width:88vw;padding:9px 16px;border-radius:999px;background:rgba(10,14,22,.78);color:#d7eaf2;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;backdrop-filter:blur(6px);animation:dfin .5s ease both}
 body.wvk #evfx,body.wvk #cardfx,body.wvk #toasts,body.wvk .dgplate{display:none!important} /* пока идёт заставка, поверх палубы ничего не показываем */
 #deck.wvk .dkisl,#deck.wvk .dkfg,#deck.wvk .dkmon,#deck.wvk .dkout,#deck.wvk .dkflag,#deck.wvk .dkopp,#deck.wvk .dkpen,#deck.wvk .dkdolf,#deck.wvk .dkzun{opacity:0!important;pointer-events:none!important;transition:opacity .45s}
-#deck.wvon .dkmist{display:none}#deck canvas.wx3d{left:0;top:0;width:100%;height:100%;pointer-events:none;animation:dkvin .6s ease both}#deck canvas.wx3d.amb{animation:none}#deck.amb .dkflash{display:none}#deck canvas.wx3d.wout{animation:dkvout .95s ease forwards}#deck video.wv{object-fit:cover;pointer-events:none;animation:dkvin .9s ease both}#deck video.wv.wout{animation:dkvout .95s ease forwards}@keyframes dkvout{from{opacity:1}to{opacity:0}}
+#deck.wvon .dkmist{display:none}#deck canvas.wx3d{left:0;top:0;width:100%;height:100%;pointer-events:none;animation:dkvin .6s ease both}#deck canvas.wx3d.amb{animation:none}#deck.amb .dkflash,#deck.wvon .dkflash,#deck.wvon .dkember{display:none}#deck canvas.wx3d.wout{animation:dkvout .95s ease forwards}#deck video.wv{object-fit:cover;pointer-events:none;animation:dkvin .9s ease both}#deck video.wv.wout{animation:dkvout .95s ease forwards}@keyframes dkvout{from{opacity:1}to{opacity:0}}
 #deck.kwon .dkspray,#deck.kwon .dkflow{display:none!important}
 #deck video.dkvid{object-fit:cover;animation:dkvin .9s ease both;pointer-events:none}
 @keyframes dkvin{from{opacity:0}to{opacity:1}}
@@ -1568,7 +1568,8 @@ body.wvk #evfx,body.wvk #cardfx,body.wvk #toasts,body.wvk .dgplate{display:none!
 #deck .dkisl .dki:not(.rf):not(.dead){transform-origin:50% 88%;animation:dkibob 5.2s ease-in-out infinite alternate}
 #deck .dkisl .dki:not(.rf)[src*="/fog."]{animation:dkbreath 7s ease-in-out infinite alternate}
 @keyframes dkbreath{from{transform:scale(1);opacity:.9}to{transform:scale(1.03,1.05);opacity:1}}
-#deck .dki:not(.rf)[src*="/fog."]{-webkit-mask:linear-gradient(#000 85.5%,transparent 89%);mask:linear-gradient(#000 85.5%,transparent 89%)}#deck .dki.rf[src*="/fog."]{-webkit-mask:linear-gradient(transparent 12%,#000 80%,#000 86%,transparent 88%);mask:linear-gradient(transparent 12%,#000 80%,#000 86%,transparent 88%)}
+#deck .dki:not(.rf)[src*="/fog."]{-webkit-mask:linear-gradient(#000 85.5%,transparent 89%);mask:linear-gradient(#000 85.5%,transparent 89%)}#deck .dki:not(.rf)[src*="/fort."]{-webkit-mask:linear-gradient(#000 86%,transparent 96%);mask:linear-gradient(#000 86%,transparent 96%)}#deck .dki:not(.rf)[src*="/event."]{-webkit-mask:linear-gradient(#000 86%,transparent 93%);mask:linear-gradient(#000 86%,transparent 93%)}#deck .dki:not(.rf)[src*="/qloc"]{-webkit-mask:linear-gradient(#000 82%,transparent 91%);mask:linear-gradient(#000 82%,transparent 91%)}#deck .dki:not(.rf)[src*="/dock"]{-webkit-mask:linear-gradient(#000 82%,transparent 95%);mask:linear-gradient(#000 82%,transparent 95%)}
+#deck .dki.rf[src*="/fog."]{-webkit-mask:linear-gradient(transparent 12%,#000 80%,#000 86%,transparent 88%);mask:linear-gradient(transparent 12%,#000 80%,#000 86%,transparent 88%)}
 #deck.wvon .dkisl .dki:not(.rf){animation-duration:3.4s;-webkit-mask:linear-gradient(#000 80%,transparent 98%);mask:linear-gradient(#000 80%,transparent 98%)}
 #deck.wvon .dkisl{filter:saturate(.7) brightness(.78) contrast(1.06) hue-rotate(-10deg) drop-shadow(0 6px 8px rgba(0,20,30,.5))}
 @keyframes dkibob{from{transform:translateY(-1px) rotate(-.3deg)}to{transform:translateY(2px) rotate(.35deg)}}
@@ -2180,7 +2181,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N417</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N418</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=7"></script>
 <script src="assets/cine.js?v=1"></script>
@@ -5297,8 +5298,11 @@ const wx3Amb=wk=>{try{return WX3SEA&&!SET.still&&wx3Can()&&WX3.ambReady(wk)}catc
 const wx3Geo=()=>({W:DK.W,H:DK.H,hor:DK.Yh,sy:DK.shp.y+DK.shp.h*.65});
 const wx3Was=k=>WXSEEN.g===(G&&G.wseed)&&!!WXSEEN.k[k];
 function wx3Go(ev,done){try{if(!wx3Can())return false;const id=wx3Ship();if(!WX3.ready(ev.wk,id))return false;const was=wx3Was(ev.wk);wxShort(ev.wk);return WX3.play(ev.wk,{short:was,sound:SFX.on},()=>{DK.sig='';try{dkRender()}catch(e){}done&&done()})}catch(e){console.warn(e);return false}}
-if(WX3ON_)setInterval(()=>{try{if(!G||document.hidden||!wx3Can()||document.querySelector('#dicefx,#akvid,#cardfx,#akfx,#grfx')||(window.DK3D&&document.querySelector('canvas.dk3d')&&DK3D.pending()))return;WX3.warm(dkOn()?null:wx3Ship());if(WX3SEA&&!DK.wv&&!document.querySelector('#deck canvas.wx3d')){const e=document.getElementById('deck');if(e&&!e.hidden&&!e.classList.contains('sail'))dkRender()}}catch(e){}},2500);
-function aquaFx(ev,done){ // видео-заставки Аквапояса и Длани Морей: звук берётся из самого видео
+if(WX3ON_)setInterval(()=>{try{if(!G||document.hidden||!wx3Can()||document.querySelector('#dicefx,#akvid,#cardfx,#akfx,#grfx')||(window.DK3D&&document.querySelector('canvas.dk3d')&&DK3D.pending()))return;WX3.warm(dkOn()?null:wx3Ship());if(WX3SEA&&!DK.wv&&(!document.querySelector('#deck canvas.wx3d')||DK.wkS&&DK.wkS!==dkWeather(dkFocus()))){const e=document.getElementById('deck');if(e&&!e.hidden&&!e.classList.contains('sail'))dkRender()}}catch(e){}},2500);
+function aquaFx(ev,done){ // если на палубе живое море — сначала растворяем острова, потом то же море переходит в новую погоду
+  try{const el=document.getElementById('deck');if(!ev._f&&!ev.popup&&!DK.wv&&el&&!el.hidden&&el.querySelector('canvas.amb')&&wx3Can()&&WX3.ready(ev.wk,null)){ev._f=1;DK.hold=Date.now()+520;el.classList.add('wvk');document.body.classList.add('wvk');setTimeout(()=>{DK.hold=0;aquaFx0(ev,done)},430);return}}catch(e){DK.hold=0}
+  aquaFx0(ev,done)}
+function aquaFx0(ev,done){ // видео-заставки Аквапояса и Длани Морей: звук берётся из самого видео
   try{const myDk=NET.on&&G&&G.players[NET.me]&&!(document.body.classList.contains('dkon')&&document.getElementById('deck'));if(!ev.popup&&!ecoOn()&&((document.body.classList.contains('dkon')&&document.getElementById('deck'))||myDk)&&dkOn()&&Element.prototype.animate&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.__nor){
     // на палубе видео идёт фоном вместо статичной картинки и в конце плавно растворяется в неё
     const d3=wx3Can()&&WX3.ready(ev.wk,null),was=wx3Was(ev.wk);DK.wv={wk:ev.wk,until:Date.now()+13000,done,short:wxShort(ev.wk),d3,was};DK.wvEl=null; // d3 — живая 3D-сцена вместо ролика
@@ -7058,6 +7062,8 @@ if(DK_CONS&&!/[?&]sidefit=0/.test(location.search)&&(()=>{try{return localStorag
 }
 function dkBgSrc(k){return DK_CONS&&DK_WIDE[k]?'assets/deck/wide/bg-'+k+'.webp?v=3':'assets/deck/bg-'+k+'.webp'+(k==='tarai'?'?v=2':'')}
 const FORT=(()=>{try{return!/[?&]fort=0/.test(location.search)&&localStorage.fort!=='0'}catch(e){return true}})(); // картинка острова с форпостом; откат: ?fort=0
+// посадка на воду: какая доля высоты картинки стоит на линии острова. У островов, нарисованных сверху (задания, мини-игра, док), берег по бокам выше низа картинки — их опускаем сильнее, иначе бока висят в небе. fog: ниже 86% нарисована своя вода, её срезает маска
+const DK_SIT={fin:.97,fog:.775,event:.72,qloc:.70,dock:.66,fort:.80,pon:.88};
 const DK_ART={fort:[900,594],start:[720,418],base:[720,354],event:[720,430],market:[720,432],battle:[720,335],jail:[720,348],dozor:[720,361],pon:[720,440],port:[720,324],fin:[761,1100],fog:[720,424],zun:[820,428],dock:[548,353],qloc:[560,499],portice:[1100,498],portlava:[1100,672],portgrav:[1100,666]};
 const DK_TN={fort:'Форпост',start:'Старт',base:'Пустой',event:'Задания',market:'Рынок',battle:'Поле битвы',jail:'Тюрьма',dozor:'Рубеж',pon:'Первоисточник',port:'Переход',fin:'Бездна Миров',fog:'Неизвестно',qloc:'Мини-игра',zun:'Рексус',dock:'Док'};
 const DK_TI={fort:'🏰',start:'⚑',event:'❗',market:'💰',battle:'⚔️',jail:'⛓️',dozor:'⚓',pon:'П',port:'⛰',fin:'★',fog:'?',qloc:'❓',zun:'🦖',dock:'🛠️'};
@@ -7225,19 +7231,22 @@ function dkRender(){
   el.hidden=false;
   el.classList.toggle('dkdark',!!DK.dark);
   const W=Math.round(el.clientWidth)||360,H=Math.round(el.clientHeight)||600;
-  const wk=dkWeather(p),mine=picks.length&&(!NET.on||viewerNeeded()===NET.me);
+  if(DK.hold&&Date.now()<DK.hold)return; // острова растворяются перед заставкой погоды: палубу не перестраиваем
+  // новая погода уже выпала, но её заставка ещё впереди: держим на палубе прежнее море, чтобы новая сцена не мелькала раньше времени
+  const wkN=dkWeather(p),wkH=!!(DK.wkS&&DK.wkS!==wkN&&!DK.wv&&wx3Amb(wkN)&&el.querySelector('canvas.amb')&&FXQ.some(e=>e.t==='e'&&e.stage==='pre'&&e.wk===wkN)),wk=wkH?DK.wkS:wkN,mine=picks.length&&(!NET.on||viewerNeeded()===NET.me);
   const near=neigh.filter(x=>dkSea(x)===dkSea(p.loc)||x==='Z'||x==='L').sort((a,b)=>nodeNum(a)-nodeNum(b));
   const far=neigh.filter(x=>!near.includes(x)).concat([...SKY].filter(x=>!neigh.includes(x))).sort();
   const st=id=>[id,dkArt(id),G.flags[id],playersAt(id).map(q=>q.i).join(''),G.akainu&&G.akainu.loc===id?1:0,G.monster&&G.monster.loc===id?1:0,outAt(id)?'o'+outAt(id).pon.length:'',(G.hunt||[]).some(h=>h.loc===id)?1:0,picks.includes(id)?1:0,G.dead&&G.dead[id]?1:0].join(':');
   let plan=navPlan(p);if(plan&&plan.done){UI.nav.arrived=plan.to;UI.nav.to=null;plan=null}else if(UI.nav&&UI.nav.to)UI.nav.arrived=null;
   const navSig=(UI.nav&&(UI.nav.to||'')+'/'+(UI.nav.arrived||''))+':'+(plan&&plan.steps?plan.steps.map(x=>x.n+x.risk.join('')).join(','):'');
-  const wv=(DK.wv&&Date.now()<DK.wv.until&&(DK.wv.wk===wk||DK.wv.wk==='seaking'))?DK.wv:null,kwOn=!!(DK.kw&&Date.now()<DK.kw),amb=!wv&&!kwOn&&wx3Amb(wk),sig=[wv?'wv':'',amb?'amb':'',p.ch||'',G.fire?'f'+G.fire.loc:'',p.loc,G.ap+'/'+G.apMax+(G.sim?'s'+G.mv+(SIMK===G.turnNo+':'+G.cur?'t':''):''),ACTS.map(a=>a.g+a.label+(a.dis?1:0)).join('|'),navSig,kwOn?'kw':'',DK.dark?1:0,DK.lrise?1:0,(DK.flhold?[...DK.flhold].join(','):''),W,H,wk,p.i,p.loc,dkArt(p.loc),mine?1:0,bt?'b':'',(G.gal?G.gal.who+':'+(G.gal.done?1:0)+':'+(DK.galOpen?1:0):''),(G.pen?G.pen.who+':'+(G.pen.done?1:0):'',G.cat?'c'+G.cat.who+':'+(G.cat.done?1:0):''),p.pengu|0,p.cat|0,(G.dol?G.dol.who+':'+(G.dol.done?1:0):''),p.dolph|0,G.zun&&G.zun.cell,neigh.concat([...SKY]).map(st).join('|'),G.flags[p.loc],playersAt(p.loc).length].join('#');
+  const wv=(DK.wv&&Date.now()<DK.wv.until&&(DK.wv.wk===wk||DK.wv.wk==='seaking'||DK.wv.d3))?DK.wv:null,kwOn=!!(DK.kw&&Date.now()<DK.kw),amb=!wv&&!kwOn&&wx3Amb(wk),sig=[wv?'wv':'',amb?'amb':'',p.ch||'',G.fire?'f'+G.fire.loc:'',p.loc,G.ap+'/'+G.apMax+(G.sim?'s'+G.mv+(SIMK===G.turnNo+':'+G.cur?'t':''):''),ACTS.map(a=>a.g+a.label+(a.dis?1:0)).join('|'),navSig,kwOn?'kw':'',DK.dark?1:0,DK.lrise?1:0,(DK.flhold?[...DK.flhold].join(','):''),W,H,wk,p.i,p.loc,dkArt(p.loc),mine?1:0,bt?'b':'',(G.gal?G.gal.who+':'+(G.gal.done?1:0)+':'+(DK.galOpen?1:0):''),(G.pen?G.pen.who+':'+(G.pen.done?1:0):'',G.cat?'c'+G.cat.who+':'+(G.cat.done?1:0):''),p.pengu|0,p.cat|0,(G.dol?G.dol.who+':'+(G.dol.done?1:0):''),p.dolph|0,G.zun&&G.zun.cell,neigh.concat([...SKY]).map(st).join('|'),G.flags[p.loc],playersAt(p.loc).length].join('#');
   const pl=DK.pl||{};const moves=[];for(const q of G.players){if(q!==p&&pl[q.i]&&pl[q.i]!==q.loc)moves.push({q,from:pl[q.i],to:q.loc})}DK.pl={};for(const q of G.players)DK.pl[q.i]=q.loc;
   if(sig===DK.sig)return;
   const fresh=DK.sig.split('#')[0]!==p.loc;DK.sig=sig;
   // геометрия
   const wk2=kwOn?'kw':wk,wide=DK_CONS&&!kwOn&&DK_WIDE[wk]?1:0,hf=wide?DK_WIDE[wk]:DK_BG[wk2],wz=wide&&wk==='tarai'&&!/[?&]tz=0/.test(location.search)?1.52:1/*Длань: горизонт в фото на 63%, приближаем, чтобы он встал на ~44% как у остальных погод (откат ?tz=0)*/,iw0=wide?2576:1080,ih0=wide?1449:1935,bs=Math.max(W/iw0,H/ih0)*wz,bw=iw0*bs,bh=ih0*bs;
-  let Yh=H*0.40;let top=Yh-hf*bh;top=Math.min(0,Math.max(H-bh,top));Yh=top+hf*bh;
+  let Yh=H*0.40;let top=Yh-hf*bh;top=Math.min(0,Math.max(H-bh,top));Yh=top+hf*bh;DK.wkS=wk;
+  if(amb||wv&&wv.d3)Yh=H*(wide?.42:.41); // у живого моря горизонт один для всех погод: острова и корабль не прыгают при смене
   const two=far.length>0;
   const rowNear=two?Yh+H*0.15:Yh+H*0.012,rowFar=Yh+H*0.004;
   const BS=DK_CONS&&dkBig(),oK=BS?1.5:1,oX=BS?0.24:0.12; // консоль: корабли крупнее в 1,5 раза; чужие сдвинуты к краю острова, чтобы его не закрывать. Откат: ?bs=0
@@ -7250,7 +7259,7 @@ function dkRender(){
   let h='<div class="dkz">'+(wv&&!ecoOn()?'<img class="dkbg" src="'+dkBgSrc(wk)+'" alt="" style="'+bgst+'">'+(wv.d3?'<i class="dkbg wv"></i>':'<video class="dkbg wv" src="'+wxSrc(wv.wk,wide)+'" playsinline preload="auto" style="'+(wide&&WXL[wv.wk]?bgst:bgstV)+'"></video>'):kwOn&&!ecoOn()?'<video class="dkbg dkvid" src="assets/deck/bg-kw.mp4" poster="assets/deck/bg-kw.webp" autoplay muted loop playsinline preload="auto" style="'+bgst+'"></video>':'<img class="dkbg" src="'+dkBgSrc(wk)+'" alt="" style="'+bgst+'">');
   if(amb)h+='<i class="wx3slot"></i>';
   if(!amb&&!wv&&(wk==='still'||wk==='tarai'||wk==='storm'||wk==='buster'))h+='<div class="dksky" style="height:'+(Yh+4).toFixed(0)+'px"><img src="'+dkBgSrc(wk)+'" alt="" style="left:'+((W-bw)/2-8).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+(bw+16).toFixed(1)+'px;height:'+(bh).toFixed(1)+'px"></div>';
-  if(!amb)h+=dkFx(wk,W,H,Yh,'back');
+  if(!amb&&!(wv&&wv.d3))h+=dkFx(wk,W,H,Yh,'back');
   if(DK.dark)h+='<i class="dkwave" style="top:'+(Yh+H*0.02).toFixed(0)+'px"></i><i class="dkwave b" style="top:'+(Yh+H*0.06).toFixed(0)+'px"></i>';
   // Рексус на горизонте как декорация
   if(G.zun&&!neigh.includes('Z')&&p.loc!=='Z'&&dkSea('Z')===dkSea(p.loc)){const zw=Math.min(W*0.78,H*0.5);h+='<div class="dkzun" style="left:'+(W*0.26).toFixed(0)+'px;top:'+(Yh-zw*0.617*0.92).toFixed(0)+'px;width:'+zw.toFixed(0)+'px"><img src="assets/deck/zun.webp?v=2" alt="">'+(!window.REX3DFAIL&&!ecoOn()?'<canvas class="dkrex" width="656" height="405"></canvas>':'')+'</div>'}
@@ -7262,10 +7271,10 @@ function dkRender(){
     fwF=el1('fr')+(vid?'':[0,1,2,3,4,5].map(k=>'<i class="dkember" style="left:'+(fx+rw*(0.2+k*0.12)).toFixed(0)+'px;top:'+(fy+rh*0.45).toFixed(0)+'px;animation-delay:-'+(k*0.9).toFixed(1)+'s"></i>').join(''))}}
   // острова
   h+='<div class="dkisl wx-'+wk+'">';
-  for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a],fk=a==='fin'?1:1,iw=o.w*fk,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(a==='fin'?0.97:a==='dock'?0.8:a==='fog'?0.775:0.9);/* fog: берег в картинке на 86% высоты, ниже нарисованная вода — её срезает маска */o.ih=ih;o.ty=ty;o.iw=iw;
+  for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a],fk=a==='fin'?1:1,iw=o.w*fk,ih=iw*(a==='pon'&&dkImg(o.id,a)==='pon'?380/720:ah/aw),x=o.cx-iw/2,ty=o.y-ih*(DK_SIT[a]||.86);o.ih=ih;o.ty=ty;o.iw=iw;
     if(a==='zun'&&!window.REX3DFAIL&&!ecoOn())h+='<div class="dkzun dkzi" style="position:absolute;left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px"><img data-i="'+o.id+'" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt=""><canvas class="dkrex" width="656" height="405"></canvas></div>';
     else h+='<img data-i="'+o.id+'" class="dki'+(G.monster&&G.monster.loc===o.id?' mk':'')+(G.dead&&G.dead[o.id]&&a!=='portlava'?' dead':'')+(a==='fin'&&DK.lrise?' lrise':'')+'" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px">';
-    if(a!=='fin')h+='<img class="dki rf" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+(ty+ih*({fort:.9,dock:.86,qloc:.89,zun:.95,fog:.79,portgrav:.91,portlava:.9}[a]||.94)).toFixed(1)+'px;width:'+o.w.toFixed(1)+'px;height:'+(ih*0.6).toFixed(1)+'px">';
+    if(a!=='fin')h+='<img class="dki rf" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+(ty+ih*({fort:.9,dock:.80,qloc:.82,event:.84,zun:.95,fog:.79,portgrav:.91,portlava:.9}[a]||.94)).toFixed(1)+'px;width:'+o.w.toFixed(1)+'px;height:'+(ih*0.6).toFixed(1)+'px">';
     {const fw=o.w*1.12,fh=Math.max(14,o.w*0.2);h+='<i class="dkfoam" style="left:'+(o.cx-fw/2).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.55).toFixed(1)+'px;width:'+fw.toFixed(1)+'px;height:'+fh.toFixed(1)+'px;animation-delay:-'+(o.cx%3).toFixed(1)+'s"></i><i class="dkfoam b" style="left:'+(o.cx-fw*0.42).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.1).toFixed(1)+'px;width:'+(fw*0.84).toFixed(1)+'px;height:'+(fh*0.8).toFixed(1)+'px;animation-delay:-'+(o.cx%2+0.7).toFixed(1)+'s"></i>'}}
   h+='</div>'+fwF+(window.CINE&&!ecoOn()&&!SET.still?CINE.html():'');
   // эффекты островов, флаги, аватарки, подписи
@@ -7345,7 +7354,10 @@ function dkRender(){
     +'<div class="dkrow3"><span class="dkcur"><span class="dkth"><img src="assets/deck/'+dkImg(p.loc,ca)+'.webp?v=13" alt=""></span><span><b>'+(DK_TI[ca]&&ca!=='base'&&ca!=='fog'?DK_TI[ca]+' ':'')+esc(!bt&&(p===G.players[G.cur]||NET.on)?cn.charAt(0).toUpperCase()+cn.slice(1):p.name+': '+cn)+'</b>'+(mine?'<small>Нажмите на остров · 1 ОД</small>':'')+'</span></span>'+'</div></div>'}
   DK.pos={};for(const o of isl)DK.pos[o.id]={cx:o.cx,ty:o.ty,w:o.w,ih:o.ih,y:o.y};DK.shp={x:W/2,y:shTop+shH*0.25,w:shW,h:shH};DK.fgp={x:-fw*0.54,y:Math.min(H*0.78,shTop+shH*0.9)-fh*0.85,w:fw,h:fh};DK.W=W;DK.H=H;DK.Yh=Yh;
   const oldBg=[...el.querySelectorAll('.dkz img.dkbg,.dksky img')];
+  const shO=(amb||wv&&wv.d3)&&el.querySelector('.dkship'),shF=shO?getComputedStyle(shO).filter:'',cvO=shO&&shO.querySelector('canvas.dk3d.on');
   el.innerHTML=h;
+  if(shO){const sN=el.querySelector('.dkship'),cN=sN&&sN.querySelector('canvas.dk3d');if(cN&&cvO&&cN.dataset.ship===cvO.dataset.ship&&cN.dataset.col===cvO.dataset.col&&cN.width===cvO.width&&cN.height===cvO.height){cN.replaceWith(cvO);const im=sN.querySelector('img');if(im)im.style.visibility='hidden'} // тот же корабль: оставляем готовый холст, чтобы не моргал
+    if(sN&&shF){const f=getComputedStyle(sN).filter;if(f!==shF)try{sN.animate([{filter:shF==='none'?'brightness(1)':shF},{filter:f==='none'?'brightness(1)':f}],{duration:900,easing:'ease-in-out'})}catch(_){}}}
   if(window.DK3D&&el.querySelector('canvas.dk3d'))DK3D.mount();if(window.REX3D&&el.querySelector('canvas.dkrex'))REX3D.mount();if(window.ASP3D&&el.querySelector('canvas.dkasp'))ASP3D.mount();deckLoader();
   // фон-картинку не пересоздаём (на iPhone это давало чёрную вспышку): переносим прежний узел, если картинка та же
   oldBg.forEach(o=>{const n=[...el.querySelectorAll('.dkz img.dkbg,.dksky img')].find(x=>x.getAttribute('src')===o.getAttribute('src')&&x.parentNode&&x.parentNode.className===o.parentNode.className);if(n&&o.complete){o.setAttribute('style',n.getAttribute('style'));n.replaceWith(o)}});
@@ -8176,7 +8188,7 @@ function tvScene(q,W,H){
   let h='<div class="dkz"><img class="dkbg" src="assets/deck/bg-'+wk+'.webp'+(wk==='tarai'?'?v=2':'')+'" alt="" style="'+bgst+'">';
   if(wk==='still'||wk==='tarai'||wk==='storm'||wk==='buster')h+='<div class="dksky" style="height:'+(Yh+4).toFixed(0)+'px"><img src="assets/deck/bg-'+wk+'.webp" alt="" style="left:'+((W-bw)/2-8).toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+(bw+16).toFixed(1)+'px;height:'+bh.toFixed(1)+'px"></div>';
   h+=dkFx(wk,W,H,Yh,'back')+'<div class="dkisl wx-'+wk+'">';
-  for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a]||DK_ART.base,iw=o.w,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(a==='fin'?0.97:a==='fog'?0.775:0.9);
+  for(const o of isl){const a=dkArt(o.id),[aw,ah]=DK_ART[a]||DK_ART.base,iw=o.w,ih=iw*ah/aw,x=o.cx-iw/2,ty=o.y-ih*(DK_SIT[a]||.86);
     h+='<img class="dki'+(G.dead&&G.dead[o.id]&&a!=='portlava'?' dead':'')+'" src="assets/deck/'+dkImg(o.id,a)+'.webp?v=13" alt="" style="left:'+x.toFixed(1)+'px;top:'+ty.toFixed(1)+'px;width:'+iw.toFixed(1)+'px">';
     if(a!=='fin'){const fw=o.w*1.12,fh=Math.max(14,o.w*0.2);h+='<i class="dkfoam" style="left:'+(o.cx-fw/2).toFixed(1)+'px;top:'+(o.y-ih*0.1-fh*0.55).toFixed(1)+'px;width:'+fw.toFixed(1)+'px;height:'+fh.toFixed(1)+'px"></i>'}}
   h+='</div>';

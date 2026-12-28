@@ -65,20 +65,24 @@ function play(k,o,done){css();ambStop();S.B.deck=null;const box=document.createE
   box.querySelector('.avx').onclick=q=>{q.stopPropagation();end()};let tap=0;box.addEventListener('pointerup',()=>{const t=Date.now();if(t-tap<400)end();tap=t});
   stop=run(k,o,()=>[innerWidth,innerHeight],()=>box.isConnected,null,end);requestAnimationFrame(()=>box.classList.add('in'));setTimeout(()=>{if(!fin)document.body.classList.add('wx3on')},450);setTimeout(end,o.short?9500:14000);return true}
 // живой фон палубы. o.geo()→{W,H,hor,sy}: размеры, горизонт и ватерлиния корабля в пикселях; o.ship()→узел корабля; over — конец сценария. Возвращает {el,stop}
-function deck(k,o,over){ambStop();const B=S.B,cv=S.cv,g=o.geo();cv.className='dkbg wv wx3d';cv.removeAttribute('style');B.deck={hor:g.hor/g.H,sy:g.sy/g.H};window.WX3ON=2;let last=null,e=0;
+function deck(k,o,over){const gh=ghost();ambStop();const B=S.B,cv=S.cv,g=o.geo();cv.className='dkbg wv wx3d';cv.removeAttribute('style');B.deck={hor:g.hor/g.H,sy:g.sy/g.H};window.WX3ON=2;let last=null,e=0;
   const clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);if(last){last.style.translate='';last.style.rotate='';last.style.opacity=''}};
   const st=run(k,{...o,height:k==='tarai'?112:0},()=>{const q=o.geo();return[q.W,q.H]},()=>cv.isConnected&&!!cv.offsetParent,()=>{const q=o.geo();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;const p=B.deckPose,s=o.ship();if(!p||!s)return;if(s!==last){clean();last=s}
     e+=((cv.classList.contains('wout')?0:1)-e)*.12;s.style.translate='0 '+(Math.max(-.22,Math.min(Math.max(.01,.93-B.deck.sy),p.y))*q.H*e).toFixed(1)+'px';s.style.rotate=(-p.r*57.3*e*.85).toFixed(2)+'deg';s.style.opacity=p.a.toFixed(2);if(window.DK3D&&DK3D.fx)DK3D.fx(p.p*.7*e,0)},over);
+  melt(gh,900);
   return{el:cv,stop(){st();clean();B.deck=null;window.WX3ON=0;cv.className=''}}}
+// снимок текущего моря: ложится поверх новой сцены и растворяется, поэтому одна погода перетекает в другую без вспышек
+function ghost(any){const B=S.B,cv=S.cv;if(!B||!cv||!any&&!cv.isConnected&&!AM)return null;try{B.draw();const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);c.className='wxghost';c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';return c}catch(q){return null}}
+function melt(c,ms){if(!c)return;S.cv.style.animation='none';queueMicrotask(()=>{if(!S.cv.parentNode)return;S.cv.after(c);const a=c.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-in-out',fill:'forwards'});a.onfinish=()=>c.remove();setTimeout(()=>c.remove(),ms+400)})}
 // ---------- постоянное море палубы ----------
 // o: slot — узел, на место которого встаёт холст; geo(), ship() — как в deck(); pause() — игра занята окнами; fail() — устройство не тянет, вернуть обычную палубу
 const AMB={aqua:['choppy',.95],tarai:['choppy',.95],storm:['storm',1.75],still:['calm',.5],buster:['choppy',.8],belt:['calm',.45]},AH={tarai:112,storm:1.75};
 let AM=null,ambSlow=false;try{ambSlow=!FORCE&&sessionStorage.getItem('wx3amb0')==='1'}catch(e){}
 const ambReady=k=>!!(AMB[k]&&S.B&&!S.fail&&!S.slow&&!S.on&&!ambSlow&&(!S.busy||AM));
 function ambStop(){if(!AM)return;const a=AM;AM=null;cancelAnimationFrame(a.raf);a.P.height=a.h0;a.clean();S.B.deck=null;S.cv.className='';S.cv.remove()}
-function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end&&performance.now()-S.tail.t<500&&B.mode===k;S.tail=null;if(AM&&AM.k!==k)ambStop();const g=o.geo(),fresh=!AM;B.deck={hor:g.hor/g.H,sy:g.sy/g.H};
+function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end&&performance.now()-S.tail.t<500&&B.mode===k;const tl=S.tail&&performance.now()-S.tail.t<500;S.tail=null;let gh=null;if(AM&&AM.k!==k){gh=ghost();ambStop()}else if(!AM&&tl&&!keep)gh=ghost(1);const g=o.geo(),fresh=!AM;B.deck={hor:g.hor/g.H,sy:g.sy/g.H};
   if(fresh){if(!keep)B.setMode(k);const P=(B.act()||B).p,a=AM={k,P,h0:P.height,raf:0,w:0,h:0,q:0,ema:33,n:0,last:0,off:0,ship:null,sail:null,wk:0};if(AH[k])P.height=AH[k];P.length=9;
-    const[pre,wh]=AMB[k],sec=keep?4:0;B.sea.setPreset(pre,sec);B.sea.set({...B.sea.tw?B.sea.tw.b:{},waveHeight:wh},sec);if(!keep||k==='belt')B.T=k==='belt'?-1:12.7;B.hit=B.ended=true;B.onEnd=null;if(B.acts.tarai)B.acts.tarai.w2=true;if(!keep){B.apply(0);cv.animate&&setTimeout(()=>{try{cv.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})}catch(q){}},0)}
+    const[pre,wh]=AMB[k],sec=keep?4:0;B.sea.setPreset(pre,sec);B.sea.set({...B.sea.tw?B.sea.tw.b:{},waveHeight:wh},sec);if(!keep||k==='belt')B.T=k==='belt'?-1:12.7;B.hit=B.ended=true;B.onEnd=null;if(B.acts.tarai)B.acts.tarai.w2=true;if(!keep){B.apply(0);!gh&&cv.animate&&setTimeout(()=>{try{cv.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})}catch(q){}},0)}
     a.clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);const e=a.ship;if(e){e.style.translate='';e.style.rotate='';e.style.opacity=''}a.ship=null};
     a.fit=()=>{const q=a.o.geo();a.w=q.W;a.h=q.H;B.size(Math.max(2,q.W),Math.max(2,q.H),Math.min(devicePixelRatio||1,B.lite?1:1.25)*[1,.8,.65][a.q])};
     a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};try{B.frame(dt)}finally{delete B.apply}
@@ -87,6 +91,7 @@ function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end
       if(a.sail)wake(a,t);try{a.draw(Math.max(0,Math.min(.066,ms/1000)))}catch(q){console.warn('wx3',q);S.fail=true;ambStop();a.o.fail();return}
       if(++a.n>8&&ms<400){a.ema+=(ms-a.ema)*.06;if(a.ema>50&&a.n>40&&!FORCE){if(a.q<2){a.q++;a.fit()}else if(a.ema>75){ambSlow=true;try{sessionStorage.setItem('wx3amb0','1')}catch(q){}ambStop();a.o.fail();return}a.ema=33;a.n=9}}}}
   AM.o=o;cv.className='dkbg wx3d amb';o.slot.replaceWith(cv);try{AM.fit();AM.draw(0)}catch(q){console.warn('wx3',q);S.fail=true;ambStop();return false}
+  melt(gh,800);
   if(!AM.raf){AM.last=performance.now();AM.raf=requestAnimationFrame(AM.loop)}return true}
 // след плывущего корабля: круги на воде под его ватерлинией; o.at(t) — сдвиг в пикселях от (x0,y0) за dur мс
 function wake(a,t){const o=a.sail,k=(t-o.t0)/o.dur;if(k>=1||k<0){a.sail=null;return}if(t-a.wk<150)return;a.wk=t;const B=S.B,q=a.o.geo(),d=o.at(k),x=(o.x0+d.x)/q.W*2-1,y=1-(o.y0+d.y)/q.H*2,C=B.cam,v=new T.Vector3(x,Math.min(y,1-2*B.deck.hor-.05),.5).unproject(C).sub(C.position),m=-C.position.y/v.y;if(m>0){const X=C.position.x+v.x*m,Z=C.position.z+v.z*m;if(Z>-160)B.sea.spawnWave(X,Z,.42,20)}}
