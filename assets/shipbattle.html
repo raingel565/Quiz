@@ -533,6 +533,9 @@ sc.children[0].intensity=1.7;var wb=new T.DirectionalLight(0x5a8aaa,1.1);wb.posi
 // СВЕТ И ВОДА (N392): линия воды по форме корпуса, тень и пена у борта, свет под цвет неба, отсвет выстрелов. Откат: ?sea3=0 или localStorage.sea3=0
 var SEA3=true;try{SEA3=!/[?&]sea3=0/.test(location.search)&&localStorage.getItem('sea3')!=='0'}catch(e){}
 // строка холста, по которой корпус садится в воду: ищем снизу место, где корпус уже широкий (один раз на модель)
+// отражение корабля в воде: картинка выше ватерлинии, перевёрнутая и порванная волнами. Откат: ?rfl=0 или localStorage rfl=0
+var RFL=true;try{RFL=!(/[?&]rfl=0/.test(location.search)||localStorage.getItem('rfl')==='0')}catch(e){}
+function rflDraw(x,src,S,H,y0,tt,k,st,seed){x.clearRect(0,0,S,H);var hh=Math.min(H,y0*k),y,q,a,w;for(y=0;y<hh;y+=st){q=y/hh;a=1.2+q*7;w=Math.sin(y*.16-tt*3.1+seed)*a+Math.sin(y*.071+tt*1.9+seed*2)*a*.7;x.drawImage(src,0,Math.max(0,y0-(y+st)/k),S,st/k,w,y,S,st+.6)}}
 function hullLine(cv,w,h){try{var t=document.createElement('canvas');t.width=w;t.height=h;var x=t.getContext('2d',{willReadFrequently:true});x.drawImage(cv,0,0);var d=x.getImageData(0,0,w,h).data,W=[],bt=-1,tp=h,j,i;
   for(j=0;j<h;j++){var a=w,b=-1;for(i=0;i<w;i++)if(d[(j*w+i)*4+3]>90){if(i<a)a=i;b=i}W[j]=b<0?0:b-a+1;if(b>=0){bt=j;if(j<tp)tp=j}}
   if(bt<0)return null;var H=bt-tp+1,mx=0;for(j=Math.round(bt-H*.35);j<=bt;j++)mx=Math.max(mx,W[j]||0);
@@ -620,12 +623,13 @@ function frame(now){ldgTick(now);
   var m=new RegExp('(\\w+)_'+d.kind).exec(im.src),key=m&&SM[m[1]]?m[1]:null;
   if(key&&!GL[key])load(key);
   var on=key&&GL[key]&&GL[key].ready,cv=d.cv;
-  if(!on){if(cv&&cv.style.display!=='none'){cv.style.display='none';im.style.visibility='';if(d.rc){d.rc.style.display='none';var i2=document.getElementById('eimg2');if(i2)i2.style.visibility=''}}return}
+  if(!on){if(cv&&cv.style.display!=='none'){cv.style.display='none';if(d.wc)d.wc.style.display='none';im.style.visibility='';if(d.rc){d.rc.style.display='none';var i2=document.getElementById('eimg2');if(i2)i2.style.visibility=''}}return}
   var S=d.inst[key]||(d.inst[key]=mkInst(key));
   if(!cv){cv=d.cv=document.createElement('canvas');cv.width=SW;cv.height=SH_;cv.style.cssText='position:absolute;left:50%;top:0;width:auto;height:100%;display:block;pointer-events:none;transform-origin:50% 100%';if(getComputedStyle(im.parentNode).position==='static')im.parentNode.style.position='relative';im.parentNode.insertBefore(cv,im);d.cx=cv.getContext('2d');
-   if(si){var i3=document.getElementById('eimg2');if(i3){var rc=d.rc=document.createElement('canvas');rc.width=SW;rc.height=SH_;rc.style.cssText='display:block;height:100%;width:auto';i3.parentNode.insertBefore(rc,i3);d.rx=rc.getContext('2d')}}}
-  if(d.k!==key){d.k=key;cv.style.transform='translateX(-50%) scale('+SM[key].sc[si]+')'}
-  cv.style.display='block';cv.style.left=(im.offsetWidth/2)+'px';im.style.visibility='hidden';if(d.rc){d.rc.style.display='block';var i4=document.getElementById('eimg2');if(i4)i4.style.visibility='hidden'}
+   if(RFL){var wc=d.wc=document.createElement('canvas');wc.width=SW;wc.height=SH_;wc.style.cssText='position:absolute;left:50%;width:auto;height:100%;display:block;pointer-events:none;transform-origin:50% 0;opacity:.6;filter:blur(1px) saturate(.8) brightness(.8);-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.45) 25%,transparent 58%);mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.45) 25%,transparent 58%)';cv.parentNode.insertBefore(wc,cv);d.wx=wc.getContext('2d');if(si)document.getElementById('erf').style.visibility='hidden'}
+   else if(si){var i3=document.getElementById('eimg2');if(i3){var rc=d.rc=document.createElement('canvas');rc.width=SW;rc.height=SH_;rc.style.cssText='display:block;height:100%;width:auto';i3.parentNode.insertBefore(rc,i3);d.rx=rc.getContext('2d')}}}
+  if(d.k!==key){d.k=key;cv.style.transform='translateX(-50%) scale('+SM[key].sc[si]+')';if(d.wc){d.wc.style.transform=cv.style.transform;d.wc.style.top=((1-.035*SM[key].sc[si])*100).toFixed(2)+'%'}}
+  cv.style.display='block';cv.style.left=(im.offsetWidth/2)+'px';if(d.wc){d.wc.style.display='block';d.wc.style.left=cv.style.left}im.style.visibility='hidden';if(d.rc){d.rc.style.display='block';var i4=document.getElementById('eimg2');if(i4)i4.style.visibility='hidden'}
   var fr=Math.max(0,Math.min(1,window.D3H[si])),N=S.ord.length,n=Math.min(N,Math.floor((1-fr)*(N<3?N+1:N)+1e-6));
   if(S.n!=null&&n<S.n&&n===0)reset(S);S.n=n;
   parts(S,n,now,si);
@@ -640,6 +644,7 @@ function frame(now){ldgTick(now);
   if(SEA3&&S.wl===undefined&&fr>.99)S.wl=hullLine(r.domElement,SW,SH_);
   d.cx.globalCompositeOperation='source-over';d.cx.globalAlpha=1;d.cx.clearRect(0,0,SW,SH_);
   if(SEA3&&S.wl)seaDraw(d.cx,S.wl,tt,si);else d.cx.drawImage(r.domElement,0,0);
+  if(d.wx)rflDraw(d.wx,d.cv,SW,SH_,SH_*.965-2,tt,.55,4,si*3);
   if(d.rx){d.rx.clearRect(0,0,SW,SH_);d.rx.drawImage(d.cv,0,0)}})}
 window.__d3={slots:slots,GL:GL};requestAnimationFrame(frame);
 })();

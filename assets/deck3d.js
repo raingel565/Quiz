@@ -50,11 +50,11 @@ function load(id){
     // корпус — самая «тяжёлая» деталь: по ней считаем ватерлинию и ширину пены
     let hull=null,hv=0;model.traverse(o=>{if(o.isMesh){const n=o.geometry.attributes.position.count;if(n>hv){hv=n;hull=o}if(TINT[id]!=null&&new RegExp('part'+TINT[id]+'$').test(o.name)){m.mat=o.material=o.material.clone()}}});
     const hb=new THREE.Box3().setFromObject(hull);
-    model.position.sub(c);const pv=new THREE.Group();pv.add(model);pv.rotation.y=-Math.PI/2;sc.add(pv);pv.visible=false;
+    model.position.sub(c);const pv=new THREE.Group();pv.add(model);pv.rotation.y=-Math.PI/2;const mg=new THREE.Group();mg.add(pv);sc.add(mg);pv.visible=false;
     const fv=FOAMV[id]||[Math.min(.5,(hb.max.z-hb.min.z)/2*.82),hb.min.y+(hb.max.y-hb.min.y)*(FRAC[id]||.30)-c.y];
     const foam=new THREE.Mesh(new THREE.PlaneGeometry(5,3.4),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uS:{value:.18},uB:{value:fv[0]}}}));
     foam.rotation.x=-Math.PI/2;foam.position.set(.85,fv[1],0);foam.renderOrder=2;pv.add(foam);
-    Object.assign(m,{model,pv,foam,ready:true});
+    Object.assign(m,{model,pv,mg,foam,yw:fv[1],ready:true});
   },undefined,()=>{m.fail=true;m.ready=false;if(id==='base')window.DK3DFAIL=1});
 }
 // камера: вид с кормы сверху, модель целиком в кадре, корма внизу кадра
@@ -83,6 +83,18 @@ function dkPhys(m,u,now,yaw){
   const tz=Math.max(-.12,Math.min(.12,s.ys*.1)),az=60*(tz-s.rz)-5*s.rzv;s.rzv+=az*dt;s.rz+=s.rzv*dt;   // крен на повороте: пружина с перерегулированием
   const tp=Math.max(-.07,Math.min(.07,-du*.02)),ap=50*(tp-s.pz)-5*s.pzv;s.pzv+=ap*dt;s.pz+=s.pzv*dt;   // разгон/торможение — клевок
   return s}
+// отражение корабля в воде палубы: тот же корабль, перевёрнутый относительно ватерлинии, рисуется отдельно и рвётся волнами; подводная часть корпуса срезается. Откат: ?rfl=0 или localStorage rfl=0
+const RFL=(()=>{try{return !(/[?&]rfl=0/.test(location.search)||localStorage.getItem('rfl')==='0')}catch(e){return true}})(),PU=new THREE.Plane(new THREE.Vector3(0,1,0),0),PD=new THREE.Plane(new THREE.Vector3(0,-1,0),0);let RN=0;
+function mirror(cv,m,w,h){
+  const c=cv._rc||(cv._rc=document.createElement('canvas'));if(c.width!==w>>1||c.height!==h>>1){c.width=w>>1;c.height=h>>1;cv._rk=''}
+  const k=cv.dataset.ship+cv.dataset.col;if((RN++%3)&&cv._rk===k)return;cv._rk=k; // само отражение обновляем каждый третий кадр, рябь — каждый
+  m.mg.scale.y=-1;m.mg.position.y=2*m.yw;m.foam.visible=false;PD.constant=m.yw;R.clippingPlanes=[PD];R.render(sc,cam);
+  m.mg.scale.y=1;m.mg.position.y=0;m.foam.visible=true;R.clippingPlanes=[];
+  const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(R.domElement,0,0,c.width,c.height)}
+function drawMirror(x,c,w,h,t){
+  const st=4,y0=Math.floor(h*.45);x.globalAlpha=.5;
+  for(let y=y0;y<h;y+=st){const q=(y-y0)/(h-y0),a=.6+q*5.5,d=Math.sin(y*.13-t*2.6)*a+Math.sin(y*.057+t*1.7)*a*.7;x.drawImage(c,0,y/2,w/2,st/2,d,y,w,st+.5)}
+  x.globalAlpha=1}
 function draw(cv,now){
   const id=cv.dataset.ship||'base',m=M[id];if(!m||!m.ready)return;
   const w=cv.width,h=cv.height;if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false);
@@ -94,7 +106,7 @@ function draw(cv,now){
   if(FXR.p||FXR.s){const q=FXR.s,wob=Math.sin(now*.0026)*.7+Math.sin(now*.0041)*.3;m.pv.rotation.x+=FXR.p+q*Math.sin(now*.0033)*.4;m.pv.rotation.z+=q*wob*1.4;cv.style.translate=(q*wob*40).toFixed(1)+'px '+(q*Math.sin(now*.0029)*50).toFixed(1)+'px'}else if(cv.style.translate)cv.style.translate='';
   m.foam.material.uniforms.uT.value=t;m.foam.material.uniforms.uS.value=u;
   for(const k in M)if(M[k].pv)M[k].pv.visible=(k===id);
-  R.toneMappingExposure=1.9*(DL[id]||1);R.render(sc,cam);const x=cv._x||(cv._x=cv.getContext('2d'));x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,0);
+  R.toneMappingExposure=1.9*(DL[id]||1);const x=cv._x||(cv._x=cv.getContext('2d'));if(RFL){mirror(cv,m,w,h);PU.constant=-m.yw+.012;R.clippingPlanes=[PU]}R.render(sc,cam);if(RFL)R.clippingPlanes=[];x.clearRect(0,0,w,h);if(RFL)drawMirror(x,cv._rc,w,h,t);x.drawImage(R.domElement,0,0);
   if(!cv.classList.contains('on')){cv.classList.add('on');const im=cv.parentNode&&cv.parentNode.querySelector('img');if(im)im.style.visibility='hidden'}
 }
 let raf=0,last=0;
