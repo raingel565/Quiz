@@ -1,7 +1,7 @@
 // «Длань Морей»: столб воды бьёт со дна моря в тучи. Живёт в сцене wxaqua.js: море, небо, корабль и пена общие.
 // new SeasHand(belt); belt.setMode('tarai'); belt.play()
 import * as T from 'three';
-import {cl,ss} from './wxaqua.js';
+import {cl,ss} from './wxaqua.js?v=1';
 export const HAND={height:150,length:9,radius:16,dist:84};
 // форма столба: a — угол (0 — к зрителю), v — 0 у воды … 1 у вершины
 const COL=`uniform float uCh,uCf;uniform vec4 uJ;uniform sampler2D NZ;float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}

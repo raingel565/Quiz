@@ -51,7 +51,7 @@ function draw(cv,now){
   if(!cv.classList.contains('on')){cv.classList.add('on');const im=cv.parentNode&&cv.parentNode.querySelector('img.sk');if(im)im.style.visibility='hidden'}
 }
 function loop(now){
-  raf=requestAnimationFrame(loop);if(document.hidden||now-last<33)return;last=now;
+  raf=requestAnimationFrame(loop);if(document.hidden||window.WX3ON||now-last<33)return;last=now;
   const l=[...document.querySelectorAll('canvas.dkasp')];if(!l.length)return;
   if(!S)load();for(const cv of l)if(cv.isConnected)draw(cv,now)
 }

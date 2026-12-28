@@ -12,10 +12,10 @@ const L3=a=>new T.Vector3(...a),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,
 const GRADE=`vec3 grade(vec3 x){x=mix(x,x*x*(3.-2.*x),.24);float l=dot(x,vec3(.3,.59,.11));x=mix(x,vec3(l),.20);x=mix(x,x*vec3(.88,.97,1.05)+vec3(0.,.003,.009),(1.-smoothstep(0.,.5,l))*.6);return x*(1.-.07*smoothstep(.72,1.,l));}`;
 {const k='tonemapping_pars_fragment',a='vec3 CustomToneMapping( vec3 color ) { return color; }';if(T.ShaderChunk[k].includes(a))T.ShaderChunk[k]=T.ShaderChunk[k].replace(a,GRADE+'vec3 CustomToneMapping( vec3 color ) { return pow(grade(pow(ACESFilmicToneMapping(color),vec3(1./2.2))),vec3(2.2)); }')}
 // мокрый корабль: ниже шероховатость, темнее и холоднее краска, тёплый/розовый неон уходит в ледяной
-const WET={k:{value:1},n:[]};
+const WET={k:{value:1},dim:{value:1},n:[]};
 const setWet=v=>{WET.k.value=v;for(const e of WET.n){e.b.value.copy(e.b0).lerp(e.b1,v);e.y.value.w=e.w0*(1-.38*v)}};
 const wet=root=>{const seen=new Map();root.traverse(o=>{if(!o.isMesh)return;const f=m=>{if(seen.has(m))return seen.get(m);const c=m.clone(),ob=c.onBeforeCompile,kk=c.customProgramCacheKey();seen.set(m,c);
-  c.onBeforeCompile=function(s,r){ob&&ob.call(this,s,r);s.uniforms.uWet=WET.k;if(s.uniforms.nB){const e={b0:s.uniforms.nB.value.clone(),b1:new T.Color(0x4f8fd0),b:{value:s.uniforms.nB.value.clone()},y:{value:s.uniforms.nY.value.clone()},w0:s.uniforms.nY.value.w};s.uniforms.nB=e.b;s.uniforms.nY=e.y;WET.n.push(e);setWet(WET.k.value)}s.fragmentShader='uniform float uWet;\n'+s.fragmentShader;
+  c.onBeforeCompile=function(s,r){ob&&ob.call(this,s,r);s.uniforms.uWet=WET.k;s.uniforms.uDim=WET.dim;s.fragmentShader=s.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=uDim;\n#include <tonemapping_fragment>');if(s.uniforms.nB){const e={b0:s.uniforms.nB.value.clone(),b1:new T.Color(0x4f8fd0),b:{value:s.uniforms.nB.value.clone()},y:{value:s.uniforms.nY.value.clone()},w0:s.uniforms.nY.value.w};s.uniforms.nB=e.b;s.uniforms.nY=e.y;WET.n.push(e);setWet(WET.k.value)}s.fragmentShader='uniform float uWet,uDim;\n'+s.fragmentShader;
     s.fragmentShader=s.fragmentShader.replace('#include <lights_physical_fragment>','{float wl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(wl),.42)*vec3(1.02,1.12,1.22),uWet);vec3 rN=fwidth(normal);roughnessFactor=mix(roughnessFactor,clamp(roughnessFactor*.46+min(dot(rN,rN)*1.4,.30),.24,.62),.35+.65*uWet);metalnessFactor*=.8;}\n#include <lights_physical_fragment>')};
   c.customProgramCacheKey=()=>'wet-'+kk;c.needsUpdate=true;return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)});return root};
 const NZT=(()=>{const n=256,d=new Uint8Array(n*n*4);let s=7654321;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})();
@@ -108,7 +108,7 @@ export class AquaBelt{
     this.acts={};this.envs={};this.setPal();
     this.an=Math.min(this.lite?this.gfx.anisoLite:this.gfx.aniso,R.capabilities.getMaxAnisotropy());for(const x of[U.FT.value,U.sT.value])x.anisotropy=this.an; // NZ — таблица случайных чисел, а не картинка: mipmaps ей нельзя, иначе на море появится сетка
     this.boat=new T.Group();sc.add(this.boat);if(o.ship)this.setShip(o.ship);this.rw={y:0,p:0,r:0};this.reset();R.compile(sc,this.cam)}
-  setShip(m){this.boat.clear();this.boat.add(wet(m));let uv01=true;m.traverse(o=>{const a=o.isMesh&&o.geometry.attributes.uv;if(a)for(let i=0;i<a.count&&uv01;i++){const x=a.getX(i),y=a.getY(i);if(x<0||x>1||y<0||y>1)uv01=false}}); // развёртка без повторов — край текстуры зажимаем, иначе mipmaps подмешивают противоположный край
+  setShip(m,dim=1){WET.dim.value=dim;this.boat.clear();this.boat.add(m);if(m.userData.wet)return;m.userData.wet=1;wet(m);let uv01=true;m.traverse(o=>{const a=o.isMesh&&o.geometry.attributes.uv;if(a)for(let i=0;i<a.count&&uv01;i++){const x=a.getX(i),y=a.getY(i);if(x<0||x>1||y<0||y>1)uv01=false}}); // развёртка без повторов — край текстуры зажимаем, иначе mipmaps подмешивают противоположный край
     m.traverse(o=>{for(const q of o.isMesh?[].concat(o.material):[])for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap']){const x=q[k];if(!x)continue;if(x.anisotropy!==this.an||!x.generateMipmaps){x.anisotropy=this.an;if(uv01)x.wrapS=x.wrapT=T.ClampToEdgeWrapping;x.generateMipmaps=true;x.minFilter=T.LinearMipmapLinearFilter;x.magFilter=T.LinearFilter;x.needsUpdate=true}}})}
   // кадр: сцена уже с ACES и цветокором, затем (если включено) копия экрана и один проход FXAA
   draw(){const R=this.R;R.render(this.sc,this.cam);if(!this.gfx.fxaa)return;const s=R.getDrawingBufferSize(this.v2||(this.v2=new T.Vector2()));if(!s.x||!s.y)return;let a=this.aa;
@@ -117,7 +117,8 @@ export class AquaBelt{
     R.copyFramebufferToTexture(a.t);R.autoClear=false;R.render(a.s,a.c);R.autoClear=true}
   set(q){Object.assign(this.p,q)}
   reset(){this.T=-1;this.water.visible=true;this.apply(0)}
-  play(){this.T=0;this.hit=false;this.ended=false;for(const e of this.sea.I){e.on=false;e.c=0}const A=this.act();if(A&&A.start)A.start();else this.sea.setPreset('choppy')}
+  // from — с какой «секунды» сценария (0…9) начать: повторный показ пропускает разгон
+  play(from=0){this.T=from/9*(this.act()||this).p.length;this.hit=false;this.ended=false;for(const e of this.sea.I){e.on=false;e.c=0}const A=this.act();if(A&&A.start)A.start();else this.sea.setPreset('choppy');if(from)this.apply(0)}
   act(){return this.acts[this.mode]||null}
   // палитра погоды: цвета воды и неба, солнце, свет на корабле, отражения (карта отражений считается один раз на погоду)
   setPal(q={}){const p={...this.p,sun:[0,0,0],sunDir:[0,.07,-1],clouds:1,fog:0,wet:1,flash:[.45,.56,.75],hemi:[0x9cc0e6,0x081a2c,1.5],back:[0xb4d6f8,3.4,-.3,.5,-1],front:[0x9ab8d0,1.3,.5,.8,1],env:.9,...q},U=this.U;for(const[k,n]of[['cDeep','deep'],['cMid','mid'],['cThin','thin'],['cFoam','foam'],['cSky','sky'],['cSlit','slit'],['cTop','top'],['uSn','sun'],['uLc','flash']])U[k].value.set(...p[n]);
