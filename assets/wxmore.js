@@ -88,7 +88,7 @@ export class Weathers{
     const f=this.pa,K=this.kd,[cx,cz,sx,ex,ez]=this.sm;A.scale=(tall?20:27)*(a.p.height/31);A.U.uT.value=t;
     // расстояние головы по времени: [с, путь]
     const TL=[[0,K[1]],[2.3,K[2]],[3.3,K[3]],[3.75,K[4]],[4.75,K[5]-1],[6.35,K[5]+2],[7.35,K[6]],[9.6,K[7]]],dAt=x=>{let i=0;while(i<TL.length-2&&x>TL[i+1][0])i++;const p=TL[i],q=TL[i+1],h=q[0]-p[0],k=cl((x-p[0])/h),v=j=>j<=0||j>=TL.length-1?(TL[Math.min(j+1,TL.length-1)][1]-TL[Math.max(j-1,0)][1])/(TL[Math.min(j+1,TL.length-1)][0]-TL[Math.max(j-1,0)][0]):2/(((TL[j][0]-TL[j-1][0])/(TL[j][1]-TL[j-1][1]))+((TL[j+1][0]-TL[j][0])/(TL[j+1][1]-TL[j][1]))),k2=k*k,k3=k2*k;return(2*k3-3*k2+1)*p[1]+(k3-2*k2+k)*h*v(i)+(3*k2-2*k3)*q[1]+(k3-k2)*h*v(i+1)};
-    const roar=on?ss(4.95,5.3,s)*(1-ss(6.05,6.45,s)):0,rise=on?ss(3.5,4.6,s)*(1-ss(7.4,9,s)):0;
+    const roar=on?ss(4.95,5.3,s)*(1-ss(6.35,6.85,s)):0,rise=on?ss(3.5,4.6,s)*(1-ss(7.4,9,s)):0;
     if(on){this.cr=0;A.jaw=Math.max(roar*(.93+.07*S1(t*38)),.32*ss(6.7,7.0,s)*(1-ss(7.5,7.9,s)));A.turn[0]=.10*S1(t*1.3)*(1-roar)+roar*.05*S1(t*31)+.75*ss(4.3,5.0,s)*(1-ss(6.0,6.7,s));A.turn[1]=.22*ss(4.4,5.0,s)*(1-ss(5.9,6.6,s));A.U.uR.value.set((s-5.1)*.85,roar);A.along(f,dAt(s),.9+1.4*(1-ss(2,3.4,s)),t*3.4);this.beast.visible=true}
     // спокойное море после заставки: Аспид кружит вдали, над водой видны горбы и иногда голова
     else{this.cr=(this.cr||0)+dt;const R=tall?40:72,rz=28,z0=tall?-62:-66,dive=9*E(-this.cr*.28),d=t*11,cir=2*Math.PI*Math.sqrt((R*R+rz*rz)/2);A.jaw=.05;A.turn[0]=A.turn[1]=0;A.U.uR.value.y=0;

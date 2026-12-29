@@ -136,7 +136,7 @@ backStep:9258, saveWrite:9425, saveClear:9426, saveBegin:9427, saveMove:9428, re
 - `assets/test3d.html` (118 стр.) resize:62, setView:70, setMode:73, loop:93
 - `assets/test3d_parts.html` (157 стр.) rs:38, placeCam:45, add:75, splash:78, wl:80, explode:115, loop:141
 - `assets/vkb.js` (81 стр.) esc:28, put:29, type:33, back:34, close:35, rows:43, onKey:50, open:57
-- `assets/wx3d.js` (104 стр.) css:23, shipOf:24, warm:30, audio:42, mix:47, run:52, play:65, deck:71, ghost:78, melt:79, ambStop:85, amb:86, wake:100, sail:101, drop:102
+- `assets/wx3d.js` (107 стр.) css:23, shipOf:24, warm:30, audio:42, roar:47, mix:50, run:55, play:68, deck:74, ghost:81, melt:82, ambStop:88, amb:89, wake:103, sail:104, drop:105
 - `assets/wxaqua.js` (159 стр.) 
 - `assets/wxmore.js` (114 стр.) 
 - `assets/wxtarai.js` (84 стр.) 

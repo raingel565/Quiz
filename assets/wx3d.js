@@ -8,7 +8,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import './neon.js?v=3';
 import {AquaBelt} from './wxaqua.js?v=2';
 import {SeasHand} from './wxtarai.js?v=2';
-import {Weathers} from './wxmore.js?v=3';
+import {Weathers} from './wxmore.js?v=4';
 import {AspidBody} from './aspidbody.js?v=1';
 const KINDS={aqua:2.6,tarai:1.7,storm:3.1,still:3,buster:2}; // с какой секунды сценария начинается повторный показ
 const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k;if(ASP)KINDS.belt=2.9;
@@ -42,7 +42,10 @@ let A=null;
 function audio(){if(A)return A;const c=new(window.AudioContext||window.webkitAudioContext)(),n=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const out=c.createGain();out.gain.value=0;out.connect(c.destination);
   const ch=(f,q,type)=>{const s=c.createBufferSource();s.buffer=n;s.loop=true;const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(b).connect(g).connect(out);s.start(0,Math.random()*2);return{g:g.gain,f:b.frequency}};
   return A={c,out:out.gain,sea:ch(520,.4,'lowpass'),low:ch(70,1.1,'lowpass'),hiss:ch(2600,.5,'bandpass')}}
-let RB=null;function roar(){S.roar=1;if(!A)return;const go=b=>{RB=b;const s=A.c.createBufferSource(),g=A.c.createGain();s.buffer=b;s.playbackRate.value=.82;g.gain.value=1.25;s.connect(g).connect(A.c.destination);s.start()};if(RB)go(RB);else fetch('assets/sfx_seaking.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>A.c.decodeAudioData(b)).then(go).catch(()=>{})}
+// рёв Аспида — вырезан из его прежнего ролика; грузим в начале сцены, чтобы попал точно в открытую пасть
+let RB=null,RS=null;const roarLoad=()=>RB||(RB=fetch('assets/sfx_aspid_roar.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>A.c.decodeAudioData(b)).catch(()=>RB=null));
+function roar(){S.roar=1;if(!A)return;const t0=performance.now();roarLoad().then(b=>{const d=(performance.now()-t0)/1000;if(!b||!S.on||d>1.5)return;const s=A.c.createBufferSource(),g=A.c.createGain();s.buffer=b;g.gain.value=.9;s.connect(g).connect(A.c.destination);s.start(0,d);RS=g.gain})}
+const roarOff=()=>{if(RS){RS.setTargetAtTime(0,A.c.currentTime,.12);RS=null}};
 const e=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 function mix(k,s,U){const t=A.c.currentTime,to=(p,v)=>p.setTargetAtTime(v,t,.07);let v;
   if(k==='aqua'){const n=e(1.2,5.2,s),h=e(5.15,5.4,s)*(1-e(5.7,8.6,s));v=[.10+n*(1-e(5.6,8.5,s))*.35+h*.5,520+n*(s<5.6?900:200)-h*250,n*(1-e(5.8,8.8,s))*1.5+h*1.6,n*(1-e(5.2,5.5,s))*.10+e(5.7,6.2,s)*(1-e(6.6,9,s))*.10]}
@@ -52,9 +55,9 @@ function mix(k,s,U){const t=A.c.currentTime,to=(p,v)=>p.setTargetAtTime(v,t,.07)
 function run(k,o,size,alive,each,over){ambStop();const B=S.B;S.on=true;B.onEnd=null;B.setMode(k);const P=(B.act()||B).p,H0=P.height;P.length=o.short?7.6:9;if(o.height)P.height=o.height;let w=0,h=0,pr=0,ema=16,n=0,last=performance.now(),raf=0,off=0,fin=false;const t0=last,DP=[0,1,.75,.6];
   const fit=()=>{[w,h]=size();B.size(Math.max(2,w),Math.max(2,h),DP[pr])};fit();
   const lag=()=>{if(S.slow||FORCE)return;S.slow=true;try{sessionStorage.setItem('wx3slow','1')}catch(q){}};
-  const stop=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);P.height=H0;S.on=false;S.done=null;S.tail={k,t:performance.now(),end:B.T/P.length*9>8.4};if(A){A.out.setTargetAtTime(0,A.c.currentTime,.1);setTimeout(()=>{if(!S.on)A.c.suspend().catch(()=>{})},600)}if(S.slow)drop()};
+  const stop=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);P.height=H0;S.on=false;S.done=null;roarOff();S.tail={k,t:performance.now(),end:B.T/P.length*9>8.4};if(A){A.out.setTargetAtTime(0,A.c.currentTime,.1);setTimeout(()=>{if(!S.on)A.c.suspend().catch(()=>{})},600)}if(S.slow)drop()};
   if(o.sound)try{audio();A.c.resume().catch(()=>{});A.out.cancelScheduledValues(0);A.out.setValueAtTime(0,A.c.currentTime);A.out.setTargetAtTime(.9,A.c.currentTime,.15)}catch(q){A=null}
-  S.roar=k==='belt'&&o.sound?0:1;S.done=over;B.onEnd=()=>{if(A)A.out.setTargetAtTime(0,A.c.currentTime,.25);over()};B.play(o.short?KINDS[k]:0);
+  S.roar=k==='belt'&&o.sound?0:1;if(!S.roar&&A)roarLoad();S.done=over;B.onEnd=()=>{if(A)A.out.setTargetAtTime(0,A.c.currentTime,.25);over()};B.play(o.short?KINDS[k]:0);
   const loop=t=>{if(fin)return;raf=requestAnimationFrame(loop);if(!alive()){if(!off)off=t;else if(t-off>1500){stop();over()}return}off=0;if(document.hidden){last=t;return}const ms=t-last;last=t;{const q=size();if(q[0]!==w||q[1]!==h)fit()}
     try{B.frame(Math.max(0,Math.min(.066,ms/1000)));each&&each(B)}catch(q){console.warn('wx3',q);S.fail=true;stop();return over()}
     if(A&&o.sound&&!B.ended)mix(k,Math.max(0,B.T)/P.length*9,B.U);if(!S.roar&&B.T/P.length*9>4.85)roar();n++;if(n===16&&t-t0>3200)lag();
