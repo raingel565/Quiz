@@ -3,7 +3,7 @@
 // Всё, что летит и брызжет, считает видеокарта; события берутся из времени сценария s (0…9), поэтому сцену можно мотать.
 import * as T from 'three';
 import {cl,ss,GRADE} from './wxaqua.js?v=2';
-import {makePath} from './aspidbody.js?v=1';
+import {makePath} from './aspidbody.js?v=2';
 const E=Math.exp,S1=Math.sin;
 const SUNSET={id:'sun',deep:[.0030,.0085,.0100],mid:[.010,.026,.030],thin:[.050,.095,.090],foam:[.70,.54,.46],sky:[.105,.034,.030],slit:[.72,.225,.062],top:[.026,.019,.034],sun:[1.05,.40,.12],sunDir:[-.24,.075,-1],wet:.12,hemi:[0xd9a58c,0x1c2430,1.15],back:[0xff9d5c,3.8,-.35,.32,-1],front:[0xc7a9b8,1.25,.6,.7,1],env:1};
 export class Weathers{
@@ -91,10 +91,11 @@ export class Weathers{
     const roar=on?ss(4.95,5.3,s)*(1-ss(6.35,6.85,s)):0,rise=on?ss(3.5,4.6,s)*(1-ss(7.4,9,s)):0;
     if(on){this.cr=0;A.jaw=Math.max(roar*(.93+.07*S1(t*38)),.32*ss(6.7,7.0,s)*(1-ss(7.5,7.9,s)));A.turn[0]=.10*S1(t*1.3)*(1-roar)+roar*.05*S1(t*31)+.75*ss(4.3,5.0,s)*(1-ss(6.0,6.7,s));A.turn[1]=.22*ss(4.4,5.0,s)*(1-ss(5.9,6.6,s));A.U.uR.value.set((s-5.1)*.85,roar);A.along(f,dAt(s),.9+1.4*(1-ss(2,3.4,s)),t*3.4);this.beast.visible=true}
     // спокойное море после заставки: Аспид кружит вдали, над водой видны горбы и иногда голова
-    else{this.cr=(this.cr||0)+dt;const R=tall?40:72,rz=28,z0=tall?-62:-66,dive=9*E(-this.cr*.28),d=t*11,cir=2*Math.PI*Math.sqrt((R*R+rz*rz)/2);A.jaw=.05;A.turn[0]=A.turn[1]=0;A.U.uR.value.y=0;
+    else if(this.den&&dk)this.guard(this.den,dt,tall,t,A);
+    else{this.dn=null;this.cr=(this.cr||0)+dt;const R=tall?40:72,rz=28,z0=tall?-62:-66,dive=9*E(-this.cr*.28),d=t*11,cir=2*Math.PI*Math.sqrt((R*R+rz*rz)/2);A.jaw=.05;A.turn[0]=A.turn[1]=0;A.U.uR.value.y=0;
       A.along((x,o,u)=>{const g=x/cir*2*Math.PI;const nk=1-ss(0,20,d-x);o.set(Math.cos(g)*R,-dive+(-2.0+3.6*S1(g*9)+1.2*S1(g*4+1))*(1-nk)+7.5*nk,z0+S1(g)*rz);u.set(0,1,0)},d,1.6,t*3);this.beast.visible=B.mode==='belt'}
     // тело пробивает воду: пена и круги там, где оно проходит поверхность
-    this.fo=(this.fo||0)+dt;if(this.fo>.14&&(B.ambN=(B.ambN||0)+1)){this.fo=0;const P=A.p;let n=0;for(let i=1;i<63&&n<3;i++){const j=(i+(B.ambN*7)%62)%62,p=P[j],q=P[j+1],h=0;if((p.y-h)*(q.y-h)<0){const k=(p.y-h)/(p.y-q.y);S.spawnWave(p.x+(q.x-p.x)*k,p.z+(q.z-p.z)*k,on&&s>3.5?.5:.28,on&&s>3.5?26:18);n++}}}
+    this.fo=(this.fo||0)+dt;if(this.fo>.14&&(B.ambN=(B.ambN||0)+1)){this.fo=0;const P=this.dn&&!on?[]:A.p;let n=0;for(let i=1;P.length&&i<63&&n<3;i++){const j=(i+(B.ambN*7)%62)%62,p=P[j],q=P[j+1],h=0;if((p.y-h)*(q.y-h)<0){const k=(p.y-h)/(p.y-q.y);S.spawnWave(p.x+(q.x-p.x)*k,p.z+(q.z-p.z)*k,on&&s>3.5?.5:.28,on&&s>3.5?26:18);n++}}}
     const pk=on?ss(2.3,2.9,s)*(1-ss(3.4,3.9,s)):0;U.uJ.value.set(cx,cz,13,on?Math.min(1,pk*.9+rise*.45):0);U.uJg.value=on?pk*1.5:0;U.uJd.value=on?ss(2.7,3.4,s)*(1-ss(3.5,3.9,s))*2.6:0;
     this.hits([[3.55,cx,cz+3,2.5],[3.85,cx+5,cz+4,1.6],[7.55,ex,ez,2.6],[7.95,ex-4,ez+2,1.7]],s,a,1.6);
     // вода льётся со столба, потом с дуги над кораблём
@@ -102,6 +103,14 @@ export class Weathers{
     const sh=ss(6.6,7.2,s)*(1-ss(7.8,8.8,s))*(on?1:0);B.hm.intensity=1.5-.45*sh;U.uGl.value=1-.12*sh;
     this.boat(6,-1,.10+.16*ss(3.5,6,s),roar*.13,.03*S1(t*.5)+.11*this.after-.10*roar,4,dt);
     const lk=on?ss(3.0,4.8,s):0,ot=on?ss(6.5,7.6,s)*(1-ss(8.2,9,s)):0;this.cam([(tall?-1:-4)+S1(t*.1)*2-(tall?2:4)*ot,4.6+1.2*lk-1.2*ot,(tall?35:27)+5*lk],[(tall?0:-3)*lk+(tall?3:7)*ot,4.6+(tall?9:7)*lk,-9],(tall?66:50)+8*lk,this.after*.7+roar*1.1+ss(2.6,3.4,s)*(1-ss(4.5,6,s))*(on?.3:0))}
+  // Аспид караулит остров на палубе: плывёт вокруг него кругами, спереди замедляется, поднимает голову к кораблю и рычит.
+  // D — остров в пикселях палубы: W0,H0 размер палубы, cx,y — середина и ватерлиния, w — ширина. Всё считается от ширины острова, поэтому одинаково на телефоне и ТВ
+  guard(D,dt,tall,t,A){const p5=1/Math.tan((tall?68:54)*Math.PI/360),hor=this.B.deck.hor,df=Math.max(.02,D.y/D.H0+.010-hor),Z0=Math.max(12,Math.min(40,8*p5/(2*Math.max(.12,this.B.deck.sy-hor)))),d=8*p5/(2*df),ww=D.w/D.W0*2*d*(D.W0/D.H0)/p5,R=ww*.66,fr=Math.min(df*.5,.034),rz=d-8*p5/(2*(df+fr)),x0=(D.cx/D.W0*2-1)*d*(D.W0/D.H0)/p5,z0=Z0-d;
+    this.dn={z:z0,r:ww};this.cr=(this.cr||0)+dt;if(this.gd==null||this.cr<=dt)this.gd=Math.PI*1.35;
+    const sn=S1(this.gd),F=ss(.55,.97,sn);this.gd+=dt*.42*(1-.8*F);this.fT=F>.9?(this.fT||0)+dt:0;const rr=ss(1.2,1.6,this.fT)*(1-ss(3.2,3.8,this.fT)),up=ss(0,3,this.cr);
+    A.scale=ww*.92/A.L*2.6;const L=A.len,sg=L/63,nk=ww*(.24+.24*F),hp=ww*.075,m=(R+rz)/2,yy=(u,g)=>{const n=1-ss(L*.015,L*.17,u);return(-ww*.03+hp*S1(g*7)+hp*.35*S1(g*3+1))*(1-n)+nk*n-(1-up)*ww*.7};
+    let u=0;const g0=this.gd,q=[];for(let i=0;i<64;i++){const g=g0-u/m,y=yy(u,g);{const zz=z0+S1(g)*rz;q.push([x0*(Z0-zz)/d+Math.cos(g)*R,y,zz])};const e=sg*.2,yd=(yy(u+e,g-e/m)-y)/e,hx=Math.hypot(S1(g)*R,Math.cos(g)*rz)/m;u+=sg/Math.sqrt(hx*hx+yd*yd)}
+    let i=0;A.jaw=.05+.9*rr+.04*rr*S1(t*36);A.turn[0]=1.35*F+.08*S1(t*1.1);A.turn[1]=.1*F+.05*S1(t*.9);A.U.uR.value.set((this.fT-1.3)*.7,rr*.8);A.along((x,o,v)=>{o.set(...q[Math.min(63,i++)]);v.set(0,1,0)},L,0,0);this.beast.visible=this.B.mode==='belt'}
   // ---------- Рексус: закат, свечение под водой, остров-зверь поднимается и шагает ----------
   zun(s,dt,tall,U,a,on){const B=this.B,S=B.sea,t=B.time,X=this.X,x=tall?-8:-20,z=-62,H=a.p.height*(tall?.80:1);U.uSp.value.set(tall?.16:.22,.075,-1).normalize();if(!on&&S.name!=='calm')S.setPreset('calm');
     const up=ss(2.3,5.2,s),R=H*.62;U.uJ.value.set(x,z,R,on?ss(1.4,2.8,s)*(1-.45*ss(6.5,9,s)):0);U.uJg.value=on?ss(.5,2.2,s)*1.6*(1-.8*ss(3,5,s)):0;U.uJd.value=on?ss(1.5,2.6,s)*(1-ss(2.7,3.6,s))*3.5:0;
