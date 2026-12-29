@@ -196,6 +196,7 @@
   document.addEventListener('keydown',function(e){
     if(bindFor!==null){if(e.key==='Escape'){bindFor=null;labels();return}if(!/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)){e.preventDefault();var tk=Object.keys(MAP).some(function(k){return k!==bindFor&&MAP[k]==='kb'});if(!tk){MAP[bindFor]='kb';try{sessionStorage.setItem('padmap',JSON.stringify(MAP))}catch(x){}bindFor=null;labels()}return}}
     var gfr=gameFrame();
+    if(gfr&&gfr.id==='d3full'){try{gfr.contentWindow.focus()}catch(x){}return} // 3D-дуэль сама читает клавиши и геймпад
     if(gfr&&kbOk()){var k=e.key;if(KEY[k]||k===' '||k==='Enter'||k==='l'||k==='L'||k==='Escape'){e.preventDefault();
       if(!e.repeat&&KEY[k])toGame(gfr,{nav:{ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[k]});
       if(k==='ArrowLeft')toGame(gfr,{dir:-1});else if(k==='ArrowRight')toGame(gfr,{dir:1});else if(k==='ArrowUp')toGame(gfr,{sail:1});else if(k==='ArrowDown')toGame(gfr,{sail:0});
@@ -230,9 +231,9 @@
     b.textContent=bindFor===i?'Нажмите кнопку или клавишу…':(MAP[i]==='kb'?'⌨️ Клавиатура · сменить':MAP[i]!=null?'🎮 Геймпад '+(+MAP[i]+1)+' · сменить':'🎮 / ⌨️ Привязать управление')})}
   setInterval(labels,500);
   // игра в iframe (гонка, заплыв, дуэль): геймпад ходящего игрока управляет кораблём
-  function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr');return f&&f.contentWindow&&f.getClientRects().length>0?f:null}
+  function gameFrame(){var f=document.querySelector('#racefr,#duelfr,#shipfr,#gtfr,#d3full');return f&&f.contentWindow&&f.getClientRects().length>0?f:null}
   var gp={dir:0,sail:null,nv:{}};
-  function toGame(f,m){try{m.t='pad';f.contentWindow.postMessage(m,'*')}catch(e){}}
+  function toGame(f,m){if(f.id==='d3full')return;try{m.t='pad';f.contentWindow.postMessage(m,'*')}catch(e){}}
   function padGame(f,g,p,pr,edge){
     var ax=g.axes[0]||0,ay=g.axes[1]||0,dir=pr(14)?-1:pr(15)?1:(Math.abs(ax)>.15?ax:0);
     if(Math.abs(dir-gp.dir)>.04){gp.dir=dir;toGame(f,{dir:dir})}
