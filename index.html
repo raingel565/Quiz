@@ -5103,7 +5103,7 @@ function actions(){
       log('🎯 '+p.name+' нанимает охотника за головами на '+q.name+' за '+TKN(pr)+'.');huntIntro(G.hunt[G.hunt.length-1],q)},ap<1||p.berries<pr)}
   for(const h of (G.hunt||[]))if(h.loc===p.loc&&h.by!==p.i)add('duel','🎯 Вызвать охотника за головами (А'+HUNT.A+' / У'+HUNT.U+', 1 ОД)'+(h.tg===p.i?' — он охотится за вами':' · победа +100 токенов'),()=>{G.ap-=1;log(p.name+' вызывает охотника за головами.');huntFight(p,h,'chal')},ap<1||G.duels>=3);
   if(atMarket&&!G.guestBought)add('market','Купить гостевого персонажа ('+TKN((G.tb?80:50))+')',()=>{pay(p,G.tb?80:50);G.tm.buy++;G.guestBought=true;const c=card('tre',{key:G.guest});p.tre.push(c);fxCard(p,c);logP(p.i,p.name+' нанимает гостя: «'+TRE[c.key].n+'».',p.name+' нанимает гостя.')},p.berries<(G.tb?80:50)||p.tre.length>=3);
-  if(G.gal&&G.gal.who===p.i&&!G.gal.done&&!G.coop&&shipOf(p).pers)add('market','⛵ Галеон: прокачка корабля (на 10 токенов дешевле, одно улучшение)',()=>dockOpen(p,10,done=>{if(done)G.gal.done=true}));
+  if(G.gal&&G.gal.who===p.i&&!G.gal.done&&!G.coop&&shipOf(p).pers)add('market','⛵ Галеон: улучшить корабль (скидка 10)',()=>dockOpen(p,10,done=>{if(done)G.gal.done=true}));
   if(G.gal&&G.gal.who===p.i&&!G.gal.done&&!G.coop){
     const cp=Math.max(0,(G.tb?50:30)-10),gp=Math.max(0,(G.tb?80:50)-10);
     add('market','⛵ Галеон: купить карту сокровищ ('+TKN(cp)+')',()=>{pay(p,cp);G.tm.buy++;G.gal.done=true;
@@ -7396,9 +7396,12 @@ function dkRender(){
       plan.steps.slice(0,1).forEach((st,k)=>{c+='<small>'+st.path.map(nn).join(' → ')+(st.risk.length?' · <i class="risk">'+esc(st.risk.join(' '))+'</i>':'')+'</small>'})}
     /* плашка курса с экрана убрана: курс виден в окне навигатора */}
   const cl=dkLabel(p.loc,false),cn=p.loc==='L'?'Бездна Миров':p.loc==='Z'?'Рексус':(isQ(p.loc)?'❓':'№'+numOf(p.loc))+' — '+DK_TN[ca];
-  {if(G.gal&&G.gal.who===p.i&&!G.gal.done&&DK.galOpen&&!bt){const gi=re=>ACTS.findIndex(a=>re.test(a.label)),a1=gi(/Галеон: купить карту/),a2=gi(/Галеон: нанять гостя/);
+  {if(G.gal&&G.gal.who===p.i&&!G.gal.done&&DK.galOpen&&!bt){const gi=re=>ACTS.findIndex(a=>re.test(a.label)),a1=gi(/Галеон: купить карту/),a2=gi(/Галеон: нанять гостя/),a3=gi(/Галеон: улучшить корабль/);
+    const sh3=shipOf(p),st3=shipSteps(p),pr3=(G.sim?['pow','spd','dod','rng']:['pow','spd','dod']).map(k=>sh3.lv[k]|0).filter(l=>l<3&&l+1<=st3).map(l=>Math.max(0,(sh3.id?GLSHIPS.upCost(sh3.id,l):(SHIP_UP[l]||0))-10)),
+      up3=a3<0?'<button class="dkgo dis" disabled><i>🔧</i><span>Улучшение корабля</span><b>нужен свой корабль</b></button>'
+        :'<button class="dkgo" data-a="'+a3+'"><i>🔧</i><span>Улучшение корабля</span><b>'+(!pr3.length?(st3>=3?'максимум':'нужны задания'):Math.min(...pr3)?'от '+Math.min(...pr3)+' ⓑ':'бесплатно')+'</b></button>';
     const opt=(i,ic,t)=>i<0?'':'<button class="dkgo'+(ACTS[i].dis?' dis':'')+'" data-a="'+i+'"'+(ACTS[i].dis?' disabled':'')+'><i>'+ic+'</i><span>'+esc(t)+'</span><b>'+(/\((\d+) токен/.exec(ACTS[i].label)||[])[1]+' ⓑ</b></button>';
-    h+='<div class="dkgalp"><div class="dkgalh"><b>⛵ Торговый галеон</b><button class="dkgalx" data-galclose="1" aria-label="Закрыть">✕</button></div><small>Всё на 10 токенов дешевле, чем на рынке. Одна покупка за визит.</small><div class="dkgalo">'+opt(a1,'🃏','Карта сокровищ')+opt(a2,'🧑','Гостевой персонаж')+'</div></div>'}}
+    h+='<div class="dkgalp"><div class="dkgalh"><b>⛵ Торговый галеон</b><button class="dkgalx" data-galclose="1" aria-label="Закрыть">✕</button></div><small>Всё на 10 токенов дешевле, чем на рынке. Одна покупка за визит.</small><div class="dkgalo">'+opt(a1,'🃏','Карта сокровищ')+opt(a2,'🧑','Гостевой персонаж')+up3+'</div></div>'}}
   {const qaOk=!bt&&G.winner==null&&!G.pending&&(!NET.on||viewerNeeded()===NET.me);
    const SH=[[/^🔮 Предвидение/,'🔮 Предвидение'],[/^🔮 (Видение: .+)$/,'🔮 $1'],[/Взять задание на ивентовой/,'📜 Задание'],[/Купить карту сокровищ/,'🃏 Карта сокровищ'],[/Купить гостевого/,'🧑 Гость'],[/Нанять охотника за головами на (.+?)(?: за|\s*\(|$)/,'🎯 Охотник: $1'],[/Вызвать хранителя/,'⚔ Хранитель'],[/Карта первоисточника/,'🗿 Задание первоисточника'],[/Выбрать задание Бездны/,'🏝 Задание Бездны'],[/Карта Бездны/,'🏝 Карта Бездны'],[/Последнее испытание|Бой с кораблём Рубежа|Починить корабль|Дуэль с Мергером/,'👑 Финал']];
    const pr=qaOk?ACTS.map((a,i)=>{const r=SH.find(x=>x[0].test(a.label));return r?[a,i,r[1].replace('$1',(r[0].exec(a.label)||[])[1]||'')]:null}).filter(x=>x&&!x[0].far):[];
