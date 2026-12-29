@@ -7,7 +7,9 @@ IGN=('TUNNEL','gstatic','fonts.g','preload')   # сетевой шум песо�
 CASES=[('index.html?nosplash',"typeof DK3D+','+typeof REX3D"),
        ('assets/race/index.html',"typeof __race"),
        ('assets/race/endless.html',"typeof __race"),
-       ('assets/shipbattle.html',"typeof __d3")]
+       ('assets/shipbattle.html',"typeof __d3"),
+       ('assets/coopship/index.html?duel=1&mini=1&boss=1&ship=raid&sid=raid',"typeof __coop.DUEL.go"),
+       ('assets/coopship/index.html?solo=1',"typeof __coop.step")]
 bad=0
 with sync_playwright() as p:
     for url,probe in CASES:
