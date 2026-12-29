@@ -1,0 +1,20 @@
+{
+  "name": "bezdna",
+  "productName": "Bezdna",
+  "version": "0.1.0",
+  "description": "Бездна — настольная игра",
+  "author": "ИП DIGITALE",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@fontsource/cinzel": "6.0.0",
+    "@fontsource/cormorant-garamond": "6.0.1",
+    "@fontsource/inter": "6.0.1",
+    "@fontsource/manrope": "6.0.0",
+    "@fontsource/philosopher": "6.0.1",
+    "electron": "45.8.2",
+    "firebase": "10.12.2",
+    "three": "0.187.0"
+  }
+}
