@@ -3,7 +3,8 @@
 import{addEnv}from'./env3d.js?v=1';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=3';
+import {apply as neon} from './neon.js?v=3';
+import {RexBody,ON as RB} from './rexbody.js?v=1';
 import {U,sculpt} from './rexlook.js?v=1';
 let R,sc,cam,LD,LT={},ENV={},wxk='',S=null,raf=0,last=0,fail=false,skip=0,WL=0;const T0=performance.now();
 const VS='varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
@@ -38,7 +39,7 @@ function init(){
   }catch(e){fail=true}
 }
 function load(){
-  if(S||fail)return;S={ready:false};
+  if(S||fail)return;S={ready:false};if(RB)return loadBody();
   LD.load('assets/deck/rex_parts.glb?v=1',g=>{
     const model=g.scene;model.updateMatrixWorld(true);
     const byN={};model.traverse(o=>{if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
@@ -61,6 +62,14 @@ function load(){
     sc.add(root);Object.assign(S,{ready:true,root,body,L,sh,y0:b.min.y-c.y,c0:c.clone()});wxk='';
   },undefined,()=>{S.fail=true})
 }
+// живой Рексус на скелете (rexbody.js): настоящая походка, хвост и голова с инерцией
+function loadBody(){RexBody.load(THREE,'assets/rexus/',{neon:window.NEON&&NEON.on?neon:null}).then(rb=>{const root=new THREE.Group(),body=new THREE.Group();root.add(body);body.add(rb.g);
+    WL=rb.gnd+.085;S.clip=new THREE.Plane(new THREE.Vector3(0,1,0),-WL);U.uYb.value.set(WL,WL+.55);
+    rb.meshes.forEach((o,i)=>{const m=o.material=VOL?sculpt(rb.mats[i]):rb.mats[i];if(!VOL)m.color.setRGB(.7,1.25,1.15);m.normalScale.set(1.15,1.15);m.metalness=.18;m.clippingPlanes=[S.clip];m.clipShadows=true;m.shadowSide=THREE.DoubleSide;o.castShadow=o.receiveShadow=VOL});
+    LT.c.position.set(-.02,.34,-.05);body.add(LT.c);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.7),new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,uniforms:{uT:U.uT,uF:{value:new THREE.Vector3(1,1,1)},uL:{value:new THREE.Vector4()}}}));
+    sh.rotation.x=-Math.PI/2;sh.position.y=WL+.004;root.add(sh);S.ray=rays();S.ray.visible=VOL;sc.add(S.ray);rb.bend=.55;for(let i=0;i<90;i++)rb.step(1/30,{v:.2});
+    sc.add(root);Object.assign(S,{root,body,sh,rb,ready:true});wxk=''}).catch(e=>{console.warn('rexb',e);S.fail=true})}
 const V=new THREE.Vector3(),WF=.69;
 const PHYS=(()=>{try{const q=new URLSearchParams(location.search).get('phys');return q!=null?q==='1':localStorage.getItem('phys')!=='0'}catch(e){return true}})(); // откат физики вида: ?phys=0 или localStorage phys=0
 function draw(cv,now){
@@ -71,6 +80,7 @@ function draw(cv,now){
   // поворот: из профиля (смотрит влево, как раньше) медленно к игроку и обратно
   const q=.5+.5*Math.cos(t*2*Math.PI/150),e=q*q*(3-2*q);
   S.root.rotation.y=-Math.PI/2*e+.0;
+  if(S.rb){const r=S.rb,dt=Math.max(0,Math.min(.1,t-(S.tp??t)));S.tp=t;const y=S.root.rotation.y,yr=dt>0&&S.yp!=null?(y-S.yp)/dt:0;S.yp=y;const k=t%46;if(k>30&&r.rt>20)r.roar();for(let n=dt>.05?2:1,i=0;i<n;i++)r.step(dt/n,{v:r.rt<2.6?.05:.2,yr:Math.max(-.3,Math.min(.3,yr))});r.look=.28*Math.sin(t*.23)*(1-e*.4);const u=S.sh.material.uniforms.uL.value,a=r.legs[0].pos,b=r.legs[1].pos;u.set(a.x,-a.z,b.x,-b.z);U.uT.value=t}else{
   const wk=.55+.45*e; // в профиле шаги шире
   L.legL.g.rotation.x=Math.sin(ph)*.32*wk;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.32*wk;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
   L.tail.g.rotation.y=Math.sin(ph*.5)*.07;
@@ -79,7 +89,7 @@ function draw(cv,now){
     S.body.position.y=-.004+Math.pow(Math.abs(Math.cos(ph)),1.6)*.016;S.body.rotation.z=Math.sin(ph)*.026;S.body.scale.y=1+Math.sin(t*1.3)*.006;
     L.tail.g.rotation.y=Math.sin(ph*.5-.9)*.09;L.tail.g.rotation.x=Math.sin(ph-1.3)*.03;L.head.g.rotation.x=Math.sin(ph-.8)*.035;
   }else{S.body.position.y=-0+Math.abs(Math.sin(ph))*.018;S.body.rotation.z=Math.sin(ph)*.018}
-  U.uT.value=t;{const f=(g,o)=>{V.set(o[0]-S.c0.x,WL,o[1]-S.c0.z);V.z+=Math.sin(g.rotation.x)*-.3;return V};let v=f(L.legL.g,[-.36,.02]);const u=S.sh.material.uniforms.uL.value;u.x=v.x;u.y=-v.z;v=f(L.legR.g,[.27,-.20]);u.z=v.x;u.w=-v.z}
+  U.uT.value=t;{const f=(g,o)=>{V.set(o[0]-S.c0.x,WL,o[1]-S.c0.z);V.z+=Math.sin(g.rotation.x)*-.3;return V};let v=f(L.legL.g,[-.36,.02]);const u=S.sh.material.uniforms.uL.value;u.x=v.x;u.y=-v.z;v=f(L.legR.g,[.27,-.20]);u.z=v.x;u.w=-v.z}}
   // камера почти у воды: зверь возвышается над горизонтом. Ватерлиния всегда на 69% высоты холста, ниже — отражение
   cam.aspect=w/h;cam.fov=31.5;const d=3.4;cam.position.set(0,WL+.42,d);cam.lookAt(0,WL+.42,0);cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=0;{const y=(-.42/d)/Math.tan(cam.fov*Math.PI/360);cam.projectionMatrix.elements[9]=-(1-2*WF-y)*1}
   R.shadowMap.autoUpdate=false;if(!((S.fr=(S.fr||0)+1)&1)||S.fr<4)R.shadowMap.needsUpdate=true; // тени — через кадр

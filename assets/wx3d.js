@@ -5,13 +5,14 @@
 // Прорыв Бездны (belt, в игре событие seaking) — живой Аспид, решение Максима 29.12.2026, откат ?asp=0 или localStorage asp=0. Рексус (zun) в wxmore.js готов, но пока не включён.
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import './neon.js?v=3';
+import {apply as neon} from './neon.js?v=3';
+import {RexBody,ON as RB} from './rexbody.js?v=1';
 import {AquaBelt} from './wxaqua.js?v=2';
 import {SeasHand} from './wxtarai.js?v=2';
-import {Weathers} from './wxmore.js?v=6';
+import {Weathers} from './wxmore.js?v=7';
 import {AspidBody} from './aspidbody.js?v=3';
 const KINDS={aqua:2.6,tarai:1.7,storm:3.1,still:3,buster:2}; // с какой секунды сценария начинается повторный показ
-const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k;if(ASP)KINDS.belt=2.9;
+const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k==='zunvid'?'zun':k;if(ASP)KINDS.belt=2.9;if(RB)KINDS.zun=2.2;
 const IDS=['raid','king','wave','donat','destr','shark','neo','renn','hunt','dozor','love','base'];
 const YW={destr:-.44,shark:-.33,base:-.46,raid:-.44},FRAC={hunt:.42,dozor:.42};           // ватерлиния, как на палубе (deck3d.js)
 const DIM={neo:.42,wave:.30,renn:.42,shark:.85,donat:.85};                                 // светлые корабли не должны выгорать
@@ -30,9 +31,9 @@ async function shipOf(id){if(S.ships.has(id)){const g=S.ships.get(id);S.ships.de
 async function warm(id){id=id&&norm(id);if(S.fail||S.busy||S.slow||S.on||(S.B&&(!id||S.cur===id)))return;S.busy=true;
   try{
     if(!S.B){const cv=S.cv=document.createElement('canvas');cv.addEventListener('webglcontextlost',e=>{e.preventDefault();S.fail=true;S.done&&S.done()});const B=await AquaBelt.create(cv,{lite:lite()});S.B0=B;const hand=new SeasHand(B);
-      S.W=new Weathers(B,{hand,load:n=>n==='aspid'?AspidBody.load(T,undefined,lite()):get(n==='dozor'?'assets/ships/dozor_parts.glb?v=1':'assets/deck/'+(n==='rex'?'rex_parts':n)+'.glb?v=1')});B.size(64,64,1)}
+      S.W=new Weathers(B,{hand,load:n=>n==='rex'&&RB?RexBody.load(T,'assets/rexus/',{neon:window.NEON&&NEON.on?neon:null}):n==='aspid'?AspidBody.load(T,undefined,lite()):get(n==='dozor'?'assets/ships/dozor_parts.glb?v=1':'assets/deck/'+(n==='rex'?'rex_parts':n)+'.glb?v=1')});B.size(64,64,1)}
     const B=S.B0;if(id){const g=await shipOf(id);B.setShip(g,DIM[id]||1)}
-    if(!S.B){await S.W.ready('buster');if(ASP)await S.W.ready('belt').catch(e=>{console.warn('wx3 aspid',e);delete KINDS.belt});for(const k in KINDS){B.setMode(k);await new Promise(r=>setTimeout(r,60))}} // карты отражений считаем по одной, с паузами
+    if(!S.B){await S.W.ready('buster');if(ASP)await S.W.ready('belt').catch(e=>{console.warn('wx3 aspid',e);delete KINDS.belt});if(RB)await S.W.ready('zun').catch(e=>{console.warn('wx3 rex',e);delete KINDS.zun});for(const k in KINDS){B.setMode(k);await new Promise(r=>setTimeout(r,60))}} // карты отражений считаем по одной, с паузами
     if(B.R.compileAsync)await B.R.compileAsync(B.sc,B.cam);else B.R.compile(B.sc,B.cam);
     if(id)S.cur=id;S.B=B}catch(e){console.warn('wx3',e);S.fail=!S.B}
   S.busy=false}
@@ -42,8 +43,8 @@ let A=null;
 function audio(){if(A)return A;const c=new(window.AudioContext||window.webkitAudioContext)(),n=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const out=c.createGain();out.gain.value=0;out.connect(c.destination);
   const ch=(f,q,type)=>{const s=c.createBufferSource();s.buffer=n;s.loop=true;const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(b).connect(g).connect(out);s.start(0,Math.random()*2);return{g:g.gain,f:b.frequency}};
   return A={c,out:out.gain,sea:ch(520,.4,'lowpass'),low:ch(70,1.1,'lowpass'),hiss:ch(2600,.5,'bandpass')}}
-// рёв Аспида — вырезан из его прежнего ролика; грузим в начале сцены, чтобы попал точно в открытую пасть
-let RB=null,RS=null;const roarLoad=()=>RB||(RB=fetch('assets/sfx_aspid_roar.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>A.c.decodeAudioData(b)).catch(()=>RB=null));
+// рёв Аспида и Рексуса — вырезан из их прежних роликов; грузим в начале сцены, чтобы попал точно в открытую пасть
+const RO={belt:['aspid',4.85],zun:['rex',5.35]},RF={};let RS=null;const roarLoad=()=>{const k=S.rk;return RF[k]||(RF[k]=fetch('assets/sfx_'+RO[k][0]+'_roar.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>A.c.decodeAudioData(b)).catch(()=>RF[k]=null))};
 function roar(){S.roar=1;if(!A)return;const t0=performance.now();roarLoad().then(b=>{const d=(performance.now()-t0)/1000;if(!b||!S.on||d>1.5)return;const s=A.c.createBufferSource(),g=A.c.createGain();s.buffer=b;g.gain.value=.9;s.connect(g).connect(A.c.destination);s.start(0,d);RS=g.gain})}
 const roarOff=()=>{if(RS){RS.setTargetAtTime(0,A.c.currentTime,.12);RS=null}};
 const e=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
@@ -57,10 +58,10 @@ function run(k,o,size,alive,each,over){ambStop();const B=S.B;S.on=true;B.onEnd=n
   const lag=()=>{if(S.slow||FORCE)return;S.slow=true;try{sessionStorage.setItem('wx3slow','1')}catch(q){}};
   const stop=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);P.height=H0;S.on=false;S.done=null;roarOff();S.tail={k,t:performance.now(),end:B.T/P.length*9>8.4};if(A){A.out.setTargetAtTime(0,A.c.currentTime,.1);setTimeout(()=>{if(!S.on)A.c.suspend().catch(()=>{})},600)}if(S.slow)drop()};
   if(o.sound)try{audio();A.c.resume().catch(()=>{});A.out.cancelScheduledValues(0);A.out.setValueAtTime(0,A.c.currentTime);A.out.setTargetAtTime(.9,A.c.currentTime,.15)}catch(q){A=null}
-  S.roar=k==='belt'&&o.sound?0:1;if(!S.roar&&A)roarLoad();S.done=over;B.onEnd=()=>{if(A)A.out.setTargetAtTime(0,A.c.currentTime,.25);over()};B.play(o.short?KINDS[k]:0);
+  S.rk=k;S.roar=RO[k]&&o.sound?0:1;if(!S.roar&&A)roarLoad();S.done=over;B.onEnd=()=>{if(A)A.out.setTargetAtTime(0,A.c.currentTime,.25);over()};B.play(o.short?KINDS[k]:0);
   const loop=t=>{if(fin)return;raf=requestAnimationFrame(loop);if(!alive()){if(!off)off=t;else if(t-off>1500){stop();over()}return}off=0;if(document.hidden){last=t;return}const ms=t-last;last=t;{const q=size();if(q[0]!==w||q[1]!==h)fit()}
     try{B.frame(Math.max(0,Math.min(.066,ms/1000)));each&&each(B)}catch(q){console.warn('wx3',q);S.fail=true;stop();return over()}
-    if(A&&o.sound&&!B.ended)mix(k,Math.max(0,B.T)/P.length*9,B.U);if(!S.roar&&B.T/P.length*9>4.85)roar();n++;if(n===16&&t-t0>3200)lag();
+    if(A&&o.sound&&!B.ended)mix(k,Math.max(0,B.T)/P.length*9,B.U);if(!S.roar&&B.T/P.length*9>RO[k][1])roar();n++;if(n===16&&t-t0>3200)lag();
     // не тянет — сначала снижаем чёткость, потом выключаем сглаживание; если и так рывки, до конца сеанса возвращаемся к видео
     if(n>12){ema+=(Math.min(ms,200)-ema)*.08;if(ema>34&&n>30){if(pr<3){pr++;fit()}else if(B.gfx.fxaa)B.gfx.fxaa=false;else if(ema>70)lag();ema=16;n=17}}};
   raf=requestAnimationFrame(t=>{last=t;loop(t)});return stop}
