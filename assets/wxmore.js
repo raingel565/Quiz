@@ -3,7 +3,7 @@
 // Всё, что летит и брызжет, считает видеокарта; события берутся из времени сценария s (0…9), поэтому сцену можно мотать.
 import * as T from 'three';
 import {cl,ss,GRADE} from './wxaqua.js?v=2';
-import {makePath} from './aspidbody.js?v=2';
+import {makePath} from './aspidbody.js?v=3';
 const E=Math.exp,S1=Math.sin;
 const SUNSET={id:'sun',deep:[.0030,.0085,.0100],mid:[.010,.026,.030],thin:[.050,.095,.090],foam:[.70,.54,.46],sky:[.105,.034,.030],slit:[.72,.225,.062],top:[.026,.019,.034],sun:[1.05,.40,.12],sunDir:[-.24,.075,-1],wet:.12,hemi:[0xd9a58c,0x1c2430,1.15],back:[0xff9d5c,3.8,-.35,.32,-1],front:[0xc7a9b8,1.25,.6,.7,1],env:1};
 export class Weathers{
@@ -85,7 +85,7 @@ export class Weathers{
       // на горбах спина всегда вверх, под водой направление плавно переходит к столбу
       const f=this.pa,q=new T.Vector3(),i0=f.dist(16)/f.st,i1=f.dist(18)/f.st;for(let i=0;i<i1;i++){const k=i<i0?1:1-(i-i0)/(i1-i0);q.set(0,1,0).addScaledVector(f.D[i],-f.D[i].y).normalize();f.U[i].lerp(q,k).addScaledVector(f.D[i],-f.U[i].dot(f.D[i])).normalize()}
       this.kd=[0,f.dist(6),f.dist(16),f.dist(18.0),f.dist(20),f.dist(23),f.dist(26),f.L+A.len*.75];this.sm=[c,z,sx,e,z+(tall?16:dk?22:31)]}
-    const f=this.pa,K=this.kd,[cx,cz,sx,ex,ez]=this.sm;A.scale=(tall?20:27)*(a.p.height/31);A.U.uT.value=t;
+    A.U.uRim.value=.8;A.U.uTn.value=.85;A.U.uNe.value=.85;const f=this.pa,K=this.kd,[cx,cz,sx,ex,ez]=this.sm;A.scale=(tall?20:27)*(a.p.height/31);A.U.uT.value=t;
     // расстояние головы по времени: [с, путь]
     const TL=[[0,K[1]],[2.3,K[2]],[3.3,K[3]],[3.75,K[4]],[4.75,K[5]-1],[6.35,K[5]+2],[7.35,K[6]],[9.6,K[7]]],dAt=x=>{let i=0;while(i<TL.length-2&&x>TL[i+1][0])i++;const p=TL[i],q=TL[i+1],h=q[0]-p[0],k=cl((x-p[0])/h),v=j=>j<=0||j>=TL.length-1?(TL[Math.min(j+1,TL.length-1)][1]-TL[Math.max(j-1,0)][1])/(TL[Math.min(j+1,TL.length-1)][0]-TL[Math.max(j-1,0)][0]):2/(((TL[j][0]-TL[j-1][0])/(TL[j][1]-TL[j-1][1]))+((TL[j+1][0]-TL[j][0])/(TL[j+1][1]-TL[j][1]))),k2=k*k,k3=k2*k;return(2*k3-3*k2+1)*p[1]+(k3-2*k2+k)*h*v(i)+(3*k2-2*k3)*q[1]+(k3-k2)*h*v(i+1)};
     const roar=on?ss(4.95,5.3,s)*(1-ss(6.35,6.85,s)):0,rise=on?ss(3.5,4.6,s)*(1-ss(7.4,9,s)):0;
@@ -110,7 +110,7 @@ export class Weathers{
     const sn=S1(this.gd),F=ss(.55,.97,sn);const Q=ss(.88,.995,sn);this.gd+=dt*.5*(1-.78*Q);this.fT=Q>.35?(this.fT||0)+dt:0;const rr=ss(.7,1.1,this.fT)*(1-ss(2.7,3.3,this.fT)),up=ss(0,3,this.cr);
     A.scale=ww*.92/A.L*2.6;const L=A.len,sg=L/63,nk=ww*(.24+.24*F),hp=ww*.075,m=(R+rz)/2,yy=(u,g)=>{const n=1-ss(L*.015,L*.17,u);return(-ww*.03+hp*S1(g*7)+hp*.35*S1(g*3+1))*(1-n)+nk*n-(1-up)*ww*.7};
     let u=0;const g0=this.gd,q=[];for(let i=0;i<64;i++){const g=g0-u/m,y=yy(u,g);{const zz=z0+S1(g)*rz;q.push([x0*(Z0-zz)/d+Math.cos(g)*R,y,zz])};const e=sg*.2,yd=(yy(u+e,g-e/m)-y)/e,hx=Math.hypot(S1(g)*R,Math.cos(g)*rz)/m;u+=sg/Math.sqrt(hx*hx+yd*yd)}
-    let i=0;A.jaw=.05+.9*rr+.04*rr*S1(t*36);A.turn[0]=1.35*F+.08*S1(t*1.1);A.turn[1]=.1*F+.05*S1(t*.9);A.U.uR.value.set((this.fT-.8)*.7,rr*.8);A.along((x,o,v)=>{o.set(...q[Math.min(63,i++)]);v.set(0,1,0)},L,0,0);this.beast.visible=this.B.mode==='belt'}
+    let i=0;A.U.uRim.value=1.2;A.U.uTn.value=.62;A.U.uNe.value=.55;A.jaw=.05+.9*rr+.04*rr*S1(t*36);A.turn[0]=1.35*F+.08*S1(t*1.1);A.turn[1]=.1*F+.05*S1(t*.9);A.U.uR.value.set((this.fT-.8)*.7,rr*.8);A.along((x,o,v)=>{o.set(...q[Math.min(63,i++)]);v.set(0,1,0)},L,0,0);this.beast.visible=this.B.mode==='belt'}
   // ---------- Рексус: закат, свечение под водой, остров-зверь поднимается и шагает ----------
   zun(s,dt,tall,U,a,on){const B=this.B,S=B.sea,t=B.time,X=this.X,x=tall?-8:-20,z=-62,H=a.p.height*(tall?.80:1);U.uSp.value.set(tall?.16:.22,.075,-1).normalize();if(!on&&S.name!=='calm')S.setPreset('calm');
     const up=ss(2.3,5.2,s),R=H*.62;U.uJ.value.set(x,z,R,on?ss(1.4,2.8,s)*(1-.45*ss(6.5,9,s)):0);U.uJg.value=on?ss(.5,2.2,s)*1.6*(1-.8*ss(3,5,s)):0;U.uJd.value=on?ss(1.5,2.6,s)*(1-ss(2.7,3.6,s))*3.5:0;

@@ -109,7 +109,7 @@ backStep:9264, saveWrite:9431, saveClear:9432, saveBegin:9433, saveMove:9434, re
 ## Прочие файлы
 
 - `assets/aspid3d.js` (61 стр.) init:10, load:20, draw:40, loop:53
-- `assets/aspidbody.js` (41 стр.) 
+- `assets/aspidbody.js` (53 стр.) 
 - `assets/boomfx.js` (90 стр.) 
 - `assets/cine.js` (30 стр.) on:6, tick:13
 - `assets/col.html` (21 стр.) 
@@ -136,7 +136,7 @@ backStep:9264, saveWrite:9431, saveClear:9432, saveBegin:9433, saveMove:9434, re
 - `assets/test3d.html` (118 стр.) resize:62, setView:70, setMode:73, loop:93
 - `assets/test3d_parts.html` (157 стр.) rs:38, placeCam:45, add:75, splash:78, wl:80, explode:115, loop:141
 - `assets/vkb.js` (81 стр.) esc:28, put:29, type:33, back:34, close:35, rows:43, onKey:50, open:57
-- `assets/wx3d.js` (115 стр.) css:23, shipOf:24, warm:30, audio:42, roar:47, mix:50, run:55, play:68, deck:74, ghost:81, melt:82, ambStop:88, amb:89, front:103, wake:111, sail:112, drop:113
+- `assets/wx3d.js` (132 стр.) css:23, shipOf:24, warm:30, audio:42, roar:47, mix:50, run:55, play:68, deck:74, ghost:81, melt:82, ambStop:88, amb:89, front:106, water:120, wake:128, sail:129, drop:130
 - `assets/wxaqua.js` (159 стр.) 
 - `assets/wxmore.js` (123 стр.) 
 - `assets/wxtarai.js` (84 стр.) 

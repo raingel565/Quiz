@@ -8,8 +8,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import './neon.js?v=3';
 import {AquaBelt} from './wxaqua.js?v=2';
 import {SeasHand} from './wxtarai.js?v=2';
-import {Weathers} from './wxmore.js?v=5';
-import {AspidBody} from './aspidbody.js?v=2';
+import {Weathers} from './wxmore.js?v=6';
+import {AspidBody} from './aspidbody.js?v=3';
 const KINDS={aqua:2.6,tarai:1.7,storm:3.1,still:3,buster:2}; // с какой секунды сценария начинается повторный показ
 const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k;if(ASP)KINDS.belt=2.9;
 const IDS=['raid','king','wave','donat','destr','shark','neo','renn','hunt','dozor','love','base'];
@@ -30,7 +30,7 @@ async function shipOf(id){if(S.ships.has(id)){const g=S.ships.get(id);S.ships.de
 async function warm(id){id=id&&norm(id);if(S.fail||S.busy||S.slow||S.on||(S.B&&(!id||S.cur===id)))return;S.busy=true;
   try{
     if(!S.B){const cv=S.cv=document.createElement('canvas');cv.addEventListener('webglcontextlost',e=>{e.preventDefault();S.fail=true;S.done&&S.done()});const B=await AquaBelt.create(cv,{lite:lite()});S.B0=B;const hand=new SeasHand(B);
-      S.W=new Weathers(B,{hand,load:n=>n==='aspid'?AspidBody.load(T):get(n==='dozor'?'assets/ships/dozor_parts.glb?v=1':'assets/deck/'+(n==='rex'?'rex_parts':n)+'.glb?v=1')});B.size(64,64,1)}
+      S.W=new Weathers(B,{hand,load:n=>n==='aspid'?AspidBody.load(T,undefined,lite()):get(n==='dozor'?'assets/ships/dozor_parts.glb?v=1':'assets/deck/'+(n==='rex'?'rex_parts':n)+'.glb?v=1')});B.size(64,64,1)}
     const B=S.B0;if(id){const g=await shipOf(id);B.setShip(g,DIM[id]||1)}
     if(!S.B){await S.W.ready('buster');if(ASP)await S.W.ready('belt').catch(e=>{console.warn('wx3 aspid',e);delete KINDS.belt});for(const k in KINDS){B.setMode(k);await new Promise(r=>setTimeout(r,60))}} // карты отражений считаем по одной, с паузами
     if(B.R.compileAsync)await B.R.compileAsync(B.sc,B.cam);else B.R.compile(B.sc,B.cam);
@@ -91,7 +91,7 @@ function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end
     const[pre,wh]=AMB[k],sec=keep?4:0;B.sea.setPreset(pre,sec);B.sea.set({...B.sea.tw?B.sea.tw.b:{},waveHeight:wh},sec);if(!keep||k==='belt')B.T=k==='belt'?-1:12.7;B.hit=B.ended=true;B.onEnd=null;if(B.acts.tarai)B.acts.tarai.w2=true;if(!keep){B.apply(0);!gh&&cv.animate&&setTimeout(()=>{try{cv.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})}catch(q){}},0)}
     a.clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);const e=a.ship;if(e){e.style.translate='';e.style.rotate='';e.style.opacity=''}a.ship=null};
     a.fit=()=>{const q=a.o.geo();a.w=q.W;a.h=q.H;B.size(Math.max(2,q.W),Math.max(2,q.H),Math.min(devicePixelRatio||1,B.lite?1:1.25)*[1,.8,.65][a.q])};
-    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};const D=S.W.den=k==='belt'&&a.o.den?a.o.den():null;if(D&&D.el)B.draw=function(){front(D);delete this.draw;this.draw()};try{B.frame(dt)}finally{delete B.apply;delete B.draw}
+    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};const D=S.W.den=k==='belt'&&a.o.den?a.o.den():null;if(D&&D.el)B.draw=function(){front(D);delete this.draw;this.draw()};try{B.frame(dt)}finally{delete B.apply;delete B.draw;if(D&&S.W.A){S.W.A.U.uDet.value=1}}
       const p=B.deckPose,e=a.o.ship();if(!p||!e)return;if(e!==a.ship){a.clean();a.ship=e}const f=a.sail?.25:.7;e.style.translate='0 '+(Math.max(-.05,Math.min(.03,p.y))*q.H*f).toFixed(1)+'px';e.style.rotate=(-p.r*57.3*f*.7).toFixed(2)+'deg';if(window.DK3D&&DK3D.fx)DK3D.fx(p.p*.5*f,0)};
     a.loop=t=>{if(AM!==a)return;a.raf=requestAnimationFrame(a.loop);if(!cv.isConnected){if(!a.off)a.off=t;else if(t-a.off>2500)ambStop();return}a.off=0;const ms=t-a.last;if(ms<30)return;a.last=t;if(document.hidden||!cv.offsetParent||S.on||a.o.pause()){a.n=0;return}
       if(a.sail)wake(a,t);try{a.draw(Math.max(0,Math.min(.066,ms/1000)))}catch(q){console.warn('wx3',q);S.fail=true;ambStop();a.o.fail();return}
@@ -99,14 +99,31 @@ function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end
   AM.o=o;cv.className='dkbg wx3d amb';o.slot.replaceWith(cv);try{AM.fit();AM.draw(0)}catch(q){console.warn('wx3',q);S.fail=true;ambStop();return false}
   melt(gh,800);
   if(!AM.raf){AM.last=performance.now();AM.raf=requestAnimationFrame(AM.loop)}return true}
-// Аспид перед островом: ближнюю половину тела рисуем отдельно на прозрачный слой D.el, он лежит поверх картинки острова; дальняя остаётся в сцене, за островом
-function front(D){const B=S.B,A=S.W.A,R=B.R,c=D.el,cv=S.cv;if(!A||!S.W.dn)return;const k=cv.width/AM.w,w=Math.round(D.W*k),h=Math.round(D.H*k),off=[];if(w<2||h<2)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');
-  for(const o of B.sc.children)if(!o.isLight&&o!==S.W.beast&&o.visible){off.push(o);o.visible=false}const al=R.getClearAlpha(),C=A.U.uCut.value;
-  try{R.setClearAlpha(0);R.setScissor(D.L,AM.h-D.T-D.H,D.W,D.H);R.setScissorTest(true);C.set(1,S.W.dn.z,S.W.dn.r*.05,0);R.render(B.sc,B.cam);g.clearRect(0,0,w,h);
-    // пена там, где тело уходит в воду
-    const v=new T.Vector3(),P=A.p,f=(p,q)=>{const m=p.y/(p.y-q.y);v.lerpVectors(p,q,m);if(v.z<S.W.dn.z)return;const s=S.W.dn.r*.17*B.cam.projectionMatrix.elements[0]/Math.max(1,B.cam.position.z-v.z)*AM.w*k/2;v.y=0;v.project(B.cam);const x=((v.x+1)/2*AM.w-D.L)*k,y=((1-v.y)/2*AM.h-D.T)*k;g.save();g.translate(x,y);g.scale(1,.2);const G=g.createRadialGradient(0,0,0,0,0,s);G.addColorStop(0,'rgba(222,236,238,.75)');G.addColorStop(.55,'rgba(205,224,228,.4)');G.addColorStop(1,'rgba(205,224,228,0)');g.fillStyle=G;g.beginPath();g.arc(0,0,s,0,7);g.fill();g.restore()};
-    g.drawImage(cv,Math.round(D.L*k),Math.round(D.T*k),w,h,0,0,w,h);for(let i=0;i<63;i++)if((P[i].y<0)!==(P[i+1].y<0))f(P[i],P[i+1])
-  }finally{C.x=0;R.setScissorTest(false);R.setClearAlpha(al);for(const o of off)o.visible=true}}
+// Аспид у острова: тело рисуем отдельно на два прозрачных слоя в чёткости экрана — D.bk за картинкой острова, D.el перед ней.
+// Рисуем только прямоугольник, где тело есть; если он больше холста — по частям. Чёткость падает вместе с качеством моря (AM.q)
+const LOOK=(()=>{try{return !/[?&]aspl=0/.test(location.search)&&localStorage.getItem('aspl')!=='0'}catch(e){return true}})(); // откат нового вида: ?aspl=0 или localStorage aspl=0
+const SM=new T.Matrix4(),PM=new T.Matrix4();
+function front(D){const B=S.B,W=S.W,A=W.A,R=B.R,cv=S.cv,C=B.cam,W0=AM.w,H0=AM.h;if(!A||!W.dn)return;const z=W.dn.z,K=Math.max(1,Math.min(LOOK?devicePixelRatio||1:1,2.25)*[1,.75,.5][AM.q]),off=[],pr=R.getPixelRatio(),al=R.getClearAlpha(),U=A.U,v=new T.Vector3(),P=A.p,p0=C.projectionMatrix.elements[0];
+  const px=p=>{v.copy(p).project(C);return[((v.x+1)/2*W0-D.L)*K,((1-v.y)/2*H0-D.T)*K,p0/Math.max(1,C.position.z-p.z)*W0*K/2]};
+  for(const o of B.sc.children)if(!o.isLight&&o!==W.beast&&o.visible){off.push(o);o.visible=false}
+  U.uDet.value=[1,.7,0][AM.q];if(!LOOK){U.uDet.value=U.uRim.value=0;U.uTn.value=1;U.uNe.value=1}PM.copy(C.projectionMatrix);
+  try{R.setClearAlpha(0);for(const[c,m]of[[D.bk,2],[D.el,1]]){if(!c)continue;const cw=Math.round(D.W*K),ch=Math.round(D.H*K);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}const g=c.getContext('2d');g.clearRect(0,0,cw,ch);
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<64;i++){const p=P[i];if(p.y<-.2*A.scale||(m===1?p.z<z-.3*A.scale:p.z>z+.3*A.scale))continue;const[x,y,k]=px(p),r=(i<8?.42:.24)*A.scale*k;x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)}
+    x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(cw,Math.ceil(x1));y1=Math.min(ch,Math.ceil(y1));if(x1-x0<2||y1-y0<2)continue;
+    U.uCut.value.set(m,z,W.dn.r*.04,0);
+    const Q=[1.5,1.25,1][AM.q],tw=Math.floor(cv.width/Q),th=Math.floor(cv.height/Q);g.imageSmoothingQuality='high';
+    for(let y=y0;y<y1;y+=th)for(let x=x0;x<x1;x+=tw){const w=Math.min(tw,x1-x),h=Math.min(th,y1-y),vw=Math.round(w*Q),vh=Math.round(h*Q),sx=W0*K/w,sy=H0*K/h,cx=(D.L*K+x+w/2)/(W0*K)*2-1,cy=1-(D.T*K+y+h/2)/(H0*K)*2;
+      SM.set(sx,0,0,-cx*sx,0,sy,0,-cy*sy,0,0,1,0,0,0,0,1);C.projectionMatrix.multiplyMatrices(SM,PM);R.setViewport(0,0,vw/pr,vh/pr);R.setScissor(0,0,vw/pr,vh/pr);R.setScissorTest(true);R.render(B.sc,C);g.drawImage(cv,0,cv.height-vh,vw,vh,x,y,w,h)}
+    C.projectionMatrix.copy(PM);water(g,c,m,px,z,A,K)}
+  }finally{C.projectionMatrix.copy(PM);U.uCut.value.x=0;R.setScissorTest(false);R.setViewport(0,0,W0,H0);R.setClearAlpha(al);for(const o of off)o.visible=true;W.beast.visible=false}}
+// вода у тела: дымка на основании, пена, под ними дрожащее отражение и мягкая тень
+function water(g,c,m,px,z,A,K){const P=A.p,q=new T.Vector3(),L=[];for(let i=0;i<63;i++){const a=P[i],b=P[i+1];if((a.y<0)===(b.y<0))continue;q.lerpVectors(a,b,a.y/(a.y-b.y));if((q.z<z)===(m===1))continue;q.y=0;const[x,y,k]=px(q);L.push([x,y,k*A.scale*.125])}if(!L.length)return;
+  const el=(x,y,r,f,st)=>{g.save();g.translate(x,y);g.scale(1,f);const G=g.createRadialGradient(0,0,0,0,0,r);for(const[k,s]of st)G.addColorStop(k,s);g.fillStyle=G;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore()},big=L.reduce((a,b)=>b[2]>a[2]?b:a),Y=big[1],r=big[2];
+  g.globalCompositeOperation='source-atop';for(const[x,y,s]of L){el(x,y-s*.3,s*1.9,.6,[[0,'rgba(14,28,34,.45)'],[.5,'rgba(14,28,34,.24)'],[1,'rgba(14,28,34,0)']]);el(x,y,s*1.9,.32,[[0,'rgba(150,172,178,.75)'],[.5,'rgba(150,172,178,.35)'],[1,'rgba(158,180,186,0)']])}
+  const foam=()=>{g.globalCompositeOperation='source-over';for(const[x,y,s]of L)el(x,y,s*1.8,.16,[[0,'rgba(218,232,235,.52)'],[.5,'rgba(205,224,228,.28)'],[1,'rgba(205,224,228,0)']])};
+  if(m!==1)return foam();
+  g.globalCompositeOperation='destination-over';if(AM.q<2&&LOOK){const n=14,hs=Math.max(1,(c.height-Y)/n),t=S.B.time,ks=2.1;for(let k=0;k<n;k++){const sy=Y-(k+1)*hs*ks;if(sy<0)break;g.globalAlpha=.42*Math.pow(1-k/n,1.4);g.drawImage(c,0,sy,c.width,hs*ks,Math.sin(t*1.9+k*1.15)*r*.10*(1+k*.12),Y+k*hs+hs,c.width,-hs)}g.globalAlpha=1}
+  for(const[x,y,s]of L)el(x,y+s*.35,s*3,.24,[[0,'rgba(10,26,34,.5)'],[.5,'rgba(10,26,34,.26)'],[1,'rgba(10,26,34,0)']]);foam()}
 // след плывущего корабля: круги на воде под его ватерлинией; o.at(t) — сдвиг в пикселях от (x0,y0) за dur мс
 function wake(a,t){const o=a.sail,k=(t-o.t0)/o.dur;if(k>=1||k<0){a.sail=null;return}if(t-a.wk<150)return;a.wk=t;const B=S.B,q=a.o.geo(),d=o.at(k),x=(o.x0+d.x)/q.W*2-1,y=1-(o.y0+d.y)/q.H*2,C=B.cam,v=new T.Vector3(x,Math.min(y,1-2*B.deck.hor-.05),.5).unproject(C).sub(C.position),m=-C.position.y/v.y;if(m>0){const X=C.position.x+v.x*m,Z=C.position.z+v.z*m;if(Z>-160)B.sea.spawnWave(X,Z,.42,20)}}
 function sail(o){if(!AM||!S.cv.isConnected)return false;AM.sail={...o,t0:performance.now()};return true}
