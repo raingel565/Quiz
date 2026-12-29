@@ -8,7 +8,7 @@
 <script>try{if(/[?&]dsold=1/.test(location.search)||localStorage.getItem('dsold')==='1')document.documentElement.classList.add('dsold')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="assets/deck3d.js?v=25"></script><script type="module" src="assets/shipview.js?v=5"></script><script type="module" src="assets/rex3d.js?v=12"></script><script type="module" src="assets/aspid3d.js?v=5"></script><script type="module" src="assets/wx3d.js?v=4"></script>
-<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=19"></script><script src="assets/conlobby.js?v=9"></script><script src="assets/vkb.js?v=2"></script><script src="assets/conmenu.js?v=10"></script>
+<script>window.GL_NOVOX=1;</script><script src="assets/pad.js?v=20"></script><script src="assets/conlobby.js?v=9"></script><script src="assets/vkb.js?v=2"></script><script src="assets/conmenu.js?v=10"></script>
 <script>/* десктоп: игра живёт в вертикальной колонке (assets/col.html), внутри неё срабатывает обычная мобильная вёрстка; ?nocol — без колонки */(function(){try{if(window.top!==window.self||innerWidth<=900||/[?&]nocol(=|&|$)/.test(location.search))return;document.documentElement.style.display='none';location.replace('assets/col.html'+location.search+location.hash)}catch(e){}})();</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2195,12 +2195,14 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
 .nbt{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px/1.25 Manrope,system-ui,sans-serif}
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
+.mdfs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mdfs button{font:inherit;font-size:13px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}.mdfs button.on{background:rgba(224,162,26,.25);border-color:#e0a21a}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N434</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N435</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=8"></script>
 <script src="assets/cine.js?v=1"></script>
 <script src="assets/duel-scene.js?v=25"></script>
+<script src="assets/duel3d/host.js?v=1"></script>
 <script src="assets/deck/sea.js?v=6"></script>
 <script>
 (function(){
@@ -4345,7 +4347,7 @@ function sideFromPrep(p,pr){
   const pas=pr.pas.map(id=>p.pas.find(c=>c.cid===id)||p.tre.find(c=>c.cid===id));
   const s=stats(p);
   const tp=pr.tap,nn=!!(tp&&tp.n),cl=(x,mx)=>Array.isArray(x)?x.slice(0,3).map(v=>v==null?null:nn?Math.max(0,Math.min(mx,v|0)):(v|0)>=2?2:(v|0)===1?1:0):[];
-  return{p,A:s.A,U:s.U,slots,pas,ch:p.ch,name:p.name,tap:tp&&typeof tp==='object'?{a:cl(tp.a,20),e:cl(tp.e,4),n:nn?1:0}:null};
+  return{p,A:s.A,U:s.U,slots,pas,ch:p.ch,name:p.name,tap:tp&&typeof tp==='object'?{a:cl(tp.a,20),e:cl(tp.e,4),n:nn?1:0,...(Array.isArray(tp.f)?{f:tp.f.slice(0,3).map(v=>v===0||v===1||v===-1?v:null),h:Array.isArray(tp.h)?tp.h.slice(0,3).map(q=>Array.isArray(q)?[0,1].map(i=>Math.max(0,Math.min(100,q[i]|0))):null):[]}:{})}:null};
 }
 function runDuel(S1,S2,full){
   if(window.__PROBE){const P=window.__PROBE;P.cap=[S1,S2,full];throw P} // зонд: ручной бой узнаёт стороны до расчёта
@@ -4394,11 +4396,12 @@ function runDuel(S1,S2,full){
       const m0=st[0].has('meito'),m1=st[1].has('meito');
       out=m0&&!m1?0:m1&&!m0?1:-1;
     }
+    const f3=S1.tap&&S1.tap.f&&S1.tap.f[r]!=null?S1.tap.f[r]:null;if(f3!==null)out=f3; // 3D-бой руками: раунд решён на арене, кубик не нужен
     let marco=false;
     if(out>=0){const l=1-out;if(st[l].keys.includes('marco')&&!st[l].marco){st[l].marco=true;out=-1;marco=true}}
     let smoke=false;if(out>=0){const l=1-out;if(st[l].s.ch==='smoker'&&!st[l].smoke&&!st[out].has('will')){st[l].smoke=true;out=-1;smoke=true}}
     if(out>=0)st[out].wins++;
-    rounds.push({cur,sc,out,marco,smoke,abs,nat});
+    rounds.push({cur,sc,out,marco,smoke,abs,nat,f3:f3!==null,hp:f3!==null&&S1.tap.h&&S1.tap.h[r]||null});
   }
   let winner=-1;if(st[0].wins>=2)winner=0;else if(st[1].wins>=2)winner=1;
   // V127: в новых партиях (tb≥2) после всех раундов побеждает тот, у кого больше побед; хранитель (full) — по-старому
@@ -4422,17 +4425,37 @@ const DCH_ON=!(/[?&]dch=0\b/.test(location.search)||localStorage.dch==='0'); // 
 function duelChoice(canManual){return new Promise(res=>{
   if(!document.getElementById('dchcss')){const st=document.createElement('style');st.id='dchcss';st.textContent='#dch{position:fixed;inset:0;z-index:9600;background:rgba(6,10,16,.78);display:flex;align-items:center;justify-content:center;font:14px system-ui,sans-serif;color:#eef3f8}#dch .b{background:#0f1722;border:1px solid #2a3a52;border-radius:14px;padding:16px;width:min(340px,88vw);display:flex;flex-direction:column;gap:10px}#dch h3{margin:0;font-size:16px;font-weight:700}#dch p{margin:0;color:#8d98ab;font-size:12px}#dch button{font:inherit;font-weight:600;color:#eef3f8;background:#1b2535;border:1px solid #2f3d55;border-radius:10px;padding:11px;cursor:pointer;text-align:left}#dch button small{display:block;font-weight:400;color:#8d98ab;margin-top:2px}#dch button:disabled{opacity:.4;cursor:default}';document.head.appendChild(st)}
   const o=document.createElement('div');o.id='dch';
-  o.innerHTML='<div class="b"><h3>Как провести бой?</h3><button data-c="auto">Авто-бой<small>Исход считается сразу</small></button><button data-c="manual"'+(canManual?'':' disabled')+'>Ручной бой<small>'+(canManual?'Тапы по шкале удара':'Пока только против NPC')+'</small></button></div>';
+  o.innerHTML='<div class="b"><h3>Как провести бой?</h3><button data-c="auto">Авто-бой<small>'+(d3on()?'Кубики решают, бой показывают в 3D':'Исход считается сразу')+'</small></button><button data-c="manual"'+(canManual?'':' disabled')+'>'+(d3on()?'Свой бой':'Ручной бой')+'<small>'+(canManual?(d3on()?'Вы управляете бойцом. Карты и пассивки усиливают каждый удар':'Тапы по шкале удара'):'Пока только против NPC')+'</small></button></div>';
   document.body.appendChild(o);
   o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;o.remove();res(b.dataset.c)})});}
 function manualOk(pe,p){return !!(pe&&pe.type==='prep'&&pe.opp&&pe.opp.npc&&!pe.opp.team&&window.DuelScene&&p&&!p.bot&&!window.__nor&&!window.__rep&&!UI.mdBusy)}
 function duelProbe(pe,pr){const P={};window.__PROBE=P;const sv=seedv;try{pe.cb(Object.assign({},pr))}catch(e){if(e!==P)throw e}finally{window.__PROBE=null;seedv=sv}return P.cap||null}
-function duelDry(cap,tap){const S1=Object.assign({},cap[0],{tap:{a:tap.a.slice(),e:tap.e.slice(),n:tap.n}});const sv=seedv;try{return runDuel(S1,cap[1],cap[2])}finally{seedv=sv}}
+function duelDry(cap,tap){const S1=Object.assign({},cap[0],{tap:{a:tap.a.slice(),e:tap.e.slice(),n:tap.n,f:tap.f&&tap.f.slice()}});const sv=seedv;try{return runDuel(S1,cap[1],cap[2])}finally{seedv=sv}}
 function mdClose(){const o=document.getElementById('md');if(o)o.remove();try{DuelScene.close()}catch(e){}document.removeEventListener('keydown',mdKey,true);MD.tap=null}
 const MD={tap:null};
+// ---------- 3D-бой руками (assets/duel3d): карты и пассивки дают прибавку к очкам каждого удара ----------
+const d3on=()=>!!(window.Duel3D&&Duel3D.on());
+const DSC=()=>d3on()?Duel3D:DuelScene;
+function d3Rounds(cap){ // те же числа, что в расчёте с кубиком, только без кубика: атака, карта и эффекты минус уклонение соперника
+  const dry=duelDry(cap,{a:[0,0,0],e:[0,0,0],n:1,f:[-1,-1,-1]}),st=dry.st;
+  return dry.rounds.map(R=>{const q={p:[],h:[],n:[],t:[]};R.cur.forEach((c,i)=>{
+    const o=1-i,x=st[i],y=st[o],ef=c.att-x.s.A-c.val-c.roll-(y.has('impact')?3:0);
+    q.p.push(c.att-c.roll-R.cur[o].ev-(y.has('impact')?3:0));
+    q.h.push(c.nodice||y.s.ch==='roger'&&x.s.p?1:0);q.n.push(x.keys.includes('natsu')?1:0);
+    q.t.push('атака '+x.s.A+(c.val?' · карта +'+c.val:c.ann?' · карта сгорела':' · без карты')+(ef?' · эффекты '+(ef>0?'+':'−')+Math.abs(ef):'')+' · защита врага −'+R.cur[o].ev+(c.nodice?' · не бьёт девушек: урон вдвое меньше':y.s.ch==='roger'&&x.s.p?' · воля Денвера: урон вдвое меньше':''));
+  });return q});
+}
+async function fight3d(cap,x){
+  const S1=cap[0],S2=cap[1],cfg=DuelScene.fromRes({pg:[0,0],W:2,rounds:[],st:[{s:S1},{s:S2}]},[S1.name,S2.name],{});
+  const pi=window.PAD&&window.PADTURN?PAD.map[PADTURN()]:null;
+  const out=await Duel3D.fight({l:cfg.L[0].id,r:cfg.R.id,ln:S1.name,rn:S2.name,rs:cfg.R.sc?Math.min(1.2,1+(cfg.R.sc-1)*.5).toFixed(2):null,rounds:d3Rounds(cap),ai:Math.max(.1,Math.min(.95,.12+(S2.A+S2.U-6)*.055)),x:{gp:pi!=null&&pi!=='kb'?pi:null,...(x||{})},
+    verdict:(r,o)=>{const f=[0,1,2].map(i=>o.f[i]!=null?o.f[i]:-1),R=duelDry(cap,{a:[0,0,0],e:[0,0,0],n:1,f}).rounds[r];return R?{out:R.out,why:R.marco?'Восставший из Рая: ничья':R.smoke?'Ушёл в дым: ничья':''}:{out:o.f[r]}}});
+  return out?{a:[],e:[],n:1,f:[0,1,2].map(i=>out.f[i]==null?null:out.f[i]),h:out.h}:null;
+}
 function mdKey(e){if((e.code==='Space'||e.code==='Enter')&&MD.tap){e.preventDefault();e.stopPropagation();MD.tap()}}
 async function manualDuel(pe,pr,cap0,forced){
   const cap=cap0||duelProbe(pe,pr);if(!cap)return null;
+  if(d3on()){const t=await fight3d(cap);if(t||d3on())return t} // 3D не поднялось — остаётся бой на шкале
   const S1=cap[0],S2=cap[1],wait=ms=>new Promise(r=>setTimeout(r,ms)),cl=(x,l,h)=>Math.max(l,Math.min(h,x));
   if(!document.getElementById('mdcss')){const st=document.createElement('style');st.id='mdcss';st.textContent=
    '#md{position:fixed;inset:0;z-index:9500;background:#0a0c10;overflow:auto;color:#eef3f8}#md .w{max-width:480px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:100%}'
@@ -6082,14 +6105,14 @@ function dsCompactHtml(pe,Z,side,line,wins){
       return '<div class="dsdc">'+die+sum+'</div>';
     };
     const left=[0,1].some(k=>!Z.done[k]&&!Z.spin[k]);
-    const man=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length));
+    const man=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length||x.s.tap.f));
     if(man&&left&&!Z.busy&&!Z.at){Z.at=1;setTimeout(()=>{Z.at=0;if(G&&G.pending===pe)dzRoll(pe,[0,1])},450)}
     const mid=left&&!Z.busy?'<button class="btn primary dsroll" data-dz="roll">'+(man?'⚔ Показать раунд':'🎲 Бросить кубики')+'</button>':(!Z.busy&&Z.done[0]&&Z.done[1]?'<div class="dswait">&nbsp;</div>':'<div class="dswait">'+(Z.busy?'⚔ Идёт бой…':(man?'⚔ Раунд…':'🎲 Кубики катятся…'))+'</div>');
     h+='<div class="dsdice">'+col(0)+'<div class="dsvs">VS</div>'+col(1)+'</div>'+mid+('<button class="btn dsskip" data-dz="result">⏩ Пропустить к результату</button>');
   }else{
     h+='<div class="dsfin'+(res.winner===-1?' draw':'')+'"><div class="dsfk">'+(res.winner===-1?'Боевая ничья':'🏆 Победа')+'</div>'+(res.winner===-1?'':'<div class="dsfw">'+mav(pe.names[res.winner],1)+esc(pe.names[res.winner])+'</div>')+'<div class="dsfs">'+res.w[0]+' : '+res.w[1]+'</div></div><button class="btn primary dscont" data-a="0">Продолжить</button>';
   }
-  if(Z.shown>0)h+='<div class="dshist">'+res.rounds.slice(0,Z.shown).map((R,r)=>'<span><i>Р'+(r+1)+'</i>'+(R.out===-1?'ничья':'👑 '+esc(pe.names[R.out]))+' <b>'+R.sc[0]+':'+R.sc[1]+'</b></span>').join('')+'</div>';
+  if(Z.shown>0)h+='<div class="dshist">'+res.rounds.slice(0,Z.shown).map((R,r)=>'<span><i>Р'+(r+1)+'</i>'+(R.out===-1?'ничья':'👑 '+esc(pe.names[R.out]))+' <b>'+(R.f3?(R.hp&&R.out>=0?'❤ '+R.hp[R.out]+'%':''):R.sc[0]+':'+R.sc[1])+'</b></span>').join('')+'</div>';
   h+='</div>';
   let det='<div class="arena">'+side(0)+'<div class="vs">VS</div>'+side(1)+'</div>';for(let r=0;r<Z.shown;r++)det+=line(r);
   h+='<details class="dsdet"'+(UI.dsDet?' open':'')+'><summary>Подробности боя</summary>'+det+'</details>';
@@ -6128,18 +6151,18 @@ function dsMount(){
   if(!live){if(Z&&Z.sc){Z.sc.close();Z.sc=null}return}
   const slot=document.getElementById('dsslot');
   if(slot&&!Z.sc&&!Z.nosc&&dsWanted(pe)){
-    Z.sc=DuelScene.open(DuelScene.fromRes(pe.res,pe.names,{fast:Z.fast}));Z.plan=DuelScene.plan(pe.res);Z.ready=false;
+    Z.ds=DSC();Z.sc=Z.ds.open(Z.ds.fromRes(pe.res,pe.names,{fast:Z.fast}));Z.plan=Z.ds.plan(pe.res);Z.ready=false;
     const sc=Z.sc;Z.q=sc.intro().catch(()=>{}).then(()=>{if(UI.dz===Z&&Z.sc===sc){Z.ready=true;dzAuto(Z)}});
   }
-  if(slot&&Z.sc&&DuelScene.el.parentNode!==slot)slot.appendChild(DuelScene.el);
+  if(slot&&Z.sc&&Z.ds.el.parentNode!==slot)slot.appendChild(Z.ds.el);
   const det=document.querySelector('#modal .dsdet');if(det)det.ontoggle=()=>{UI.dsDet=det.open};
-  if(!slot&&Z.sc&&DuelScene.el.parentNode)DuelScene.el.parentNode.removeChild(DuelScene.el);
+  if(!slot&&Z.sc&&Z.ds.el.parentNode)Z.ds.el.parentNode.removeChild(Z.ds.el);
   dzAuto(Z);
 }
 const mav=(n,big)=>n==='Мергер'?'<img class="dsav'+(big?' big':'')+'" src="assets/npc/merger-av.webp" alt="">':'';
 function resultHtml(pe){
   const res=pe.res;
-  if(!UI.dz||UI.dz.key!==pe){const sig=dzSig(pe);if(UI.dz&&UI.dz.sig===sig)UI.dz.key=pe;else{if(UI.dz){clearTimeout(UI.dz.at);if(UI.dz.sc)UI.dz.sc.close()}const mn=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length));UI.dz={key:pe,sig,shown:mn?res.rounds.length:0,spin:[false,false],done:[false,false],fast:mn||dsMode()==='fast',nosc:mn,ready:mn,sc:null,at:0,busy:false,q:Promise.resolve()}}}
+  if(!UI.dz||UI.dz.key!==pe){const sig=dzSig(pe);if(UI.dz&&UI.dz.sig===sig)UI.dz.key=pe;else{if(UI.dz){clearTimeout(UI.dz.at);if(UI.dz.sc)UI.dz.sc.close()}const mn=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length||x.s.tap.f));UI.dz={key:pe,sig,shown:mn?res.rounds.length:0,spin:[false,false],done:[false,false],fast:mn||dsMode()==='fast',nosc:mn,ready:mn,sc:null,at:0,busy:false,q:Promise.resolve()}}}
   const Z=UI.dz,n=res.rounds.length;
   const wins=[0,0];
   for(let r=0;r<Z.shown;r++){const o=res.rounds[r].out;if(o>=0)wins[o]++}
@@ -6161,6 +6184,7 @@ function resultHtml(pe){
     const R=res.rounds[r],c=R.cur;
     const part=(x,k)=>{
       const o=x.att-res.st[k].s.A-x.val-x.roll;
+      if(R.f3)return '<div class="small">прибавка к ударам: атака '+res.st[k].s.A+' + карта '+x.val+(x.ann?' (аннулирована)':'')+(o?' + эффекты '+(o>0?'+':'')+o:'')+'; уклонение соперника −'+c[1-k].ev+(R.hp?'. Осталось здоровья: <b>'+R.hp[k]+'%</b>':'')+'</div>';
       return '<div class="small">атака '+res.st[k].s.A+' + карта '+x.val+(x.ann?' (аннулирована)':'')+(x.nodice?' + без кубика':' + кубик <b>'+x.roll+'</b>')+(o?' + эффекты '+(o>0?'+':'')+o:'')+' = <b>'+x.att+'</b>; уклонение соперника −'+c[1-k].ev+' → <span class="num">'+R.sc[k]+'</span>'+(x.nodice?' <span class="small">(Сэндо не бьёт девушек: урон не больше 1)</span>':'')+'</div>';
     };
     const out=R.out===-1?'Ничья'+(R.marco?' (Восставший из Рая)':'')+(R.smoke?' (Белый Охотник ушёл в дым)':''):'<span class="win">Раунд за '+esc(pe.names[R.out])+'</span>';
@@ -6665,7 +6689,7 @@ function miniHtml(){
   const b=raceBest(),sb=swimBest();
   return '<h2>🎮 Мини-игры</h2><div class="small" style="margin-bottom:8px">Играйте без сюжета и партии. Результаты не влияют на основную игру.</div><button class="btn" data-msset="1" style="margin:0 0 8px">⚙ Настройки графики</button>'
    +'<button class="mgc" data-race="1"><span class="e">🏁</span><span class="t"><b>Гонки пиратов</b><small>Доплывите до финиша первым, обходите скалы и мины, стреляйте по соперникам</small></span><em>'+(b?'рекорд дня<br>'+b.time.toFixed(1)+' с':'трасса дня')+'</em></button>'
-   +'<button class="mgc" data-mduel="1" style="margin-top:8px"><span class="e">🥊</span><span class="t"><b>Дуэль на шкале</b><small>Бой один на один руками: жмите кнопку на высоком числе шкалы, бьёте и уклоняетесь по очереди</small></span><em>'+(mduelWins()?'побед: '+mduelWins():'выберите врага')+'</em></button>'
+   +'<button class="mgc" data-mduel="1" style="margin-top:8px"><span class="e">🥊</span><span class="t"><b>'+(d3on()?'3D-дуэль':'Дуэль на шкале')+'</b><small>'+(d3on()?'Бой один на один: выберите бойца и врага, бейте, блокируйте, собирайте комбо':'Бой один на один руками: жмите кнопку на высоком числе шкалы, бьёте и уклоняетесь по очереди')+'</small></span><em>'+(mduelWins()?'побед: '+mduelWins():'выберите врага')+'</em></button>'
    +'<button class="mgc" data-duel="1" style="margin-top:8px"><span class="e">⚓</span><span class="t"><b>Морская дуэль</b><small>Бой кораблей против капитанов и Гончих Рубежа: стреляйте и уворачивайтесь</small></span><em>'+(duelWins()?'побед: '+duelWins():'выберите врага')+'</em></button>'
    +'<button class="mgc" data-swim="1" style="margin-top:8px"><span class="e">♾️</span><span class="t"><b>Бесконечный заплыв</b><small>Плывите как можно дальше: шторм, боссы-заграждения, усиления на трассе</small></span><em>'+(sb?'рекорд дня<br>'+sb.score+' оч.':'трасса дня')+'</em></button>'
    +'<button class="mgc" data-live="1" style="margin-top:8px"><span class="e">🌐</span><span class="t"><b>Живой заезд</b><small>Гонка в реальном времени с друзьями: до 4 кораблей, по коду комнаты</small></span></button>'
@@ -6859,16 +6883,23 @@ const MDLV=[['Солдат Рубежа','лёгкий','🪖'],['Капитан
 function mduelStats(){let o=null;try{o=JSON.parse(localStorage.getItem('gl_mduel_stats')||'null')}catch(e){}return o&&o.w?o:{w:[0,0,0,0],l:[0,0,0,0]}}
 function mduelWins(){return mduelStats().w.reduce((a,b)=>a+b,0)}
 let MDUELMSG='';
+const MDF=()=>Object.keys(CH).filter(c=>c!=='roger');
+function mdPick(){let c=null;try{c=localStorage.getItem('gl_mduel_ch')}catch(e){}return CH[c]?c:'nami'}
 function mduelHtml(){const st=mduelStats();
+  if(d3on()){const me=mdPick();return '<h2>🥊 3D-дуэль</h2>'+(MDUELMSG?'<div class="hall-r" style="margin-bottom:8px"><span class="hn">'+esc(MDUELMSG)+'</span></div>':'')
+   +'<div class="small" style="margin-bottom:6px">Ваш боец (атака '+CH[me].A+' / уклонение '+CH[me].U+'). Своя модель пока у Наоми, остальные в облике ниндзя, но приёмы у каждого свои.</div>'
+   +'<div class="mdfs">'+MDF().map(c=>'<button data-mdch="'+c+'"'+(c===me?' class="on"':'')+'>'+esc(CH[c].n)+'</button>').join('')+'</div>'
+   +MDLV.map((l,i)=>{const B=BOSS.dozor[i];return '<button class="mgc" data-mduelgo="'+i+'" style="margin-top:6px"><span class="e">'+l[2]+'</span><span class="t"><b>'+l[0]+'</b><small>'+l[1]+' · атака '+B[2]+' / уклонение '+B[3]+'</small></span><em>побед '+st.w[i]+'<br>поражений '+st.l[i]+'</em></button>'}).join('')
+   +'<button class="btn" data-mduelback="1" style="margin-top:10px">← Мини-игры</button>'}
   return '<h2>🥊 Дуэль на шкале</h2><div class="small" style="margin-bottom:8px">Вы (атака 5 / уклонение 3) против бойца Рубежа. В каждом раунде вы бьёте и уклоняетесь: жмите одну кнопку, когда маркер на высоком числе шкалы. Серия до двух побед.</div>'
    +(MDUELMSG?'<div class="hall-r" style="margin-bottom:8px"><span class="hn">'+esc(MDUELMSG)+'</span></div>':'')
    +MDLV.map((l,i)=>{const B=BOSS.dozor[i];return '<button class="mgc" data-mduelgo="'+i+'" style="margin-top:6px"><span class="e">'+l[2]+'</span><span class="t"><b>'+l[0]+'</b><small>'+l[1]+' · атака '+B[2]+' / уклонение '+B[3]+'</small></span><em>побед '+st.w[i]+'<br>поражений '+st.l[i]+'</em></button>'}).join('')
    +'<button class="btn" data-mduelback="1" style="margin-top:10px">← Мини-игры</button>';
 }
-function mduelBind(){document.querySelectorAll('[data-mduelgo]').forEach(b=>b.onclick=()=>mduelPlay(+b.dataset.mduelgo));document.querySelectorAll('[data-mduelback]').forEach(b=>b.onclick=()=>{MDUELMSG='';qoOpen('mini')})}
+function mduelBind(){document.querySelectorAll('[data-mdch]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('gl_mduel_ch',b.dataset.mdch)}catch(e){}qoOpen('mduel')});document.querySelectorAll('[data-mduelgo]').forEach(b=>b.onclick=()=>mduelPlay(+b.dataset.mduelgo));document.querySelectorAll('[data-mduelback]').forEach(b=>b.onclick=()=>{MDUELMSG='';qoOpen('mini')})}
 async function mduelPlay(lv){
   MDUELMSG='';qoClose();
-  const B=BOSS.dozor[lv],S1={p:null,A:5,U:3,slots:[[],[],[]],pas:[],ch:'smoker',name:'Вы'},S2={p:null,A:B[2],U:B[3],slots:[[],[],[]],pas:[],ch:'npc',name:B[1]};
+  const B=BOSS.dozor[lv],mc=d3on()?mdPick():'smoker',S1={p:null,A:d3on()?CH[mc].A:5,U:d3on()?CH[mc].U:3,slots:[[],[],[]],pas:[],ch:mc,name:d3on()?CH[mc].n:'Вы'},S2={p:null,A:B[2],U:B[3],slots:[[],[],[]],pas:[],ch:'npc',name:B[1]};
   let tap=null;
   try{tap=await manualDuel(null,null,[S1,S2,undefined],true)}catch(e){try{mdClose()}catch(_){}}
   if(!tap){qoOpen('mduel');return}
