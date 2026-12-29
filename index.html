@@ -1249,6 +1249,7 @@ body.fxchain #dicefx,body.fxchain #cardfx,body.fxchain #evfx{background:transpar
 
 #tutin{position:fixed;inset:0;z-index:160000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,12,.72);backdrop-filter:blur(6px)}
 .tutcard{max-width:420px;text-align:center}.tutcard p{font-size:15px;line-height:1.5;color:var(--muted,#c9c2b4)}
+body.tutgate #modal,body.tutgate #top{visibility:hidden}body.tutgate #tutin{background:linear-gradient(rgba(5,10,18,.30),rgba(5,10,18,.72)),url(assets/deck/bg-still.webp) center/cover;backdrop-filter:none}.tutalt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px}.tutalt button{border:0;background:none;padding:10px 4px;font:inherit;font-size:13px;color:#9fb6c4;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tutic{font-size:56px;line-height:1;margin:4px 0 6px}.tutstep{font-size:12px;letter-spacing:.2em;color:var(--gold,#52b6e1)}
 #tutco{box-sizing:border-box;min-height:82px;position:fixed;left:10px;right:10px;max-width:620px;margin:0 auto;top:max(8px,env(safe-area-inset-top));z-index:140000;padding:8px 38px 10px 13px;border-radius:14px;background:rgba(15,24,32,.94);border:1px solid rgba(120,200,235,.45);box-shadow:0 6px 20px rgba(0,0,0,.45);color:#dcecf4;font-size:13.5px;line-height:1.36;animation:dfin .25s ease both}
 #tutco b{display:block;color:#82c8ea;font-size:11px;font-weight:600;margin-bottom:2px}
@@ -2197,7 +2198,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 .mdfs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mdfs button{font:inherit;font-size:13px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}.mdfs button.on{background:rgba(224,162,26,.25);border-color:#e0a21a}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N440</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N441</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=8"></script>
 <script src="assets/cine.js?v=1"></script>
@@ -8176,7 +8177,7 @@ function renderSetup(){
     const collect=()=>{S.names=S.names.map((x,i)=>{const el=g('nm'+i);return el&&!el.readOnly?el.value.trim():x});S.bots=S.bots.map((x,i)=>{const el=g('bt'+i);return el?el.checked:x});S.lv=(S.lv||[2,2,2,2]).map((x,i)=>{const el=g('bl'+i);return el?+el.value:x})};
     document.querySelectorAll('.qm').forEach(q=>{const open=e=>{e.preventDefault();e.stopPropagation();const o=document.createElement('div');o.className='tipov';o.innerHTML='<div class="tipc"><b>'+esc(q.dataset.ttl||'')+'</b>'+esc(q.dataset.tip||'')+'<small>нажмите, чтобы закрыть</small></div>';o.onclick=()=>o.remove();document.body.appendChild(o)};q.onclick=open;q.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open(e)}});
     document.querySelectorAll('[data-tut]').forEach(b=>b.onclick=()=>tutIntro(0));
-    setTimeout(tutOffer,1600);
+    if(tutGateOn()){document.body.classList.add('tutgate');tutGate()}else{document.body.classList.remove('tutgate');setTimeout(tutOffer,1600)}
     document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{collect();S.n=+b.dataset.n;renderSetup()});
     document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{collect();S.mode=b.dataset.mode;S.coop=false;renderSetup()});
     document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{collect();S.len=b.dataset.len;renderSetup()});
@@ -9148,17 +9149,23 @@ const TUT_INTRO=[
   ['🗿','Хранители приносят ключи','В начале партии первоисточников на карте нет. Раз в 3 раунда выходит хранитель с одним из них, и его остров виден всем. Пройди испытание — источник твой.'],
   ['⛵','Сыграем короткую партию','Пять раундов: доход, флаг, бой, задание, хранитель и Бездна. Я подскажу каждый шаг.']
 ];
+// Первый вход (решение Максима 29.12): сначала обучение, главный экран открывается после него. Новичок — тот, у кого нет ни одной отметки об игре.
+// Исключения: «Меня ждут в игре по сети» (позвали друзья) и «Я уже умею играть». Откат: ?tutgate=0 или localStorage tutgate=0 — прежнее предложение поверх меню
+function tutGateOn(){try{if(/[?&]tutgate=0\b/.test(location.search)||localStorage.getItem('tutgate')==='0'||window.__nor||window.__rep)return false;return !['gl_tut_done','gl_tut_skip','gl_ach',NEWS_KEY].some(k=>localStorage.getItem(k))}catch(e){return false}}
+function tutGate(){if(G||NET.on||!document.body.classList.contains('tutgate')||document.getElementById('tutin'))return;if(document.getElementById('splash')||document.getElementById('resumeask')){clearTimeout(tutGate.t);tutGate.t=setTimeout(tutGate,250);return}tutIntro(0)}
 function tutIntro(i){
-  i=i|0;const o=document.getElementById('tutin')||document.createElement('div');o.id='tutin';
+  i=i|0;const gate=document.body.classList.contains('tutgate');const o=document.getElementById('tutin')||document.createElement('div');o.id='tutin';
   const t=TUT_INTRO[i],last=i===TUT_INTRO.length-1;
-  o.innerHTML='<div class="modal tutcard"><div class="tutic">'+t[0]+'</div><div class="tutstep">'+(i+1)+' / '+TUT_INTRO.length+'</div><h2>'+t[1]+'</h2><p>'+t[2]+'</p><div class="row" style="justify-content:center"><button class="btn primary" id="tutnx">'+(last?'Поехали! ⛵':'Дальше')+'</button><button class="btn" id="tutsk">Пропустить</button></div></div>';
+  o.innerHTML='<div class="modal tutcard"><div class="tutic">'+t[0]+'</div><div class="tutstep">'+(i+1)+' / '+TUT_INTRO.length+'</div><h2>'+t[1]+'</h2><p>'+t[2]+'</p><div class="row" style="justify-content:center"><button class="btn primary" id="tutnx">'+(last?'Поехали! ⛵':'Дальше')+'</button>'+(gate?'':'<button class="btn" id="tutsk">Пропустить</button>')+'</div>'+(gate&&!i?'<div class="tutalt"><button id="tutnet">Меня ждут в игре по сети</button><button id="tutknow">Я уже умею играть</button></div>':'')+'</div>';
   if(!o.parentNode)document.body.appendChild(o);
   o.querySelector('#tutnx').onclick=()=>{if(last){o.remove();startTutorial()}else tutIntro(i+1)};
-  o.querySelector('#tutsk').onclick=()=>{o.remove();startTutorial()};
+  const q=(id,f)=>{const b=o.querySelector(id);if(b)b.onclick=f};q('#tutsk',()=>{o.remove();startTutorial()});
+  q('#tutnet',()=>{o.remove();document.body.classList.remove('tutgate');NET.on=true;NET.stage='menu';NET.err='';render()});
+  q('#tutknow',()=>{try{localStorage.setItem('gl_tut_skip','1')}catch(e){}o.remove();document.body.classList.remove('tutgate')});
 }
 function startTutorial(){
   try{qoClose()}catch(e){}
-  NET.on=false;UI.setup=null;
+  document.body.classList.remove('tutgate');NET.on=false;UI.setup=null;
   newGame({players:[{name:'Вы',ch:'luffy',sea:'E'},{name:'Наоми (бот)',ch:'nami',sea:'W',bot:true,lv:1}],mode:'easy',tb:3,wseed:777,tut:1,sw:0,sim:0,og:1,gi:3,nd:0,vt:1,ab:1});
   UI.viewer=0;
   render();
@@ -9238,7 +9245,7 @@ function tutCoach(){ // строка наставника вверху экра�
     const nv=document.getElementById('navov');if(G.tut.at==='nav'&&nv)m='Нажми «🗿 Источник» в списке. Навигатор покажет, какой путь короче и какой безопаснее.'}
   G.tut.n=n;B.toggle('tut-nav',G.tut.at==='nav');B.toggle('tut-act',G.tut.at==='act');B.toggle('tutnv',!!document.getElementById('navov'));
   const h='<b>Обучение · '+n+' из '+TUT_N+'</b><span>'+esc(m)+'</span><button id="tutx" title="Выйти из обучения" aria-label="Выйти из обучения">✕</button>';
-  if(el.__h!==h){el.__h=h;el.innerHTML=h;el.querySelector('#tutx').onclick=()=>{if(confirm('Выйти из обучения?')){el.remove();exitGame(false)}}}
+  if(el.__h!==h){el.__h=h;el.innerHTML=h;el.querySelector('#tutx').onclick=()=>{if(confirm(tutGateOn()?'Выйти из обучения? Главный экран откроется после него.':'Выйти из обучения?')){el.remove();exitGame(false)}}}
   document.documentElement.style.setProperty('--tutp',(el.offsetTop+el.offsetHeight+8)+'px');
 }
 document.addEventListener('click',()=>{if(G&&G.tut)setTimeout(()=>{try{tutCoach()}catch(e){}},60)});
