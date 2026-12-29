@@ -107,10 +107,10 @@ export class Weathers{
   // D — остров в пикселях палубы: W0,H0 размер палубы, cx,y — середина и ватерлиния, w — ширина. Всё считается от ширины острова, поэтому одинаково на телефоне и ТВ
   guard(D,dt,tall,t,A){const p5=1/Math.tan((tall?68:54)*Math.PI/360),hor=this.B.deck.hor,df=Math.max(.02,D.y/D.H0+.010-hor),Z0=Math.max(12,Math.min(40,8*p5/(2*Math.max(.12,this.B.deck.sy-hor)))),d=8*p5/(2*df),ww=D.w/D.W0*2*d*(D.W0/D.H0)/p5,R=ww*.66,fr=Math.min(df*.5,.034),rz=d-8*p5/(2*(df+fr)),x0=(D.cx/D.W0*2-1)*d*(D.W0/D.H0)/p5,z0=Z0-d;
     this.dn={z:z0,r:ww};this.cr=(this.cr||0)+dt;if(this.gd==null||this.cr<=dt)this.gd=Math.PI*1.35;
-    const sn=S1(this.gd),F=ss(.55,.97,sn);this.gd+=dt*.42*(1-.8*F);this.fT=F>.9?(this.fT||0)+dt:0;const rr=ss(1.2,1.6,this.fT)*(1-ss(3.2,3.8,this.fT)),up=ss(0,3,this.cr);
+    const sn=S1(this.gd),F=ss(.55,.97,sn);const Q=ss(.88,.995,sn);this.gd+=dt*.5*(1-.78*Q);this.fT=Q>.35?(this.fT||0)+dt:0;const rr=ss(.7,1.1,this.fT)*(1-ss(2.7,3.3,this.fT)),up=ss(0,3,this.cr);
     A.scale=ww*.92/A.L*2.6;const L=A.len,sg=L/63,nk=ww*(.24+.24*F),hp=ww*.075,m=(R+rz)/2,yy=(u,g)=>{const n=1-ss(L*.015,L*.17,u);return(-ww*.03+hp*S1(g*7)+hp*.35*S1(g*3+1))*(1-n)+nk*n-(1-up)*ww*.7};
     let u=0;const g0=this.gd,q=[];for(let i=0;i<64;i++){const g=g0-u/m,y=yy(u,g);{const zz=z0+S1(g)*rz;q.push([x0*(Z0-zz)/d+Math.cos(g)*R,y,zz])};const e=sg*.2,yd=(yy(u+e,g-e/m)-y)/e,hx=Math.hypot(S1(g)*R,Math.cos(g)*rz)/m;u+=sg/Math.sqrt(hx*hx+yd*yd)}
-    let i=0;A.jaw=.05+.9*rr+.04*rr*S1(t*36);A.turn[0]=1.35*F+.08*S1(t*1.1);A.turn[1]=.1*F+.05*S1(t*.9);A.U.uR.value.set((this.fT-1.3)*.7,rr*.8);A.along((x,o,v)=>{o.set(...q[Math.min(63,i++)]);v.set(0,1,0)},L,0,0);this.beast.visible=this.B.mode==='belt'}
+    let i=0;A.jaw=.05+.9*rr+.04*rr*S1(t*36);A.turn[0]=1.35*F+.08*S1(t*1.1);A.turn[1]=.1*F+.05*S1(t*.9);A.U.uR.value.set((this.fT-.8)*.7,rr*.8);A.along((x,o,v)=>{o.set(...q[Math.min(63,i++)]);v.set(0,1,0)},L,0,0);this.beast.visible=this.B.mode==='belt'}
   // ---------- Рексус: закат, свечение под водой, остров-зверь поднимается и шагает ----------
   zun(s,dt,tall,U,a,on){const B=this.B,S=B.sea,t=B.time,X=this.X,x=tall?-8:-20,z=-62,H=a.p.height*(tall?.80:1);U.uSp.value.set(tall?.16:.22,.075,-1).normalize();if(!on&&S.name!=='calm')S.setPreset('calm');
     const up=ss(2.3,5.2,s),R=H*.62;U.uJ.value.set(x,z,R,on?ss(1.4,2.8,s)*(1-.45*ss(6.5,9,s)):0);U.uJg.value=on?ss(.5,2.2,s)*1.6*(1-.8*ss(3,5,s)):0;U.uJd.value=on?ss(1.5,2.6,s)*(1-ss(2.7,3.6,s))*3.5:0;
