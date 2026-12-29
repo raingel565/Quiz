@@ -1105,7 +1105,10 @@ class Fighter{
    // голеностоп: на полу подошва лежит, пока голень не наклонится до предела сустава, дальше отрывается пятка;
    // в воздухе стопа идёт за голенью с расслабленным носком; в пинке носок взят на себя
    const air=Math.max(EASE.io(clamp((f[1]-.015)/.13,0,1)),clamp(p.f[0]*2.5,0,1)),kick=i&&(isKick(this.mv)||this.fists&&this.mv&&FLEG.has(mkey(this.mv)))?EASE.io(clamp((f[1]-.35)/.4,0,1)):0,tw=clamp(p.hy[0]+.3,-.5,.9);
-   const yw=(i?-.6:.1)*(1-.55*air)+tw*(.32+.18*air),cY=Math.cos(yw),sY=-Math.sin(yw);po.set(cY,.12,sY+(i?.02:-.1)+(LG_?LG_.k[i]:0));let pt=Q.p;
+   const yw=(i?-.6:.1)*(1-.55*air)+tw*(.32+.18*air),cY=Math.cos(yw),sY=-Math.sin(yw);po.set(cY,.12,sY+(i?.02:-.1)+(LG_?LG_.k[i]:0));
+   // поднятая нога: колено всегда с передней (верхней) стороны, иначе оно выгибается назад
+   if(GFX_CFG.knee!==false){const vx=f[0]-sh.x,vy=Math.max(f[1]+ank,ank)-sh.y,vz=f[2]-sh.z,hh=Math.hypot(vx,vz)||1e-4,LL=Math.hypot(hh,vy)||1e-4,fw=(vx*cY+vz*sY)/hh,k=EASE.io(clamp((hh/LL-.45)/.35,0,1))*clamp((fw+.25)/.5,0,1);if(k>0){T4.set(-vy/LL*vx/hh,hh/LL,-vy/LL*vz/hh);po.normalize().lerp(T4,k)}}
+   let pt=Q.p;
    for(let n=0;n<3;n++){const lo=Math.max(0,-Math.sin(pt))*ANK.ball,g=1-air;T3.set(f[0]+cY*ANK.ball*(1-Math.cos(pt))*g*(pt<0),Math.max(f[1]+ank,ank+lo*(1-clamp(p.f[0]*2.5,0,1))),f[2]+sY*ANK.ball*(1-Math.cos(pt))*g*(pt<0));ik(sh,T3,TH,SH,po,m,e);
     if(n===2)break;const fx=(m.x-e.x)*cY+(m.z-e.z)*sY,ph=Math.atan2(fx,m.y-e.y),gr=clamp(0,-ph-ANK.point,Math.max(-.95,ANK.flex-ph)),fr=-ph-ANK.rest+kick*(ANK.rest+.12);let w=gr+(wrapPi(fr-gr))*air;if(LG_)w+=LG_.p[i]*(1-kick);w=clamp(w,-1.25,1.75);if(!n)Q.t=w;else Q.t=(Q.t+w)/2;pt=Q.p+(Q.t-Q.p)*(1-Math.exp(-dt*ANK.speed))}
    Q.p=pt;{const tg=pt<0?Math.min(1.05,-pt*(1-air)*1.0)+air*-.12:air*(kick?.35:-.12)+(1-air)*Math.max(0,-pt);Q.o=(Q.o||0)+(tg-(Q.o||0))*(1-Math.exp(-dt*32));Q.m=m.clone();Q.sh=sh.clone();Q.e=e.clone();Q.pole=T2.clone()}if(K)K.leg(i,sh,m,e,T2);if(this.legSkin)this.legSkin(i,sh,m,e,T2);
