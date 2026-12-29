@@ -103,6 +103,8 @@
     m.removeChild(hd);rail.appendChild(hd);
     rail.appendChild(mk('div','lbgrp','Разделы'));a.forEach(function(e){rail.appendChild(e)});
     rail.appendChild(mk('div','lbgrp','Играть вместе'));b.forEach(function(e){rail.appendChild(e)});
+    /* программа для компьютера (desktop/): выход на рабочий стол */
+    if(window.DESKTOP){var qx=mk('button','lbi','<span class="qi">⏻</span><span>Выйти на рабочий стол</span>');qx.type='button';qx.addEventListener('click',function(){DESKTOP.quit()});rail.appendChild(mk('div','lbgrp','Программа'));rail.appendChild(qx)}
     rest.forEach(function(c){main.appendChild(c)});
     [].forEach.call(cards[1].querySelectorAll('.mneed'),function(e){e.innerHTML=e.innerHTML.replace(/<br\s*\/?>/i,' ')});
     var pl=cards[0],md=cards[1];pl.classList.add('lbpl');
