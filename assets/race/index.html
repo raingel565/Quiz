@@ -376,6 +376,7 @@ var HP0=+Q.get('hp')||50;var SKM={raid:[550,70],shark:[650,40],renn:[600,50],neo
 var LIVE=Q.has('live'),LP=null,LFIN={},LNET={last:0};
 if(LIVE){try{LP=JSON.parse(Q.get('lp'))}catch(e){LP=null}if(!LP||!LP.list)LIVE=false;else NB=Math.max(0,Math.min(3,LP.list.length-1))}
 var HAZEO=true;try{HAZEO=!/[?&]seafog=0/.test(location.search)&&localStorage.getItem('seafog')!=='0'}catch(e){}
+var NFS=!/[?&]nfs=0/.test(location.search); /* камера «Близко»; откат ?nfs=0 */
 var TRACK=+Q.get('len')||1800,ZMAX=62,P0=.68,HZR=.36;
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var R=rng(SEED);
@@ -724,16 +725,17 @@ var SEA3=true;try{SEA3=!/[?&]sea3=0/.test(location.search)&&localStorage.getItem
 // строка холста, по которой корпус садится в воду: ищем снизу место, где корпус уже широкий (один раз на модель)
 // отражение корабля в воде: картинка выше ватерлинии, перевёрнутая и порванная волнами. Откат: ?rfl=0 или localStorage rfl=0
 var RFL=true;try{RFL=!(/[?&]rfl=0/.test(location.search)||localStorage.getItem('rfl')==='0')}catch(e){}
-function rflDraw(x,src,S,H,y0,tt,k,st,seed){x.clearRect(0,0,S,H);var hh=Math.min(H,y0*k),y,q,a,w;for(y=0;y<hh;y+=st){q=y/hh;a=1.2+q*7;w=Math.sin(y*.16-tt*3.1+seed)*a+Math.sin(y*.071+tt*1.9+seed*2)*a*.7;x.drawImage(src,0,Math.max(0,y0-(y+st)/k),S,st/k,w,y,S,st+.6)}}
-function hullLine(cv,w,h){try{var t=document.createElement('canvas');t.width=w;t.height=h;var x=t.getContext('2d',{willReadFrequently:true});x.drawImage(cv,0,0);var d=x.getImageData(0,0,w,h).data,W=[],bt=-1,tp=h,j,i;
+function rflDraw(x,src,S,H,y0,tt,k,st,seed){var K=src.width/S;x.clearRect(0,0,S,H);var hh=Math.min(H,y0*k),y,q,a,w;for(y=0;y<hh;y+=st){q=y/hh;a=1.2+q*7;w=Math.sin(y*.16-tt*3.1+seed)*a+Math.sin(y*.071+tt*1.9+seed*2)*a*.7;x.drawImage(src,0,Math.max(0,y0-(y+st)/k)*K,S*K,st/k*K,w,y,S,st+.6)}}
+function hullLine(cv,w,h,vy,vp){try{var t=document.createElement('canvas');t.width=w;t.height=h;var x=t.getContext('2d',{willReadFrequently:true});x.drawImage(cv,0,vy,vp,vp,0,0,w,h);var d=x.getImageData(0,0,w,h).data,W=[],bt=-1,tp=h,j,i;
   for(j=0;j<h;j++){var a=w,b=-1;for(i=0;i<w;i++)if(d[(j*w+i)*4+3]>90){if(i<a)a=i;b=i}W[j]=b<0?0:b-a+1;if(b>=0){bt=j;if(j<tp)tp=j}}
   if(bt<0)return null;var H=bt-tp+1,mx=0;for(j=Math.round(bt-H*.35);j<=bt;j++)mx=Math.max(mx,W[j]||0);
   var y=bt;while(y>bt-H*.13&&W[y]<mx*.5)y--;y=Math.min(y,bt-H*.045);var x0=w,x1=0;for(j=Math.round(y-H*.05);j<=y;j++)for(i=0;i<w;i++)if(d[(j*w+i)*4+3]>90){if(i<x0)x0=i;if(i>x1)x1=i}
-  return{y:y,x0:x0,x1:x1}}catch(e){return null}}
+  return{y:y,x0:x0,x1:x1,tp:tp}}catch(e){return null}}
 // мягкая пена у борта: россыпь размытых пятен вместо линии
 function foamAt(x,hc,hr,wv,tt,sp,rgb,n){var i;n=n||26;for(i=0;i<n;i++){var h=Math.sin(i*127.1)*43758.5;h-=Math.floor(h);var ph=(tt*(.5+sp*.9)+h)%1,u=(i+.5)/n*2-1,px=hc+u*hr*(1.02+.16*ph),ed=.45+.55*Math.abs(u),rr=(3+5*h+6*ph)*(.8+.5*sp),py=wv(px)+1+(1-u*u)*2+ph*6;
   var a=(1-ph)*Math.min(1,ph*6)*ed*(.42+.4*sp);x.save();x.translate(px,py);x.scale(1.5,.5);var g=x.createRadialGradient(0,0,0,0,0,rr);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=g;x.beginPath();x.arc(0,0,rr,0,7);x.fill();x.restore()}}
-var G3={want:false,ready:false,T:null,r:null,sc:null,cam:null,pv:null,bob:null,R:1,HL:1,HW:.6,HH:.7,S:320,fail:false,mats:[],ly:-.36,dm:1.3};
+/* камера «Близко»: корабль крупно, как в гонках на машинах; откат ?nfs=0 — прежняя «Сзади» */
+var G3={K:NFS?2:1,want:false,ready:false,T:null,r:null,sc:null,cam:null,pv:null,bob:null,R:1,HL:1,HW:.6,HH:.7,S:320,fail:false,mats:[],ly:-.36,dm:1.3};
 try{G3.want=Q.get('3d')!=null?Q.get('3d')==='1':localStorage.getItem('rc_3d')!=='0'}catch(e){G3.want=true}
 function g3Txt(){['q31','q32'].forEach(function(i){var b=$(i);if(b){b.style.display=EN?'none':'';b.textContent='3D-корабли: '+(G3.want?'вкл':'выкл')+(G3.fail?' (не загрузились)':'')}})}
 function g3Toggle(){G3.want=!G3.want;try{localStorage.setItem('rc_3d',G3.want?'1':'0')}catch(e){}location.reload()}
@@ -746,7 +748,7 @@ function g3Init(){
   Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('../neon.js?v=3').catch(function(){})]).then(function(m){
     var T=m[0];G3.T=T;G3.LD=new m[1].GLTFLoader();
     var r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
-    r.setPixelRatio(1);r.setSize(G3.S,G3.S,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.9;
+    r.setPixelRatio(1);r.setSize(G3.S*G3.K,G3.S*G3.K,false);r.setClearColor(0,0);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.9;
     var sc=new T.Scene();sc.add(new T.HemisphereLight(0xffe4c8,0x5a6a9a,2.5));
     var k=new T.DirectionalLight(0xffc08a,3.2);k.position.set(3,4,-3);sc.add(k);var f=new T.DirectionalLight(0x8fb4e8,1.4);f.position.set(-4,2,3);sc.add(f);var cf=new T.DirectionalLight(0xfff0e0,2.2);cf.position.set(0,3,6);sc.add(cf);
     /* реалистичный свет (N358): карта окружения день/ночь + отсвет воды. Откат: ?lit=0 */
@@ -786,7 +788,7 @@ function g3Ok(sh){if(!G3.ready||!sh.el)return false;var k=g3Key(sh);if(!k)return
 function g3Attach(sh){
   if(!g3Ok(sh)||sh.cv||!sh.el)return;
   var im=sh.el.querySelector('img.main'),rf=sh.el.querySelector('img.refl');if(!im)return;
-  var cv=document.createElement('canvas');cv.width=cv.height=G3.S;cv.className='main';cv.style.cssText='height:100%;width:auto;display:block';
+  var cv=document.createElement('canvas'),KK=sh.me?G3.K:1;cv.width=cv.height=G3.S*KK;cv.className='main';cv.style.cssText='height:100%;width:auto;display:block';
   im.replaceWith(cv);sh.cv=cv;sh.cx=cv.getContext('2d');
   if(rf){var rc=document.createElement('canvas');rc.width=rc.height=G3.S;rc.className=RFL?'refl rw':'refl';rc.style.cssText='height:100%;width:auto';rf.replaceWith(rc);sh.rc=rc;sh.rx=rc.getContext('2d')}
   sh.g3=true;sh.mk=g3Key(sh);
@@ -827,6 +829,8 @@ function g3Phys(sh,tt){
   var ak=-90*sh.kk-7*sh.kkv;sh.kkv+=ak*dt;sh.kk+=sh.kkv*dt;                    // отдача выстрела/удара
   return vx}
 
+/* впереди за парусами скала, мина или босс? */
+function hidAhead(){var h=SHH*sc(P0)*3.1,ax=sx(P0,A.x),top=sy(P0)-h*.75;return obs.some(function(o){if(o.dead||(o.t!=='rock'&&o.t!=='mine'&&o.t!=='boss'))return false;var z=o.s-A.s;if(z<1.5||z>46)return false;var p=proj(z),w=Math.max(8,o.w*W*ZOOM*(.28+.72*p));return sy(p)>top&&Math.abs(sx(p,o.x)-ax)<h*.14+w*.4})}
 function g3Draw(sh,tt){
   if(!sh.g3)return;var M=G3.M[sh.mk];if(!M||!M.ready)return;var T=G3.T,pv=G3.pv,cam=G3.cam,ctx=sh.cx;for(var mkk in G3.M)if(G3.M[mkk].md)G3.M[mkk].md.visible=(mkk===sh.mk);
   var vx=PHYS?g3Phys(sh,tt):Math.max(-.9,Math.min(.9,sh.vx*.55));
@@ -862,11 +866,12 @@ function g3Draw(sh,tt){
   var el0=(FP.act&&!sh.me)?.07:camEl();cam.position.set(0,Math.sin(el0)*d,Math.cos(el0)*d);cam.lookAt(0,M.R*(M.ly!=null?M.ly:G3.ly),0);cam.updateProjectionMatrix();
   if(G3.fl){if(sh.hpp!=null&&sh.hp<sh.hpp)sh.hitT=nw;sh.hpp=sh.hp;var fa=sh.shT?Math.exp(-(nw-sh.shT)/110):0,fb=sh.hitT?Math.exp(-(nw-sh.hitT)/200):0;
     if(SEA3&&(fa>.02||fb>.02)){G3.fl.color.set(fb>fa?0xff8a3a:sh.me&&MYSID==='raid'?0xff5a48:0x7fd4ff);G3.fl.intensity=(fb>fa?fb*9:fa*7)/(M.lt||1)}else G3.fl.intensity=0}
-  G3.r.toneMappingExposure=1.9*.93*(M.lt||1);  G3.r.render(G3.sc,cam);
+  G3.r.toneMappingExposure=1.9*.93*(M.lt||1);  var VP=G3.S*(sh.me?G3.K:1),VY=G3.S*G3.K-VP;G3.r.setViewport(0,0,VP,VP);G3.r.render(G3.sc,cam);
   if(G3.fl)G3.fl.intensity=0;
-  var wk=(FP.act&&!sh.me)?'w1':camCur().el?'w2':'w0',WLN=null;if(SEA3){if(M[wk]===undefined&&!sh.dead&&fr>.99)M[wk]=hullLine(G3.r.domElement,G3.S,G3.S);WLN=M[wk]||null}
-  var dyw=WLN?Math.max(-6,Math.min(G3.S*(wk==='w0'?.2:.5),G3.S*.775-WLN.y)):0;
-  ctx.clearRect(0,0,G3.S,G3.S);ctx.globalCompositeOperation='source-over';ctx.drawImage(G3.r.domElement,0,dyw);
+  var wk=(FP.act&&!sh.me)?'w1':camCur().el?'w2':'w0',WLN=null;if(SEA3){if(M[wk]===undefined&&!sh.dead&&fr>.99)M[wk]=hullLine(G3.r.domElement,G3.S,G3.S,VY,VP);WLN=M[wk]||null}
+  var dyw=WLN?Math.max(-6,Math.min(G3.S*(wk==='w0'?.2:.5),G3.S*.775-WLN.y))+(NFS&&camCur().n==='Близко'?6:0):0; /* вблизи корпус сидит в воде чуть глубже */
+  if(NFS&&WLN&&!sh.me){var nmE=sh.nmE||(sh.nmE=sh.el.querySelector('i')),nt=camCur().n==='Близко'?Math.max(0,(WLN.tp+dyw)/G3.S*100-1).toFixed(0)+'%':'';if(nmE&&sh.nt!==nt){sh.nt=nt;nmE.style.top=nt;nmE.style.marginTop=nt?'-14px':''}}
+  if(sh.me&&G3.K>1)ctx.setTransform(G3.K,0,0,G3.K,0,0);ctx.clearRect(0,0,G3.S,G3.S);ctx.globalCompositeOperation='source-over';ctx.drawImage(G3.r.domElement,0,VY,VP,VP,0,dyw,G3.S,G3.S);
   // ватерлиния: низ корпуса уходит в воду волнистой линией + пена
   var S=G3.S,y0=S*(FL?.775-Math.max(-.012,Math.min(.055,FL.im/Math.max(20,sh.el.clientHeight||100)*.62)):.775+Math.sin(ph)*.006*(.5+spf)),amp=(2.2+2.5*spf)*(WLN?.45:1),i2;
   ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.moveTo(0,S);
@@ -882,14 +887,16 @@ function g3Draw(sh,tt){
     foamAt(ctx,hc,hr,function(px){return y0+Math.sin(px*.07+tt*3.4+sh.i)*amp+Math.sin(px*.19-tt*5.1)*amp*.45},tt+sh.i*3,spf,NIGHT?'190,210,245':'255,232,220',sh.me?26:12)
   }
   ctx.globalAlpha=1;
-  if(sh.rx){if(RFL)rflDraw(sh.rx,sh.cv,G3.S,G3.S,G3.S*.775-2,tt,.62,sh.me?4:7,sh.i||0);else{sh.rx.clearRect(0,0,G3.S,G3.S);sh.rx.drawImage(sh.cv,0,0)}}
+  if(sh.me&&NFS){sh.see=(sh.see||0)+((camCur().n==='Близко'&&hidAhead()?1:0)-(sh.see||0))*Math.min(1,dtG*7);
+    if(sh.see>.02){var sg2=ctx.createLinearGradient(0,S*.12,0,S*.7);sg2.addColorStop(0,'rgba(0,0,0,'+(.52*sh.see).toFixed(3)+')');sg2.addColorStop(.6,'rgba(0,0,0,'+(.45*sh.see).toFixed(3)+')');sg2.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillStyle=sg2;ctx.fillRect(0,0,S,S);ctx.restore()}}
+  if(sh.rx){if(RFL)rflDraw(sh.rx,sh.cv,G3.S,G3.S,G3.S*.775-2,tt,.62,sh.me?4:7,sh.i||0);else{sh.rx.clearRect(0,0,G3.S,G3.S);sh.rx.drawImage(sh.cv,0,0,G3.S,G3.S)}}
 }
 // ---------- вид камеры: 0 дальний (как раньше) · 1 средний · 2 крупный. Первое лицо (глаз) — отдельно и главнее ----------
-var CAMS=[{n:'Дальний',P0:.68,ZOOM:2.0,SC:1},{n:'Средний',P0:.72,ZOOM:1.95,SC:1.12},{n:'Крупный',P0:.78,ZOOM:1.85,SC:1.4},{n:'Сзади',P0:.755,Pw:.8,ZOOM:1.9,SC:1,hz:.45,el:.09,ss:.84,ssw:.70,eye:10.5},{n:'Кино',P0:.8,ZOOM:1.9,SC:1.08}];
+var CAMS=[{n:'Дальний',P0:.68,ZOOM:2.0,SC:1},{n:'Средний',P0:.72,ZOOM:1.95,SC:1.12},{n:'Крупный',P0:.78,ZOOM:1.85,SC:1.4},NFS?{n:'Близко',P0:.70,Pw:.87,ZOOM:2.8,SC:1,hz:.43,el:.15,ss:2,ssw:1.6,eye:7.2}:{n:'Сзади',P0:.755,Pw:.8,ZOOM:1.9,SC:1,hz:.45,el:.09,ss:.84,ssw:.70,eye:10.5},{n:'Кино',P0:.8,ZOOM:1.9,SC:1.08}];
 var CINE=true;try{CINE=!(/[?&]cine=0/.test(location.search)||localStorage.getItem('rc_cine')==='0')}catch(e){}
 if(!CINE)CAMS.pop();var CINEK=0,ROLL=0;if(CINE)document.documentElement.classList.add('cine');
 var CAM={i:0,b:null,P0:.68,ZOOM:2.0,SC:1};
-try{var _c=Q.has('cam')?+Q.get('cam'):+(localStorage.getItem('rc_cam3')||3);CAM.i=_c>=0&&_c<CAMS.length?(_c|0):0}catch(e){}
+try{var _c=Q.has('cam')?+Q.get('cam'):+(localStorage.getItem(NFS?'rc_cam4':'rc_cam3')||3);CAM.i=_c>=0&&_c<CAMS.length?(_c|0):0}catch(e){}
 CAM.P0=CAMS[CAM.i].P0;CAM.ZOOM=CAMS[CAM.i].ZOOM;CAM.SC=CAMS[CAM.i].SC;P0=CAM.P0;ZOOM=CAM.ZOOM;
 // «Сзади»: камера низко за кормой. hz — горизонт (доля высоты), el — угол на корабль, ss/ssw — размер кораблей на телефоне и широком экране (чтобы не закрывать мины и скалы впереди), eye — высота глаз над водой
 var CAMW=document.documentElement.classList.contains('wide');CAMS.forEach(function(c){if(c.Pw&&CAMW)c.P0=c.Pw});CAM.P0=P0=CAMS[CAM.i].P0;
@@ -899,7 +906,7 @@ function camSS(){var c=camCur();return c.el?(document.documentElement.classList.
 function camTxt(){if(CAM.b)CAM.b.textContent='\uD83C\uDFA5 '+CAMS[CAM.i].n}
 function camInit(){var par=$('wheelw')&&$('wheelw').parentNode;if(!par)return;var b=document.createElement('button');b.id='camb';
   b.style.cssText='position:absolute;left:3%;top:calc(20% + 52px);z-index:9;height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(10,20,30,.55);color:#fff;font-size:14px;line-height:1;white-space:nowrap';
-  b.onclick=function(e){e.stopPropagation();CAM.i=(CAM.i+1)%CAMS.length;try{localStorage.setItem('rc_cam3',CAM.i)}catch(x){}camTxt()};
+  b.onclick=function(e){e.stopPropagation();CAM.i=(CAM.i+1)%CAMS.length;try{localStorage.setItem(NFS?'rc_cam4':'rc_cam3',CAM.i)}catch(x){}camTxt()};
   par.appendChild(b);CAM.b=b;camTxt()}
 function camStep(dt){
   if(!CAM.b)camInit();
