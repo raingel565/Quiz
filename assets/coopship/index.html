@@ -49,7 +49,7 @@ import '../neon.js?v=3';
 import {U as RXU,sculpt as rexSculpt} from '../rexlook.js?v=1';
 import {Sea,SEA_VS,seaGrid} from '../sea3d.js?v=1';
 import {BoomFX,BOOM,boomOn} from '../boomfx.js?v=2';
-import {duel} from './duel.js?v=3';
+import {duel} from './duel.js?v=4';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 /* ───── конфиг (крутить здесь) ───── */
 const CFG=window.COOP_CFG={
@@ -858,7 +858,7 @@ function waveH(x,z){if(sea)return sea.height(x,z)*1.25;return (Math.sin(x*.11+tt
 function frame(now){
   mirTune(now-last);const dt=Math.min(.05,(now-last)/1000)*(DU?DUEL.ts:1);last=now;tt+=dt;WU.t.value=tt;if(sea&&!PAUSE)sea.step(dt);lookStep(dt);seaUpd();rexUpd(dt);vmUpd(dt);
   joinPoll();pzPoll();if(!PAUSE){overPoll();upPoll()}if(started&&!PAUSE)step(dt);
-  const sr=sea?rideWave(ship,ship.x,ship.z,ship.h,CFG.shipLen,dt):null;ship.g.position.set(ship.x,(sr?sr.y:waveH(ship.x,ship.z)*.8)-(DU?DUEL.sink*7:0),ship.z);
+  const sr=sea?rideWave(ship,ship.x,ship.z,ship.h,CFG.shipLen,dt):null;ship.g.position.set(ship.x,(sr?sr.y:waveH(ship.x,ship.z)*.8)+(DU?DUEL.dy:0),ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
   ship.g.rotation.set(ship.pitch+Math.sin(tt*1.3)*.012+(sr?sr.p:0),ship.h,ship.roll+Math.sin(tt*1.1)*.02+(sr?sr.r:0)+(DU?DUEL.sink*.7+(1-G.hp/G.maxhp)*.08:0),'YXZ');if(sea)bobAll();
   applySails(tt);
