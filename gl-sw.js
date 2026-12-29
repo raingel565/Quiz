@@ -1,6 +1,6 @@
 // Бездна: service worker. Сеть в приоритете (чтобы всегда была свежая версия), кэш — на случай офлайна.
 const CACHE = 'gl-v6';
-const HEAVY = /\.(glb|webp|png|jpg|jpeg)$/i;   // тяжёлые файлы (модели, картинки): из кэша сразу, обновление в фоне
+const HEAVY = /\.(glb|bin|webp|png|jpg|jpeg)$/i;   // тяжёлые файлы (модели, картинки): из кэша сразу, обновление в фоне
 const CORE = ['./gl-manifest.json', './gl-icon-192.png?v=2', './gl-icon-512.png?v=2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));

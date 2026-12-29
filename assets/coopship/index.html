@@ -45,7 +45,8 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <script type="module">
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import '../neon.js?v=3';
+import {apply as neonApply} from '../neon.js?v=3';
+import {RexBody,ON as REXB} from '../rexbody.js?v=1';
 import {U as RXU,sculpt as rexSculpt} from '../rexlook.js?v=1';
 import {Sea,SEA_VS,seaGrid} from '../sea3d.js?v=1';
 import {BoomFX,BOOM,boomOn} from '../boomfx.js?v=2';
@@ -560,7 +561,14 @@ function vmUpd(dt){if(!vm.ok||!dt)return;const m=gun.m,a=gun.a[m],p=gun.p[m];
 let REXO=null;const REXK=CFG.shipLen*5;
 /* объёмный Рексус, как на палубе: рельеф, затенение, контровой край от солнца и настоящие тени на самом себе. Откат: ?rexl=0 или localStorage rexl=0; тени отдельно ?rexsh=0/1 (на телефоне выключены) */
 const REXL=(()=>{try{const q=Q.get('rexl');return q!=null?q!=='0':localStorage.getItem('rexl')!=='0'}catch(e){return true}})(),REXSH=REXL&&(Q.get('rexsh')!=null?Q.get('rexsh')!=='0':!TOUCH);
-if(!DU&&Q.get('rex')!=='0')new LGLTF().load('../deck/rex_parts.glb',g=>{try{
+/* живой Рексус на скелете (rexbody.js): настоящая походка, стопы держатся за дно, хвост и голова с инерцией. Откат: ?rexb=0 */
+if(!DU&&Q.get('rex')!=='0'&&REXB)RexBody.load(T,'../rexus/',{neon:window.NEON&&NEON.on?neonApply:null}).then(rb=>{const k=REXK/1.25,root=new T.Group(),body=rb.g,rexMt=[];root.add(body);root.scale.setScalar(k);rb.bend=.12;
+  rb.meshes.forEach((o,i)=>{const m=o.material=REXL?rexSculpt(rb.mats[i]):rb.mats[i];m.normalScale.set(1.15,1.15);m.metalness=.18;if(!REXL){m.color.setRGB(.8,1.15,1.1);return}rexMt.push(m);if(REXSH){m.shadowSide=T.DoubleSide;o.castShadow=o.receiveShadow=true}});
+  if(REXL){RXU.uBs.value=k;RXU.uYb.value.set(-k*.03,k*.52);RXU.uHz.value.set(0,0,0,0)}
+  if(REXSH){R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;sun.castShadow=true;const w=sun.shadow;w.mapSize.set(1024,1024);w.bias=-.0012;w.normalBias=k*.014;w.radius=3;const q=w.camera;q.left=q.bottom=-k*1.35;q.right=q.top=k*1.35;q.near=k*.5;q.far=k*6;q.updateProjectionMatrix();sc.add(sun.target)}
+  const holder=new T.Group();holder.add(root);root.position.y=-rb.gnd*k-k*(REXL?.1:.2);holder.position.set(110,0,260);sc.add(holder);
+  REXO=window.__rex={mt:rexMt,holder,root,body,rb,L:{legL:{},legR:{}},k,ph:0,yaw:null,r:k*.45};OB.push({pos:holder.position,r:REXO.r,m:holder})}).catch(e=>console.error('rexb',e.message));
+else if(!DU&&Q.get('rex')!=='0')new LGLTF().load('../deck/rex_parts.glb',g=>{try{
   const model=g.scene;model.updateMatrixWorld(true);const byN={};model.traverse(o=>{if(o.isMesh)byN[parseInt(o.name.replace(/\D/g,''))]=o});
   const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
   const root=new T.Group(),body=new T.Group();root.add(body);
@@ -589,7 +597,12 @@ function rexUpd(dt){const R0=REXO;if(!R0)return;window.__rexstep=rexUpd;
   if(R0.tx==null||Math.hypot(R0.tx-hp.x,R0.tz-hp.z)<30){const a=Math.random()*6.283,r=120+Math.random()*420;R0.tx=Math.cos(a)*r;R0.tz=250+Math.sin(a)*r}
   const want=Math.atan2(R0.tz-hp.z,-(R0.tx-hp.x))+REXF; // модель в профиле смотрит влево (-x)
   if(R0.yaw==null)R0.yaw=want;let d=want-R0.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));R0.yaw+=Math.sign(d)*Math.min(Math.abs(d),dt*.07);R0.root.rotation.y=R0.yaw;
-  R0.v=(R0.v||0)+((Math.abs(d)<.35?REXSP:0)-(R0.v||0))*Math.min(1,dt*.5);const wy=R0.yaw-REXF,sp=R0.v;hp.x+=-Math.cos(wy)*sp*dt;hp.z+=Math.sin(wy)*sp*dt;
+  R0.v=(R0.v||0)+((Math.abs(d)<.35?(R0.rb?REXSP*3:REXSP):0)-(R0.v||0))*Math.min(1,dt*.5);const wy=R0.yaw-REXF,sp=R0.v;hp.x+=-Math.cos(wy)*sp*dt;hp.z+=Math.sin(wy)*sp*dt;
+  if(R0.rb){const r=R0.rb,k=R0.k,ds=Math.hypot(ship.x-hp.x,ship.z-hp.z);R0.root.rotation.y=wy-Math.PI/2; // лицом туда, куда идёт
+    let look=Math.atan2(ship.x-hp.x,ship.z-hp.z)-R0.root.rotation.y;look=Math.atan2(Math.sin(look),Math.cos(look));r.look=ds<300&&Math.abs(look)<2?Math.max(-.8,Math.min(.8,look)):0;
+    if(ds<170&&r.rt>45&&Math.abs(look)<1.6)r.roar(); // заметил корабль рядом
+    const n=dt>.034?2:1;for(let i=0;i<n;i++)r.step(dt*.62/n,{v:sp/k/.62,yr:(R0.yaw-(R0.yp??R0.yaw))/Math.max(dt,.001)/.62});R0.yp=R0.yaw;
+    r.legs.forEach((l,i)=>{const q=(i?L.legR:L.legL),p=q.fw||(q.fw=new T.Vector3());p.copy(l.pos).applyMatrix4(r.g.matrixWorld);if(l.hit&&sea&&ds<260)sea.spawnWave(p.x,p.z,.8,46)});return}
   R0.ph+=dt*(.1+sp*.12);const ph=R0.ph;
   L.legL.g.rotation.x=Math.sin(ph)*.3;L.legR.g.rotation.x=Math.sin(ph+Math.PI)*.3;L.arm.g.rotation.x=Math.sin(ph+1)*.25;
   L.tail.g.rotation.y=Math.sin(ph*.5-.9)*.09;L.head.g.rotation.y=Math.sin(ph*.5+.6)*.1;L.head.g.rotation.x=Math.sin(ph-.8)*.035;
