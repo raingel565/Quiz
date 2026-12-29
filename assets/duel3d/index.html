@@ -189,6 +189,8 @@ const GFX_CFG={
  },
  // сочность ударов: 0 выключает эффект, 1 обычная сила
  juice:{force:1,redFlash:1,react:1,hitStop:1,stopFrames:[2,3],shake:1,zoom:1,trail:1,shockwave:1,debris:1,contact:1}, // force: силовые волны сквозь врага (0 выключит); stopFrames: лёгкий и тяжёлый удар, кадры при 60 к/с
+ // текстуры: scale — доля полного размера, min — меньше этого по длинной стороне не ужимать, aniso — чёткость под углом, normal и ao — рельеф и затенение складок
+ tex:{high:{scale:1,min:256,aniso:8,normal:1,ao:1},low:{scale:.5,min:128,aniso:2,normal:0,ao:0}},
  presets:{high:{particles:480,bolts:16,segs:12,ribbon:13},low:{particles:190,bolts:8,segs:8,ribbon:11}}
 };
 /* ───────── Позы. x вперёд к сопернику, y вверх, z вправо.
@@ -516,7 +518,12 @@ const mists=[];{const c=document.createElement('canvas');c.width=c.height=128;co
  TEXTURES=false возвращает гладкие материалы */
 const TEXTURES=true;
 let sd0=20261;const R0=(a=0,b=1)=>a+(sd0=(sd0*16807)%2147483647)/2147483647*(b-a),RI=(a,b)=>Math.floor(R0(a,b));
-const mk=(c,o={})=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(o.srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+// все нарисованные текстуры на учёте: «Качество» меняет их размер и анизотропию на ходу (setTex), лишнее уходит из видеопамяти
+const TEXR=[],MAXA=ren.capabilities.getMaxAnisotropy();
+const mk=(c,o={})=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(MAXA,GFX_CFG.tex.high.aniso);t.colorSpace=o.srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;TEXR.push({t,full:c,k:1});return t};
+const setTex=n=>{const C=GFX_CFG.tex[n]||GFX_CFG.tex.high,a=Math.min(MAXA,C.aniso);for(const r of TEXR){if(r.of){if(r.t.anisotropy!==a){r.t.anisotropy=a;r.t.needsUpdate=true}continue}const k=Math.max(C.scale,Math.min(1,C.min/Math.max(r.full.width,r.full.height)));if(r.k===k&&r.t.anisotropy===a)continue;r.t.anisotropy=a;r.t.dispose();for(const q of TEXR)if(q.of===r.t)q.t.dispose();
+  if(r.k!==k){r.k=k;let c=r.full;if(k<1){c=document.createElement('canvas');c.width=Math.max(4,Math.round(r.full.width*k));c.height=Math.max(4,Math.round(r.full.height*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(r.full,0,0,c.width,c.height)}r.t.source.data=c}r.t.needsUpdate=true;for(const q of TEXR)if(q.of===r.t)q.t.needsUpdate=true}
+ for(const z of ZM){const n_=C.normal?z.n:null,a_=C.ao?z.a:null;if(z.m.normalMap!==n_||z.m.aoMap!==a_){z.m.normalMap=n_;z.m.aoMap=a_;z.m.needsUpdate=true}}};
 // три холста с общими координатами: c цвет, r шероховатость, h высота
 const trio=(w,h,k=1)=>{const o={};for(const n of['c','r','h']){const q=n==='c'?1:k,e=document.createElement('canvas');e.width=w*q;e.height=h*q;const x=o[n]=e.getContext('2d');x.scale(q,q);x.lineCap='round'}
  o.all=f=>{f(o.c,'c');f(o.r,'r');f(o.h,'h')};o.maps=bump=>({map:mk(o.c.canvas,{srgb:1}),roughnessMap:mk(o.r.canvas),roughness:1,bumpMap:mk(o.h.canvas),bumpScale:bump});return o};
@@ -895,6 +902,7 @@ function rivalHead(hd,{S,Hr,A,Tm,blk,cl}){hd.scale.setScalar(.86);
  add(hd,shell(()=>1),S);
  // волосы: выше линии роста чуть толще кожи, ниже уходят под неё
  const hl=d=>.50-1.02*(1-ss(-.45,.5,d.x))+.05*Math.sin(d.z*19)*ss(.2,.7,d.x);const hair=add(hd,shell(d=>.955+.115*ss(-.035,.05,d.y-hl(d))+.008*Math.sin(Math.atan2(d.z,d.y+.3)*26)*ss(0,.2,d.y-hl(d))),Hr);
+ {const u0=new THREE.SphereGeometry(1,60,44),p=u0.attributes.position,q=u0.attributes.uv,a=new Float32Array(p.count*2),d=V();for(let i=0;i<p.count;i++){d.fromBufferAttribute(p,i).normalize();a[i*2]=q.getX(i);a[i*2+1]=clamp((d.y-hl(d)+.06)/.12,0,1)}hair.geometry.setAttribute('uv1',new THREE.BufferAttribute(a,2));hair.userData.edge=1;u0.dispose()} // место точки относительно линии роста: для маски края
  const bun=add(hd,new THREE.SphereGeometry(.056,20,14),Hr,-.082,.338,0);bun.scale.set(1,.92,1);add(hd,cyl(.03,.042,.036,14),A,-.07,.302,0).rotation.z=.25;
  // маска: ткань по лицу, край под глазами и за ушами
  const mk=d=>-.035-.065*(1-ss(.0,.75,d.x))-.02*Math.cos(d.z*4);const mask=cl(0x2b2a31,.5);mask.userData.rk=.35;add(hd,shell(d=>{const e=mk(d)-d.y;return .955+.078*ss(-.03,.03,e)*ss(-.62,-.45,d.x)+.006*Math.sin(d.y*30+Math.abs(d.z)*7)*ss(.05,.3,e)}),mask);
@@ -1233,9 +1241,100 @@ const clack=()=>{noise(rnd(950,1200),9,.13,4);noise(2300,6,.06,1.6)},thud=()=>{n
 const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
 
 /* ───────── Правила боя */
+/* ───────── Карты материалов по зонам бойца и оружия (N443).
+ Каждая зона один раз рисуется на своих холстах: цвет, шероховатость, высота, затенение. Из высоты считается normalMap,
+ шероховатость и затенение лежат в одной текстуре (R — ao, G — roughness), чтобы на телефоне было на текстуру меньше.
+ Холсты общие для обоих бойцов, цвет даёт material.color. Размеры и множители: GFX_CFG.tex. Откат: ?tex=0 или localStorage d3tex=0 */
+const TEXZ=(()=>{try{return Q.get('tex')!=='0'&&localStorage.getItem('d3tex')!=='0'}catch(e){return true}})();
+// мягкое пятно: заготовка одного цвета рисуется один раз, дальше только масштабируется (быстрее градиента в несколько раз)
+const SPOT=new Map(),spot=(x,cx,cy,rx,ry,col,a)=>{let e=SPOT.get(col);if(!e){e=document.createElement('canvas');e.width=e.height=48;const q=e.getContext('2d'),g=q.createRadialGradient(24,24,0,24,24,24);g.addColorStop(0,`rgba(${col},1)`);g.addColorStop(.55,`rgba(${col},.45)`);g.addColorStop(1,`rgba(${col},0)`);q.fillStyle=g;q.fillRect(0,0,48,48);SPOT.set(col,e)}if(cx+rx<0||cy+ry<0||cx-rx>x.canvas.width||cy-ry>x.canvas.height)return;x.globalAlpha=Math.min(1,a);x.drawImage(e,cx-rx,cy-ry,rx*2,ry*2);x.globalAlpha=1};
+const ZC=new Map(),ZM=[],WEAVE=(()=>{let c;return()=>{if(c)return c;const N=128,T=16,q=N/T;c=['c','h'].map(()=>{const e=document.createElement('canvas');e.width=e.height=N;return e});const I=c.map(e=>e.getContext('2d').createImageData(N,N));
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const j=(y*N+x)*4,tx=x/q|0,ty=y/q|0,fx=x/q%1,fy=y/q%1,ov=(tx+ty)%2,a=Math.sin((fx+.06)*Math.PI/1.12)**.6*(ov?.7+.3*Math.sin(fy*Math.PI):.4),b=Math.sin((fy+.06)*Math.PI/1.12)**.6*(ov?.4:.7+.3*Math.sin(fx*Math.PI)),h=Math.max(a,b);I[0].data.set([0,0,0,(1-h)*150|0],j);I[1].data.set([h*255,h*255,h*255,255],j)}
+ c.forEach((e,i)=>e.getContext('2d').putImageData(I[i],0,0));return c}})();
+// zone(имя,ширина,высота,рисунок,{n: сила рельефа}) → {map,normalMap,roughnessMap,aoMap}; s=[повторы развёртки детали], o — сдвиг
+function zone(key,w,h,draw,{n=2,ro=225,base=176}={}){let z=ZC.get(key);if(z)return z;const D={};for(const k of['c','r','h','a']){const e=document.createElement('canvas');e.width=w;e.height=h;const x=D[k]=e.getContext('2d');x.lineCap='round';x.fillStyle=k==='c'?gr(base):k==='r'?gr(ro):k==='a'?'#fff':gr(128);x.fillRect(0,0,w,h)}
+ const wr=(f)=>{for(const d of[-w,0,w])f(d)}; // по окружности детали рисунок замкнут
+ const soft=(q,p,col,W,al)=>{for(let i=4;i>0;i--)line(q,p,`rgba(${col},${al/4})`,W*i/4)};
+ const U={w,h,D,wr,
+  weave(rep,k=1){const[a,b]=WEAVE(),s=w/rep/a.width;for(const[q,im,al]of[[D.c,a,.34*k],[D.h,b,.20*k]]){q.save();q.globalAlpha=al;q.fillStyle=q.createPattern(im,'repeat');q.scale(s,s);q.fillRect(0,0,w/s,h/s);q.restore()}},
+  // складка: тёмная ложбина, рядом светлый гребень
+  fold(x0,y0,x1,y1,W,k=1,b=0){const L=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/L,ny=(x1-x0)/L,n=Math.max(6,Math.ceil(L/(W*.45)));wr(d=>{for(let i=0;i<=n;i++){const t=i/n,e=Math.sin(Math.PI*t)**.7,X=x0+(x1-x0)*t+nx*b*4*t*(1-t)+d,Y=y0+(y1-y0)*t+ny*b*4*t*(1-t),r=W*(.35+.75*e);if(e<.05)continue;const s=ny>=0?-1:1,a=k*e; // сходит на нет к концам
+   spot(D.h,X,Y,r,r,'0,0,0',.42*a);spot(D.h,X+nx*s*W,Y+ny*s*W,r,r,'255,255,255',.34*a);spot(D.c,X,Y,r,r,'12,12,16',.20*a);spot(D.c,X+nx*s*W,Y+ny*s*W,r*.8,r*.8,'255,255,255',.15*a);spot(D.a,X,Y,r,r,'0,0,0',.20*a)}})},
+  // шов: канавка и строчка стежков по сторонам
+  seam(x0,y0,x1,y1,two=1){const L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L,S=Math.max(3,w/90);wr(d=>{const p=[x0+d,y0,x0+d,y0,x1+d,y1,x1+d,y1];soft(D.h,p,'0,0,0',S*1.6,.95);line(D.c,p,'rgba(10,10,14,.62)',S*.5);soft(D.a,p,'0,0,0',S*2.4,.5);for(const s of two?[-1,1]:[1])for(let t=S;t<L-S;t+=S*2.1){const a=t/L,b=Math.min(1,(t+S*1.15)/L),o=s*S*1.5,q=[x0+(x1-x0)*a+nx*o+d,y0+(y1-y0)*a+ny*o,0,0,0,0,x0+(x1-x0)*b+nx*o+d,y0+(y1-y0)*b+ny*o];q[2]=q[0];q[3]=q[1];q[4]=q[6];q[5]=q[7];line(D.c,q,'rgba(255,255,255,.5)',S*.42);line(D.h,q,'rgba(255,255,255,.85)',S*.55);line(D.r,q,gr(150,.5),S*.5)}})},
+  wear(x,y,rx,ry,k=1){wr(d=>{spot(D.c,x+d,y,rx,ry,'255,250,240',.8*k);spot(D.r,x+d,y,rx,ry,'255,255,255',.7*k);spot(D.h,x+d,y,rx,ry,'128,128,128',.5*k)})},
+  dirt(x,y,rx,ry,k=1){wr(d=>{spot(D.c,x+d,y,rx,ry,'20,14,10',.55*k);spot(D.a,x+d,y,rx,ry,'0,0,0',.35*k)})},
+  // полоса затенения у стыка: y0 — край, H — на сколько уходит внутрь
+  shade(y0,H,k=.7){for(const[q,a]of[[D.a,k],[D.c,k*.55]]){const g=q.createLinearGradient(0,y0,0,y0+H);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.4,`rgba(0,0,0,${a*.35})`);g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,Math.min(y0,y0+H),w,Math.abs(H))}},
+  // потёртая кромка с торчащими нитками
+  edge(y,s,k=1){for(let i=0;i<w*.55;i++){const x=R0(0,w),L=R0(1,h*.022)*k+1,p=[x,y,x,y+s*L*.4,x+R0(-2,2),y+s*L*.7,x+R0(-3,3),y+s*L];line(D.c,p,`rgba(255,252,244,${R0(.18,.6)})`,R0(.6,1.6));line(D.r,p,gr(255,.5),1.4);line(D.h,p,gr(R0()<.5?70:215,.4),1)}},
+  noise(n,m0,m1,al){for(let i=0;i<n;i++){const x=R0(0,w),y=R0(0,h),m=R0(m0,m1),l=R0()<.5;wr(d=>{spot(D.c,x+d,y,m,m*R0(.5,1.3),l?'255,255,255':'0,0,0',al);spot(D.r,x+d,y,m,m,l?'255,255,255':'70,70,70',al*1.5)})}}};
+ draw(U);
+ // нормаль из высоты
+ const src=D.h.getImageData(0,0,w,h).data,N=D.h.createImageData(w,h),o=N.data,H=new Float32Array(w*h),kn=n*w/256/255;for(let i=0;i<H.length;i++)H[i]=src[i*4]*kn;
+ for(let y=0;y<h;y++){const r0=y*w,up=Math.max(0,y-1)*w,dn=Math.min(h-1,y+1)*w;for(let x=0;x<w;x++){const dx=H[r0+(x?x-1:w-1)]-H[r0+(x<w-1?x+1:0)],dy=H[dn+x]-H[up+x],l=127.5/Math.sqrt(dx*dx+dy*dy+1),j=(r0+x)*4;o[j]=dx*l+127.5;o[j+1]=dy*l+127.5;o[j+2]=l+127.5;o[j+3]=255}}
+ D.h.putImageData(N,0,0);
+ {const r=D.r.getImageData(0,0,w,h),a=D.a.getImageData(0,0,w,h).data;for(let i=0;i<a.length;i+=4){r.data[i]=a[i];r.data[i+2]=0}D.r.putImageData(r,0,0)}
+ z={map:mk(D.c.canvas,{srgb:1}),normalMap:mk(D.h.canvas),orm:mk(D.r.canvas)};ZC.set(key,z);return z}
+// материал зоны: копия m с картами; [su,sv] — во сколько раз развёртка детали растянута, чтобы карта легла ровно один раз
+const zmat=(m,z,{su=1,sv=1,ou=0,ov=0,k=1.32,nk=1,ao=1,own=0}={})=>{const q=own?m:m.clone(),t=x=>{const c=x.clone();c.repeat.set(1/su,1/sv);c.offset.set(ou,ov);TEXR.push({t:c,of:x});return c};
+ q.map=t(z.map);q.normalMap=t(z.normalMap);q.roughnessMap=t(z.orm);q.aoMap=q.roughnessMap;q.aoMapIntensity=ao;q.normalScale=new THREE.Vector2(nk,nk);q.bumpMap=null;q.roughness=1;q.color.multiplyScalar(k);if(!own){q.userData={...m.userData};if(m.userData.rim&&Object.hasOwn(m,'onBeforeCompile'))delete q.userData.rim; /* копия не наследует шейдер кромки, её надо повесить заново */const s=SHEEN.find(e=>e[0]===m);if(s)SHEEN.push([q,s[1]])}
+ q.needsUpdate=true;ZM.push({m:q,n:q.normalMap,a:q.aoMap});return q};
+/* рисунки зон */
+const ZD={
+ torso:U=>{const{w,h}=U;U.weave(7);U.noise(60,20,70,.07);U.seam(0,h,0,h*.12);U.seam(w*.5,h,w*.5,h*.12);U.seam(w*.75,h*.98,w*.75,h*.06,0);U.seam(w*.52,h*.3,w*.98,h*.3); // боковые, спинной и кокетка
+  for(let i=0;i<13;i++){const s=i%2?0:w*.5,x=s+R0(-14,14),y=h*R0(.42,.86);U.fold(x,y,x+R0(50,120)*(R0()<.5?-1:1),y-R0(-10,46),R0(9,20),R0(.5,.95),R0(-14,14))}
+  for(let i=0;i<9;i++){const x=R0(0,w);U.fold(x,h*.9,x+R0(-22,22),h*R0(.6,.78),R0(8,15),.75,R0(-8,8))} // стянуто поясом
+  U.wear(w*.02,h*.2,44,26,.7);U.wear(w*.52,h*.2,44,26,.7);U.wear(w*.75,h*.52,70,60,.4);U.shade(h,-h*.17,.85);U.shade(0,h*.12,.6);U.dirt(w*.5,h*.62,34,60,.5);U.dirt(0,h*.62,34,60,.5)},
+ skirt:U=>{const{w,h}=U;U.weave(8);U.seam(w*.02,0,w*.02,h);U.seam(w*.5,0,w*.5,h);U.seam(0,h*.86,w,h*.86);for(let i=0;i<20;i++){const x=i/20*w+R0(-10,10);U.fold(x,0,x+R0(-18,18),h*R0(.5,1),R0(9,18),R0(.45,.9),R0(-6,6))}U.shade(0,h*.3,.85);U.edge(h,-1,1.6);for(let i=0;i<9;i++)U.dirt(R0(0,w),h*R0(.85,1),R0(20,60),R0(8,20),.6)},
+ sleeve:U=>{const{w,h}=U;U.weave(4);U.noise(24,10,40,.07);U.seam(w*.5,0,w*.5,h);for(let i=0;i<13;i++){const e=i%3,x=R0(0,w),y=h*(e?R0(.72,.95):R0(.08,.28));U.fold(x,y,x+R0(60,130),y+R0(-16,16),R0(8,15),R0(.6,1),R0(-10,10))}U.wear(w*.2,h*.5,40,46,.45);U.shade(0,h*.14,.6);U.shade(h,-h*.14,.7)},
+ joint:U=>{const{w,h}=U;U.weave(4);for(let i=0;i<9;i++){const x=R0(0,w),y=h*R0(.2,.85);U.fold(x,y,x+R0(50,110),y+R0(-12,12),R0(8,15),R0(.5,.9),R0(-9,9))}U.wear(w*.75,h*.5,60,44,.8);U.wear(w*.25,h*.4,40,30,.4)},
+ pant:U=>{const{w,h}=U;U.weave(6);U.noise(50,16,60,.08);U.seam(0,0,0,h);U.seam(w*.5,0,w*.5,h,0);const ky=h*.60; // колено
+  for(let i=0;i<9;i++){const x=(i+R0(0,.7))/9*w,y=h*R0(.02,.2);U.fold(x,y,x+R0(18,50),y+R0(90,170),R0(12,20),R0(.45,.8),R0(-10,10))}
+  for(let i=0;i<13;i++){const x=w*R0(.35,.7),y=ky+R0(-30,34);U.fold(x,y,x+R0(60,130),y+R0(-14,14),R0(7,13),R0(.6,1),R0(-8,8))}
+  for(let i=0;i<16;i++){const x=R0(0,w),y=h*R0(.76,.95);U.fold(x,y,x+R0(50,120),y+R0(-14,14),R0(8,15),R0(.6,1),R0(-9,9))}
+  U.wear(w*.02,ky,64,58,.95);U.wear(w*.02,ky-10,30,24,.6);for(let i=0;i<26;i++){const x=R0(-40,40),y=ky+R0(-36,36);U.wr(d=>line(U.D.c,[x+d,y,x+d+4,y+1,x+d+8,y,x+d+R0(8,18),y+R0(-3,3)],'rgba(255,250,240,.4)',1))}
+  U.shade(h,-h*.1,.8);for(let i=0;i<8;i++)U.dirt(R0(0,w),h*R0(.8,1),R0(20,50),R0(14,34),.6)},
+ wrap:U=>{const{w,h}=U,n=9,H=h/n;for(let i=-1;i<=n;i++)for(let k=0;k<=24;k++){} // обмотка: витки с наклоном
+  U.weave(7,.8);for(let i=-2;i<=n+1;i++){const y=i*H;const p=[0,y,w*.3,y+H*.3,w*.7,y+H*.7,w,y+H];for(const[q,c,W,o]of[[U.D.h,'rgba(0,0,0,.8)',4,0],[U.D.h,'rgba(255,255,255,.55)',6,6],[U.D.c,'rgba(8,8,10,.6)',5,0],[U.D.c,'rgba(255,250,240,.32)',2.4,5],[U.D.a,'rgba(0,0,0,.5)',9,-2]])line(q,p.map((v,j)=>j%2?v+o:v),c,W);for(let j=0;j<14;j++){const u=R0(0,1),x=u*w,Y=y+u*H+4;line(U.D.c,[x,Y,x+2,Y+2,x+3,Y+4,x+R0(-3,5),Y+R0(3,8)],'rgba(255,250,240,.4)',.9)}}
+  U.shade(h,-h*.1,.6);U.shade(0,h*.08,.5);for(let i=0;i<10;i++)U.dirt(R0(0,w),h*R0(.7,1),R0(14,40),R0(10,26),.5)},
+ belt:U=>{const{w,h}=U;U.weave(12,.8);for(const v of[.14,.3,.5,.7,.86])U.seam(0,h*v,w,h*v,0);for(let i=0;i<14;i++){const x=R0(0,w);U.fold(x,h*R0(0,.3),x+R0(-26,26),h*R0(.7,1),R0(5,10),R0(.35,.7),R0(-6,6))}U.edge(1,1,2.2);U.edge(h-1,-1,2.2);U.shade(0,h*.16,.5);U.shade(h,-h*.16,.6);for(let i=0;i<9;i++)U.wear(R0(0,w),R0()<.5?h*.06:h*.94,R0(16,46),h*.1,.8);U.dirt(w*.25,h*.5,30,h,.4)},
+ band:U=>{const{w,h}=U;U.weave(5,.9);U.seam(0,h*.2,w,h*.2,0);U.seam(0,h*.8,w,h*.8,0);for(let i=0;i<8;i++){const x=R0(0,w);U.fold(x,0,x+R0(-20,20),h,R0(5,10),R0(.4,.8),R0(-6,6))}U.edge(1,1,1.6);U.edge(h-1,-1,1.6);U.shade(0,h*.2,.5);U.shade(h,-h*.2,.5);U.wear(w*.3,h*.1,40,h*.12,.7);U.wear(w*.8,h*.9,40,h*.12,.7)},
+ trim:U=>{const{w,h}=U;U.weave(10,.9);U.seam(0,h*.25,w,h*.25);U.seam(0,h*.75,w,h*.75);for(let i=0;i<4;i++){const x=R0(0,w);U.fold(x,h*.3,x+R0(30,70),h*.7,R0(5,8),.25)}for(let i=0;i<7;i++)U.wear(R0(0,w),h*.5,R0(14,40),h*.14,.55)},
+ skin:U=>{const{w,h,D}=U;U.noise(90,8,46,.05);for(let i=0;i<w*h/34;i++){const x=R0(0,w),y=R0(0,h);D.h.fillStyle=gr(R0()<.6?96:150,.32);D.h.fillRect(x,y,1.5,1.5);if(i%3===0){D.c.fillStyle=R0()<.6?'rgba(120,48,30,.13)':'rgba(255,236,214,.13)';D.c.fillRect(x,y,2,2)}}for(let i=0;i<26;i++){const x=R0(0,w),y=R0(0,h);U.wr(d=>spot(D.c,x+d,y,R0(12,40),R0(10,30),'196,72,44',.10));U.wr(d=>spot(D.r,x+d,y,R0(12,40),R0(10,30),'120,120,120',.35))}for(let i=0;i<14;i++){const x=R0(0,w),y=R0(0,h);line(D.h,[x,y,x+14,y+R0(-3,3),x+30,y+R0(-4,4),x+R0(36,60),y+R0(-6,6)],gr(70,.35),1.3)}},
+ hair:U=>{const{w,h,D}=U;D.c.fillStyle=gr(120);D.c.fillRect(0,0,w,h);for(let i=0;i<w*3.2;i++){const x=R0(0,w),d=R0(-8,8),y=R0(-h*.2,h*.7),L=R0(h*.3,h*1.1),v=RI(50,250),W=R0(.8,2.6);U.wr(o=>{const p=[x+o,y,x+o+d,y+L*.3,x+o-d*.6,y+L*.7,x+o+d*.4,y+L];line(D.c,p,gr(v,.34),W);line(D.h,p,gr(v>150?225:30,.42),W);line(D.r,p,gr(v>150?120:225,.4),W)})}for(let i=0;i<14;i++){const x=R0(0,w);U.fold(x,0,x+R0(-20,20),h,R0(4,9),.6,R0(-10,10))}},
+ sole:U=>{const{w,h,D}=U;for(let y=0;y<h;y+=h/14){line(D.h,[0,y,w*.3,y+4,w*.7,y-4,w,y],gr(0,.8),4);line(D.c,[0,y,w*.3,y+4,w*.7,y-4,w,y],'rgba(0,0,0,.6)',3)}for(let i=0;i<30;i++)U.wear(R0(0,w),R0(0,h),R0(8,30),R0(6,20),.5);U.noise(40,8,30,.16)},
+ shoe:U=>{const{w,h}=U;U.weave(6);U.seam(0,h*.62,w,h*.62);U.seam(w*.5,0,w*.5,h*.62,0);for(let i=0;i<9;i++){const x=R0(0,w),y=h*R0(.3,.6);U.fold(x,y,x+R0(30,70),y+R0(-8,8),R0(6,11),.7)}for(let i=0;i<9;i++)U.wear(R0(0,w),h*R0(.6,.8),R0(14,34),R0(8,18),.5);U.shade(h,-h*.3,.7);for(let i=0;i<8;i++)U.dirt(R0(0,w),h*R0(.7,.9),R0(16,40),R0(10,20),.7)},
+ // оплётка рукояти: ромбы шнура поверх кожи ската
+ ito:U=>{const{w,h,D}=U,H=w*.86;D.c.fillStyle=gr(214);D.c.fillRect(0,0,w,h);for(let i=0;i<w*h/26;i++){const x=R0(0,w),y=R0(0,h);spot(D.h,x,y,2.6,2.6,'255,255,255',.7);spot(D.c,x,y,2.4,2.4,'255,255,255',.4)}
+  for(let y=-H;y<h+H;y+=H)for(const s of[1,-1])for(const o of[0,w/2]){const p=(e)=>[-w*.25+o,y+(s>0?0:H)+e,0,0,0,0,w*1.25+o,y+(s>0?H*1.5:-H*.5)+e].map((v,i,a)=>i===2?a[0]:i===3?a[1]:i===4?a[6]:i===5?a[7]:v);line(D.a,p(3),'rgba(0,0,0,.5)',w*.32);line(D.h,p(0),gr(20,.9),w*.30);line(D.h,p(0),gr(210,1),w*.22);line(D.c,p(0),'rgba(18,18,22,1)',w*.27);line(D.r,p(0),gr(232),w*.27);for(const e of[-w*.07,0,w*.07]){line(D.h,p(e),gr(120,.8),1.6);line(D.c,p(e),'rgba(90,90,100,.55)',1.2)}}
+  for(let i=0;i<9;i++)U.wear(R0(0,w),R0(0,h),w*.3,w*.4,.35);U.shade(0,h*.03,.7);U.shade(h,-h*.03,.7)},
+ metal:U=>{const{w,h,D}=U;U.noise(50,10,50,.12);for(let i=0;i<170;i++){const x=R0(0,w),y=R0(0,h),L=R0(10,70),a=R0(-.25,.25),p=[x,y,x+L*.3,y+a*L*.3,x+L*.7,y+a*L*.7,x+L,y+a*L];line(D.c,p,R0()<.6?'rgba(255,255,255,.2)':'rgba(0,0,0,.22)',R0(.6,1.5));line(D.r,p,gr(R0()<.6?170:60,.35),R0(.7,1.8));if(i%3===0)line(D.h,p,gr(60,.5),1.2)}for(let i=0;i<16;i++){const x=R0(0,w),y=R0(0,h),m=R0(3,11);U.wr(d=>{spot(D.h,x+d,y,m,m,'20,20,20',.7);spot(D.c,x+d,y,m*1.1,m*1.1,'0,0,0',.35)})}for(const y of[0,h]){const s=y?-1:1;U.D.c.fillStyle='rgba(255,255,255,.5)';U.D.c.fillRect(0,y?h-5:0,w,5);U.D.r.fillStyle=gr(50,.7);U.D.r.fillRect(0,y?h-5:0,w,5);U.shade(y+s*6,s*h*.12,.45)}}
+};
+const Z=(k)=>{const S={torso:[512,512,{n:3}],skirt:[512,256,{n:3}],pant:[512,512,{n:3.2}],sleeve:[256,256,{n:3}],joint:[256,128,{n:2.6}],wrap:[256,256,{n:2,base:186}],belt:[512,96,{n:2,base:190}],band:[256,64,{n:1.8,base:196}],trim:[512,64,{n:1.8,base:190}],skin:[256,256,{n:.9,ro:176,base:214}],hair:[256,256,{n:2.4,ro:150}],sole:[128,128,{n:2}],shoe:[256,128,{n:1.8}],ito:[64,768,{n:2.6,ro:120}],metal:[256,128,{n:1,ro:92,base:200}]}[k];return zone(k,S[0],S[1],ZD[k],S[2])};
+// клинок: линия закалки, дол, полированная кромка и царапины; рисунок повторяет изгиб клинка
+const bladeZone=(L,wd,cv)=>{const x0=-cv*1.05-wd*.65,x1=wd*.65,W=x1-x0,key='blade'+wd+cv;const z=zone(key,96,768,U=>{const{w,h,D}=U,X=(u,o)=>(-cv*u*u+o*wd-x0)/W*w,Y=u=>h-u*h,path=(q,o,st,lw,wob=0)=>{q.strokeStyle=st;q.lineWidth=lw;q.beginPath();for(let i=0;i<=60;i++){const u=i/60;q[i?'lineTo':'moveTo'](X(u,o)+wob*Math.sin(u*46+Math.sin(u*17)*2)*w/96,Y(u))}q.stroke()},px=wd/W*w;
+  for(let i=0;i<150;i++){const x=R0(0,w),y=R0(0,h),l=R0(30,150);line(D.c,[x,y,x,y+l*.3,x,y+l*.7,x,y+l],R0()<.5?'rgba(255,255,255,.10)':'rgba(0,0,0,.10)',R0(.6,2))}
+  path(D.c,.31,'rgba(244,248,255,.62)',px*.42,3);path(D.r,.31,gr(150,.75),px*.42,3);path(D.c,.14,'rgba(255,255,255,.85)',1.6,3.4);path(D.c,.5,'rgba(255,255,255,1)',px*.14);path(D.r,.5,gr(28),px*.14);path(D.h,.5,gr(235),px*.1); // кромка
+  path(D.h,-.22,gr(10,.9),px*.16);path(D.c,-.22,'rgba(20,24,34,.55)',px*.15);path(D.c,-.34,'rgba(255,255,255,.4)',1.4);path(D.a,-.22,'rgba(0,0,0,.45)',px*.2);
+  for(let i=0;i<34;i++){const u=R0(.05,.98),o=R0(-.4,.45),x=X(u,o),y=Y(u),a=R0(-.7,.7),l=R0(6,22);line(D.c,[x,y,x+2,y+a,x+4,y+a,x+l*.5,y+l*a],'rgba(255,255,255,.5)',.8);line(D.r,[x,y,x+2,y+a,x+4,y+a,x+l*.5,y+l*a],gr(210,.7),1.2)}
+  for(let i=0;i<7;i++){const u=R0(.15,.95);spot(D.h,X(u,.52),Y(u),3,4,'0,0,0',.9);spot(D.c,X(u,.5),Y(u),3,4,'30,30,36',.6)}U.shade(h,-h*.03,.6)},{n:1.4,ro:84,base:170});return{z,W,x0,L}};
+function dress(f){if(!TEXZ)return;const to=f.torso.children,c=(m,z,o)=>zmat(m,Z(z),o),memo=new Map(),once=(m,z,o)=>{const k=m.uuid+z+JSON.stringify(o||0);if(!memo.has(k))memo.set(k,c(m,z,o));return memo.get(k)},{G,A,Tm}=f.mats,S=to[6].material;f.mats.f=f;
+ f.hips.children[0].material=once(G,'joint',{k:2.8,su:2.6,sv:1.3});to[0].material=once(G,'torso',{k:2.8,su:2.7,sv:1.5});to[1].material=once(G,'skirt',{k:2.8,su:3,sv:.5});to[2].material=once(A,'belt',{k:1.5});to[3].material=once(A,'band',{k:1.5});to[4].material=to[5].material=once(Tm,'trim',{k:1.5,su:.4,sv:1});to[6].material=once(S,'skin',{k:1.26});
+ for(const a of f.arm){a.u.material=once(G,'sleeve',{k:2.8,sv:2.5});a.f.material=once(S,'skin',{sv:2.5,k:1.26});a.w.material=once(A,'band',{k:1.5,sv:.5});a.j.material=once(G,'joint',{k:2.8,su:1,sv:.5});a.s.material=once(G,'joint',{k:2.8,su:1.3,sv:.7});a.d.material=once(S,'skin',{k:1.26,su:.5,sv:.5})}
+ for(const l of f.leg){l.w.material=a_(l.w.material)}function a_(m){return m===A?once(A,'band',{k:1.5}):m}
+ f.head.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(m===S)o.material=once(S,'skin',{k:1.26,su:.5,sv:.5});else if(m===A){const g=o.geometry,u=g.attributes.uv,n=g.attributes.position.count;if(n===260){for(let i=0;i<n;i++)u.setXY(i,(i>>2)/64*3,(i&3)/3);u.needsUpdate=true}o.material=once(A,'band',{k:1.5})}else if(m.userData.rk===.35)o.material=once(m,'joint',{k:2,su:.5,sv:.5});else if(m.isMeshStandardMaterial&&m.userData.rk===.5){o.material=once(m,'hair',{k:1.9,su:.5});if(o.userData.edge){const h=zmat(m,Z('hair'),{k:1.9,su:.25,sv:.8});h.alphaMap=hairMask();h.alphaTest=.5;o.material=h}}});
+ // концы повязок и пояса: бахрома по маске вместо ровного среза
+ const fr_=ribMask();for(const r of f.rib){const n=r.n,u=new Float32Array(n*4);for(let i=0;i<n;i++){u.set([0,1-i/(n-1),1,1-i/(n-1)],i*4)}r.g.setAttribute('uv',new THREE.BufferAttribute(u,2));if(!f.ribM){const m=f.ribM=zmat(r.m.material,Z('band'),{k:1.5});m.map.rotation=m.normalMap.rotation=m.roughnessMap.rotation=Math.PI/2;m.fog=false;m.alphaMap=fr_;m.alphaTest=.45;m.shadowSide=THREE.DoubleSide}r.m.material=f.ribM}
+ for(const o of f.staff.children)if(o.material===A)o.material=once(A,'wrap',{k:1.5})}
+// край волос: пряди разной длины вместо ровной границы
+let HMASK;const hairMask=()=>{if(HMASK)return HMASK;const e=document.createElement('canvas');e.width=1024;e.height=128;const x=e.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,128);x.fillStyle='#fff';x.fillRect(0,0,1024,56);for(let i=0;i<260;i++){const X=i/260*1024+R0(-2,2),L=R0(4,26),W=R0(3,7),t=R0(-5,5);x.beginPath();x.moveTo(X-W,54);x.quadraticCurveTo(X-W*.3,54+L*.6,X+t,56+L);x.quadraticCurveTo(X+W*.8,54+L*.5,X+W,54);x.fill()}HMASK=mk(e);HMASK.wrapT=THREE.ClampToEdgeWrapping;HMASK.channel=1;return HMASK};
+let RMASK;const ribMask=()=>{if(RMASK)return RMASK;const e=document.createElement('canvas');e.width=64;e.height=256;const x=e.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,256);x.fillStyle='#000';for(let i=0;i<26;i++){const X=i/26*64,L=R0(4,34);x.beginPath();x.moveTo(X,257);x.lineTo(X+1.4,256-L);x.lineTo(X+R0(1.6,3),257);x.fill()}for(let i=0;i<24;i++){const y=R0(0,256),s=R0()<.5;x.fillRect(s?0:62,y,2,R0(2,8))}return RMASK=mk(e)};
+// ноги с обмоткой: детали приходят отдельно, развёртка у штанины и обмотки по высоте
+function dressLegs(L,f){if(!TEXZ)return L;const M_=new Map(),G=f.mats.G,Tm=f.mats.Tm,HY=TH+SH;for(const o of L){const m=o.material;if(!M_.has(m)){const vc=m.vertexColors,y1=(SH-.17)*3.2,y0=(HY-.01)*3.2,k=m===G?zmat(m,Z('pant'),{k:2.5,su:1.6,sv:y0-y1,ov:-y1/(y0-y1)}):m===Tm?zmat(m,Z('band'),{k:1.5,su:.33,sv:.12}):m.userData.rk===.6?zmat(m,Z('wrap'),{k:2.3,su:1.6,sv:(SH-.1+.012)*3.2,ov:.012/(SH-.1+.012)}):m.userData.rk===.5?zmat(m,Z('shoe'),{k:1.9}):m.userData.rk===.3?zmat(m,Z('sole'),{k:1.6}):m;k.vertexColors=vc;M_.set(m,k)}o.material=M_.get(m)}return L}
 const F=[];[KL,KR].forEach((k,i)=>{const nj=i!==NI,q=D3K.K[k]||D3K.K[D3K.MIX[k][0]],c=new THREE.Color(Q.get(i?'rc':'lc')?'#'+Q.get(i?'rc':'lc'):q.col),a=c.clone().lerp(new THREE.Color(0x200c0a),.12).getHex(),f=nj?new Fighter(i?-1:1,0x35343c,c.clone().multiplyScalar(.62).getHex(),a,0x17151a,0xc98f68,1):new Fighter(i?-1:1,0xf0ece2,0x2b5fb8,0x1f66d6,0x3a2418,0xe8b48c,0);
  f.nj=nj;f.kid=k;f.col=c.getHex();f.weap=nj?q.w||(D3K.MIX[k]?'katana':''):'';f.big=+(Q.get(i?'rs':'ls')||q.sz||1);F.push(f);if(nj&&!f.weap){f.fists=1;f.staff.visible=false;f.pose=copy(FG)}});
-for(const f of F)if(f.nj)bakeAO(f);
+for(const f of F)if(f.nj){dress(f);bakeAO(f)}
 /* ───────── Контур бойцов и выборочное свечение.
  Слои: 1 вспышки ударов, 2 бойцы (светится только контур), 3 всё, что их заслоняет */
 const RIM={sat:{value:1},max:{value:99},lift:{value:0},dir:{value:V(.5,.6,-.4).normalize()},col:{value:new THREE.Color(0x7fa6ff)}};
@@ -1284,7 +1383,7 @@ let slowN=0,pr=Math.min(devicePixelRatio,2);const pace=ms=>{slowN=ms>27&&ms<200?
 /* ───────── Модель из файла поверх того же рига.
  Позы, IK, палка и стопы считаются как раньше; кости модели повторяют их каждый кадр */
 const frameM=(o,dir,ref,M4)=>{const x=dir.clone().normalize(),z=x.clone().cross(ref).normalize(),y=z.clone().cross(x);return M4.makeBasis(x,y,z).setPosition(o)};
-if(GFX_CFG.legs)for(const f of F)if(f.nj)for(const o of rivalLegs(f,f.mats)){o.layers.enable(2);rimmed(o.material,f,0,o.material.userData.rk||1)}
+if(GFX_CFG.legs)for(const f of F)if(f.nj)for(const o of dressLegs(rivalLegs(f,f.mats),f)){o.layers.enable(2);rimmed(o.material,f,0,o.material.userData.rk||1)}
 /* Ориентация кисти: ось древка в ладони, запястье не дальше предела; свободная кисть идёт за предплечьем */
 const gripFrame=()=>{const pp=[V(0,-1,0),V(0,-1,0)],gd=V(),gf=V(),fa=[V(0,1,0),V(0,1,0)],sg=[1,1],dd=V(),WR=.85;
  return(i,h,fore,d0,w,tq,M)=>{gf.copy(fore).normalize();let d=d0;if(w<.999){fa[i].set(.45,.85,i?-.25:.25).applyQuaternion(tq);fa[i].addScaledVector(gf,-fa[i].dot(gf)).normalize();if(w>.9)sg[i]=fa[i].dot(d0)<0?-1:1;d=dd.copy(fa[i]).multiplyScalar(w<.6?1:sg[i]).lerp(d0,EASE.io(clamp((w-.6)/.4,0,1)));if(d.lengthSq()<1e-3)d.copy(fa[i]);d.normalize()}
@@ -1397,8 +1496,9 @@ const LOADED=new Promise(ok=>{const fin=()=>{window.HERO_MODEL=null;ok()},js=(u,
 const HOT=(r,g,b)=>new THREE.Color().setRGB(r,g,b);
 const MAGIC={space:{light:new THREE.Color(0x6f96ff),glow:HOT(.35,.6,2),trail:HOT(.75,1.05,2.4),ring:0xbcd2ff},sky:{light:new THREE.Color(0x9fe0ff),glow:HOT(.5,1.15,1.7),trail:HOT(.9,1.7,2.2),ring:0xc8f0ff},gravity:{light:new THREE.Color(0xa07cff),glow:HOT(.9,.5,2),trail:HOT(1,.7,2),ring:0xc9b0ff},fire:{light:new THREE.Color(0xff7426),glow:HOT(2.1,.62,.1),trail:HOT(2.4,.8,.16),ring:0xffb066},
  lightning:{light:new THREE.Color(0x93b6ff),glow:HOT(.55,.95,2.3),trail:HOT(.8,1.25,2.6),ring:0xcfe0ff}};
+if(GFX_CFG.presets[Q.get('gq')])GFX_CFG.quality=Q.get('gq'); // «Качество» из настроек игры: gq=low при эконом-режиме
 const phone=matchMedia('(pointer:coarse)').matches;let Qname='',QP=GFX_CFG.presets.high;
-const setQ=n=>{Qname=n;QP=GFX_CFG.presets[n];sceneQ(n==='high')};setQ(GFX_CFG.quality==='auto'?'high':GFX_CFG.quality);
+const setQ=n=>{Qname=n;QP=GFX_CFG.presets[n];sceneQ(n==='high');setTex(n)};setQ(GFX_CFG.quality==='auto'?'high':GFX_CFG.quality);
 const glowy=o=>{o.frustumCulled=false;o.layers.enable(1);sc.add(o);return o};
 const mLight=LIT(new THREE.PointLight(0xffffff,0,7,1.25));
 // искры: один пул точек
@@ -2005,13 +2105,13 @@ function gxImpact(a,d,m,pt,k,n){const z=a.gx,cs=csOf(m.gc),S=a.side,hv=m.heavy;i
  for(let i=0;i<n*(hv?1.1:.7);i++){const q=fr(0,6.28),v=fr(.6,hv?4.6:3.2);emit(mv1.set(pt.x+Math.cos(q)*.12,pt.y+fr(-.2,.25),pt.z+Math.sin(q)*.12),Math.cos(q)*v+S*fr(0,1.6),fr(-.6,3),Math.sin(q)*v,fr(.2,.65),fr(.009,.028),pick(cs),i%3?3:-1)}
  if(hv&&k>.4){groundWave(d.x,.9*k,1.8);const b=a.bz;b.t=0;b.el='gx';b.k=.75*k;b.x=d.x;for(const o of[b.r1,b.r2,b.cr])o.material.uniforms.c.value.copy(MAGIC[m.element].glow);b.cr.material.uniforms.sd.value=(seed%50)*1.7;if(k>.9&&!calm){shake=Math.max(shake,.75*JC.shake);if(flashGap<=0){flashE=.5;flashGap=.7}}}}
 /* Оружие вместо палки: рукоять под хват двумя руками, рабочая часть с дальнего конца */
-function weapon(f,w,c){if(!w||w==='staff')return;for(const o of f.staff.children)o.visible=false;const G=new THREE.Group(),st=M(0xc9d2de,.24,{metalness:.95,envMap:ENV,envMapIntensity:1.5}),dk=M(0x1d1c22,.7),ac=M(c,.5,{metalness:.4,envMap:ENV}),gd=M(0xc89a4a,.35,{metalness:.9,envMap:ENV}),eg=new THREE.MeshBasicMaterial({color:HX(c,.5),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});f.steel=true;f.wm=eg;f.gMax={katana:.23,sabre:.23,jitte:.23,club:.16,glaive:.37,trident:.47}[w];
+function weapon(f,w,c){if(!w||w==='staff')return;for(const o of f.staff.children)o.visible=false;const G=new THREE.Group(),st=M(0xc9d2de,.24,{metalness:.95,envMap:ENV,envMapIntensity:1.5}),dk=M(0x1d1c22,.7),ac=M(c,.5,{metalness:.4,envMap:ENV}),gd=M(0xc89a4a,.35,{metalness:.9,envMap:ENV}),ZT=TEXZ&&f.nj,eg=new THREE.MeshBasicMaterial({color:HX(c,.5),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});if(ZT){dk.color.set(c).lerp(new THREE.Color(0xffffff),.25).multiplyScalar(.8);zmat(dk,Z('ito'),{own:1,k:1});zmat(gd,Z('metal'),{own:1,k:1.25})}f.steel=true;f.wm=eg;f.gMax={katana:.23,sabre:.23,jitte:.23,club:.16,glaive:.37,trident:.47}[w];
  const wrapH=(a,b,r,m)=>{add(G,cyl(r,r,b-a,12),m||dk,0,(a+b)/2,0);const n=Math.floor((b-a)/.09);for(let i=0;i<n;i++){const t=add(G,new THREE.TorusGeometry(r*1.04,.0045,5,14),ac,0,a+.05+i*.09,0);t.rotation.x=Math.PI/2+.3*(i%2?1:-1)}};
- const blade=(y0,L,wd,cv)=>{const s=new THREE.Shape(),n=14;for(let i=0;i<=n;i++){const u=i/n,x=-cv*u*u;i?s.lineTo(x-wd*.5*(1-.1*u),y0+L*u):s.moveTo(-wd*.5,y0)}s.lineTo(-cv*1.05+wd*.35,y0+L*.93);for(let i=n-1;i>=0;i--){const u=i/n*.92,x=-cv*u*u;s.lineTo(x+wd*.5,y0+L*u)}s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:.007,bevelEnabled:true,bevelThickness:.004,bevelSize:.006,bevelSegments:1});g.translate(0,0,-.0035);add(G,g,st);const e=add(G,new THREE.ShapeGeometry(s),eg,0,0,0,0);e.scale.set(1.12,1.01,1);e.layers.enable(1)};
+ const blade=(y0,L,wd,cv)=>{const s=new THREE.Shape(),n=14;for(let i=0;i<=n;i++){const u=i/n,x=-cv*u*u;i?s.lineTo(x-wd*.5*(1-.1*u),y0+L*u):s.moveTo(-wd*.5,y0)}s.lineTo(-cv*1.05+wd*.35,y0+L*.93);for(let i=n-1;i>=0;i--){const u=i/n*.92,x=-cv*u*u;s.lineTo(x+wd*.5,y0+L*u)}s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:.007,bevelEnabled:true,bevelThickness:.004,bevelSize:.006,bevelSegments:1});g.translate(0,0,-.0035);if(ZT){const q=bladeZone(L,wd,cv);zmat(st,q.z,{own:1,k:1.3,su:q.W,sv:L,ou:-q.x0/q.W,ov:-y0/L})}add(G,g,st);const e=add(G,new THREE.ShapeGeometry(s),eg,0,0,0,0);e.scale.set(1.12,1.01,1);e.layers.enable(1)};
  if(w==='katana'||w==='sabre'){wrapH(-.62,.3,.0195);add(G,cyl(.026,.026,.03,10),gd,0,-.63,0);const t=add(G,cyl(w==='sabre'?.055:.062,w==='sabre'?.055:.062,.016,w==='sabre'?6:18),gd,0,.31,0);t.scale.z=.75;blade(.32,.8,w==='sabre'?.06:.046,w==='sabre'?.1:.055)}
  else if(w==='glaive'){wrapH(-.95,.45,.021,M(0x5a3a24,.7));add(G,cyl(.034,.03,.08,10),gd,0,.47,0);blade(.5,.62,.12,.14)}
- else if(w==='jitte'){const g=M(0x99a3ae,.35,{metalness:.9,envMap:ENV,envMapIntensity:1.3});wrapH(-.7,.3,.022);add(G,cyl(.021,.025,.72,12),g,0,.66,0);add(G,cyl(.03,.03,.04,12),gd,0,.31,0);const h=add(G,cyl(.012,.014,.2,8),g,.07,.44,0);add(G,cyl(.012,.012,.08,8),g,.035,.345,0).rotation.z=-Math.PI/2}
- else if(w==='club'){const g=M(0x3a332f,.6,{metalness:.55,envMap:ENV});wrapH(-.75,.24,.025);add(G,cyl(.1,.055,.86,10),g,0,.66,0);for(let i=0;i<5;i++)for(let j=0;j<6;j++){const a=j/6*TAU+(i%2)*.52,r=.062+.045*(i/5);const q=add(G,new THREE.ConeGeometry(.018,.05,6),st,Math.cos(a)*r,.36+i*.15,Math.sin(a)*r);q.quaternion.setFromUnitVectors(UP,d1.set(Math.cos(a),0,Math.sin(a)))}add(G,cyl(.104,.104,.03,10),gd,0,1.08,0)}
+ else if(w==='jitte'){const g=M(0x99a3ae,.35,{metalness:.9,envMap:ENV,envMapIntensity:1.3});if(ZT)zmat(g,Z('metal'),{own:1,k:1.25});wrapH(-.7,.3,.022);add(G,cyl(.021,.025,.72,12),g,0,.66,0);add(G,cyl(.03,.03,.04,12),gd,0,.31,0);const h=add(G,cyl(.012,.014,.2,8),g,.07,.44,0);add(G,cyl(.012,.012,.08,8),g,.035,.345,0).rotation.z=-Math.PI/2}
+ else if(w==='club'){const g=M(0x3a332f,.6,{metalness:.55,envMap:ENV});if(ZT)zmat(g,Z('metal'),{own:1,k:1.25});wrapH(-.75,.24,.025);add(G,cyl(.1,.055,.86,10),g,0,.66,0);for(let i=0;i<5;i++)for(let j=0;j<6;j++){const a=j/6*TAU+(i%2)*.52,r=.062+.045*(i/5);const q=add(G,new THREE.ConeGeometry(.018,.05,6),st,Math.cos(a)*r,.36+i*.15,Math.sin(a)*r);q.quaternion.setFromUnitVectors(UP,d1.set(Math.cos(a),0,Math.sin(a)))}add(G,cyl(.104,.104,.03,10),gd,0,1.08,0)}
  else if(w==='trident'){wrapH(-.95,.55,.02,M(0x8a6a34,.4,{metalness:.8,envMap:ENV}));add(G,cyl(.016,.016,.3,8),gd,0,.62,0).rotation.z=Math.PI/2;for(const x of[-.14,0,.14])add(G,new THREE.ConeGeometry(.026,x?.32:.44,8),gd,x,x?.79:.85,0)}
  G.traverse(o=>{if(o.isMesh&&!o.layers.isEnabled(1))o.layers.enable(3)});f.staff.add(G)}
 const kitR=seedOf(KL+KR);for(const f of F){if(f.weap)weapon(f,f.weap,f.col);if(f.nj&&f.kid!=='fire'){f.tc=lum(f.col).lerp(new THREE.Color(1,1,1),.3).multiplyScalar(1.25)}f.kitm=kitMoves(f.kid,kitR);if(f===F[0]&&Q.get('lx'))for(const k of Q.get('lx').split(','))if(D3K.K[k]&&k!=='fire'&&k!=='orange')f.kitm=[...f.kitm,...kitMoves(k,kitR)];for(const k of f.kitm){const m=MOVES[k];if(m.blink&&!m.tp){m.tp=[[m.hit-.2,2.6],[m.hit+.2,null]];m.ranged=1;m.reach=9}}}
