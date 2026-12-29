@@ -11,6 +11,9 @@ export const DC={
   dmg:{side:3.2,end:6},    // урон одного ядра (умножается на мощность корабля)
   pace:.4,                // общий множитель урона: меньше — бой длиннее
   zone:{bow:.85,mid:1,stern:1.5}, // множитель по месту попадания
+  // насколько поднять корабль над водой, чтобы волна не ходила по палубе (палубы у моделей на разной высоте)
+  lift:{base:.8,raid:.6,shark:.5,renn:.35,neo:.9,donat:1.15,destr:.75,love:1.35,king:.8,wave:.75,hunt:.35,dozor:.55},
+  crest:.45,               // и какую долю гребня волны под корпусом добавлять к высоте
   laser:30,lzCd:3,         // урон лазера, пауза между лазерами
   assist:.85,              // сколько упреждения берёт на себя прицел (1 — всё)
   aim:{yaw:16,pit:3.2,back:1.6}, // насколько можно сместить прицел, градусы; через сколько секунд он возвращается
@@ -59,14 +62,17 @@ export function duel(C){
   C.loadModel(eShip).then(M=>{if(!M){fail();return}
     const g=new T.Group(),mdl=M.wrap.clone(true);mdl.position.y=M.off;g.add(mdl);sc.add(g);
     const e={g,x:9,z:DC.start,h:Math.PI+.55,vx:0,vz:0,sp:0,om:0,hw:M.hw,L:CFG.enemyLen,hp:F0.hp,max:F0.hp,rl:[AI.wait,AI.wait,AI.wait,AI.wait],gun:{m:1,a:[0,0,0,0],p:[4,4,4,4]},
-      kmh:F0.kmh,pow:F0.pow,dk:F0.dk,v:(DC.v[0]+F0.dod*DC.v[1])*AI.v,turn:(DC.turn[0]+F0.dod*DC.turn[1])*AI.turn,ai:AI,orb:Math.random()<.5?1:-1,orbT:6};
+      key:eShip,kmh:F0.kmh,pow:F0.pow,dk:F0.dk,v:(DC.v[0]+F0.dod*DC.v[1])*AI.v,turn:(DC.turn[0]+F0.dod*DC.turn[1])*AI.turn,ai:AI,orb:Math.random()<.5?1:-1,orbT:6};
     e.sph=()=>[-.32,0,.32].map(k=>({c:e.g.localToWorld(new T.Vector3(0,2,e.L*k)),r:e.L*.2}));
     e.hit=(d,p)=>{if(state!=='fight')return;const z=zoneOf(e,p),q=d*z.k;e.hp=Math.max(0,e.hp-q);C.boom(p,2.6,'hit',new T.Vector3(p.x-e.x,1.5,p.z-e.z));const K=C.kick(e,p,e.h,1.3);e.kr=(e.kr||0)-K.r;e.kp=(e.kp||0)-K.p;num('−'+Math.max(1,Math.round(q))+(z.n?' '+z.n:''),p,z.n?'#ffd27a':'#fff');if(e.hp<=0)finish(true)};
     e.center=o=>o.set(e.x,2,e.z);foe=e;EN.push(e);TG.push(e);place(e,0);state='brief';brief()});
   function fail(){try{parent.postMessage({gl:'duel2-fail'},'*')}catch(e){}}
   const zoneOf=(o,p)=>{const f=((p.x-o.x)*Math.sin(o.h)+(p.z-o.z)*Math.cos(o.h))/(o.L||CFG.shipLen);return f<-.27?{k:DC.zone.stern,n:'корма'}:f>.3?{k:DC.zone.bow}:{k:DC.zone.mid}};
+  // высота корабля: средняя вода + посадка + часть гребня
+  function ride(o,k){if(!C.sea)return DC.lift[k]||.5;const fx=Math.sin(o.h),fz=Math.cos(o.h),L=CFG.shipLen,H=(p,q)=>C.sea.height(o.x+fx*p+fz*q,o.z+fz*p-fx*q);let s=0,t=-9;for(const[p,q]of[[0,0],[L*.3,0],[-L*.3,0],[0,L*.13],[0,-L*.13],[L*.18,L*.1],[L*.18,-L*.1],[-L*.18,L*.1],[-L*.18,-L*.1]]){const h=H(p,q);s+=h/9;t=Math.max(t,h)}
+    const want=(DC.lift[k]||.5)+(t-s)*DC.crest;o._lf=o._lf==null?want:o._lf+(want-o._lf)*.12;return o._lf}
   function place(e,dt){const r=C.sea?C.rideWave(e,e.x,e.z,e.h,e.L,dt):null;const q=Math.exp(-dt*3.2);e.kr=(e.kr||0)*q;e.kp=(e.kp||0)*q;
-    e.g.position.set(e.x,(r?r.y:C.waveH(e.x,e.z)*.8)-esink*7,e.z);e.g.rotation.set(e.kp+(r?r.p:0)-esink*.5,e.h,-e.om*.2+e.kr+(r?r.r:0)+(1-e.hp/e.max)*.09+esink*.7,'YXZ');e.g.updateMatrixWorld(true)}
+    e.g.position.set(e.x,(r?r.y:C.waveH(e.x,e.z)*.8)+ride(e,e.key)-esink*7,e.z);e.g.rotation.set(e.kp+(r?r.p:0)-esink*.5,e.h,-e.om*.2+e.kr+(r?r.r:0)+(1-e.hp/e.max)*.09+esink*.7,'YXZ');e.g.updateMatrixWorld(true)}
 
   /* ── пушки ── */
   const vb=o=>DC.ball[0]+o.kmh*DC.ball[1],pos=o=>o.ship?ship:o;
@@ -84,7 +90,9 @@ export function duel(C){
     if(SIDE(i))[-1,0,1].forEach((k,j)=>Qf.push({t:tNow+j*.07,f:()=>shot(o,i,k,yaw+E+(Math.random()-.5)*.012,pit+P)}));else shot(o,i,0,yaw+E,pit+P);
     o.rl[i]=(SIDE(i)?DC.cd.side:DC.cd.end)*(o.ai?o.ai.rl*(1+Math.random()*.2):1);
     const s=pos(o),K=SIDE(i)?.05:.02;if(o.ship)ship.roll+=(i===0?1:i===2?-1:0)*K;else o.kr=(o.kr||0)+(i===0?1:i===2?-1:0)*K}
-  function laser(yaw){const o=muzzle(me,m,0),d=dirOf(yaw,Math.atan2(2.2-o.y,Math.hypot(foe.x-o.x,foe.z-o.z))),len=C.rayCut(o,d,260);let tb=-1;foe.sph().forEach(sp=>{const t=C.rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});G.stat.shots++;
+  // лазер стоит на носу: бьёт, только когда соперник впереди; иначе карта не тратится
+  const lzYaw=()=>solve(me,foe,0).yaw+offA*D2R,lzSee=()=>!!foe&&Math.abs(need(me,1,lzYaw()))<=LIM[1];
+  function laser(yaw){const o=muzzle(me,1,0),d=dirOf(yaw,Math.atan2(2+foe.g.position.y-o.y,Math.hypot(foe.x-o.x,foe.z-o.z))),len=C.rayCut(o,d,260);let tb=-1;foe.sph().forEach(sp=>{const t=C.rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});G.stat.shots++;
     const lf=C.laserFx(o,d,tb>=0?tb:len,'p');if(lf){sc.add(lf.m);FX.push({m:lf.m,t:0,d:.5,k:'lz',lz:lf.upd,cl:()=>lf.mats.forEach(x=>x.dispose())})}C.boom(o.clone().addScaledVector(d,1.5),1.6,'muzzle',d);C.snd('sfx_laser.mp3',.6);
     if(tb>=0){foe.hit(DC.laser*pm(me.pow)*.8*PK,o.clone().addScaledVector(d,tb));G.stat.hits++}}
 
@@ -131,7 +139,7 @@ export function duel(C){
     if(!me.ai){if(IN.ax||IN.ay||TS.dx||TS.dy)idle=0;else idle+=dt;offA=clamp(offA-IN.ax*26*dt-TS.dx*.075,-DC.aim.yaw,DC.aim.yaw);offP=clamp(offP+IN.ay*4.5*dt-TS.dy*.014,-DC.aim.pit,DC.aim.pit);TS.dx=TS.dy=0;if(idle>DC.aim.back){const k=Math.exp(-dt*3);offA*=k;offP*=k}
       aimS=solve(me,foe,DC.assist);const yaw=aimS.yaw+offA*D2R,pit=Math.max(-.06,aimS.pit+offP*D2R),i=pick(me,yaw,m);if(i>=0)m=i;aimS.fy=yaw;aimS.fp=pit;
       if(IN.fire&&me.rl[m]<=0&&i>=0)volley(me,m,yaw,pit,.5);
-      if(IN.laser&&!lzHeld&&LZN>0&&lzT<=0){LZN--;lzT=DC.lzCd;laser(solve(me,foe,0).yaw+offA*D2R)}lzHeld=IN.laser}
+      if(IN.laser&&!lzHeld&&LZN>0&&lzT<=0){if(lzSee()){LZN--;lzT=DC.lzCd;wT=0;laser(lzYaw())}else say('Лазер на носу: развернитесь к врагу носом')}lzHeld=IN.laser}
   }
   /* ── шаг соперника и боя: вместо updEnemies ── */
   function rival(dt){G.flash=Math.max(0,G.flash-dt*2.2);if(!foe)return;
@@ -167,13 +175,14 @@ export function duel(C){
   #dC{padding:7px 11px;border-radius:99px;font:700 13px system-ui;font-variant-numeric:tabular-nums}#dC.r{color:#ff8a78}
   #pzo{top:auto!important;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:auto!important}
   .dB{position:fixed;z-index:5;border-radius:50%;padding:0;font:700 12px system-ui;letter-spacing:.03em;touch-action:none;display:none;overflow:hidden}.dB i{position:absolute;left:0;bottom:0;width:100%;background:rgba(255,255,255,.2);pointer-events:none}.dB span{position:relative}
-  body.tc .dB{display:block}#dF{right:22px;bottom:26px;width:88px;height:88px;border-color:rgba(255,180,84,.8);color:#ffc77d}#dL{right:122px;bottom:30px;width:58px;height:58px;border-color:rgba(82,190,233,.8);color:#8fd8f5}#dL.off{opacity:.35}
+  body.tc .dB{display:block}#dF{right:22px;bottom:26px;width:88px;height:88px;border-color:rgba(255,180,84,.8);color:#ffc77d}#dL{right:122px;bottom:30px;width:58px;height:58px;border-color:rgba(82,190,233,.8);color:#8fd8f5}#dL.off{opacity:.4}#dL.rdy{background:rgba(82,190,233,.38);color:#fff}#dZ.rdy{color:#fff;border-color:rgba(82,190,233,.9)}
   #dJ{position:fixed;z-index:4;width:116px;height:116px;margin:-58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);display:none;pointer-events:none}#dJ i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(255,255,255,.5)}
   #dG{position:fixed;left:50%;bottom:16px;width:92px;height:92px;margin-left:-46px;z-index:4;pointer-events:none}body.tc #dG{left:78px;bottom:auto;top:78px;margin-left:-66px}#dG canvas{position:static;width:92px;height:92px}
   #dZ{position:fixed;left:50%;bottom:52px;margin-left:58px;z-index:4;padding:4px 10px;border-radius:99px;font:600 12px system-ui;color:#8fd8f5;pointer-events:none;white-space:nowrap}body.tc #dZ{display:none}
   #dA{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px;z-index:3;pointer-events:none}#dA svg{display:block;width:40px;height:40px}
   .dN{position:fixed;z-index:4;pointer-events:none;font:700 17px system-ui;text-shadow:0 1px 5px rgba(0,0,0,.7);transform:translate(-50%,-50%);animation:dn 1.1s ease-out forwards;white-space:nowrap}@keyframes dn{0%{opacity:0;margin-top:6px}15%{opacity:1}100%{opacity:0;margin-top:-44px}}
   #dW{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:4;padding:5px 12px;border-radius:99px;font:600 12px system-ui;color:#ffd27a;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+  body.tc #dW{top:168px}
   #brief,#res{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(6,12,22,.38)}.dP{width:min(360px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:18px;text-align:center}.dP small{display:block;font:600 11px system-ui;letter-spacing:.09em;color:#8da0b4}.dP h2{margin:6px 0 8px;font:700 21px/1.15 system-ui}.dP p{margin:0 0 10px;font:500 13px/1.42 system-ui;color:#c3d3e2}.dP ul{margin:0 0 14px;padding:0;list-style:none;text-align:left;font:500 13px/1.4 system-ui;color:#dbe6f0}.dP li{padding:5px 0;border-top:1px solid rgba(255,255,255,.08)}.dP li b{color:#fff;font-weight:600}
   .dP button{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#eaf2f8;font:600 14px system-ui;margin-top:7px}.dP button.go{background:#2f86c4;border-color:#4ea3df}.dP button.on{outline:2px solid #9ad4f7;outline-offset:2px}
   #dD{position:fixed;inset:0;z-index:3;touch-action:none}`;document.head.appendChild(css);
@@ -181,7 +190,8 @@ export function duel(C){
   const zone=mk('<div id="dD"></div>');mk('<div id="dLd" class="dg" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;padding:9px 16px;border-radius:99px;font:600 13px system-ui">Корабли выходят в море…</div>');mk('<div id="dT"><div class="dH dg"><div><span>'+esc(my.n)+'</span><b id="dh1"></b></div><p><i id="db1"></i></p></div><div id="dC" class="dg">'+Math.floor(DC.time/60)+':'+String(DC.time%60).padStart(2,'0')+'</div><div class="dH f dg"><div><span>'+esc(F0.n)+'</span><b id="dh2"></b></div><p><i id="db2"></i></p></div></div>');
   const bF=mk('<button class="dB dg" id="dF"><i></i><span>ОГОНЬ</span></button>'),bL=mk('<button class="dB dg" id="dL"><i></i><span id="dLn">ЛАЗЕР</span></button>'),joy=mk('<div id="dJ"><i></i></div>');mk('<div id="dG"><canvas width="184" height="184"></canvas></div>');mk('<div id="dZ" class="dg"></div>');
   const cross=mk('<div id="dA"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="rgba(0,0,0,.35)" stroke-width="4"/><circle cx="20" cy="20" r="13" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle id="dAr" cx="20" cy="20" r="13" stroke="#fff" stroke-width="2.4" stroke-dasharray="82 82" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="2" fill="#fff"/></svg></div>');
-  mk('<div id="dW" class="dg">Граница боя: течение сносит назад</div>');const wEl=$('dW');let wT=0;function warn(on){if(on)wT=1.2;wEl.style.opacity=wT>0?1:0}
+  mk('<div id="dW" class="dg">Граница боя: течение сносит назад</div>');const wEl=$('dW');let wT=0;function say(t,s=1.8){wEl.textContent=t;wT=s;wEl.style.opacity=1}
+  function warn(on){if(on&&wT<=0)say('Граница боя: течение сносит назад',1.2);wEl.style.opacity=wT>0?1:0}
   const pv=v3();function toScr(p){pv.copy(p).project(cam);return pv.z<1?[(pv.x*.5+.5)*innerWidth,(.5-pv.y*.5)*innerHeight]:null}
   function num(t,p,c){if(DUEL.quiet)return;const s=toScr(p.clone().setY(p.y+3));if(!s)return;const e=document.createElement('div');e.className='dN';e.textContent=t;e.style.cssText='left:'+clamp(s[0]+(Math.random()-.5)*26,30,innerWidth-30)+'px;top:'+s[1]+'px;color:'+c;document.body.appendChild(e);setTimeout(()=>e.remove(),1150)}
   // траектория: точки от борта до места падения
@@ -192,12 +202,13 @@ export function duel(C){
   // схема корабля: четыре батареи и направление на соперника
   const gc=document.querySelector('#dG canvas').getContext('2d');
   function diagram(){const c=gc;c.clearRect(0,0,184,184);if(!foe||state!=='fight')return;c.save();c.translate(92,92);const rot=-wrap(ship.h-camY);c.rotate(rot);
-    const sa=[-Math.PI/2,0,Math.PI/2,Math.PI];for(let i=0;i<4;i++){const a=sa[i]-Math.PI/2,L=LIM[i]*.9,cd=SIDE(i)?DC.cd.side:DC.cd.end,q=clamp(1-me.rl[i]/cd,0,1);c.lineWidth=i===m?15:10;c.strokeStyle='rgba(10,18,30,.45)';c.beginPath();c.arc(0,0,70,a-L,a+L);c.stroke();c.strokeStyle=q<1?'rgba(255,180,84,.75)':i===m?'#7fd4fa':'rgba(235,244,252,.5)';c.beginPath();c.arc(0,0,70,a-L,a-L+2*L*q);c.stroke()}
+    const sa=[-Math.PI/2,0,Math.PI/2,Math.PI];for(let i=0;i<4;i++){const a=sa[i]-Math.PI/2,L=LIM[i]*.9,cd=SIDE(i)?DC.cd.side:DC.cd.end,q=clamp(1-me.rl[i]/cd,0,1);c.lineWidth=i===m?15:10;c.strokeStyle='rgba(10,18,30,.45)';c.beginPath();c.arc(0,0,70,a-L,a+L);c.stroke();c.strokeStyle=q<1?'rgba(255,180,84,.75)':i===m?'#7fd4fa':'rgba(235,244,252,.5)';c.beginPath();c.arc(0,0,70,a-L,a-L+2*L*q);c.stroke();
+      if(i===1&&LZN>0){c.lineWidth=4;c.strokeStyle=lzT<=0?'#52bee9':'rgba(82,190,233,.35)';c.beginPath();c.arc(0,0,84,a-L,a+L);c.stroke()}}
     c.fillStyle='rgba(235,244,252,.85)';c.beginPath();c.moveTo(0,-38);c.quadraticCurveTo(16,-14,12,30);c.lineTo(-12,30);c.quadraticCurveTo(-16,-14,0,-38);c.fill();c.restore();
     const b=-wrap(Math.atan2(foe.x-ship.x,foe.z-ship.z)-camY);c.save();c.translate(92,92);c.rotate(b);c.fillStyle='#ff7a5c';c.beginPath();c.moveTo(0,-54);c.lineTo(-8,-41);c.lineTo(8,-41);c.fill();c.restore()}
   function hud(dt){wT-=dt;if(wT<=0)wEl.style.opacity=0;$('dh1').textContent=Math.ceil(G.hp)+' / '+hpMax;$('db1').style.width=G.hp/hpMax*100+'%';if(foe){$('dh2').textContent=Math.ceil(foe.hp)+' / '+foe.max;$('db2').style.width=foe.hp/foe.max*100+'%'}
     const t=Math.ceil(time);$('dC').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('dC').classList.toggle('r',t<=15);
-    bF.firstElementChild.style.height=clamp(me.rl[m]/(SIDE(m)?DC.cd.side:DC.cd.end),0,1)*100+'%';bL.firstElementChild.style.height=lzT/DC.lzCd*100+'%';$('dLn').textContent='ЛАЗЕР '+LZN;bL.classList.toggle('off',!LZN);bL.style.display=LZ0?'':'none';$('dZ').style.display=LZ0&&state==='fight'&&!document.body.classList.contains('tc')?'':'none';$('dZ').textContent='Лазер × '+LZN+(lzT>0?' · '+Math.ceil(lzT)+' с':'');
+    bF.firstElementChild.style.height=clamp(me.rl[m]/(SIDE(m)?DC.cd.side:DC.cd.end),0,1)*100+'%';bL.firstElementChild.style.height=lzT/DC.lzCd*100+'%';$('dLn').textContent='ЛАЗЕР '+LZN;const see=state==='fight'&&LZN>0&&lzSee();bL.classList.toggle('off',!see);bL.classList.toggle('rdy',see&&lzT<=0);$('dZ').classList.toggle('rdy',see&&lzT<=0);bL.style.display=LZ0?'':'none';$('dZ').style.display=LZ0&&state==='fight'&&!document.body.classList.contains('tc')?'':'none';$('dZ').textContent='Лазер × '+LZN+(!LZN?'':lzT>0?' · '+Math.ceil(lzT)+' с':see?' · готов':' · с носа');
     document.body.classList.toggle('tc',C.TOUCH||(!PADON&&Q.get('pad')!=='1'));$('pzo').style.display=state==='fight'?'':'none';drawTraj();diagram();menuPad()}
   // касания: левая часть — куда плыть, правая — сместить прицел (в том числе ведя палец с кнопки «Огонь»)
   let j=null,r=null;const JR=46;
@@ -217,7 +228,8 @@ export function duel(C){
   const REW=Q.get('rew')!=null?+Q.get('rew')||0:B0.rew,GUARD=!MINI&&!FIN&&!es&&!REW; // испытание хранителя: без награды и тюрьмы
   const TAIL=w=>MINI||es||GUARD?'':FIN?(w?'':' Корабль разбит: нужен ремонт.'):w?' Награда +'+REW+' токенов.'+(FLAG?' Флаг остаётся.':''):' Тюрьма на 2 хода.'+(FLAG?' Флаг сгорел.':'');
   function brief(){$('dLd').remove();const tch=C.TOUCH,rule='Бой идёт '+DC.time+' секунд. Побеждает тот, кто потопит соперника или сохранит больше прочности.';
-    const L=tch?[['Левый палец','куда плыть'],['«Огонь»','стреляет ближайшей к врагу батареей; ведите палец, чтобы сместить прицел']]:PADON||Q.get('pad')==='1'||pads().length?[['Левый стик','куда плыть'],['RT или A','огонь · правый стик смещает прицел'],['LT или X','лазер']]:[['WASD','куда плыть'],['Пробел','огонь · IJKL смещают прицел'],['E','лазер']];
+    const L=tch?[['Левый палец','куда плыть'],['«Огонь»','стреляет ближайшей к врагу батареей; ведите палец, чтобы сместить прицел'],['Лазер','стоит на носу: враг должен быть впереди']]:PADON||Q.get('pad')==='1'||pads().length?[['Левый стик','куда плыть'],['RT или A','огонь · правый стик смещает прицел'],['LT или X','лазер, он на носу: враг должен быть впереди']]:[['WASD','куда плыть'],['Пробел','огонь · IJKL смещают прицел'],['E','лазер, он на носу: враг должен быть впереди']];
+    if(!LZ0){const k=L.findIndex(l=>/лазер/i.test(l[0]+l[1]));if(k>=0)L.splice(k,1)}
     L.push(['Борт','залп из трёх ядер, нос и корма бьют одним'],['Корма врага','урон в полтора раза больше'],['Скалы','закрывают от ядер']);
     mk('<div id="brief"><div class="dP dg"><small>'+(MINI?'МОРСКАЯ ДУЭЛЬ':FIN?'ПОСЛЕДНЕЕ ИСПЫТАНИЕ · '+FIN+' ИЗ 3':es?'МОРСКАЯ ДУЭЛЬ':GUARD?'ИСПЫТАНИЕ ХРАНИТЕЛЯ':'ОПЕРАЦИЯ «РУБЕЖ»')+'</small><h2>'+esc(F0.n)+'</h2><p>'+rule+(FIN?' Прочность между боями не восстанавливается.':MINI||es||GUARD?'':' Победа: +'+REW+' токенов. Поражение: тюрьма на 2 хода'+(FLAG?' и сгоревший флаг.':'.'))+'</p><ul>'+L.map(l=>'<li><b>'+l[0]+'</b> — '+l[1]+'</li>').join('')+'</ul><button class="go" id="bGo">В бой</button><button id="bGive">'+(MINI?'Выйти':'Сдаться')+'</button></div></div>');
     $('brief').style.display='flex';$('bGo').onclick=()=>{$('brief').style.display='none';go()};$('bGive').onclick=()=>{$('brief').style.display='none';give()}}
@@ -229,7 +241,7 @@ export function duel(C){
     mk('<div id="res"><div class="dP dg"><small>'+(w?'ПОБЕДА':'ПОРАЖЕНИЕ')+'</small><h2 style="color:'+(w?'#7be0b0':'#ff9a88')+'">'+(w?'Море за вами':'Бой проигран')+'</h2><p>'+esc(why)+esc(TAIL(w))+(res.time?'':' Прочность: '+Math.ceil(G.hp)+' из '+hpMax+'.')+' Точность: '+acc+'%.</p><button class="go" id="rb">Дальше</button></div></div>');$('res').style.display='flex';mi=0;$('rb').onclick=()=>{$('rb').disabled=true;out()}}
   {const b=document.querySelector('.pzb[data-a="restart"]'),h=document.querySelector('.pzb[data-a="home"]'),x=document.querySelector('.pzb[data-a="exit"]');b.remove();h.remove();x.textContent=MINI?'Выйти':'Сдаться'}
 
-  const DUEL={quiet:false,helm,rival,hurt,ram,camera,hud,give,get ts(){return ts},get sink(){return sink},get state(){return state},get foe(){return foe},me,IN,TS,go,get time(){return time},set time(v){time=v},get m(){return m},DC,finish,get res(){return res},
+  const DUEL={quiet:false,helm,rival,hurt,ram,camera,hud,give,get ts(){return ts},get dy(){return ride(ship,sid)-sink*7},get sink(){return sink},get state(){return state},get foe(){return foe},me,IN,TS,go,get time(){return time},set time(v){time=v},get m(){return m},DC,finish,get res(){return res},
     // проверка баланса: бой двух ботов без картинки, k — сложность бота за игрока
     sim(k,step){DUEL.quiet=true;me.ai=Object.assign({},DC.ai[k]);me.orb=1;me.orbT=5;$('brief').style.display='none';go();let n=0;while(state==='fight'&&n++<6000)step(1/30);return{win:res&&res.win,t:DC.time-time,hp:G.hp,fhp:foe.hp,hits:G.stat.hits,shots:G.stat.shots}}};
   return DUEL;
