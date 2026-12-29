@@ -8,8 +8,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import './neon.js?v=3';
 import {AquaBelt} from './wxaqua.js?v=2';
 import {SeasHand} from './wxtarai.js?v=2';
-import {Weathers} from './wxmore.js?v=4';
-import {AspidBody} from './aspidbody.js?v=1';
+import {Weathers} from './wxmore.js?v=5';
+import {AspidBody} from './aspidbody.js?v=2';
 const KINDS={aqua:2.6,tarai:1.7,storm:3.1,still:3,buster:2}; // с какой секунды сценария начинается повторный показ
 const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k;if(ASP)KINDS.belt=2.9;
 const IDS=['raid','king','wave','donat','destr','shark','neo','renn','hunt','dozor','love','base'];
@@ -91,7 +91,7 @@ function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end
     const[pre,wh]=AMB[k],sec=keep?4:0;B.sea.setPreset(pre,sec);B.sea.set({...B.sea.tw?B.sea.tw.b:{},waveHeight:wh},sec);if(!keep||k==='belt')B.T=k==='belt'?-1:12.7;B.hit=B.ended=true;B.onEnd=null;if(B.acts.tarai)B.acts.tarai.w2=true;if(!keep){B.apply(0);!gh&&cv.animate&&setTimeout(()=>{try{cv.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})}catch(q){}},0)}
     a.clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);const e=a.ship;if(e){e.style.translate='';e.style.rotate='';e.style.opacity=''}a.ship=null};
     a.fit=()=>{const q=a.o.geo();a.w=q.W;a.h=q.H;B.size(Math.max(2,q.W),Math.max(2,q.H),Math.min(devicePixelRatio||1,B.lite?1:1.25)*[1,.8,.65][a.q])};
-    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};try{B.frame(dt)}finally{delete B.apply}
+    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};const D=S.W.den=k==='belt'&&a.o.den?a.o.den():null;if(D&&D.el)B.draw=function(){front(D);delete this.draw;this.draw()};try{B.frame(dt)}finally{delete B.apply;delete B.draw}
       const p=B.deckPose,e=a.o.ship();if(!p||!e)return;if(e!==a.ship){a.clean();a.ship=e}const f=a.sail?.25:.7;e.style.translate='0 '+(Math.max(-.05,Math.min(.03,p.y))*q.H*f).toFixed(1)+'px';e.style.rotate=(-p.r*57.3*f*.7).toFixed(2)+'deg';if(window.DK3D&&DK3D.fx)DK3D.fx(p.p*.5*f,0)};
     a.loop=t=>{if(AM!==a)return;a.raf=requestAnimationFrame(a.loop);if(!cv.isConnected){if(!a.off)a.off=t;else if(t-a.off>2500)ambStop();return}a.off=0;const ms=t-a.last;if(ms<30)return;a.last=t;if(document.hidden||!cv.offsetParent||S.on||a.o.pause()){a.n=0;return}
       if(a.sail)wake(a,t);try{a.draw(Math.max(0,Math.min(.066,ms/1000)))}catch(q){console.warn('wx3',q);S.fail=true;ambStop();a.o.fail();return}
@@ -99,8 +99,16 @@ function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end
   AM.o=o;cv.className='dkbg wx3d amb';o.slot.replaceWith(cv);try{AM.fit();AM.draw(0)}catch(q){console.warn('wx3',q);S.fail=true;ambStop();return false}
   melt(gh,800);
   if(!AM.raf){AM.last=performance.now();AM.raf=requestAnimationFrame(AM.loop)}return true}
+// Аспид перед островом: ближнюю половину тела рисуем отдельно на прозрачный слой D.el, он лежит поверх картинки острова; дальняя остаётся в сцене, за островом
+function front(D){const B=S.B,A=S.W.A,R=B.R,c=D.el,cv=S.cv;if(!A||!S.W.dn)return;const k=cv.width/AM.w,w=Math.round(D.W*k),h=Math.round(D.H*k),off=[];if(w<2||h<2)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');
+  for(const o of B.sc.children)if(!o.isLight&&o!==S.W.beast&&o.visible){off.push(o);o.visible=false}const al=R.getClearAlpha(),C=A.U.uCut.value;
+  try{R.setClearAlpha(0);R.setScissor(D.L,AM.h-D.T-D.H,D.W,D.H);R.setScissorTest(true);C.set(1,S.W.dn.z,S.W.dn.r*.05,0);R.render(B.sc,B.cam);g.clearRect(0,0,w,h);
+    // пена там, где тело уходит в воду
+    const v=new T.Vector3(),P=A.p,f=(p,q)=>{const m=p.y/(p.y-q.y);v.lerpVectors(p,q,m);if(v.z<S.W.dn.z)return;const s=S.W.dn.r*.17*B.cam.projectionMatrix.elements[0]/Math.max(1,B.cam.position.z-v.z)*AM.w*k/2;v.y=0;v.project(B.cam);const x=((v.x+1)/2*AM.w-D.L)*k,y=((1-v.y)/2*AM.h-D.T)*k;g.save();g.translate(x,y);g.scale(1,.2);const G=g.createRadialGradient(0,0,0,0,0,s);G.addColorStop(0,'rgba(222,236,238,.75)');G.addColorStop(.55,'rgba(205,224,228,.4)');G.addColorStop(1,'rgba(205,224,228,0)');g.fillStyle=G;g.beginPath();g.arc(0,0,s,0,7);g.fill();g.restore()};
+    g.drawImage(cv,Math.round(D.L*k),Math.round(D.T*k),w,h,0,0,w,h);for(let i=0;i<63;i++)if((P[i].y<0)!==(P[i+1].y<0))f(P[i],P[i+1])
+  }finally{C.x=0;R.setScissorTest(false);R.setClearAlpha(al);for(const o of off)o.visible=true}}
 // след плывущего корабля: круги на воде под его ватерлинией; o.at(t) — сдвиг в пикселях от (x0,y0) за dur мс
 function wake(a,t){const o=a.sail,k=(t-o.t0)/o.dur;if(k>=1||k<0){a.sail=null;return}if(t-a.wk<150)return;a.wk=t;const B=S.B,q=a.o.geo(),d=o.at(k),x=(o.x0+d.x)/q.W*2-1,y=1-(o.y0+d.y)/q.H*2,C=B.cam,v=new T.Vector3(x,Math.min(y,1-2*B.deck.hor-.05),.5).unproject(C).sub(C.position),m=-C.position.y/v.y;if(m>0){const X=C.position.x+v.x*m,Z=C.position.z+v.z*m;if(Z>-160)B.sea.spawnWave(X,Z,.42,20)}}
 function sail(o){if(!AM||!S.cv.isConnected)return false;AM.sail={...o,t0:performance.now()};return true}
 function drop(){ambStop();try{for(const g of S.ships.values())g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});S.ships.clear();S.B.dispose()}catch(q){}S.B=null;S.cur=null}
-window.WX3={warm,ready,play,deck,amb,ambReady,ambStop,sail,state:S};
+window.WX3={warm,ready,play,deck,amb,ambReady,ambStop,sail,asp:()=>ASP&&KINDS.belt!=null,state:S};
