@@ -2,7 +2,7 @@
  Duel3D повторяет вызовы DuelScene (open, round, finish, close), поэтому игра показывает готовый бой в 3D без переделки.
  Duel3D.fight ведёт бой руками. Откат: ?d3=0 или localStorage.d3='0' вернёт стикменов и бой на шкале */
 (()=>{'use strict';
-const V=2,URL_='assets/duel3d/index.html?v='+V;
+const V=3,URL_='assets/duel3d/index.html?v='+V;
 let bad=false;
 const flag=()=>{try{return !/[?&]d3=0\b/.test(location.search)&&localStorage.d3!=='0'}catch(e){return true}};
 const gl=(()=>{let r=null;return()=>{if(r===null){try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');r=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){r=false}}return r}})();
@@ -25,7 +25,7 @@ const API={
  on,el:box,fromRes:(r,n,o)=>old().fromRes(r,n,o),plan:r=>old().plan(r),
  open(cfg){
   css();API.close();const L=cfg.L[0],R=cfg.R,f=document.createElement('iframe');f.className='d3fr';f.setAttribute('allow','autoplay');f.title='Сцена боя';f.style.visibility='hidden';
-  f.src=URL_+'&'+qs({m:'show',l:L.id,lx:cfg.L.length>1?cfg.L.slice(1).map(k=>k.id).join():null,r:R.id,ln:short(cfg.nameL),rn:short(cfg.nameR),rs:R.sc?Math.min(1.2,1+(R.sc-1)*.5).toFixed(2):null,seed:cfg.seed>>>0,snd:snd()?1:0,gq:eco()?'low':null,tex:/[?&]tex=0\b/.test(location.search)?0:null});
+  f.src=URL_+'&'+qs({m:'show',l:L.id,lx:cfg.L.length>1?cfg.L.slice(1).map(k=>k.id).join():null,r:R.id,ln:short(cfg.nameL),rn:short(cfg.nameR),rs:R.sc?Math.min(1.2,1+(R.sc-1)*.5).toFixed(2):null,seed:cfg.seed>>>0,snd:snd()?1:0,gq:eco()?'low':null,tex:/[?&]tex=0\b/.test(location.search)?0:null,arena:/[?&]arena=0\b/.test(location.search)?0:null});
   box.textContent='Бойцы выходят…';box.classList.remove('old');document.body.appendChild(f);
   const s=S={fr:f,ready:false,cfg,fast:!!cfg.fast,sc2:null};
   // пока сцена не готова, ждём; не поднялась за 15 секунд — показываем прежних стикменов
@@ -39,7 +39,7 @@ const API={
  close(){const s=S;S=null;if(s){s.fr.remove();if(s.sc2)try{old().close()}catch(e){}}if(box.parentNode)box.parentNode.removeChild(box);box.textContent=''},
  /* Бой руками. o: l, r — наборы, ln, rn — имена, rounds — прибавки по раундам, ai 0..1, verdict(r,out) — чем раунд кончился по правилам игры.
     Возвращает {f:[исходы раундов], h:[остаток здоровья], quit} или null, если сцена не поднялась */
- fight(o){css();return new Promise(res=>{const f=document.createElement('iframe');f.className='d3full';f.id='d3full';f.setAttribute('allow','autoplay; gamepad; fullscreen');f.title='Бой';f.src=URL_+'&'+qs({m:'fight',l:o.l,r:o.r,ln:short(o.ln),rn:short(o.rn),ai:(o.ai??.4).toFixed(2),rs:o.rs,time:o.time||45,w:2,rounds:JSON.stringify(o.rounds),snd:snd()?1:0,gq:eco()?'low':null,tex:/[?&]tex=0\b/.test(location.search)?0:null,...(o.x||{})});
+ fight(o){css();return new Promise(res=>{const f=document.createElement('iframe');f.className='d3full';f.id='d3full';f.setAttribute('allow','autoplay; gamepad; fullscreen');f.title='Бой';f.src=URL_+'&'+qs({m:'fight',l:o.l,r:o.r,ln:short(o.ln),rn:short(o.rn),ai:(o.ai??.4).toFixed(2),rs:o.rs,time:o.time||45,w:2,rounds:JSON.stringify(o.rounds),snd:snd()?1:0,gq:eco()?'low':null,tex:/[?&]tex=0\b/.test(location.search)?0:null,arena:/[?&]arena=0\b/.test(location.search)?0:null,...(o.x||{})});
   const out={f:[],h:[]};let up=false;const end=v=>{removeEventListener('message',on_);clearTimeout(tm);f.remove();try{window.focus()}catch(e){}res(v)};
   const on_=e=>{if(e.source!==f.contentWindow||!e.data||e.data.gl!=='d3')return;const m=e.data;
    if(m.t==='ready'){up=true;clearTimeout(tm);f.focus();try{f.contentWindow.focus()}catch(_){}}
