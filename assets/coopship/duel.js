@@ -90,9 +90,9 @@ export function duel(C){
     if(SIDE(i))[-1,0,1].forEach((k,j)=>Qf.push({t:tNow+j*.07,f:()=>shot(o,i,k,yaw+E+(Math.random()-.5)*.012,pit+P)}));else shot(o,i,0,yaw+E,pit+P);
     o.rl[i]=(SIDE(i)?DC.cd.side:DC.cd.end)*(o.ai?o.ai.rl*(1+Math.random()*.2):1);
     const s=pos(o),K=SIDE(i)?.05:.02;if(o.ship)ship.roll+=(i===0?1:i===2?-1:0)*K;else o.kr=(o.kr||0)+(i===0?1:i===2?-1:0)*K}
-  // лазер стоит на корме: бьёт, только когда соперник сзади; иначе карта не тратится
-  const lzYaw=()=>solve(me,foe,0).yaw+offA*D2R,lzSee=()=>!!foe&&Math.abs(need(me,3,lzYaw()))<=LIM[3];
-  function laser(yaw){const o=muzzle(me,3,0),d=dirOf(yaw,Math.atan2(2+foe.g.position.y-o.y,Math.hypot(foe.x-o.x,foe.z-o.z))),len=C.rayCut(o,d,260);let tb=-1;foe.sph().forEach(sp=>{const t=C.rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});G.stat.shots++;
+  // лазер стоит на носу: бьёт, только когда соперник впереди; иначе карта не тратится
+  const lzYaw=()=>solve(me,foe,0).yaw+offA*D2R,lzSee=()=>!!foe&&Math.abs(need(me,1,lzYaw()))<=LIM[1];
+  function laser(yaw){const o=muzzle(me,1,0),d=dirOf(yaw,Math.atan2(2+foe.g.position.y-o.y,Math.hypot(foe.x-o.x,foe.z-o.z))),len=C.rayCut(o,d,260);let tb=-1;foe.sph().forEach(sp=>{const t=C.rayT(o,d,len,sp);if(t>=0&&(tb<0||t<tb))tb=t});G.stat.shots++;
     const lf=C.laserFx(o,d,tb>=0?tb:len,'p');if(lf){sc.add(lf.m);FX.push({m:lf.m,t:0,d:.5,k:'lz',lz:lf.upd,cl:()=>lf.mats.forEach(x=>x.dispose())})}C.boom(o.clone().addScaledVector(d,1.5),1.6,'muzzle',d);C.snd('sfx_laser.mp3',.6);
     if(tb>=0){foe.hit(DC.laser*pm(me.pow)*.8*PK,o.clone().addScaledVector(d,tb));G.stat.hits++}}
 
@@ -139,7 +139,7 @@ export function duel(C){
     if(!me.ai){if(IN.ax||IN.ay||TS.dx||TS.dy)idle=0;else idle+=dt;offA=clamp(offA-IN.ax*26*dt-TS.dx*.075,-DC.aim.yaw,DC.aim.yaw);offP=clamp(offP+IN.ay*4.5*dt-TS.dy*.014,-DC.aim.pit,DC.aim.pit);TS.dx=TS.dy=0;if(idle>DC.aim.back){const k=Math.exp(-dt*3);offA*=k;offP*=k}
       aimS=solve(me,foe,DC.assist);const yaw=aimS.yaw+offA*D2R,pit=Math.max(-.06,aimS.pit+offP*D2R),i=pick(me,yaw,m);if(i>=0)m=i;aimS.fy=yaw;aimS.fp=pit;
       if(IN.fire&&me.rl[m]<=0&&i>=0)volley(me,m,yaw,pit,.5);
-      if(IN.laser&&!lzHeld&&LZN>0&&lzT<=0){if(lzSee()){LZN--;lzT=DC.lzCd;wT=0;laser(lzYaw())}else say('Лазер на корме: развернитесь к врагу кормой')}lzHeld=IN.laser}
+      if(IN.laser&&!lzHeld&&LZN>0&&lzT<=0){if(lzSee()){LZN--;lzT=DC.lzCd;wT=0;laser(lzYaw())}else say('Лазер на носу: развернитесь к врагу носом')}lzHeld=IN.laser}
   }
   /* ── шаг соперника и боя: вместо updEnemies ── */
   function rival(dt){G.flash=Math.max(0,G.flash-dt*2.2);if(!foe)return;
@@ -203,12 +203,12 @@ export function duel(C){
   const gc=document.querySelector('#dG canvas').getContext('2d');
   function diagram(){const c=gc;c.clearRect(0,0,184,184);if(!foe||state!=='fight')return;c.save();c.translate(92,92);const rot=-wrap(ship.h-camY);c.rotate(rot);
     const sa=[-Math.PI/2,0,Math.PI/2,Math.PI];for(let i=0;i<4;i++){const a=sa[i]-Math.PI/2,L=LIM[i]*.9,cd=SIDE(i)?DC.cd.side:DC.cd.end,q=clamp(1-me.rl[i]/cd,0,1);c.lineWidth=i===m?15:10;c.strokeStyle='rgba(10,18,30,.45)';c.beginPath();c.arc(0,0,70,a-L,a+L);c.stroke();c.strokeStyle=q<1?'rgba(255,180,84,.75)':i===m?'#7fd4fa':'rgba(235,244,252,.5)';c.beginPath();c.arc(0,0,70,a-L,a-L+2*L*q);c.stroke();
-      if(i===3&&LZN>0){c.lineWidth=4;c.strokeStyle=lzT<=0?'#52bee9':'rgba(82,190,233,.35)';c.beginPath();c.arc(0,0,84,a-L,a+L);c.stroke()}}
+      if(i===1&&LZN>0){c.lineWidth=4;c.strokeStyle=lzT<=0?'#52bee9':'rgba(82,190,233,.35)';c.beginPath();c.arc(0,0,84,a-L,a+L);c.stroke()}}
     c.fillStyle='rgba(235,244,252,.85)';c.beginPath();c.moveTo(0,-38);c.quadraticCurveTo(16,-14,12,30);c.lineTo(-12,30);c.quadraticCurveTo(-16,-14,0,-38);c.fill();c.restore();
     const b=-wrap(Math.atan2(foe.x-ship.x,foe.z-ship.z)-camY);c.save();c.translate(92,92);c.rotate(b);c.fillStyle='#ff7a5c';c.beginPath();c.moveTo(0,-54);c.lineTo(-8,-41);c.lineTo(8,-41);c.fill();c.restore()}
   function hud(dt){wT-=dt;if(wT<=0)wEl.style.opacity=0;$('dh1').textContent=Math.ceil(G.hp)+' / '+hpMax;$('db1').style.width=G.hp/hpMax*100+'%';if(foe){$('dh2').textContent=Math.ceil(foe.hp)+' / '+foe.max;$('db2').style.width=foe.hp/foe.max*100+'%'}
     const t=Math.ceil(time);$('dC').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('dC').classList.toggle('r',t<=15);
-    bF.firstElementChild.style.height=clamp(me.rl[m]/(SIDE(m)?DC.cd.side:DC.cd.end),0,1)*100+'%';bL.firstElementChild.style.height=lzT/DC.lzCd*100+'%';$('dLn').textContent='ЛАЗЕР '+LZN;const see=state==='fight'&&LZN>0&&lzSee();bL.classList.toggle('off',!see);bL.classList.toggle('rdy',see&&lzT<=0);$('dZ').classList.toggle('rdy',see&&lzT<=0);bL.style.display=LZ0?'':'none';$('dZ').style.display=LZ0&&state==='fight'&&!document.body.classList.contains('tc')?'':'none';$('dZ').textContent='Лазер × '+LZN+(!LZN?'':lzT>0?' · '+Math.ceil(lzT)+' с':see?' · готов':' · с кормы');
+    bF.firstElementChild.style.height=clamp(me.rl[m]/(SIDE(m)?DC.cd.side:DC.cd.end),0,1)*100+'%';bL.firstElementChild.style.height=lzT/DC.lzCd*100+'%';$('dLn').textContent='ЛАЗЕР '+LZN;const see=state==='fight'&&LZN>0&&lzSee();bL.classList.toggle('off',!see);bL.classList.toggle('rdy',see&&lzT<=0);$('dZ').classList.toggle('rdy',see&&lzT<=0);bL.style.display=LZ0?'':'none';$('dZ').style.display=LZ0&&state==='fight'&&!document.body.classList.contains('tc')?'':'none';$('dZ').textContent='Лазер × '+LZN+(!LZN?'':lzT>0?' · '+Math.ceil(lzT)+' с':see?' · готов':' · с носа');
     document.body.classList.toggle('tc',C.TOUCH||(!PADON&&Q.get('pad')!=='1'));$('pzo').style.display=state==='fight'?'':'none';drawTraj();diagram();menuPad()}
   // касания: левая часть — куда плыть, правая — сместить прицел (в том числе ведя палец с кнопки «Огонь»)
   let j=null,r=null;const JR=46;
@@ -228,7 +228,7 @@ export function duel(C){
   const REW=Q.get('rew')!=null?+Q.get('rew')||0:B0.rew,GUARD=!MINI&&!FIN&&!es&&!REW; // испытание хранителя: без награды и тюрьмы
   const TAIL=w=>MINI||es||GUARD?'':FIN?(w?'':' Корабль разбит: нужен ремонт.'):w?' Награда +'+REW+' токенов.'+(FLAG?' Флаг остаётся.':''):' Тюрьма на 2 хода.'+(FLAG?' Флаг сгорел.':'');
   function brief(){$('dLd').remove();const tch=C.TOUCH,rule='Бой идёт '+DC.time+' секунд. Побеждает тот, кто потопит соперника или сохранит больше прочности.';
-    const L=tch?[['Левый палец','куда плыть'],['«Огонь»','стреляет ближайшей к врагу батареей; ведите палец, чтобы сместить прицел'],['Лазер','стоит на корме: враг должен быть сзади']]:PADON||Q.get('pad')==='1'||pads().length?[['Левый стик','куда плыть'],['RT или A','огонь · правый стик смещает прицел'],['LT или X','лазер, он на корме: враг должен быть сзади']]:[['WASD','куда плыть'],['Пробел','огонь · IJKL смещают прицел'],['E','лазер, он на корме: враг должен быть сзади']];
+    const L=tch?[['Левый палец','куда плыть'],['«Огонь»','стреляет ближайшей к врагу батареей; ведите палец, чтобы сместить прицел'],['Лазер','стоит на носу: враг должен быть впереди']]:PADON||Q.get('pad')==='1'||pads().length?[['Левый стик','куда плыть'],['RT или A','огонь · правый стик смещает прицел'],['LT или X','лазер, он на носу: враг должен быть впереди']]:[['WASD','куда плыть'],['Пробел','огонь · IJKL смещают прицел'],['E','лазер, он на носу: враг должен быть впереди']];
     if(!LZ0){const k=L.findIndex(l=>/лазер/i.test(l[0]+l[1]));if(k>=0)L.splice(k,1)}
     L.push(['Борт','залп из трёх ядер, нос и корма бьют одним'],['Корма врага','урон в полтора раза больше'],['Скалы','закрывают от ядер']);
     mk('<div id="brief"><div class="dP dg"><small>'+(MINI?'МОРСКАЯ ДУЭЛЬ':FIN?'ПОСЛЕДНЕЕ ИСПЫТАНИЕ · '+FIN+' ИЗ 3':es?'МОРСКАЯ ДУЭЛЬ':GUARD?'ИСПЫТАНИЕ ХРАНИТЕЛЯ':'ОПЕРАЦИЯ «РУБЕЖ»')+'</small><h2>'+esc(F0.n)+'</h2><p>'+rule+(FIN?' Прочность между боями не восстанавливается.':MINI||es||GUARD?'':' Победа: +'+REW+' токенов. Поражение: тюрьма на 2 хода'+(FLAG?' и сгоревший флаг.':'.'))+'</p><ul>'+L.map(l=>'<li><b>'+l[0]+'</b> — '+l[1]+'</li>').join('')+'</ul><button class="go" id="bGo">В бой</button><button id="bGive">'+(MINI?'Выйти':'Сдаться')+'</button></div></div>');
