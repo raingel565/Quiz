@@ -7,9 +7,9 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {apply as neon} from './neon.js?v=3';
 import {RexBody,ON as RB} from './rexbody.js?v=1';
-import {AquaBelt} from './wxaqua.js?v=2';
-import {SeasHand} from './wxtarai.js?v=2';
-import {Weathers} from './wxmore.js?v=10';
+import {AquaBelt} from './wxaqua.js?v=3';
+import {SeasHand} from './wxtarai.js?v=3';
+import {Weathers} from './wxmore.js?v=11';
 import {AspidBody} from './aspidbody.js?v=6';
 const KINDS={aqua:2.6,tarai:1.7,storm:3.1,still:3,buster:2}; // с какой секунды сценария начинается повторный показ
 const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k==='zunvid'?'zun':k;if(ASP)KINDS.belt=2.9;if(RB)KINDS.zun=2.2;
@@ -92,7 +92,7 @@ function amb(k,o){const B=S.B,cv=S.cv,keep=!AM&&S.tail&&S.tail.k===k&&S.tail.end
     const[pre,wh]=AMB[k],sec=keep?4:0;B.sea.setPreset(pre,sec);B.sea.set({...B.sea.tw?B.sea.tw.b:{},waveHeight:wh},sec);if(!keep||k==='belt')B.T=k==='belt'?-1:12.7;B.hit=B.ended=true;B.onEnd=null;if(B.acts.tarai)B.acts.tarai.w2=true;if(!keep){B.apply(0);!gh&&cv.animate&&setTimeout(()=>{try{cv.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})}catch(q){}},0)}
     a.clean=()=>{if(window.DK3D&&DK3D.fx)DK3D.fx(0,0);const e=a.ship;if(e){e.style.translate='';e.style.rotate='';e.style.opacity=''}a.ship=null};
     a.fit=()=>{const q=a.o.geo();a.w=q.W;a.h=q.H;B.size(Math.max(2,q.W),Math.max(2,q.H),Math.min(devicePixelRatio||1,B.lite?1:1.25)*[1,.8,.65][a.q])};
-    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};const D=S.W.den=k==='belt'&&a.o.den?a.o.den():null;if(D&&D.el)B.draw=function(){front(D);delete this.draw;this.draw()};try{B.frame(dt)}finally{delete B.apply;delete B.draw;if(D&&S.W.A){S.W.A.U.uDet.value=1}}
+    a.draw=dt=>{const q=a.o.geo();if(q.W!==a.w||q.H!==a.h)a.fit();B.deck.hor=q.hor/q.H;B.deck.sy=q.sy/q.H;B.deck.isl=a.o.isl?a.o.isl():null;B.U.uDr.value=0;const ap=B.apply;B.apply=function(d){ap.call(this,d);this.U.uDr.value=0;this.fx.visible=false;if(this.acts.tarai)this.acts.tarai.near.visible=false;this.shk=0};const D=S.W.den=k==='belt'&&a.o.den?a.o.den():null;if(D&&D.el)B.draw=function(){front(D);delete this.draw;this.draw()};try{B.frame(dt)}finally{delete B.apply;delete B.draw;if(D&&S.W.A){S.W.A.U.uDet.value=1}}
       const p=B.deckPose,e=a.o.ship();if(!p||!e)return;if(e!==a.ship){a.clean();a.ship=e}const f=a.sail?.25:.7;e.style.translate='0 '+(Math.max(-.05,Math.min(.03,p.y))*q.H*f).toFixed(1)+'px';e.style.rotate=(-p.r*57.3*f*.7).toFixed(2)+'deg';if(window.DK3D&&DK3D.fx)DK3D.fx(p.p*.5*f,0)};
     a.loop=t=>{if(AM!==a)return;a.raf=requestAnimationFrame(a.loop);if(!cv.isConnected){if(!a.off)a.off=t;else if(t-a.off>2500)ambStop();return}a.off=0;const ms=t-a.last;if(ms<30)return;a.last=t;if(document.hidden||!cv.offsetParent||S.on||a.o.pause()){a.n=0;return}
       if(a.sail)wake(a,t);try{a.draw(Math.max(0,Math.min(.066,ms/1000)))}catch(q){console.warn('wx3',q);S.fail=true;ambStop();a.o.fail();return}
