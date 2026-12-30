@@ -167,6 +167,7 @@ const GFX_CFG={
  aiChance:.18,          // как часто магию выбирает компьютер
  char:NI>=0?'naomi':'',          // персонаж «Бездны» целиком: 'naomi' или '' (прежний общий набор магии)
  legs:1,               // 1: живые ноги (носок, колено, пружина, перекат), 0: прежние
+ letgo:Q.get('letgo')!=='0', // падение: оружие остаётся в одной руке и ложится рядом, при нокауте вылетает; false: прежний хват двумя руками
  getup:1,              // 1: подъём с опорой на руку или рывком с лопаток, 0: прежний
  rival:1,              // 1: проработанная голова и мягкие тени на стыках у соперника, 0: прежний человечек
  lights:{lamp:1,halo:1,staff:1,mist:1,embers:1,vignette:1}, // живой свет и воздух, 0 выключает пункт; в low: без света посоха и фонарей, дымка в один слой
@@ -1184,6 +1185,21 @@ const GETUP=(()=>{const L_=[1,0],lie=(t)=>[t,P({h:[-.15,.84,0],t:[0,-.12,0],s:[.
   [t+.54,P({h:[-.36,.47,0],t:[-.35,.42,0],s:[.02,.92,-.36],a:[0],e:[1.1],g:[-.14,.06],w:L_,hr:[-.06,.18,.42],fl:[-.16,0,-.16],fr:[-.6,0,.19]}),'in'],
   [t+.68,P({h:[-.34,.46,0],t:[-.4,.42,0],s:[.04,.94,-.34],a:[0],e:[1],g:[-.14,.06],w:L_,hr:[-.04,.2,.4],fl:[-.16,0,-.16],fr:[-.58,0,.19]}),'lin'],[t+.98,GUARD,'back']];
  return{hand,kip}})();
+/* Оружие при падении. Летит на спину: правая рука отпускает и разлетается, левая откидывает оружие в сторону.
+ Лежит: оружие на полу рядом, левая ладонь на рукояти, правая раскинута. Нокаут: обе руки пустые, оружие падает само (dropStep) */
+const layW=(f,x,y,z,yaw,g1)=>{const c=Math.cos(f),q=Math.sin(f),dx=Math.cos(yaw),dz=Math.sin(yaw),bx=dx*c,by=-dx*q,Y=y-.17*q;return{s:[x*c+Y*q-bx*g1,-x*q+Y*c-by*g1,z-dz*g1],a:[Math.atan2(dz,bx)],e:[Math.asin(clamp(by,-1,1))]}};
+const LGK=new Map(),letGo=(f,m,k)=>{if(GFX_CFG.letgo===false||f.fists||(m!==REACT.fall&&m!==REACT.toss&&m!==REACT.ko))return k;let r=LGK.get(k);if(r)return r;const ko=m===REACT.ko,i0=k.findIndex(q=>q[1].f[0]>1.3);
+ r=k.map((q,i)=>{const p=q[1],l=p.f[0];if(ko)return[q[0],{...p,w:[0,0],pl:[0,0,0],pr:[0,0,0],hl:l>1.3?[.05,.30,-.46]:[.22,.62,-.42],hr:l>1.3?[-.02,.12,.44]:[.12,.70,.44]},...q.slice(2)];
+  if(l>1.3)return[q[0],{...p,...layW(l,-1.02,.07,-.58,-2.25,.05),g:[-.12,.05],w:[1,0],hr:p.pr[0]?p.hr:[.0,.20,.46]},...q.slice(2)];
+  if(i<i0)return[q[0],{...p,s:[.22,p.h[1]+.62,-.56],a:[-.9],e:[.95],g:[-.12,.05],w:[1,0],hr:[.14,.66,.42]},...q.slice(2)];return q});if(LGK.size>60)LGK.clear();LGK.set(k,r);return r};
+// выпавшее оружие: своя дуга, поворот к полу, два отскока и скольжение. Лежит до следующего раунда
+const dq0=new THREE.Quaternion(),dq1=new THREE.Quaternion(),dM=new THREE.Matrix4(),dS=V();
+function dropStep(f,dt){const on=GFX_CFG.letgo!==false&&!f.fists&&f.mv===REACT.ko&&f.t>.1;if(!on){f.dw=null;return}const st=f.staff;f.root.updateMatrixWorld(true);let z=f.dw;
+ if(!z){z=f.dw={p:V(),q:new THREE.Quaternion(),r:new THREE.Quaternion(),v:V(-f.side*.3,1.45,1.35),t:0,n:0,h:/kanabo|club/.test(f.weap||'')?.12:.035};st.matrixWorld.decompose(z.p,z.q,dS);const d=V(0,1,0).applyQuaternion(z.q);d.y=0;if(d.lengthSq()<.01)d.set(-f.side,0,0);d.normalize().applyAxisAngle(UP,f.side*.7);
+  z.r.setFromRotationMatrix(dM.makeBasis(V().crossVectors(d,UP),d,UP));z.T=(z.v.y+Math.sqrt(z.v.y*z.v.y+19.6*Math.max(.01,z.p.y-z.h)))/9.8;z.q0=z.q.clone()}
+ z.t+=dt;z.v.y-=9.8*dt;z.p.addScaledVector(z.v,dt);const k=clamp(z.t/z.T,0,1);z.q.slerpQuaternions(z.q0,z.r,k*k*(3-2*k));
+ if(z.p.y<z.h){z.p.y=z.h;if(z.v.y<-.6&&z.n<3){z.v.y*=-.26;z.v.x*=.5;z.v.z*=.5;z.n++;noise(f.steel?2900:700,3,.09,.55/z.n);noise(f.steel?5200:320,5,.05,.3/z.n)}else{z.v.y=0;z.v.multiplyScalar(Math.exp(-dt*9))}}
+ dM.copy(f.body.matrixWorld).invert().multiply(ai.compose(z.p,z.q,dS.setScalar(f.big)));dM.decompose(st.position,st.quaternion,st.scale);st.scale.setScalar(1)}
 const pickGetup=(f,m)=>{const base=(f.kit&&GFX_CFG.grips&&m.alt?m.alt[0]:m.k),i=base.findIndex(q=>q[1].f[0]>1.4),D=base.slice(0,i+1).map((q,j)=>j<i?q:[q[0],{...q[1],h:[q[1].h[0]-.15,q[1].h[1],q[1].h[2]],t:[q[1].t[0],-.12,q[1].t[2]]},...q.slice(2)]),t0=D[i][0];f.gu=f.hp>38&&fr(0,1)<.55?'kip':'hand';if(f.guF)f.gu=f.guF;
  // всё между касанием пола и стойкой вписано в прежнюю длительность, чтобы бой шёл как раньше
  const E=base[base.length-1][0],kip=f.gu==='kip',L=GETUP[f.gu](0),end=L[L.length-1][0],t=Math.max(t0+.05,E-end),z=(E-t)/end;f.guL=kip?t+.54*z:0;return[...D,...L.map(q=>[t+q[0]*z,q[1],q[2]])]};
@@ -1232,7 +1248,7 @@ class Fighter{
  get opp(){return F[this.side>0?1:0]}
  get busy(){return this.mv&&this.t<this.mv.free}
  is(n){const m=this.mv;if(m&&m.as===n)return this.t>=m.on[0]&&this.t<=m.on[1];return m===MOVES[n]&&this.t>=m.on[0]&&this.t<=m.on[1]}
- play(m,sp=1){this.pose.r[0]-=Math.round(this.pose.r[0]/6.283)*6.283;this.mv=m;this.t=0;this.sp=sp;this.done=0;this.wd=0;this.from=copy(this.pose);this.from.a[0]=wrapPi(this.from.a[0]);this.from.e[0]=wrapPi(this.from.e[0]);this.guL=0;this.k=this.fists?fistK(this,m):GFX_CFG.getup&&(m===REACT.fall||m===REACT.toss)?pickGetup(this,m):this.kit&&GFX_CFG.grips&&m.alt?pickGrip(this,m):m.k;if(this.st)this.st.k=0;this.x0=this.x;this.bp=null;
+ play(m,sp=1){this.pose.r[0]-=Math.round(this.pose.r[0]/6.283)*6.283;this.mv=m;this.t=0;this.sp=sp;this.done=0;this.wd=0;this.from=copy(this.pose);this.from.a[0]=wrapPi(this.from.a[0]);this.from.e[0]=wrapPi(this.from.e[0]);this.guL=0;this.k=letGo(this,m,this.fists?fistK(this,m):GFX_CFG.getup&&(m===REACT.fall||m===REACT.toss)?pickGetup(this,m):this.kit&&GFX_CFG.grips&&m.alt?pickGrip(this,m):m.k);if(this.st)this.st.k=0;this.x0=this.x;this.bp=null;
   this.tx=m.atk?this.opp.x-this.side*rch(this,m):null;if(m===MOVES.back){this.push(1.05);const o=this.opp;if(o.mv&&o.mv.atk&&!o.done)o.lock=1}else if(m.atk)this.lock=0;this.wd=0;this.landed=0;if(m.combo)this.px=null}
  push(d){this.px=clamp(this.x-this.side*d,-3.6,3.6)}
  upd(dt,t){
@@ -1265,7 +1281,7 @@ class Fighter{
   // голова держит взгляд на сопернике и слегка запаздывает за корпусом
   {const hd=this.hd||(this.hd={y:.5,p:0}),o=this.opp,up=clamp(1-p.f[0]*1.6,0,1),LK=ANIM.look*.94*up,yw=clamp(wrapPi(-(p.r[0]+p.t[0]+X.yaw)),-1.2,1.2)*LK,dy=((o?.vis||o?.pose||p).h[1]-p.h[1])/Math.max(.9,Math.abs((o?.x??0)-this.x)),pt=clamp((p.t[1]+X.lean)*.9+Math.atan(dy)*.8,-.75,.85)*up,k=1-Math.exp(-dt*17);hd.y+=(yw-hd.y)*k;hd.p+=(pt-hd.p)*k;
    this.head.rotation.set(-p.t[2]*.8+this.imp.r*.7,hd.y+this.imp.y*.5,hd.p-this.imp.l*.75)}
-  this.staff.position.copy(c);this.staff.quaternion.setFromUnitVectors(UP,d);
+  this.staff.position.copy(c);this.staff.quaternion.setFromUnitVectors(UP,d);dropStep(this,dt);
   const cy=Math.cos(p.hy[0]),sy=Math.sin(p.hy[0]),LG_=GFX_CFG.legs?legLife(this,p,dt):null;
   for(let i=0;i<2;i++){const L=this.leg[i],f=i?p.fr:p.fl,z=i?hw:-hw,A=this.ank||(this.ank=[{p:0,y:0},{p:0,y:0}]),Q=A[i];sh.set(p.h[0]+z*sy,p.h[1]-.03,p.h[2]+z*cy);
    // голеностоп: на полу подошва лежит, пока голень не наклонится до предела сустава, дальше отрывается пятка;
@@ -1478,6 +1494,8 @@ const bladeZone=(L,wd,cv)=>{const x0=-cv*1.05-wd*.65,x1=wd*.65,W=x1-x0,key='blad
   for(let i=0;i<34;i++){const u=R0(.05,.98),o=R0(-.4,.45),x=X(u,o),y=Y(u),a=R0(-.7,.7),l=R0(6,22);line(D.c,[x,y,x+2,y+a,x+4,y+a,x+l*.5,y+l*a],'rgba(255,255,255,.5)',.8);line(D.r,[x,y,x+2,y+a,x+4,y+a,x+l*.5,y+l*a],gr(210,.7),1.2)}
   for(let i=0;i<7;i++){const u=R0(.15,.95);spot(D.h,X(u,.52),Y(u),3,4,'0,0,0',.9);spot(D.c,X(u,.5),Y(u),3,4,'30,30,36',.6)}U.shade(h,-h*.03,.6)},{n:1.4,ro:84,base:170});return{z,W,x0,L}};
 function dress(f){if(!TEXZ)return;const to=f.torso.children,c=(m,z,o)=>zmat(m,Z(z),o),memo=new Map(),once=(m,z,o)=>{const k=m.uuid+z+JSON.stringify(o||0);if(!memo.has(k))memo.set(k,c(m,z,o));return memo.get(k)},{G,A,Tm}=f.mats,S=to[6].material;f.mats.f=f;
+ {const o=to[1],q=o.geometry,g=q.groups&&q.groups[2];if(q.index&&g){ // изнанка подола: тёмная подкладка вместо крышки, которая ловила контровой свет
+  const c=q.clone(),ix=[...q.index.array],cap=ix.slice(g.start,g.start+g.count);ix.splice(g.start,g.count);q.setIndex(ix);q.clearGroups();c.setIndex(cap);c.clearGroups();const m=new THREE.Mesh(c,new THREE.MeshBasicMaterial({color:0x0b0c0f}));m.material.userData.rim=1;m.layers.enable(3);o.add(m)}else console.log('skirt',q.type,!!q.index)}
  f.hips.children[0].material=once(G,'joint',{k:2.8,su:2.6,sv:1.3});to[0].material=once(G,'torso',{k:2.8,su:2.7,sv:1.5});to[1].material=once(G,'skirt',{k:2.8,su:3,sv:.5});to[2].material=once(A,'belt',{k:1.5});to[3].material=once(A,'band',{k:1.5});to[4].material=to[5].material=once(Tm,'trim',{k:1.5,su:.4,sv:1});to[6].material=once(S,'skin',{k:1.26});
  for(const a of f.arm){a.u.material=once(G,'sleeve',{k:2.8,sv:2.5});a.f.material=once(S,'skin',{sv:2.5,k:1.26});a.w.material=once(A,'band',{k:1.5,sv:.5});a.j.material=once(G,'joint',{k:2.8,su:1,sv:.5});a.s.material=once(G,'joint',{k:2.8,su:1.3,sv:.7});a.d.material=once(S,'skin',{k:1.26,su:.5,sv:.5})}
  for(const l of f.leg){l.w.material=a_(l.w.material)}function a_(m){return m===A?once(A,'band',{k:1.5}):m}
