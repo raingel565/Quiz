@@ -109,7 +109,7 @@ backStep:9271, saveWrite:9438, saveClear:9439, saveBegin:9440, saveMove:9441, re
 ## Прочие файлы
 
 - `assets/aspid3d.js` (61 стр.) init:10, load:20, draw:40, loop:53
-- `assets/aspidbody.js` (53 стр.) 
+- `assets/aspidbody.js` (58 стр.) 
 - `assets/boomfx.js` (90 стр.) 
 - `assets/cine.js` (30 стр.) on:6, tick:13
 - `assets/col.html` (21 стр.) 
@@ -139,7 +139,7 @@ backStep:9271, saveWrite:9438, saveClear:9439, saveBegin:9440, saveMove:9441, re
 - `assets/vkb.js` (81 стр.) esc:28, put:29, type:33, back:34, close:35, rows:43, onKey:50, open:57
 - `assets/wx3d.js` (133 стр.) css:24, shipOf:25, warm:31, audio:43, roar:48, mix:51, run:56, play:69, deck:75, ghost:82, melt:83, ambStop:89, amb:90, front:107, water:121, wake:129, sail:130, drop:131
 - `assets/wxaqua.js` (159 стр.) 
-- `assets/wxmore.js` (130 стр.) 
+- `assets/wxmore.js` (132 стр.) 
 - `assets/wxtarai.js` (84 стр.) 
 - `assets/race/index.html` (1040 стр.) sh:316, sh:353, rng:381, mkObs:388, mineBoom:396, end:403, fb:404, addO:412, genTo:413, genTrack:444, mkShip:447, liveShips:449, liveNet:458, liveRecv:463, liveSend:471, pk:472, liveFx:475, liveShip:476, liveBoard:477, liveBegin:484, reset:487, proj:504, sy:505, lvlTxt:508, toggleLvl:509, dlTxt:512, toggleDl:513, kap:514, crvUpd:515, crvOff:516, sx:517, sc:518, wheelPt:521, wend:525, SSM:532, TURNK:533, dirNow:534, mkEl:535, fire:536, pkCtx:539, pkTone:540, pkNoise:542, pick:545, shellR:560, shellH:562, plopStep:564, shoot:565, useLaser:567, updLZ:568, bossHit:569
 - `assets/race/endless.html` (958 стр.) sh:315, sh:352, rng:378, mkObs:385, mineBoom:393, end:400, fb:401, addO:409, genTo:410, genTrack:441, mkShip:444, reset:445, proj:460, sy:461, lvlTxt:464, toggleLvl:465, kap:466, crvUpd:467, crvOff:468, sx:469, sc:470, wheelPt:473, wend:477, SSM:484, TURNK:485, dirNow:486, mkEl:487, fire:488, pkCtx:492, pkTone:493, pkNoise:495, pick:498, shellR:513, shellH:515, plopStep:517, shoot:518, useLaser:520, updLZ:521, bossRam:522, bossHit:523, laser:526, lzInit:532, prep:539, lzOk:549, lzDraw:550, bvInit:561, bvDraw:565, beam:566, boom:576, txt:577
