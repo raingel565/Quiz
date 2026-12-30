@@ -3,7 +3,7 @@
 // Всё, что летит и брызжет, считает видеокарта; события берутся из времени сценария s (0…9), поэтому сцену можно мотать.
 import * as T from 'three';
 import {cl,ss,GRADE} from './wxaqua.js?v=2';
-import {makePath} from './aspidbody.js?v=3';
+import {makePath} from './aspidbody.js?v=4';
 const E=Math.exp,S1=Math.sin;
 const SUNSET={id:'sun',deep:[.0030,.0085,.0100],mid:[.010,.026,.030],thin:[.050,.095,.090],foam:[.70,.54,.46],sky:[.105,.034,.030],slit:[.72,.225,.062],top:[.026,.019,.034],sun:[1.05,.40,.12],sunDir:[-.24,.075,-1],wet:.12,hemi:[0xd9a58c,0x1c2430,1.15],back:[0xff9d5c,3.8,-.35,.32,-1],front:[0xc7a9b8,1.25,.6,.7,1],env:1};
 export class Weathers{
