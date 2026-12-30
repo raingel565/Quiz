@@ -171,6 +171,8 @@ const GFX_CFG={
  rival:1,              // 1: проработанная голова и мягкие тени на стыках у соперника, 0: прежний человечек
  lights:{lamp:1,halo:1,staff:1,mist:1,embers:1,vignette:1}, // живой свет и воздух, 0 выключает пункт; в low: без света посоха и фонарей, дымка в один слой
  combo:{on:true,ai:.16,chain:3,scale:.85}, // связки приёмов; ai: доля у компьютера, chain: ударов подряд, scale: урон каждого следующего
+ aim:Q.get('arms')!=='0',            // рука выпрямляется по линии струи, луча и выстрела; false: прежние позы
+ arms:Q.get('arms')!=='0',           // цельные руки с локтем, мышцами и складками у бойцов без файла модели; false: прежние шарики
  fingers:true,         // живые кисти с пальцами у обоих; false: у соперника прежние шарики, у Наоми всегда сжатая кисть
  grips:true,           // Наоми меняет хват: одноручные приёмы, стойки, перехваты; false: всегда двумя руками
  foe:KI>=0?'king':'',            // персонаж «Бездны» у соперника: 'king' или '' (прежний общий набор магии)
@@ -859,7 +861,8 @@ function solveArms(f,p,d,c,dt){
  // 3. локти
  ai.copy(f.torso.matrix).invert();aq.setFromRotationMatrix(f.torso.matrix);
  for(let i=0;i<2;i++){const S=X.S[i],H=X.H[i].copy(c).addScaledVector(d,g[i?0:1]),z=i?1:-1;
-  if(W[i]<.999){const q=i?p.hr:p.hl;T3.set(q[0],q[1],q[2]);if(keepOut(T3,b,T4)>0)T3.add(T4);T3.applyMatrix4(f.torso.matrix);const pp=i?p.pr:p.pl;if(pp&&pp[0]>.001){floorPt(p.f[0],pp[1],.036,pp[2],T4);T3.lerp(T4,EASE.io(clamp(pp[0],0,1)))}const u=EASE.io(clamp(W[i],0,1));H.lerpVectors(T3,H,u);const D=H.distanceTo(S),M=(b.UA+b.FA)*.96;if(D>M)H.sub(S).multiplyScalar(M/D).add(S)}
+  if(W[i]<.999){const q=i?p.hr:p.hl;T3.set(q[0],q[1],q[2]);if(keepOut(T3,b,T4)>0)T3.add(T4);T3.applyMatrix4(f.torso.matrix);const pp=i?p.pr:p.pl;if(pp&&pp[0]>.001){floorPt(p.f[0],pp[1],.036,pp[2],T4);T3.lerp(T4,EASE.io(clamp(pp[0],0,1)))}
+   const ak=f.aim?f.aim[i]:0;if(ak>0){const D=Math.max(.8,Math.abs(f.opp.x-f.x))+.3;T4.set(D-S.x,1.09/(f.big||1)-S.y,(f.aim[1]>.5?z*.05:0)-S.z).normalize();S.addScaledVector(T4,.04*ak);T4.multiplyScalar((b.UA+b.FA)*(.992-f.aimK[i])).add(S);T3.lerp(T4,ak)}const u=EASE.io(clamp(W[i],0,1));H.lerpVectors(T3,H,u);const D=H.distanceTo(S),M=(b.UA+b.FA)*(.96+.034*(f.aim?f.aim[i]:0));if(D>M)H.sub(S).multiplyScalar(M/D).add(S)}
   const up=clamp((H.y-S.y+.05)/.4,0,1);a5.set(-.3+.65*up,-.8+.6*up,z*(.85+.15*up)).applyQuaternion(aq);
   const n=a1.subVectors(H,S),D=clamp(n.length(),.12,(b.UA+b.FA)*.999);n.normalize();const x=(b.UA*b.UA-b.FA*b.FA+D*D)/(2*D),h=Math.sqrt(Math.max(0,b.UA*b.UA-x*x));
   const u=a3.copy(a5).addScaledVector(n,-a5.dot(n));if(u.lengthSq()<1e-5)u.set(0,-1,z).addScaledVector(n,-(-n.y+z*n.z));u.normalize();const v=a4.crossVectors(n,u);
@@ -872,6 +875,22 @@ function solveArms(f,p,d,c,dt){
   let an=best;if(pv){let q=best-pr;q-=Math.round(q/6.283)*6.283;const cs=Math.cos(pr)*h,sn=Math.sin(pr)*h;T3.copy(S).addScaledVector(n,x).addScaledVector(u,cs).addScaledVector(v,sn).applyMatrix4(ai);const hot=keepOut(T3,b,T4)>.03?2.6:1;an=pr+clamp(q*(1-Math.exp(-dt*48*hot)),-dt*26*hot,dt*26*hot)}
   X.Q[i].copy(u).multiplyScalar(Math.cos(an)).addScaledVector(v,Math.sin(an));(X.pole[i]||(X.pole[i]=V())).copy(X.Q[i]).applyQuaternion(aq.clone().invert())}
  return X}
+/* Прицел рукой: пока из ладони бьёт струя, луч или вылетает снаряд, рука вытянута от плеча к сопернику и держит линию.
+ Замах и уход остаются от позы приёма. f.aim[i] вес для левой и правой руки, f.aimK отдача */
+const aimPlan=m=>{if(m.aim_!==undefined)return m.aim_;let r=null;const h=m.hit,pz=m.pz;
+ if(m.kg==='shots')r={a:.34,b:.72,two:1,at:[0,1,2,3,4].map(i=>.36+i*.075)};
+ else if(m.gx)for(const [n,o_] of m.gx){const o=o_||{},c=o.n||1;if(o.from||o.grid||!/throw|charge|shots/.test(pz))continue;
+  if(n==='beam'){r={a:h-.1,b:h+.33,two:pz==='charge',at:[],rum:1};break}
+  if(n==='vol'){const fl=o.arc?.36:.27,g=c>1?Math.min(.075,h*.42/(c-1)):0,at=[...Array(c)].map((_,i)=>h-fl-(c-1-i)*g);r={a:at[0]-.01,b:h-fl+.12,two:pz==='charge',at};break}
+  if(n==='limb'){r={a:h-(c>1?Math.min(.1,h*.45/(c-1))*(c-1):0)-.1,b:h+.1,two:c>1,at:[]};break}
+  if(n==='big'&&pz==='charge'||n==='bolt'){r={a:h-.15,b:h+.16,two:pz==='charge',at:[h-.1]};break}}
+ return m.aim_=r};
+function aimStep(f,p){const A=f.aim||(f.aim=[0,0]),K=f.aimK||(f.aimK=[0,0]),m=f.mv;let k=0,r=null;
+ if(GFX_CFG.aim!==false&&m&&m.atk&&!(f.gx&&f.gx.cut)){r=aimPlan(m);if(r)k=EASE.io(clamp((f.t-r.a+.15)/.15,0,1))*(1-EASE.io(clamp((f.t-r.b)/.2,0,1)))}
+ for(let i=0;i<2;i++){const tg=p.w[i]<.5&&(i===0||r&&r.two)?k:0;A[i]=tg;let q=0;
+  if(tg>0){for(let n=0;n<r.at.length;n++)if((!r.two||r.at.length<2||n%2===i)&&f.t>=r.at[n])q=Math.max(q,Math.exp(-(f.t-r.at[n])*15)*.13);if(r.rum&&f.t>m.hit-.07&&f.t<m.hit+.34)q=.018+.012*Math.sin(f.t*85+i*2)}K[i]=q}
+ const u=Math.max(A[0],A[1]);if(u>.001){ // корпус встаёт за рукой: плечо вперёд, без завала вниз
+  const both=A[1]>.5*A[0],yw=both?-.12:f.fists?-.78:-.62;p.t[0]+=(yw-p.t[0])*u;p.t[1]+=((both?.17:.1)-p.t[1])*u;p.t[2]-=p.t[2]*u}}
 /* Отладка: крестики на точках хвата, рука, ось локтя, границы зоны корпуса */
 function ikDebug(f){if(!GFX_CFG.showIKTargets){if(f.dbg)f.dbg.visible=false;return}
  if(!f.dbg){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(200*6),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(200*6),3));f.dbg=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,depthTest:false,transparent:true,toneMapped:false,fog:false}));f.dbg.frustumCulled=false;f.dbg.renderOrder=99;f.body.add(f.dbg)}
@@ -1059,6 +1078,31 @@ function rivalLegs(f,{G,A,Tm,cl}){const M4=()=>new THREE.Matrix4(),ss=(a,b,x)=>{
  f.legFoot=i=>{const o=L[i],d=f.leg[i].d;o.pend=1};
  f.footStep=()=>{for(let i=0;i<2;i++){const o=L[i],d=f.leg[i].d;d.updateMatrix();o.fb[0].matrix.copy(d.matrix);o.fb[1].matrix.copy(d.matrix).multiply(o.t1).multiply(rz.makeRotationZ(f.ank[i].o||0))}};
  return all}
+/* Цельные руки: рукав с дельтой, бицепсом и складками на сгибе, предплечье с мышцей и сужением к запястью, локтевой выступ, обмотка.
+ Пять костей: ключица (держится корпуса), плечевой сустав (середина), плечо, локоть (середина), предплечье. От шеи к плечу идёт скат трапеции. Мышца набухает при сгибе */
+function rivalArms(f){const M4=()=>new THREE.Matrix4(),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},g_=(x,c,w)=>Math.exp(-((x-c)**2)/(w*w)),A0=f.arm[0],mS=A0.u.material,mF=A0.f.material,mW=A0.w.material,Y=FA+UA,I4=M4(),DN=V(0,-1,0),EX=V(1,0,0),all=[];
+ // x: сторона локтя, z: наружу; u: высота над локтем
+ const tube=(u0,u1,rows,prof,out)=>{const S=24,P=[],U=[],I=[],C=[],si=[],sw=[];for(let r=0;r<=rows;r++){const u=u0+(u1-u0)*r/rows;for(let j=0;j<=S;j++){const a=j/S*TAU,q=prof(u,a);P.push(Math.cos(a)*q[0]+q[2],FA+(q[5]??u),(Math.sin(a)*q[1]+q[3])*out);U.push(j/S*1.6,u*2.8);C.push(q[4],q[4],q[4]);
+   const c0=ss(UA-.02,UA+.10,u),c2=1-ss(UA-.10,UA+.03,u),c1=Math.max(0,1-c0-c2),b=ss(-.07,.07,u),h=1-Math.abs(b*2-1);
+   if(u>.1){const t=c0+c1+c2;si.push(0,1,2,3);sw.push(c0/t,c1/t,c2/t,0)}else{const w=[Math.max(0,b-h*.45),h*.9,Math.max(0,1-b-h*.45)],t=w[0]+w[1]+w[2];si.push(2,3,4,0);sw.push(w[0]/t,w[1]/t,w[2]/t,0)}}
+   if(r<rows)for(let j=0;j<S;j++){const v=r*(S+1)+j;I.push(...((u1<u0)===(out>0)?[v,v+1,v+S+1,v+1,v+S+2,v+S+1]:[v,v+S+1,v+1,v+1,v+S+1,v+S+2]))}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));g.setIndex(I);g.computeVertexNormals();
+  const n=g.attributes.normal;for(let r=0;r<=rows;r++){const a=r*(S+1),b=a+S;for(let k=0;k<3;k++){const v=(n.array[a*3+k]+n.array[b*3+k])/2;n.array[a*3+k]=n.array[b*3+k]=v}}return g};
+ const sleeve=(u,a)=>{const c=Math.cos(a),s=Math.sin(a);if(u>UA){const e=(u-UA)/.13,v=e*1.5,k=1-Math.cos(v),q=Math.sqrt(Math.max(0,1-(e*.88)**2)),z=Math.min(1,(1-e)*14);return[(.030+.051*q)*z,(.0835-.034*k)*z,.002,-.004-.096*k,1-.4*ss(0,.55,e),UA+.064*Math.sin(v)]}
+  const f1=.0042*Math.sin(u*150+c*1.6)*(g_(u,.015,.05)*(c<.2?1.25:.5))+.0026*Math.sin(a*4+u*26)*ss(.03,.16,u),r=.0565+.0235*ss(.02,UA*.92,u)+.010*g_(u,-.035,.022);
+  return[r+f1+.007*g_(u,UA*.45,.075)*(c<0?1:.55)+.006*g_(u,.0,.03)*Math.max(0,c)-.016*ss(-.052,-.062,u),r*.98+f1+.009*g_(u,UA*.8,.08)*Math.max(0,s)-.016*ss(-.052,-.062,u),.004*g_(u,0,.04),0,(1-.30*g_(u,.012,.03)*(c<-.1?1:.25))*(1-.32*ss(-.044,-.06,u))*(1-.20*g_(u,UA*.62,.02)*Math.max(0,-s))]};
+ const fore=(u,a)=>{const c=Math.cos(a),s=Math.sin(a),t=1+u/FA,r=.0335+.0185*g_(t,.76,.25)+.003*g_(t,.0,.12);return[r*(1.02-.10*ss(.35,0,t))+.004*g_(t,.45,.3)*Math.max(0,c),r*(1+.08*g_(t,.74,.2)*Math.max(0,s)),.003*g_(t,.7,.2),.002,(1-.4*ss(.84,.98,t))*(1-.10*g_(t,.5,.03)*(c<0?1:0))]};
+ const band=(u,a)=>{const t=1+u/FA,q=((u*34+a/TAU)%1+1)%1,w=.0034*Math.sin(q*Math.PI),r=.0385+.012*g_(t,.76,.3)+w-.008*(ss(.37,.40,t)+ss(.075,.05,t));return[r*.98,r,.002,.001,.74+.26*w/.0034]};
+ const L=[0,1].map(i=>{const out=i?-1:1/* локоть смотрит назад, поэтому стороны зеркальны ногам */,RT=frameM(V(0,Y,0),DN,EX,M4()),RF=frameM(V(0,FA,0),DN,EX,M4()),RS=[RT.clone(),RT.clone(),RT,RF.clone(),RF],b=RS.map(()=>{const b=new THREE.Bone();b.matrixAutoUpdate=false;f.body.add(b);return b}),sk=new THREE.Skeleton(b,RS.map(m=>m.clone().invert()));
+  for(const [g,m] of[[tube(UA+.1299,-.064,54,sleeve,out),mS],[tube(.05,-FA+.004,26,fore,out),mF],[tube(-FA*.6,-FA*.955,16,band,out),mW]]){const o=new THREE.SkinnedMesh(g,m);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;f.body.add(o);o.bind(sk,I4);all.push(o)}
+  const o=f.arm[i];for(const k of['u','f','j','s','w','d'])o[k].visible=false;return{b}});
+ const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qc=new THREE.Quaternion(),ax=V(),sv=V(),dn=V(),el=V(),m1=M4(),one=V(1,1,1);
+ f.armSkin=(i,S,E,W,pole)=>{const b=L[i].b;ax.subVectors(E,S).normalize();frameM(S,ax,pole,b[2].matrix);const l=sv.subVectors(W,E).length();frameM(E,sv,pole,b[4].matrix);
+  qa.setFromRotationMatrix(b[2].matrix);qb.setFromRotationMatrix(b[4].matrix);const bend=clamp(1-Math.abs(qa.dot(qb)),0,.5);
+  frameM(S,dn.set(0,-1,0).applyQuaternion(f.torso.quaternion),el.set(-1,0,0).applyQuaternion(f.torso.quaternion),b[0].matrix);qc.setFromRotationMatrix(b[0].matrix);qc.slerp(qa,.55);b[1].matrix.compose(S,qc,one);
+  const k=1+bend*.42;b[2].matrix.multiply(m1.makeScale(1,k,k)); // бицепс
+  qa.slerp(qb,.5);b[3].matrix.compose(E,qa,sv.set(1,1+bend*.75,1+bend*.3));b[4].matrix.multiply(m1.makeScale(clamp(l/FA,.6,1.25),1,1))};
+ return all}
 /* Мягкое затенение на стыках: запечено в цвет вершин, кадр не дорожает */
 function bakeAO(f){const seen=new Set(),w=V(),R_=f.root;f.torso.position.set(0,0,0);f.torso.updateMatrixWorld(true);const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},inv=f.torso.matrixWorld.clone().invert(),mm=new THREE.Matrix4();
  const put_=(o,fn)=>{const g=o.geometry,p=g.attributes.position,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){w.fromBufferAttribute(p,i);const k=fn?fn(w):1;c[i*3]=k;c[i*3+1]=k*(.985+.015*k);c[i*3+2]=k*(.965+.035*k)}g.setAttribute('color',new THREE.BufferAttribute(c,3));if(!seen.has(o.material)){seen.add(o.material);o.material.vertexColors=true;o.material.needsUpdate=true}};
@@ -1215,7 +1259,7 @@ class Fighter{
   this.hips.position.set(...p.h);this.hips.rotation.y=p.hy[0];
   this.torso.position.set(p.h[0],p.h[1]+.06,p.h[2]);
   d.set(Math.cos(p.e[0])*Math.cos(p.a[0]),Math.sin(p.e[0]),Math.cos(p.e[0])*Math.sin(p.a[0]));c.set(...p.s);
-  const X=solveArms(this,p,d,c,dt);
+  aimStep(this,p);const X=solveArms(this,p,d,c,dt);
   for(let i=0;i<2;i++){const A=this.arm[i],S=X.S[i];ik(S,X.H[i],UA,FA,po.copy(X.Q[i]),m,e);X.E[i].copy(m);if(K)K.arm(i,S,m,e,T2);
    place(A.u,m,S);place(A.f,e,m);A.j.position.copy(m);A.s.position.copy(S);A.d.position.copy(e);A.w.position.lerpVectors(e,m,.32);A.w.quaternion.copy(A.f.quaternion)}
   // голова держит взгляд на сопернике и слегка запаздывает за корпусом
@@ -1343,7 +1387,7 @@ function setLook(n){if(!GFX_CFG.looks[n])n='SUNSET';Lname=n;LK=GFX_CFG.looks[n];
  sc.fog.color.set(L.fog);sun.color.set(L.key);sun.intensity=L.keyI;hemi.color.set(L.fill);hemi.groundColor.set(L.ground);bounce.color.set(L.bounce);rim.color.set(L.back);rim.intensity=L.backI;RIM.col.value.set(L.rim).multiplyScalar(L.rimK);
  for(const m of mists){m.material.color.set(L.mist);m.material.opacity=m.userData.o*L.mistK}
  RIM.col2.value.set(L.rim2||0).multiplyScalar(L.rim2K||0);if(L.lampC)lampL.forEach((p,i)=>{p.color.set(L.lampC[i]);p.distance=9});CWU.g.value=L.grade;RIM.sat.value=L.sat;RIM.max.value=L.rimMax;RIM.lift.value=L.lift;for(const q of RIMK)q.value=q.k*(q.h?L.heroRim:1);
- pet.material.color.set(L.petal);pet.material.emissive.set(L.petalE);LEAVES.m.material.color.setScalar(L.leaf);air.ac.value.set(...L.air);EDGE.c.value.set(L.edge);EDGE.w.value.setRGB(.16,.065,.018);EDGE.k.value=L.edgeK;for(const m of puffs)m.material.color.set(L.edge);air.up.value=L.rise;
+ pet.material.color.set(L.petal);pet.material.emissive.set(L.petalE);LEAVES.m.material.color.setScalar(L.leaf);if(CW)LEAVES.m.material.color.setRGB(.24,.62,.27); /* розовые лепестки становятся сухой листвой */air.ac.value.set(...L.air);EDGE.c.value.set(L.edge);EDGE.w.value.setRGB(.16,.065,.018);EDGE.k.value=L.edgeK;for(const m of puffs)m.material.color.set(L.edge);air.up.value=L.rise;
  MAGIC.lightning.light.set(L.bolt);MAGIC.lightning.glow.setRGB(...L.boltGlow);MAGIC.lightning.trail.setRGB(...L.boltTrail);
  document.body.classList.toggle('dark',!!k);sceneQ(Qname==='high')}
 const IMP={e:0};
@@ -1518,16 +1562,18 @@ function wearHands(f,H,mat,scale){
  const chain=(i,A,ang)=>{for(let n=0;n<5;n++){const a=ang[n];C.identity();for(let j=0;j<3;j++){if(n===0&&j===0){fv.set(0,0,0);for(let k=0;k<3;k++)fv.addScaledVector(Bx[k],a[k]);const l=fv.length();qa.setFromAxisAngle(l>1e-5?fv.multiplyScalar(1/l):UP,l)}else{qa.setFromAxisAngle(Ax[n],n===0?a[2+j]:a[j]);if(n&&j===0)qa.multiply(qb.setFromAxisAngle(Bx[2],a[3]))}
    jt(C,Jv[n][j],qa);L.copy(C);if(!i)L.premultiply(MIR).multiply(MIR);W[i].bones[2+n*3+j].matrix.copy(A).multiply(L)}}};
  const A=M4(),P=H.pose,LAG=[.9,.7,.85,1,1.15],mix=(x,y,k)=>x+(y-x)*k;
+ // выстрел из ладони: запястье разогнуто, ладонь к сопернику, пальцы вверх и врозь
+ const palm=(i,M)=>{const k=f.aim?EASE.io(clamp((f.aim[i]-.35)/.5,0,1)):0;if(k<.01)return 0;pn.subVectors(f.ax.H[i],f.ax.E[i]).normalize();pn.y-=.14;pn.normalize();pf.set(0,1,i?.3:-.3);pf.addScaledVector(pn,-pf.dot(pn)).normalize();if(!i)pn.negate();px_.crossVectors(pf,pn);pM.makeBasis(px_,pf,pn);hq0.setFromRotationMatrix(M);hq1.setFromRotationMatrix(pM);hq0.slerp(hq1,k);fv.setFromMatrixPosition(M);fv.y+=.035*k;M.makeRotationFromQuaternion(hq0).setPosition(fv);return k};
  f.handsOn=(d,dt,t)=>{const tw=TWIRL(f);for(let i=0;i<2;i++){const w=f.vis?.w?.[i]??1,b=f.sk?.bone,X=f.ax;let FM=null;
-   if(b){HM.copy(b['h'+(i?'R':'L')].matrix);FM=b['f'+(i?'R':'L')].matrix}else{fv.subVectors(X.H[i],X.E[i]);GF(i,X.H[i],ff.copy(fv),d,w,f.torso.quaternion,HM);// предплечье человечка ведём в запястье, а не в ось древка
-   A.copy(HM).multiply(SM).multiply(W[i].ih);fe.copy(W[i].w).applyMatrix4(A);ff.setFromMatrixColumn(HM,0).multiplyScalar(-1);frameM(fe,fv.subVectors(fe,X.E[i]),ff,FMm);FM=FMm;const a=f.arm[i],l=fv.length();place(a.f,fe,X.E[i]);a.f.scale.y=clamp(l/.29,.4,1.2);a.w.position.lerpVectors(fe,X.E[i],.2);a.w.quaternion.copy(a.f.quaternion);a.w.scale.set(.86,.8,.86)}
+   if(b){HM.copy(b['h'+(i?'R':'L')].matrix);if(palm(i,HM))b['h'+(i?'R':'L')].matrix.copy(HM);FM=b['f'+(i?'R':'L')].matrix}else{fv.subVectors(X.H[i],X.E[i]);GF(i,X.H[i],ff.copy(fv),d,w,f.torso.quaternion,HM);palm(i,HM);// предплечье человечка ведём в запястье, а не в ось древка
+   A.copy(HM).multiply(SM).multiply(W[i].ih);fe.copy(W[i].w).applyMatrix4(A);ff.setFromMatrixColumn(HM,0).multiplyScalar(-1);frameM(fe,fv.subVectors(fe,X.E[i]),ff,FMm);FM=FMm;const a=f.arm[i],l=fv.length();place(a.f,fe,X.E[i]);a.f.scale.y=clamp(l/.29,.4,1.2);a.w.position.lerpVectors(fe,X.E[i],.2);a.w.quaternion.copy(a.f.quaternion);a.w.scale.set(.86,.8,.86);if(f.armSkin)f.armSkin(i,X.S[i],X.E[i],fe,X.Q[i])}
    // ладонь на полу: пальцы назад и чуть наружу
    const pv=f.vis?(i?f.vis.pr:f.vis.pl):null,pk=pv?EASE.io(clamp(pv[0],0,1)):0;if(pk>.01){const a=f.vis.f[0],c=Math.cos(a),q_=Math.sin(a);pf.set(-.86*c,.86*q_,i?.5:-.5).normalize();pn.set(-q_,-c,0);if(!i)pn.negate();px_.crossVectors(pf,pn);pM.makeBasis(px_,pf,pn);hq0.setFromRotationMatrix(HM);hq1.setFromRotationMatrix(pM);hq0.slerp(hq1,pk);fv.setFromMatrixPosition(HM);HM.makeRotationFromQuaternion(hq0).setPosition(fv);if(b)b['h'+(i?'R':'L')].matrix.copy(HM)}
    A.copy(HM).multiply(SM).multiply(W[i].ih);W[i].bones[1].matrix.copy(A);if(FM)W[i].bones[0].matrix.copy(FM).multiply(b?I4:SM).multiply(W[i].iff);else W[i].bones[0].matrix.copy(A);
    // место свободной руки подсказывает жест: у пояса кулак, в противовесе ладонь раскрыта, впереди мягкая ладонь
-   const hp=i?f.vis?.hr:f.vis?.hl,side=hp?Math.abs(hp[2]):0,fist=f.fists&&!pk?(f.pose.f[0]>.5||f.mv===REACT.recoil||f.mv&&f.mv.kg&&(i===0||/meteor|wall|pillar|shots/.test(f.mv.kg))&&f.mv.kg!=='fist'&&f.t<f.mv.free?0:1):hp&&!pk?clamp((.16-hp[1])/.1,0,1)*clamp((.33-side)/.05,0,1)*clamp((.2-Math.abs(hp[0]))/.1,0,1):0,spr=Math.max(pk,clamp((side-.27)/.1,0,1)*(1-fist)),down=f.pose.f[0]>.5?1:0;
+   const ak=f.aim?f.aim[i]:0,hp=i?f.vis?.hr:f.vis?.hl,side=hp?Math.abs(hp[2]):0,fist=f.fists&&!pk?(f.pose.f[0]>.5||f.mv===REACT.recoil||f.mv&&f.mv.kg&&(i===0||/meteor|wall|pillar|shots/.test(f.mv.kg))&&f.mv.kg!=='fist'&&f.t<f.mv.free?0:1):hp&&!pk?clamp((.16-hp[1])/.1,0,1)*clamp((.33-side)/.05,0,1)*clamp((.2-Math.abs(hp[0]))/.1,0,1):0,spr=Math.max(pk,ak,clamp((side-.27)/.1,0,1)*(1-fist)),down=f.pose.f[0]>.5?1:0;
    for(let n=0;n<5;n++){const g=EASE.io(clamp((w-.7-(n?(n-1)*.02:.03))/.22,0,1)),near=clamp((w-.12)/.35,0,1)*(1-g),wave=tw&&w>.9?.5+.5*Math.sin(t*15-n*1.25+(i?0:2)):0;
-    for(let k=0;k<cur[i][n].length;k++){let z=P.relax[n][k];z=mix(z,P.spread[n][k],Math.max(spr,near,down*.7));z=mix(z,P.fist[n][k],fist*(1-near));z+=k<3&&n?.05*Math.sin(t*1.7+n*.9+k+i*2)*(1-fist):0;
+    for(let k=0;k<cur[i][n].length;k++){let z=P.relax[n][k];z=mix(z,P.spread[n][k],Math.max(spr,near,down*.7));z=mix(z,P.fist[n][k],fist*(1-near)*(1-ak));z+=k<3&&n?.05*Math.sin(t*1.7+n*.9+k+i*2)*(1-fist):0;
      let y=P.grip[n][k];if(wave)y=mix(y,P.relax[n][k],wave*.62);const T_=mix(z,y,g);cur[i][n][k]+=(T_-cur[i][n][k])*(1-Math.exp(-dt*(w>.7&&!tw?34:20)*LAG[n]))}}
    chain(i,A,cur[i])}};
  return W.map(w=>w.o)}
@@ -1599,12 +1645,12 @@ async function wearModel(f,K){
   reset(){ready=false}};
  if(K.hands){for(const o of wearHands(f,K.hands,mesh.material,1))o.layers.enable(3);
   // те же кисти сопернику вместо шариков
-  const e=f.opp;if(e&&!e.sk&&!e.handsOn&&GFX_CFG.fingers){const m=e.arm[0].d.material;for(const o of wearHands(e,K.hands,m,1.14))o.layers.enable(2);for(const a of e.arm)a.d.visible=false}
+  const e=f.opp;if(e&&!e.sk&&!e.handsOn&&GFX_CFG.fingers){const m=e.arm[0].d.material;for(const o of wearHands(e,K.hands,m,1.14))o.layers.enable(2);for(const a of e.arm)a.d.visible=false;if(GFX_CFG.arms&&e.nj&&!e.sk)for(const o of rivalArms(e)){o.layers.enable(2)}}
   if(!GFX_CFG.fingers){const g=f.handsOn;f.handsOn=(d,dt,t)=>{const w=f.vis?.w;if(w)f.vis.w=[1,1];g(d,dt,t);if(w)f.vis.w=w}}}
  if(f.kit&&!K.sword){naomiStaff(f);f.tc=new THREE.Color(.55,1.25,.85)}
  ds.up=clamp(((ds.TH+ds.SH+ds.ank)/(TH+SH+.075)-1)*1.05,0,.17);f.bd=ds;sceneQ(Qname==='high')}
 const LOADED=new Promise(ok=>{const fin=()=>{window.HERO_MODEL=null;ok()},js=(u,fn)=>{const e=document.createElement('script');e.src=u;e.onload=()=>{try{Promise.resolve(fn()).then(fin,x=>{console.error(x);fin()})}catch(x){console.error(x);fin()}};e.onerror=fin;document.body.append(e)};
- if(NI>=0)js('heroine2.js?v=1',()=>wearModel(F[NI],window.HERO_MODEL));else js('hands.js?v=1',()=>{for(const f of F){const m=f.arm[0].d.material;for(const o of wearHands(f,window.D3HANDS,m,1.14))o.layers.enable(2);for(const a of f.arm)a.d.visible=false}window.D3HANDS=null})});
+ if(NI>=0)js('heroine2.js?v=1',()=>wearModel(F[NI],window.HERO_MODEL));else js('hands.js?v=1',()=>{for(const f of F){const m=f.arm[0].d.material;for(const o of wearHands(f,window.D3HANDS,m,1.14))o.layers.enable(2);for(const a of f.arm)a.d.visible=false;if(GFX_CFG.arms&&f.nj&&!f.sk)for(const o of rivalArms(f)){o.layers.enable(2)}}window.D3HANDS=null})});
 /* ───────── Магия: единые хуки, искры, шлейф, разряды, свет, звук.
  Модуль только читает состояние боя; правила остаются в resolve() */
 const HOT=(r,g,b)=>new THREE.Color().setRGB(r,g,b);
@@ -2102,6 +2148,8 @@ const skinOf=(f)=>f.sk?0xe8b48c:0xc98f68;
 const hitTick=(f,z,q=1)=>{const o=f.opp;if(z.res===null||z.res>.5){o.imp.vl+=1.1*q*JC.react;o.imp.vy+=(i0(2)?1:-1)*1.2*q*JC.react;o.hF.value=Math.max(o.hF.value,.16*q);if(!calm)shake=Math.max(shake,.2*q*JC.shake)}};
 const burst=(x,y,z,n,cs,v=3,sz=1)=>{for(let i=0;i<n;i++){const a=fr(0,6.28),w=fr(.4,1)*v;emit(mv1.set(x+Math.cos(a)*.08,y+fr(-.12,.12),z+Math.sin(a)*.08),Math.cos(a)*w,fr(-.4,1)*v,Math.sin(a)*w,fr(.2,.6),fr(.009,.026)*sz,pick(cs),fr(0,6))}};
 const org=(f,o,out)=>o==='foot'?out.copy(f.leg[1].d.position).applyMatrix4(f.body.matrixWorld):f.steel&&o!=='hand'?out.copy(f.tip):out.copy(f.fh);
+// двумя руками луч выходит из точки между ладонями
+const beamAt=(f,o,p)=>{if(!o.from&&f.aim){if(f.aim[1]>.3)p.lerp(f.fh2,.5);p.x+=f.side*.07}return p};
 /* Общие величины эффекта: z.t время приёма, z.h момент удара, p после удара */
 const GXF={
  vol(f,z,o,L){const S=f.side,n=o.n||1,fl=o.arc?.36:.27,gap=n>1?Math.min(.075,z.h*.42/(n-1)):0,ss=(o.s||'orb').split(' '),back=o.from==='back'||o.from==='ground',lo=z.mv.element==='water';
@@ -2142,10 +2190,10 @@ const GXF={
    org(f,o.from==='foot'?'foot':'hand',d1);if(n>1&&o.from!=='foot'&&j%2)d1.copy(f.fh2);const p0=d1.clone(),k=wind?0:z.t<a?EASE.in(clamp((z.t-a+out_)/out_,0,1)):1-EASE.io(clamp((z.t-a)/back,0,1)),sz=.62*(o.sz||1),g=wind?.35+.65*EASE.out(clamp(z.t/(z.h*.7),0,1)):1;
    const e=V(z.x1-S*(.1+.12*sz),n>1?1.12+Math.sin(i*2.3)*.28:1.14,n>1?Math.cos(i*2.9)*.2:0);if(z.res!==null&&z.res<.5&&n===1)e.x+=S*.5;m.position.lerpVectors(p0,e,k);if(wind)m.position.x+=S*.1*sz*g;m.visible=true;m.scale.setScalar(sz*g);aim(m,d3.subVectors(e,p0));d2.copy(m.position);d2.x-=S*.14*sz;tubeTo(t,p0,d2.clone(),(o.w||.06)*(wind?.6:1));
    const B=L.b[i>=0?i:0]||(L.b[i>=0?i:0]={});if(i>=0&&z.t>=a&&!B.h){B.h=1;if(n>1&&i<n-1){hitTick(f,z,.7);burst(e.x,e.y,e.z,6,z.cs,2.4);noise(170,1.2,.17,.9,'lowpass')}}if(i>=0&&z.t<a&&!B.w){B.w=1;mNoise('bandpass',900,380,1,.1,.35)}}},
- beam(f,z,o,L){const S=f.side,P=z.t-z.h,n=o.n||1;if(!o.grid&&z.t<z.h&&z.t>.12){org(f,o.from||'hand',d1);d1.x+=S*.12;const g=clamp(z.t/z.h,0,1);let m=L.a[0]||(L.a[0]=take('glow','orb',HX(z.col).multiplyScalar(1.5)));if(m){m.visible=true;m.position.copy(d1);m.scale.setScalar((.06+o.w*2*g)*(1+.15*Math.sin(T*40)))}if(i0(1)){const a=fr(0,6.28);emit(mv1.set(d1.x+Math.cos(a)*.4,d1.y+Math.sin(a)*.4,d1.z),-Math.cos(a)*1.7,-Math.sin(a)*1.7,0,.22,.014,pick(z.cs),0)}}
+ beam(f,z,o,L){const S=f.side,P=z.t-z.h,n=o.n||1;if(!o.grid&&z.t<z.h&&z.t>.12){org(f,o.from||'hand',d1);beamAt(f,o,d1);if(o.from)d1.x+=S*.12;const g=clamp(z.t/z.h,0,1);let m=L.a[0]||(L.a[0]=take('glow','orb',HX(z.col).multiplyScalar(1.5)));if(m){m.visible=true;m.position.copy(d1);m.scale.setScalar((.06+o.w*2*g)*(1+.15*Math.sin(T*40)))}if(i0(1)){const a=fr(0,6.28);emit(mv1.set(d1.x+Math.cos(a)*.4,d1.y+Math.sin(a)*.4,d1.z),-Math.cos(a)*1.7,-Math.sin(a)*1.7,0,.22,.014,pick(z.cs),0)}}
   const len=.34;if(P<-.07||P>len||z.cut){for(let i=1;i<L.a.length;i++)if(L.a[i])L.a[i].visible=false;if(P>0&&L.a[0])L.a[0].visible=false;return}
   const g=clamp((P+.07)/.07,0,1),k=clamp((len-P)/.16,0,1),blk=z.res!==null&&z.res>.5&&z.res<.9;
-  for(let i=0;i<n;i++){if(o.grid){const a=i*2.4;d1.set(z.x1+Math.cos(a)*2.1,2.6+Math.sin(i*1.7)*.6,Math.sin(a)*1.4);d2.set(z.x1+Math.cos(i*1.9)*.25,.25+(i%4)*.4,0);if(P+.07<i*.018)continue}else{org(f,o.from||'hand',d1);d2.set(z.x1+S*(blk?-.05:2.4),o.from==='foot'?1.1:1.12,0);d2.lerpVectors(d1,d2,g)}
+  for(let i=0;i<n;i++){if(o.grid){const a=i*2.4;d1.set(z.x1+Math.cos(a)*2.1,2.6+Math.sin(i*1.7)*.6,Math.sin(a)*1.4);d2.set(z.x1+Math.cos(i*1.9)*.25,.25+(i%4)*.4,0);if(P+.07<i*.018)continue}else{org(f,o.from||'hand',d1);beamAt(f,o,d1);d2.set(z.x1+S*(blk?-.05:2.4),o.from==='foot'?1.1:1.12,0);d2.lerpVectors(d1,d2,g)}
    const a0=d1.clone(),b0=d2.clone();for(let j=0;j<3;j++){const id=1+i*3+j;if(n>4&&j===2)continue;let m=L.a[id];if(!m){const c=o.fire?[HX(0xff5a14).multiplyScalar(.8),HX(0xffb060).multiplyScalar(.7),HX(0xff3a08).multiplyScalar(.45)]:o.water?[HX(z.col).multiplyScalar(.9),new THREE.Color(.9,1.25,1.5),HX(z.col).multiplyScalar(.35)]:[HX(z.col).multiplyScalar(.95),new THREE.Color(1.1,1.1,1.1),HX(z.col).multiplyScalar(.35)];m=L.a[id]=take('glow','tube',c[j]);if(!m)continue}
     tubeTo(m,a0,b0,o.w*[1,.45,1.8][j]*(k*(.85+.15*Math.sin(T*70+j*2))))}
    if(o.water||o.fire||i0(2))for(let q=0;q<(n>3?1:4);q++){mv1.lerpVectors(a0,b0,fr(0,1));mv1.y+=fr(-o.w,o.w);emit(mv1,S*fr(.5,3),fr(-.6,1.2),fr(-.8,.8),fr(.15,.4),fr(.012,.03),pick(z.cs),o.water?5:-1)}}
@@ -2199,7 +2247,7 @@ const elFor=(c,s)=>{const id='x'+c+s;if(!MAGIC[id]){const L=lum(c);MAGIC[id]={li
 const KP_={...KPOSE},MB=k=>MOVES[k];
 const POSE={shots:{k:KP_.shots,hit:.7,free:1.16,dmg:11,safe:['duck','block'],pb:.35},throw:{k:KP_.whip,hit:.66,free:1.04,dmg:11,safe:['duck','block'],pb:.4},ground:{k:KP_.fwave,hit:.8,free:1.18,dmg:12,safe:['jump','back'],pb:.5},
  charge:{k:KP_.fist,hit:1.02,free:1.45,dmg:18,safe:['duck','back'],pb:1,re:'fall',H:1},lift:{k:KP_.pillar,hit:1,free:1.4,dmg:17,safe:['back'],pb:.3,re:'toss',H:1,two:1},sky:{k:KP_.meteor,hit:1.18,free:1.6,dmg:19,safe:['back'],pb:.5,re:'fall',slam:1,H:1,two:1}};
-const mkMove=(id,q,kit)=>{const b=POSE[q.p],o={n:q.n,atk:1,gx:q.fx,kit};
+const mkMove=(id,q,kit)=>{const b=POSE[q.p],o={n:q.n,atk:1,gx:q.fx,kit,pz:q.p};
  if(b)Object.assign(o,{k:b.k,hit:b.hit,free:b.free,dmg:b.dmg,safe:b.safe,pb:b.pb,ranged:1,reach:9},b.re?{re:b.re}:{},b.slam?{slam:1}:{},b.two?{two:1}:{}, {heavy:!!b.H});
  else{const src=q.p==='flurry'?{k:FLURRY,hit:1.1,free:1.42,reach:1.66,dmg:16,safe:['back']}:MB(q.p),key=q.p==='flurry'?'side':q.p;Object.assign(o,{k:src.k,hit:src.hit,free:src.free,reach:src.reach,dmg:src.dmg+2,safe:src.safe,pb:src.pb,re:src.re,base:key,like:src.like||key,fl:q.p==='flurry'?1:0,heavy:!!(src.dmg>=16)});if(o.re===undefined)delete o.re;if(o.pb==null)delete o.pb;if(q.far){o.ranged=1;o.reach=9;if(o.pb==null)o.pb=.4}}
  for(const k of['dmg','safe','re','pb'])if(q[k]!==undefined)o[k]=q[k];if(q.lite)o.heavy=false;if(q.dmg>=16)o.heavy=true;o.far=q.far||0;o.blink=q.blink||0;
