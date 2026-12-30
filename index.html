@@ -2198,7 +2198,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 .mdfs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mdfs button{font:inherit;font-size:13px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}.mdfs button.on{background:rgba(224,162,26,.25);border-color:#e0a21a}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N451</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N452</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=8"></script>
 <script src="assets/cine.js?v=1"></script>
@@ -2486,6 +2486,9 @@ function setWorld(W){
   if(WCUR===W||(WCUR&&WCUR.seed===W.seed))return;
   WCUR=W;MAPD.nodes=W.nodes;MAPD.edges=W.edges;Object.assign(REDS,W.red||REDB);REDL.length=0;REDL.push(...Object.values(REDS));rebuildAdj();
 }
+// «Открытое море» (бета): внутри одного моря каждый остров — сосед каждому (плыви куда хочешь), между морями по-прежнему только проходы
+let SAILADJ=false;
+function sailAdj(on){if(!on&&!SAILADJ)return;rebuildAdj();SAILADJ=!!on;if(!on)return;const ids=Object.keys(MAPD.nodes).filter(x=>x!=='L'&&x!=='Z');for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(ids[i][0]===ids[j][0])link(ids[i],ids[j])}
 function worldFor(wseed){const W=genWorld(wseed);setWorld(W);return W}
 function worldDist(W,s){ // шагов от старта моря до первоисточника этого моря
   if(!W.pon[s])return null;
@@ -2792,7 +2795,7 @@ function newGame(cfg){
   G={players:[],cur:0,round:1,ap:3,duels:0,out:{},decks,discard:[],specials,bossD,type,boxes,flags:{},ponAt:{},zun:null,
      log:[],pending:null,winner:null,endAfter:false,roll:null,search:{phase:'idle',rolls:[],veto:null},laftel:null,coop:!!cfg.coop,mode:cfg.coop?'std':(MODES[cfg.mode]?cfg.mode:'std'),
      guest:(()=>{let g=['laxus','natsu','jinwoo'];try{if(localStorage.gojo!=='0')g.push('gojo')}catch(e){g.push('gojo')}return g[d(g.length)-1]})(),guestBought:false,tb:cfg.tb?Math.max(1,cfg.tb|0):0,apMod:0,lastWeather:null,stolen:false,over:false};
-  const WW=cfg.wseed!=null?worldFor(cfg.wseed):worldFor(1+Math.floor(rnd()*2e9));G.wseed=WW.seed;G.adm=window.__adm||ADMK[(Math.imul((WW.seed|0)^0x2545F491,2654435761)>>>0)%3];G.grav={};
+  const WW=cfg.wseed!=null?worldFor(cfg.wseed):worldFor(1+Math.floor(rnd()*2e9));G.wseed=WW.seed;G.sail=cfg.sail&&!cfg.tut&&!cfg.coop?1:0;sailAdj(G.sail);G.adm=window.__adm||ADMK[(Math.imul((WW.seed|0)^0x2545F491,2654435761)>>>0)%3];G.grav={};
   { // хранители выходят по очереди: Айрис, СтоунСоул, Райчи, FireFly (на карте один, следующий после победы)
    G.gq=['bigmom','stonesoul','raichi','firefly'];
    if(G.mode==='easy'){ // V142: упрощённый режим — 2 моря, 2 хранителя
@@ -3840,7 +3843,7 @@ function ndWhy(p,q){
   if(q===p||G.coop||p.bot||p.jail>0)return null;
   if(p.loc==='Z'||p.loc==='L'||q.loc==='Z'||q.loc==='L')return null;
   const dd=navBfs(p.loc)[q.loc];if(dd==null||dd>ND_DIST)return null;
-  if(G.round<=ND_FIRST)return 'доступна с '+(ND_FIRST+1)+'-го раунда';
+  if(G.round<=ND_FIRST&&!G.sail)return 'доступна с '+(ND_FIRST+1)+'-го раунда';
   if(q.jail>0)return 'соперник в тюрьме';
   if(q.cat>0)return 'у соперника чёрный кот';
   if(pactOn(p.i,q.i))return 'действует договор о ненападении';
@@ -7306,9 +7309,45 @@ function aspRoar(v){try{if(/[?&]roar=0\b/.test(location.search)||localStorage.ge
     const t=v.currentTime||0,roar=ss(4.9,5.4,t)*(1-ss(6.1,6.7,t)),em=ss(1.4,1.9,t)*(1-ss(2.9,3.4,t));
     DK3D.fx(roar*.26,Math.max(roar*.05,em*.022));requestAnimationFrame(tick)};
   requestAnimationFrame(tick)}
+/* ───── «Открытое море» (бета, G.sail): вместо палубы — живая сцена плавания (assets/coopship/index.html?open=1, open.js). Правила партии не меняются: высадка — обычный ход за 1 ОД.
+   Раздел скрывается: ?opensea=0 или localStorage opensea=0 ───── */
+const OS_ON=(()=>{try{const q=/[?&]opensea=(\d)/.exec(location.search);return q?q[1]!=='0':localStorage.getItem('opensea')!=='0'}catch(e){return true}})();
+const OS={v:0,away:false,el:null,key:'',sig:''};
+{const st=document.createElement('style');st.textContent='#osea{position:relative;width:100%;height:min(76svh,calc((100vw - 16px)*1.78));min-height:420px;overflow:hidden;border-radius:12px;background:#0b1220}@media (min-width:901px){#osea{height:min(80vh,780px)}}#osea iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}#osea[hidden]{display:none}body.tvx.ingame #mapwrap.dk #osea{flex:1;height:100%;min-height:0;border-radius:15px}.osbeta{font:700 10px system-ui;font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:rgba(255,190,80,.18);color:#ffc860;border:1px solid rgba(255,190,80,.5);vertical-align:2px;margin-left:4px}.ossec{margin-top:8px!important}body.ossail #mapwrap svg .edge,body.ossail #mapwrap .edges{opacity:.12}';document.head.appendChild(st)}
+function osShipKey(q){const s=shipOf(q);return s.id||'base'}
+function osState(){const p=dkFocus();if(!p)return null;const N=MAPD.nodes,sk=p.loc==='Z'?dkSea('Z'):p.loc==='L'?(p.sea||'N'):seaOf(p.loc),B=SEAZ[sk],bt=botTurnLock(),mine=!bt&&P()===p&&G.winner==null&&!G.pending&&viewerNeeded()===p.i;
+  const mv={};if(mine)ACTS.forEach(a=>{if(a.g==='move'&&a.loc&&(!mv[a.loc]||mv[a.loc].dis))mv[a.loc]=a});
+  const why=(id,a)=>!mine?'':a?(G.ap<1?'ОД закончились':isCombat(id)&&G.duels>=3?'Лимит: 3 боя за ход':'Сейчас нельзя'):walled(id,p)?(deadAt(id)?'Остров закрыт':'Огненная стена: вход закрыт'):'Сюда сейчас нельзя';
+  const isl=[];for(const id in N){if(id[0]!==sk||id==='L'||id==='Z'||(G.zun&&G.zun.cell===id)||deadAt(id)&&!G.dead)continue;const a=dkArt(id),L=dkLabel(id,false),f=G.flags[id],m=mv[id],rd=RD(id);
+    isl.push({id,x:N[id][0],y:N[id][1],a,n:isQ(id)?0:numOf(id),t:L.top+(rd?' ☠':''),s:L.sub,c:L.c,fc:f!=null?G.players[f].color:'',ok:!!(m&&!m.dis),why:why(id,m)})}
+  if(G.laftel||ADJ.L){const e=(ADJ.L||[]).filter(x=>x[0]===sk);if(e.length&&N[e[0]]){const q=N[e[0]],m=mv.L,cx=B[0]+B[2]/2,cy=B[1]+B[3]/2,d=Math.hypot(cx-q[0],cy-q[1])||1;isl.push({id:'L',x:q[0]+(cx-q[0])/d*62,y:q[1]+(cy-q[1])/d*62,a:'fin',n:0,t:'Бездна Миров',s:'',c:'#ff9ad8',fc:'',ok:!!(m&&!m.dis),why:m?why('L',m):'Вход только с острова '+e.map(x=>'№'+numOf(x)).join(' или ')})}}
+  const riv=G.players.filter(q=>q!==p&&q.loc!=='Z'&&q.loc!=='L'&&q.jail<=0&&seaOf(q.loc)===sk).map(q=>({i:q.i,name:q.name,col:q.color,loc:q.loc,key:osShipKey(q),nd:mine?(G.duels>=3?'лимит: 3 боя за ход':ndWhy(p,q)):null}));
+  const z=G.zun&&seaOf(G.zun.cell)===sk?G.zun.cell:null,mz=mv.Z,wk=dkWeather(p),nm=(DK_SEAN[sk]||SEAS[sk]||'');
+  const pass=REDL.includes(p.loc)?Object.keys(mv).filter(x=>x!=='Z'&&x!=='L'&&x[0]!==sk).map(x=>({id:x,t:'⛰ '+(SEAS[x[0]]||''),ok:!mv[x].dis})):[];
+  return{key:G.wseed+sk,sea:sk,name:nm,box:B,wk,wn:DK_WN[wk]||'',isl,riv,pass,ap:Math.max(0,G.ap),apMax:Math.max(3,G.apMax||3),mine,wait:G.winner!=null?'Партия окончена':G.pending?'Сначала выбери в окне':'',me:{i:p.i,loc:p.loc,jail:p.jail>0},asp:G.monster&&seaOf(G.monster.loc)===sk?G.monster.loc:null,
+    zun:z&&N[z]?{x:N[z][0],y:N[z][1],id:'Z',t:'Рексус',ok:!!(mz&&!mz.dis),why:mz?why('Z',mz):'Рексус сейчас недоступен'}:null}}
+const osBusy=()=>!!document.querySelector('#modal .ov,#akvid,#akfx,#grfx,#tutin')||[...document.querySelectorAll('iframe')].some(f=>!OS.el.contains(f)&&f.offsetWidth>200); // окно, заставка или мини-игра поверх моря
+window.__OS={ver:()=>OS.v,state:()=>{try{return osState()}catch(e){console.error('os',e);return null}},away:v=>{OS.away=v;document.body.classList.toggle('osaway',v)},art:a=>{const m={pon:'pon'};return new URL('assets/deck/'+(m[a]||a)+'.webp?v=13',location.href).href},sleep:()=>!OS.el||OS.el.hidden||document.hidden||osBusy(),
+  act:(kind,loc)=>{if(incLock())return'Подожди немного';const p=dkFocus();if(P()!==p||botTurnLock())return'Сейчас ходит соперник';if(G.pending)return'Сначала выбери в окне';
+    let i=-1;if(kind==='move')i=ACTS.findIndex(a=>a.g==='move'&&a.loc===loc&&!a.dis);else if(kind==='naval'){const q=G.players[loc];i=ACTS.findIndex(a=>a.g==='duel'&&!a.dis&&a.label.startsWith('⚓ Морская дуэль: '+pname(q)))}
+    if(i<0)return'Сейчас нельзя';submit({t:'a',i});return true}};
+// в море недоступно то, что делают на самом острове: флаг, рынок, док, задания, вызов на дуэль на том же острове
+const osLand=a=>a&&(a.g==='flag'||a.g==='market'&&!/^(⛵|🐧|🐈|🐬)/.test(a.label)&&!hasTre(P(),'underground')||a.g==='duel'&&!a.label.startsWith('⚓ Морская')||a.g==='task'&&/форпост|хранител|Хранител|Напасть на Рубеж|Док:|ивентовой локации|Чёрном рынке|Сбросить 3|на Рубеж/.test(a.label));
+document.addEventListener('click',e=>{if(!G||!G.sail||!OS.away||!OS.el||OS.el.hidden)return;const b=e.target.closest&&e.target.closest('#side [data-a],#now [data-a]');if(!b)return;const a=ACTS[+b.dataset.a];
+  if(osLand(a)){e.stopImmediatePropagation();e.preventDefault();toastPush('🧭 Это делают на острове. Вернись к острову '+(P().loc==='Z'?'Рексуса':locName(P().loc))+' (бесплатно) или высадись на другом')}
+  else if(a&&a.g==='duel'&&a.label.startsWith('⚓ Морская')){e.stopImmediatePropagation();e.preventDefault();toastPush('⚔ Подплыви к кораблю соперника: кнопка нападения появится в море')}},true);
+function osRender(wrap){let el=OS.el;const sail=!!(G&&G.sail&&G.players);document.body.classList.toggle('ossail',sail);
+  if(!sail){if(el){el.remove();OS.el=null;OS.away=false;document.body.classList.remove('osaway')}return false}
+  if(!dkOn()||G.pending&&G.pending.pick&&!botTurnLock()){if(el)el.hidden=true;return false}
+  const p=dkFocus();if(!p)return false;const k=osShipKey(p)+(OS.wk||'');
+  if(!el||!el.isConnected){el=OS.el=document.createElement('div');el.id='osea';wrap.insertBefore(el,wrap.firstChild)}
+  if(OS.key!==k||!el.firstChild){OS.key=k;OS.away=false;el.innerHTML='<iframe title="Открытое море" allow="autoplay; gamepad" src="assets/coopship/index.html?open=1&v=1&ship='+k+(/[?&]console(=1|&|$)/.test(location.search)?'&touch=0':(/[?&]touch=[01]/.exec(location.search)||[''])[0].replace('?','&'))+'"></iframe>'}
+  el.hidden=false;wrap.classList.add('dk');document.body.classList.add('dkon');const d=document.getElementById('deck');if(d){if(!d.hidden&&window.WX3&&WX3.ambStop)WX3.ambStop();d.hidden=true}
+  OS.v++;return true}
 function dkRender(){
   if(document.body.classList.contains('stream'))return;
   const wrap=document.getElementById('mapwrap');if(!wrap)return;
+  if(osRender(wrap))return;
   let el=document.getElementById('deck');
   const on=dkOn();
   const bt=on&&botTurnLock();
@@ -8023,7 +8062,7 @@ function startGuide(){
   gdDraw();
 }
 function gdAsk(){
-  if(G&&G.tut)return;
+  if(G&&(G.tut||G.sail))return; // в «Открытом море» своя подсказка: экскурсия по палубе там не подходит
   const h='<div class="ov" id="gd-ask" style="z-index:150000"><div class="modal" style="max-width:420px;text-align:center"><h2>Хотите увидеть гайд?</h2><div class="small" style="font-size:14px">Короткий тур по экрану: что такое ОД, куда нажимать, как перейти на другую локацию и закончить ход. Займёт около минуты.</div><div class="row" style="justify-content:center"><button class="btn primary" data-gd="yes">Да, показать</button><button class="btn" data-gd="no">Нет, я уже играл(а)</button></div><label class="small" style="display:flex;gap:6px;justify-content:center;align-items:center"><input type="checkbox" id="gd-never"> больше не спрашивать</label></div></div>';
   const d=document.createElement('div');d.id='gd-askw';d.innerHTML=h;document.body.appendChild(d);
 }
@@ -8148,6 +8187,7 @@ function renderSetup(){
     h+='<div class="lbcard"><div class="lbh">'+(NW?'':'<span class="num">2</span>')+'<b>'+(NW?'⚔️ ':'')+'Режим партии</b></div><div class="modes">'+Object.keys(MODES).map(k=>{const m=k==='std'&&!S.coop&&S.len==='fast'?MODE3:MODES[k];return '<button type="button" class="mode'+(md===k?' on':'')+'" data-mode="'+k+'" data-need="'+m.need+'">'+(NW?'<span class="qm" role="button" tabindex="0" aria-label="Описание режима" data-ttl="'+esc(m.n)+'" data-tip="'+esc(m.d)+'">?</span>':'')+'<div class="mt">'+(NW?'<span class="gems">'+'<i></i>'.repeat(m.need)+'</span><b>'+['Лёгкий','Средний','Сложный'][Object.keys(MODES).indexOf(k)]+'</b><span class="mneed">'+m.need+'<br>'+(m.need===1?'первоисточник':'первоисточника')+'</span>':esc(m.n)+'<span class="cubes" title="Кубов первоисточника для победы">'+[1,2,3,4].map(c=>'<i class="'+(c<=m.need?'f':'')+'"></i>').join('')+'</span>')+'</div><small>'+esc(m.d)+'</small></button>'}).join('')+'</div>'+(S.coop?'':lenUi(S))+(NET.on?'':'<button type="button" class="mode coopmode'+(S.coop?' on':'')+'" data-coop="1" style="margin-top:8px;width:100%"><div class="mt"><b>🤝 Кооператив</b></div><small>Все против игры: соберите 4 первоисточника, откройте Бездну и победите Мергера вместе. Сложность — как в «сложном» режиме.</small></button>')+(NET.on?'':'<button type="button" class="mode coopmode simmode'+(S.sim?' on':'')+'" data-sim="1" style="margin-top:8px;width:100%"><div class="mt"><b>🧪 Одновременные ходы (бета)</b></div><small>Все ходят одновременно, раунд идёт по таймеру. Режим в разработке: пока играется как обычный, идёт сбор данных о длине хода.</small></button>')+'</div>';
     if(NW)h+='<div class="lbq3"><button class="lbq" data-tut="1"><span class="qi">📖</span>Обучение</button><button class="lbq" data-qo="mini"><span class="qi">🎮</span>Мини-игры</button><button class="lbq" data-qo="gallery"><span class="qi">🖼️</span>Галерея</button></div>';
     h+='<button class="lbgo" id="go"><span class="dice">🎲</span>Начать игру</button>';
+    if(OS_ON)h+='<button class="lbtut ossec" data-sail="1"><span>🧭</span><span class="tt"><b>Открытое море <i class="osbeta">бета</i></b><small>Та же партия, но корабль ведёшь сам: плыви к любому острову своего моря</small></span></button>';
     if(!NW)h+='<button class="lbtut" data-qo="mini"><span>🎮</span><span class="tt"><b>Мини-игры</b><small>Гонки пиратов и другие: без сюжета, сразу в игру</small></span><em>рекорды</em></button>';
     h+='<div class="lbtools bot"><button class="net" data-ui="net"><span class="ic"><img src="assets/ui/globe.webp?v=1" alt=""></span>Играть по сети</button><button data-ui="stream"><span class="ic"><img src="assets/ui/tv.webp?v=1" alt=""></span>Трансляция</button><button data-qo="gallery"><span class="ic"><img src="assets/ui/gallery.webp?v=1" alt=""></span>Галерея</button><button data-news data-qo="news"><span class="ic"><img src="assets/ui/news.webp?v=1" alt=""></span>Новости'+(newsSeen()!==NEWS[0].id?'<i class="ndot"></i>':'')+'</button><button data-qo="settings"><span class="ic"><img src="assets/ui/gear.webp?v=1" alt=""></span>Настройки</button><a class="coopt" href="grandline-coop.html"><span class="ic"><img src="assets/ui/anchor.webp?v=1" alt=""></span>Кооператив<i>бета</i></a>'+(/[?&]console(=1|&|$)/.test(location.search)?'':'<a class="coopt" href="console.html"><span class="ic"><img src="assets/ui/tv.webp?v=1" alt=""></span>Консоль<i>бета</i></a>')+''+(/[?&]console(=1|&|$)/.test(location.search)?'<a class="coopt" href="assets/party.html"><span class="ic"><img src="assets/ui/tv.webp?v=1" alt=""></span>Вечеринка: гонка, заплыв, кооп<i>бета</i></a>':'')+'</div>';
   }else if(S.step==='roll'){
@@ -8160,7 +8200,7 @@ function renderSetup(){
       const ch=BCH_RANK.find(k=>!tk.includes(k)&&k!==SECRET);
       S.picks.push({name:S.order[S.cur].name,ch,sea,bot:true,lv:S.order[S.cur].lv||2});S.cur++;
     }
-    if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop,sim:S.sim?1:0,...lenCfg(S,1)};UI.setup=null;newGame(cfg);render();return}
+    if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop,sim:S.sim&&!S.sail?1:0,sail:S.sail&&!S.coop?1:0,...lenCfg(S,1)};UI.setup=null;newGame(cfg);render();return}
     const pl=S.order[S.cur];
     const taken=S.picks.map(p=>p.ch),seas=S.picks.map(p=>p.sea);
     h+='<h2>'+esc(pl.name)+': выберите персонажа ('+(S.cur+1)+'/'+S.order.length+')</h2>'+pickSteps(S.selCh,S.selSea);
@@ -8190,6 +8230,8 @@ function renderSetup(){
     document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{collect();S.sim=!S.sim;if(S.sim)S.coop=false;renderSetup()});
     document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const p=b.dataset.lv.split(':');g('bl'+p[0]).value=p[1];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
     [0,1,2,3].forEach(i=>{const c=g('bt'+i);if(c)c.onchange=()=>{collect();renderSetup()}});
+    document.querySelectorAll('[data-sail]').forEach(b=>b.onclick=()=>{S.coop=false;S.sim=false;S.sail=true;g('go').onclick();if(S.step==='count')S.sail=false});
+    g('go').addEventListener('click',()=>{if(S.step==='count')S.sail=false},true);
     g('go').onclick=()=>{
       S.names=S.names.map((x,i)=>{const el=g('nm'+i);return el&&!el.readOnly?el.value.trim():x});
       S.bots=S.bots.map((x,i)=>{const el=g('bt'+i);return el?el.checked:x});
@@ -8216,7 +8258,7 @@ function renderSetup(){
       if(!S.selCh){pickNudge(0,S.selCh);return}
       SFX.stopVoice();
       S.picks.push({name:S.order[S.cur].name,ch:S.selCh,sea:autoSea(seaTaken(S.picks,S.mode||'std'))});S.selCh=null;S.selSea=null;S.cur++;
-      if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop,sim:S.sim?1:0,...lenCfg(S,1)};UI.setup=null;newGame(cfg);render()}else renderSetup();
+      if(S.cur>=S.order.length){const cfg={players:S.picks.slice(),wseed:S.wseed,mode:S.mode||'std',tb:3,coop:!!S.coop,sim:S.sim&&!S.sail?1:0,sail:S.sail&&!S.coop?1:0,...lenCfg(S,1)};UI.setup=null;newGame(cfg);render()}else renderSetup();
     };
   }
 }
