@@ -98,51 +98,58 @@ const SKYU=Object.assign({t:{value:0},cover:{value:.7},storm:{value:0},flash:{va
 // шум из готовой текстуры: формула fract/sin на мобильных чипах давала квадраты
 const NZT=(()=>{const n=256,d=new Uint8Array(n*n*4);let s=1234567;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})();SKYU.NZ={value:NZT};
 const NOISE='uniform sampler2D NZ;float hs(vec2 p){return texture2D(NZ,(floor(p)+.5)/256.).r;}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(NZ,(i+f+.5)/256.).r;}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}';
+const SFOG=(()=>{try{const q=Q.get('seafog');return q!=null?q!=='0':localStorage.getItem('seafog')!=='0'}catch(e){return true}})(),FX4=new Float32Array(28);
+/* поглощение света водой: вода прозрачная, всё, что ниже её уровня (скалы, отмели, лапы Рексуса, тело Аспида, днища), теряет сначала красный, потом зелёный и растворяется в цвете толщи. Второй кадр не нужен: каждая модель гасит себя сама по глубине. Откат: ?abs=0 или localStorage abs=0 */
+const ABS=SFOG&&(()=>{try{const q=Q.get('abs');return q!=null?q!=='0':localStorage.getItem('abs')!=='0'}catch(e){return true}})();
 const SKY=new T.Mesh(new T.SphereGeometry(900,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:SKYU,
  vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'uniform float t,cover,storm,flash;uniform vec3 hor,mid,top,sunCol,cl,cd,sunDir;varying vec3 d;'+NOISE+
+ fragmentShader:'uniform float t,cover,storm,flash;uniform vec3 hor,mid,top,sunCol,cl,cd,sunDir,shal,deep;varying vec3 d;'+NOISE+
  'void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(hor,mid,smoothstep(0.,.22,y));c=mix(c,top,smoothstep(.15,.85,y));'+
  'float sd=max(dot(v,sunDir),0.);float vis=1.-storm*.8;c+=sunCol*(pow(sd,900.)*4.+pow(sd,40.)*.5+pow(sd,5.)*.22)*vis;'+
  'vec2 uv=v.xz/(v.y+.2)*.8+vec2(t*.012,t*.005);float n=fbm(uv*1.5),n2=fbm(uv*1.5+sunDir.xz*.18);'+
  'float a=smoothstep(.62-cover*.3,.86,n)*smoothstep(0.,.14,v.y);float lit=clamp((n-n2)*3.2+.55,0.,1.);'+
  'vec3 cc=mix(cd,cl,lit);cc+=sunCol*pow(sd,6.)*.5*vis*lit;c=mix(c,cc,a*(.55+.4*cover));'+
- 'c+=flash*vec3(.75,.8,.95)*(a*.9+.25);gl_FragColor=vec4(c,1.);}'}));sc.add(SKY);
+ 'c+=flash*vec3(.75,.8,.95)*(a*.9+.25);'+(ABS?'if(v.y<0.){float q=cameraPosition.y*length(v.xz)/-v.y;c=mix(mix(shal,deep,smoothstep(0.,150.,q)),c,smoothstep(140.,210.,q));}':'')+'gl_FragColor=vec4(c,1.);}'}));sc.add(SKY);
 /* туман: плавно густеет с расстоянием (экспонента), цвет — тот же, что у неба на горизонте в эту сторону (у солнца теплее); отдельно — низкая дымка над водой, выше она тает.
    Яркие места (неон, огни) туман почти не гасит. Встроен в общий кусок шейдера three.js, поэтому работает для всех моделей. Откат: ?seafog=0 или localStorage seafog=0 */
 sc.fog=new T.Fog(0x9fc6e0,120,620);
-const SFOG=(()=>{try{const q=Q.get('seafog');return q!=null?q!=='0':localStorage.getItem('seafog')!=='0'}catch(e){return true}})(),FX4=new Float32Array(16);
+// FX4 4 — цвет мелкой воды + уровень, от которого считать глубину; 5 — цвет толщи + мутность; 6 — время, сила бликов на дне
+const ABSF=`float wSf(vec3 v){float h=max(cameraPosition.y,.5);return length(v.xz)*h/max(-v.y,h);} // расстояние до места, где взгляд входит в воду
+vec3 wTh(float d){return mix(uFX[4].rgb,uFX[5].rgb,smoothstep(0.,150.,d));}
+float caus(vec2 p,float t){vec2 u=mod(p*.55,6.2832)-250.,i=u;float c=1.;for(int n=0;n<3;n++){float q=t*(1.-3.5/float(n+1));i=u+vec2(cos(q-i.x)+sin(q+i.y),sin(q-i.y)+cos(q+i.x));c+=1./length(vec2(u.x/(sin(i.x+q)/.005),u.y/(cos(i.y+q)/.005)));}c=1.17-pow(c/3.,1.4);return min(pow(abs(c),8.),1.5);}
+vec3 absorbW(vec3 c,vec3 w,vec3 V,float d){float y=uFX[4].w-w.y;if(y<=0.)return c;float p=y*(1.+1./max(.62,V.y+.45));vec3 T=exp(-vec3(.34,.15,.125)*uFX[5].w*p);c*=1.+caus(w.xz+w.y*.4,uFX[6].x)*uFX[6].y*smoothstep(0.,.8,y)*exp(-y*.35);return c*T+wTh(d)*(1.-T);}`;
 // FX4: 0 — цвет горизонта, 1 — солнце (цвет × видимость), 2 — направление на солнце + дальность тумана, 3 — дымка: сила, высота, дальность, запас
-const FOGF='uniform vec4 uFX[4];vec3 fogCol(vec3 v){v.y=0.;v=normalize(v);float s=max(dot(v,uFX[2].xyz),0.);return uFX[0].rgb+uFX[1].rgb*(pow(s,40.)*.5+pow(s,5.)*.22);}float fogAmt(float d,float y){float a=1.-exp(-pow(d/uFX[2].w,1.75));float m=uFX[3].x*exp(-max(y,0.)/uFX[3].y)*(1.-exp(-pow(d/uFX[3].z,1.5)));return 1.-(1.-a)*(1.-m);}';
+const FOGF='uniform vec4 uFX['+(ABS?7:4)+'];vec3 fogCol(vec3 v){v.y=0.;v=normalize(v);float s=max(dot(v,uFX[2].xyz),0.);return uFX[0].rgb+uFX[1].rgb*(pow(s,40.)*.5+pow(s,5.)*.22);}float fogAmt(float d,float y){float a=1.-exp(-pow(d/uFX[2].w,1.75));float m=uFX[3].x*exp(-max(y,0.)/uFX[3].y)*(1.-exp(-pow(d/uFX[3].z,1.5)));return 1.-(1.-a)*(1.-m);}';
 if(SFOG){for(const k in T.ShaderLib){const l=T.ShaderLib[k];if(l.uniforms&&l.uniforms.fogColor)l.uniforms.uFX={value:FX4}}
   T.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFgW;\n#endif';
   T.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFgW=transpose(mat3(viewMatrix))*mvPosition.xyz+cameraPosition;\n#endif';
-  T.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFgW;'+FOGF+'\n#endif';
-  T.ShaderChunk.fog_fragment='#ifdef USE_FOG\n{vec3 fv=vFgW-cameraPosition;float fd=length(fv),mxl=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b));float fa=fogAmt(fd,vFgW.y)*(1.-.6*smoothstep(.80,1.,mxl)*step(fd,uFX[2].w*1.3));gl_FragColor.rgb=mix(gl_FragColor.rgb,fogCol(fv),fa);}\n#endif'}
-function fogUpd(){if(!SFOG)return;const h=CU.hor.value,c=CU.sunCol.value,v=1-LK.storm*.8,d=SKYU.sunDir.value;FX4.set([h.r,h.g,h.b,0,c.r*v,c.g*v,c.b*v,0,d.x,d.y,d.z,LK.fogF*.80,.25+.17*LK.storm,3.2+LK.storm*2,95-LK.storm*35,0])}
+  T.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFgW;'+FOGF+(ABS?ABSF:'')+'\n#endif';
+  T.ShaderChunk.fog_fragment='#ifdef USE_FOG\n{vec3 fv=vFgW-cameraPosition;float fd=length(fv);'+(ABS?'gl_FragColor.rgb=absorbW(gl_FragColor.rgb,vFgW,-fv/fd,wSf(fv));':'')+'float mxl=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b));float fa=fogAmt(fd,vFgW.y)*(1.-.6*smoothstep(.80,1.,mxl)*step(fd,uFX[2].w*1.3))'+(ABS?'*smoothstep(-.5,0.,vFgW.y-uFX[4].w)':'')+';gl_FragColor.rgb=mix(gl_FragColor.rgb,fogCol(fv),fa);}\n#endif'}
+function fogUpd(){if(!SFOG)return;const h=CU.hor.value,c=CU.sunCol.value,v=1-LK.storm*.8,d=SKYU.sunDir.value;FX4.set([h.r,h.g,h.b,0,c.r*v,c.g*v,c.b*v,0,d.x,d.y,d.z,LK.fogF*.80,.25+.17*LK.storm,3.2+LK.storm*2,95-LK.storm*35,0]);if(ABS){const a=CU.shal.value,b=CU.deep.value;FX4.set([a.r,a.g,a.b,-.05-LK.storm*1.3,b.r,b.g,b.b,1+LK.storm*1.6,WU.t.value*.8,.9*(1-LK.storm*.85),0,0],16)}}
 const HEMI=new T.HemisphereLight(0xdcecff,0x2a4a66,1.6);sc.add(HEMI);const sun=new T.DirectionalLight(0xfff0d8,2.6);sc.add(sun);
 /* вода: волны привязаны к мировым координатам; нормали, отражение неба, блики солнца, пена на гребнях */
 const WU=Object.assign({uFX:{value:FX4},NZ:{value:NZT},t:{value:0},amp:{value:1},storm:{value:0},fogN:{value:120},fogF:{value:620},sunDir:{value:SUND},flash:{value:0}},CU);
 /* управляемое море (sea3d.js): волны, круги от взрывов, пресеты calm / choppy / storm по текущему виду. Откат: ?sea=0 или localStorage sea=0 */
 const SEAC=(()=>{try{const q=Q.get('sea');return q!=null?q!=='0':localStorage.getItem('sea')!=='0'}catch(e){return true}})(),sea=SEAC?new Sea({wind:+(Q.get('wind')||35)}):null,SEALK={sunset:'calm',day:'choppy',storm:'storm'};if(sea){Object.assign(WU,sea.u);window.SEA=sea}
-const waterMat=new T.ShaderMaterial({uniforms:WU,fog:false,transparent:false,
+const waterMat=new T.ShaderMaterial({uniforms:WU,fog:false,transparent:ABS,...(ABS?{premultipliedAlpha:true,depthWrite:true}:{}),
  vertexShader:sea?SEA_VS+'varying vec3 w,n;void main(){vec4 p=modelMatrix*vec4(position,1.);p.xyz=sea(p.xz,distance(p.xz,cameraPosition.xz));w=p.xyz;n=sNr;gl_Position=projectionMatrix*viewMatrix*p;}':'uniform float t,amp;varying vec3 w;varying vec3 n;float h(vec2 p){return sin(p.x*.11+t*.9)*.55+sin(p.y*.15-t*.7)*.4+sin((p.x+p.y)*.23+t*1.4)*.22;}void main(){vec4 p=modelMatrix*vec4(position,1.);float h0=h(p.xz)*amp,hx=h(p.xz+vec2(.7,0.))*amp,hz=h(p.xz+vec2(0.,.7))*amp;p.y+=h0;w=p.xyz;n=normalize(vec3(-(hx-h0)/.7,1.,-(hz-h0)/.7));gl_Position=projectionMatrix*viewMatrix*p;}',
  fragmentShader:(SFOG?FOGF:'')+(sea?'uniform sampler2D sT;uniform float sR;varying float vCr;':'')+'uniform float t,amp,storm,fogN,fogF,flash,mk,mex;uniform sampler2D mr,fT;uniform vec4 fC;uniform mat4 mM;uniform vec3 hor,mid,top,deep,shal,fog,sunCol,sunDir;varying vec3 w;varying vec3 n;vec3 tmA(vec3 x){x*=mex;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);return pow(x,vec3(1./2.2));}'+NOISE+
  'vec2 h2(vec2 p){return texture2D(NZ,(floor(p)+.5)/256.).gb;}float lace(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=h2(i+g);o=.5+.42*sin(t*.35+6.283*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return 1.-smoothstep(.02,.26,b-a);}'+
  'void main(){vec3 V=normalize(cameraPosition-w);float k=1.+storm*1.2;'+
  'vec2 fu=(w.xz-fC.xy)/fC.z+.5;float fe=fC.w*smoothstep(.5,.42,max(abs(fu.x-.5),abs(fu.y-.5)));vec2 f0=fe>0.?texture2D(fT,fu).rg:vec2(0.);float fq=f0.r*fe;vec2 fg=fe>0.?vec2(texture2D(fT,fu+vec2(.004,0.)).r-texture2D(fT,fu-vec2(.004,0.)).r,texture2D(fT,fu+vec2(0.,.004)).r-texture2D(fT,fu-vec2(0.,.004)).r)*fe:vec2(0.);'+
  (sea?'float dw=length(w.xz-cameraPosition.xz);vec2 r1=texture2D(sT,w.xz*.036+vec2(t*.013,t*.021)).rg-.5,r2=texture2D(sT,vec2(w.z,-w.x)*.083+vec2(-t*.026,t*.017)).rg-.5;vec2 rp=(r1*1.15+vec2(-r2.y,r2.x)*.85)*sR*mix(1.,.35,smoothstep(30.,260.,dw));vec3 N=normalize(vec3(-fg.x,0.,-fg.y)*.55+n-vec3(rp.x,0.,rp.y));':'vec3 N=normalize(vec3(-fg.x,0.,-fg.y)*.55+n+vec3(sin(w.x*1.3+t*2.)*.05+sin(w.z*2.3-t*1.7)*.04,0.,sin(w.z*1.1+t*1.9)*.05+sin(w.x*2.1+t*1.5)*.04)*k+vec3(ns(w.xz*.9+t*.6)-.5,0.,ns(w.zx*.9-t*.5)-.5)*.12*k);')+
- 'float d=length(w.xz-cameraPosition.xz);vec3 base=mix(shal,deep,smoothstep(0.,150.,d));'+
+ 'float d=length(w.xz-cameraPosition.xz);vec3 base=mix(shal,deep,smoothstep(0.,150.,d));'+(ABS?'vec3 b0=base;float K=1.-smoothstep(70.,140.,d);':'')+
  'float fr=.03+.97*pow(1.-max(dot(N,V),0.),4.5);vec3 R=reflect(-V,N);vec3 sk=mix(hor,mix(mid,top,.5),pow(max(R.y,0.),.45));'+
  'float sd=max(dot(R,sunDir),0.);vec3 spec=sunCol*(pow(sd,220.)*3.+pow(sd,14.)*.22)*(1.-storm*.85);'+
  (sea?'float cr=clamp(vCr,0.,1.);base*=1.+storm*.35*smoothstep(1.,-2.,w.y)*-1.+storm*.25;base+=shal*(smoothstep(.05,.6,cr)*(.42+storm*.35)+smoothstep(.0,3.2,w.y)*(.35+storm*.25));':'float cr=clamp(w.y/(amp*.8+.001),0.,1.);base+=shal*smoothstep(.35,1.,cr)*.55;')+
  (sea?'float fb0=fbm(w.xz*.42+vec2(t*.22,-t*.15)),ct=mix(.50,.13,clamp((sR-.75)/.7,0.,1.)),fm=smoothstep(ct,ct+.34,cr+(fb0-.5)*.42)*smoothstep(.36,.62,fb0*.6+ns(w.xz*2.4+t*.4)*.4)*1.1;fm+=smoothstep(.55,.9,ns(vec2(dot(w.xz,vec2(.8,.6))*.35,dot(w.xz,vec2(-.6,.8))*2.2)+t*.3))*storm*.16*smoothstep(.05,.5,cr);':'float fm=smoothstep(.66,1.,cr)*smoothstep(.35,.75,fbm(w.xz*.55+vec2(t*.35,-t*.2)))*(.55+storm*.7);fm+=smoothstep(.5,.9,ns(w.xz*1.6+t*.8))*storm*.12*smoothstep(.4,1.,cr);')+
- 'vec3 c=mix(base,sk,fr)+spec+vec3(.92,.96,1.)*clamp(fm,0.,1.)*(.6+.25*(1.-storm))+flash*vec3(.5,.55,.7)*fr;'+
- 'if(mk>.01){vec4 q=mM*vec4(w.x,0.,w.z,1.);vec2 u=q.xy/q.w+N.xz*vec2(.10,.16)*clamp(26./(d+12.),.12,1.);float ed=smoothstep(0.,.03,u.x)*smoothstep(1.,.97,u.x)*smoothstep(1.,.97,u.y);vec4 m=texture2D(mr,clamp(u,.001,.999));float a=clamp(m.a,0.,1.);vec3 mc=tmA(m.rgb/max(a,.001));float f2=.2+.68*pow(1.-max(dot(N,V),0.),2.2);c=mix(c,mc*.92+spec*.35,a*f2*ed*mk*(1.-storm*.35));}'+
- 'if(fq>.004){vec2 q0=w.xz+vec2(ns(w.xz*.7+t*.12),ns(w.zx*.7-t*.1))*1.3;float l1=lace(q0*.85),l2=lace(q0*2.1+7.),br=fbm(w.xz*.45+vec2(t*.04,-t*.03)),fine=ns(w.xz*4.6-t*.3);float web=max(l1*smoothstep(.28,.6,br+fine*.18),l2*.75*smoothstep(.62,.38,br));float dens=smoothstep(.42,.95,fq+(br-.5)*.55)*(.72+.28*fine);float fo=clamp(dens*(.62+.38*web)+web*smoothstep(.03,.45,fq+(br-.5)*.25)*.75,0.,1.);vec3 fl=mix(vec3(.93,.97,1.),mix(vec3(1.),sunCol,.16),1.-storm)*mix(1.,.62,storm);c=mix(c,c*.7+shal*.75+vec3(.0,.03,.04),clamp(fq*1.1,0.,.55));c=mix(c,fl*(.82+.18*fine),fo*.92*smoothstep(.0,.1,fq));}'+
- (SFOG?'c=mix(c,fogCol(w-cameraPosition),max(fogAmt(d,0.),smoothstep(fogF*.7,fogF*1.15,d)));':'c=mix(c,fog,smoothstep(fogN+40.,fogF+120.,d));')+'gl_FragColor=vec4(c,1.);}'});
+ 'vec3 c=mix(base,sk,fr)+spec+vec3(.92,.96,1.)*clamp(fm,0.,1.)*(.6+.25*(1.-storm))+flash*vec3(.5,.55,.7)*fr;'+(ABS?'b0=min(b0,base);K*=(1.-fr)*(1.-clamp(fm,0.,1.)*.8);':'')+
+ 'if(mk>.01){vec4 q=mM*vec4(w.x,0.,w.z,1.);vec2 u=q.xy/q.w+N.xz*vec2(.10,.16)*clamp(26./(d+12.),.12,1.);float ed=smoothstep(0.,.03,u.x)*smoothstep(1.,.97,u.x)*smoothstep(1.,.97,u.y);vec4 m=texture2D(mr,clamp(u,.001,.999));float a=clamp(m.a,0.,1.);vec3 mc=tmA(m.rgb/max(a,.001));float f2=.2+.68*pow(1.-max(dot(N,V),0.),2.2);float mq=a*f2*ed*mk*(1.-storm*.35);c=mix(c,mc*.92+spec*.35,mq);'+(ABS?'K*=1.-mq;':'')+'}'+
+ 'if(fq>.004){vec2 q0=w.xz+vec2(ns(w.xz*.7+t*.12),ns(w.zx*.7-t*.1))*1.3;float l1=lace(q0*.85),l2=lace(q0*2.1+7.),br=fbm(w.xz*.45+vec2(t*.04,-t*.03)),fine=ns(w.xz*4.6-t*.3);float web=max(l1*smoothstep(.28,.6,br+fine*.18),l2*.75*smoothstep(.62,.38,br));float dens=smoothstep(.42,.95,fq+(br-.5)*.55)*(.72+.28*fine);float fo=clamp(dens*(.62+.38*web)+web*smoothstep(.03,.45,fq+(br-.5)*.25)*.75,0.,1.);vec3 fl=mix(vec3(.93,.97,1.),mix(vec3(1.),sunCol,.16),1.-storm)*mix(1.,.62,storm);c=mix(c,c*.7+shal*.75+vec3(.0,.03,.04),clamp(fq*1.1,0.,.55));float fz=fo*.92*smoothstep(.0,.1,fq);c=mix(c,fl*(.82+.18*fine),fz);'+(ABS?'K*=(1.-clamp(fq*1.1,0.,.55)*.3)*(1.-fz);':'')+'}'+
+ (SFOG?'float fgA=max(fogAmt(d,0.),smoothstep(fogF*.7,fogF*1.15,d));c=mix(c,fogCol(w-cameraPosition),fgA);'+(ABS?'K*=1.-fgA;':''):'c=mix(c,fog,smoothstep(fogN+40.,fogF+120.,d));')+(ABS?'gl_FragColor=vec4(max(c-b0*K,0.),1.-K);}':'gl_FragColor=vec4(c,1.);}')});
 /* настоящее отражение (planar reflection): мир рисуется второй камерой, отражённой относительно воды, вода берёт эту картинку и искажает волнами. Откат: ?mirror=0 */
 WU.fT={value:null};WU.fC={value:new T.Vector4(0,0,200,0)};WU.mr={value:null};WU.mM={value:new T.Matrix4()};WU.mk={value:0};WU.mex={value:1};
-const water=new T.Mesh(sea?seaGrid(720,TOUCH?170:260):new T.PlaneGeometry(1400,1400,220,220).rotateX(-Math.PI/2),waterMat);if(sea)water.frustumCulled=false;sc.add(water);
+const water=new T.Mesh(sea?seaGrid(720,TOUCH?170:260):new T.PlaneGeometry(1400,1400,220,220).rotateX(-Math.PI/2),waterMat);if(sea)water.frustumCulled=false;if(ABS)water.renderOrder=-1;sc.add(water);
 /* дождь (только шторм): капли-штрихи в коробке вокруг камеры, движутся в шейдере */
 const RAIN=(()=>{const N=2200,p=new Float32Array(N*6),o=new Float32Array(N*2);for(let i=0;i<N;i++){const x=Math.random()*60,y=Math.random()*40,z=Math.random()*60;for(let j=0;j<2;j++){p.set([x,y,z],i*6+j*3);o[i*2+j]=j}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('o',new T.BufferAttribute(o,1));
@@ -370,14 +377,21 @@ function mkRock(x,z,r,seed){let g=new T.IcosahedronGeometry(r,DET>1?18:3);if(DET
   const nz=(a,b,c)=>Math.sin(a*1.7+seed)*Math.cos(b*1.3-seed*.5)+Math.sin(c*2.1+a*.9+seed*.3)*.6;
   for(let i=0;i<pa.count;i++){const px=pa.getX(i),py=pa.getY(i),pz=pa.getZ(i),k=.86+.14*nz(px/r*2,py/r*2,pz/r*2)+(DET>1?.035*nz(px/r*6.3,py/r*6.3,pz/r*6.3)+.012*nz(px/r*15,py/r*15,pz/r*15):0);pa.setXYZ(i,px*k,py*k*(py<0?.55:1.2),pz*k)}g.computeVertexNormals();
   const m=new T.Mesh(g,pbrMat(new T.MeshStandardMaterial({color:PBR?0x5c5c57:0x585d62,roughness:.95,flatShading:DET<=1}),{s:.11,b:1.15,mode:0}));m.position.set(x,r*.35,z);m.rotation.y=seed;sc.add(m);OB.push({pos:m.position,r:r*.95,m})}
+/* отмель: каменистый склон, уходящий от скалы в глубину; виден только сквозь воду. sx — вытянутость, yaw — поворот */
+function mkShoal(x,z,r,seed,ry=r){if(!ABS)return;const A=TOUCH?56:96,B=TOUCH?14:24,P=[],I=[],n=(a,b)=>Math.sin(a*.31+seed)*Math.cos(b*.27-seed)+.5*Math.sin(a*.83-b*.71+seed*2)+.25*Math.sin(a*1.9+b*2.3);
+  for(let j=0;j<=B;j++)for(let i=0;i<=A;i++){const a=i/A*Math.PI*2,k=j/B,w=13+r*1.1+(Math.sin(a*2+seed)*.9+Math.sin(a*3-seed*2)*.8+Math.sin(a*5+seed*3)*.4)*(1.5+r*.16),c=Math.cos(a),e=Math.sin(a),px=c*(r*.55+k*(r*.45+w)),pz=e*(ry*.55+k*(ry*.45+w));
+    P.push(px,-1.05-8*k-14*k*k*k+n(px+x,pz+z)*(.22+.5*k),pz);if(j<B&&i<A){const q=j*(A+1)+i;I.push(q,q+1,q+A+1,q+1,q+A+2,q+A+1)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();if(g.attributes.normal.getY(A*3)<0){for(let i=0;i<I.length;i+=3){const q=I[i];I[i]=I[i+1];I[i+1]=q}g.setIndex(I);g.computeVertexNormals()}
+  const mt=pbrMat(new T.MeshStandardMaterial({roughness:1}),{s:.09,b:1,mode:0});mt.color.setRGB(1.15,.94,.66);{const f=mt.onBeforeCompile;mt.onBeforeCompile=(q,r)=>{f.call(mt,q,r);q.fragmentShader=q.fragmentShader.replace('#include <fog_fragment>','#include <fog_fragment>\n{vec3 sv=vFgW-cameraPosition;gl_FragColor.rgb=mix(wTh(wSf(sv)),gl_FragColor.rgb,smoothstep(.0,.42,abs(dot(normalize(vNormal),normalize(vViewPosition))))*smoothstep(-15.,-6.,vFgW.y));}')};mt.customProgramCacheKey=()=>'shoal'} // край склона растворяется в толще, без силуэта
+  const m=new T.Mesh(g,mt);m.position.set(x,0,z);sc.add(m);return m}
 function mkBuoy(x,z,hp){const g=new T.Group(),a=new T.Mesh(new T.CylinderGeometry(1.1,1.4,3,DET>1?40:16),pbrMat(new T.MeshStandardMaterial({color:0xd8443c,roughness:PBR?.38:.6,metalness:PBR?.25:0}),{s:.32,b:.35,mode:1})),b=new T.Mesh(new T.CylinderGeometry(1.15,1.15,.9,DET>1?40:16),pbrMat(new T.MeshStandardMaterial({color:0xf2f2f2,roughness:PBR?.4:1,metalness:PBR?.2:0}),{s:.32,b:.35,mode:1}));b.position.y=.3;g.add(a,b);g.position.set(x,1.1,z);sc.add(g);
   const t={m:g,r:2.4,hp,max:hp,sph(){return[{c:new T.Vector3(g.position.x,g.position.y+.6,g.position.z),r:2.4}]},hit(d,p){this.hp-=d;boom(p,2.4);g.scale.setScalar(.85+.15*Math.max(0,this.hp)/this.max);if(this.hp<=0){boom(g.position,6);sc.remove(g);const k=TG.indexOf(this);if(k>=0)TG.splice(k,1);setTimeout(()=>{if(!Q.get('nore'))mkBuoy(x,z,hp)},4000)}}};TG.push(t)}
-if(!DU)[[-45,95,9,11],[60,150,13,22],[-110,180,7,5],[120,60,8,9],[0,260,16,3]].forEach(a=>mkRock(a[0],a[1],a[2],a[3]));
+if(!DU)[[-45,95,9,11],[60,150,13,22],[-110,180,7,5],[120,60,8,9],[0,260,16,3]].forEach(a=>{mkRock(a[0],a[1],a[2],a[3]);mkShoal(a[0],a[1],a[2],a[3])});
 /* Древняя арка (Meshy, assets/coopship/arch.glb): корабль проплывает сквозь проём, о «столбы» бьётся как о камни (по три круга на столб). ?arch=0 — выкл */
 CFG.arch={x:0,z:130,s:30};
 if(!DU&&Q.get('arch')!=='0')new LGLTF().load('arch.glb?v=1',g=>{try{
   const{x,z,s}=CFG.arch,w=new T.Group();g.scene.traverse(o=>{if(o.isMesh&&o.material)o.material.roughness=Math.max(.8,o.material.roughness||0)});w.add(g.scene);
-  w.scale.setScalar(s);w.position.set(x-.05*s,.93*s,z);sc.add(w);CFG.arch.on=true; // проём в модели чуть смещён от центра (+.05), основание садим у воды
+  w.scale.setScalar(s);w.position.set(x-.05*s,.93*s,z);sc.add(w);CFG.arch.on=true;for(const px of[-.61,.66])mkShoal(x+px*s-.05*s,z,.30*s,px*9,.55*s); // проём в модели чуть смещён от центра (+.05), основание садим у воды
   for(const px of[-.61,.66])for(const dz of[-.3,0,.3])OB.push({pos:new T.Vector3(x+px*s-.05*s,12,z+dz*s),r:.32*s,m:null,arch:true});
 }catch(e){}},undefined,()=>{});
 
@@ -385,7 +399,7 @@ if(!DU&&Q.get('arch')!=='0')new LGLTF().load('arch.glb?v=1',g=>{try{
 CFG.statue={x:-110,z:60,s:25,yaw:-.6};
 if(!DU&&Q.get('statue')!=='0')new LGLTF().load('statue.glb?v=1',g=>{try{
   const{x,z,s,yaw}=CFG.statue,w=new T.Group();g.scene.traverse(o=>{if(o.isMesh&&o.material)o.material.roughness=Math.max(.8,o.material.roughness||0)});w.add(g.scene);
-  w.scale.setScalar(s);w.rotation.y=yaw;w.position.set(x,.93*s,z);sc.add(w);
+  w.scale.setScalar(s);w.rotation.y=yaw;w.position.set(x,.93*s,z);sc.add(w);mkShoal(x,z,.46*s,4);
   OB.push({pos:new T.Vector3(x,14,z),r:.46*s,m:null,statue:true});
 }catch(e){}},undefined,()=>{});
 
