@@ -98,6 +98,8 @@ body{background:#0b0908}
 .modal_ .sc{font-size:28px;font-weight:700}.pp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pp div{display:grid;gap:2px}.pp small{font-size:13px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pp b{font-size:30px;font-weight:700;color:#f0c066}.pp span{font-size:12px;opacity:.75}
 .pad kbd{display:inline!important;color:#f0c066;opacity:.8}.row.mag kbd{position:absolute;right:6px;top:3px;margin:0;font-size:11px}
 #ask{z-index:5}
+/* телевизор и большой монитор: панель, шапка и надписи крупнее, цвета подписей светлее */
+@media(min-width:1500px) and (min-height:800px){body.fight #panel,body.fight #top,body.fight #opts,body.fight #msg,body.fight #card,body.fight #ask{zoom:1.22}.row kbd{color:#d8d2c8!important;opacity:.95!important}.row.def button{color:#f4efe6}.row button{font-weight:600}}
 @media(max-height:560px){#panel{max-width:none;padding:6px;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:6px;gap:4px}.row{grid-template-columns:repeat(6,1fr)!important}.row.def{grid-template-columns:repeat(var(--dn,4),1fr)!important}.row button{grid-column:auto!important;min-height:34px!important;font-size:12px!important}#tabs{display:grid}#tabs button{min-height:26px}#panel[data-tab=atk] #mag,#panel[data-tab=mag] #atk{display:none}#bars{padding:5px 12px}#top{top:5px;gap:5px}}
 @media(min-width:1100px) and (min-height:700px){#panel{max-width:820px}.row{grid-template-columns:repeat(6,1fr)}.row button{grid-column:auto;min-height:50px;font-size:15px}.row.mag{grid-template-columns:repeat(6,1fr)}#top{max-width:980px}.who{font-size:16px}.hp{height:9px}}
 </style></head><body>

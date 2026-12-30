@@ -4,7 +4,7 @@
 
 ## ⚠ Тяжёлые строки (картинки base64) — НЕ читать Read-ом, а при grep резать `| cut -c1-160`
 
-Строки: 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268, 2269, 2270, 2271, 2272, 2273, 2274, 2275, 2276, 2324, 2327, 6226, 6947 (всего 25, ~638 КБ). Это таблица `SHIPS` и подобные.
+Строки: 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268, 2269, 2270, 2271, 2272, 2273, 2274, 2275, 2276, 2324, 2327, 6226, 6948 (всего 25, ~638 КБ). Это таблица `SHIPS` и подобные.
 
 ## Главные якоря (куда смотреть)
 
@@ -30,7 +30,7 @@
 
 ## Блоки index.html (style/script)
 
-5:`<script>try{if(/[?&]abold=1/.t` · 6:`<script>try{if(/[?&]lbold=1/.t` · 7:`<script>try{if(/[?&]gal=1/.tes` · 8:`<script>try{if(/[?&]dsold=1/.t` · 9:`<script type="importmap">{"imp` · 10:`<script type="module" src="ass` · 11:`<script>window.GL_NOVOX=1;</sc` · 12:`<script>/* десктоп: игра живёт` · 26:`<style>` · 2200:`</style>` · 2203:`<script src="assets/ships.js?v` · 2204:`<script src="assets/cine.js?v=` · 2205:`<script src="assets/duel-scene` · 2206:`<script src="assets/duel3d/hos` · 2207:`<script src="assets/deck/sea.j` · 2208:`<script>` · 9556:`</script>`
+5:`<script>try{if(/[?&]abold=1/.t` · 6:`<script>try{if(/[?&]lbold=1/.t` · 7:`<script>try{if(/[?&]gal=1/.tes` · 8:`<script>try{if(/[?&]dsold=1/.t` · 9:`<script type="importmap">{"imp` · 10:`<script type="module" src="ass` · 11:`<script>window.GL_NOVOX=1;</sc` · 12:`<script>/* десктоп: игра живёт` · 26:`<style>` · 2200:`</style>` · 2203:`<script src="assets/ships.js?v` · 2204:`<script src="assets/cine.js?v=` · 2205:`<script src="assets/duel-scene` · 2206:`<script src="assets/duel3d/hos` · 2207:`<script src="assets/deck/sea.j` · 2208:`<script>` · 9628:`</script>`
 
 ## Разделы и функции верхнего уровня (имя:строка)
 
@@ -85,26 +85,26 @@ DEVT:5712, ccGuess:5715, ccGet:5720, modelGet:5732, devInfo:5758, presBadge:5762
 ### V125: сцена дуэли поверх итога боя (assets/duel-scene.js). Сцена только показыва (с 6079)
 dsMode:6080, dsWanted:6082, dzSig:6083, dzRoll:6084, dsCompactHtml:6103, dzNext:6131, dzAuto:6142, dzMode:6149, dsMount:6158, mav:6172, resultHtml:6173, rulesSecs:6228, rulesRender:6232, rulesOpen:6240, rulesClose:6246, helpHtml:6261, musShort:6281, musLabel:6282, musicWant:6285, musicSync:6286, isStandalone:6312, verStamp:6314, refreshRow:6315, gameRefresh:6320, installRow:6348, setSave:6359, applyTheme:6360, fwBind:6365, ecoOn:6389, ecoApply:6390, achLoad:6404, ST0:6405, achCheck:6406, statLine:6417, statsHtml:6432, replayHtml:6440, setHtml:6455
 
-### Зал славы (Firebase hall/) (с 6475)
-hallSave:6476
+### Зал славы (Firebase hall/) (с 6476)
+hallSave:6477
 
-### Журнал всех партий (Firebase gamelog/ + копия на этом устройстве) (с 6483)
-logLocalGet:6485, logLocalPut:6486, devInfo:6487, logRec:6497, logSave:6505, logCsv:6511, logGate:6518, logLoad:6528, hallHtml:6549, hallLoad:6550, sha256hex:6567, admClose:6582, admOpen:6583, galInfo:6626, galPhotos:6628, galHtml:6629, galOpen:6638, galClose:6651, galStep:6652, qoOpen:6663, qoClose:6668
+### Журнал всех партий (Firebase gamelog/ + копия на этом устройстве) (с 6484)
+logLocalGet:6486, logLocalPut:6487, devInfo:6488, logRec:6498, logSave:6506, logCsv:6512, logGate:6519, logLoad:6529, hallHtml:6550, hallLoad:6551, sha256hex:6568, admClose:6583, admOpen:6584, galInfo:6627, galPhotos:6629, galHtml:6630, galOpen:6639, galClose:6652, galStep:6653, qoOpen:6664, qoClose:6669
 
-### Мини-игры: Гонки пиратов (assets/race/, соло против ботов, трасса дня, рекорды в (с 6669)
-raceSeed:6670, raceBest:6671, swimBest:6672
+### Мини-игры: Гонки пиратов (assets/race/, соло против ботов, трасса дня, рекорды в (с 6670)
+raceSeed:6671, raceBest:6672, swimBest:6673
 
-### Мини-игры: шаг 2 (корабль + сложность + трасса) и общие настройки графики; значе (с 6673)
-lsg:6676, msSeg:6677, msetupHtml:6678, msHtml:6684, msBind:6692, miniHtml:6698, miniBind:6709, swimTop:6710, raceTop:6718, raceOpen:6727, raceClose:6733
+### Мини-игры: шаг 2 (корабль + сложность + трасса) и общие настройки графики; значе (с 6674)
+lsg:6677, msSeg:6678, msetupHtml:6679, msHtml:6685, msBind:6693, miniHtml:6699, miniBind:6710, swimTop:6711, raceTop:6719, raceOpen:6728, raceClose:6734
 
-### Живой заезд: до 4 кораблей на общей трассе (Firebase racelive/<код>), боты ведёт (с 6734)
-rlName:6736, rlCode:6737, rlRef:6738, rlRender:6739, rlErr:6740, rlInit:6741, rlPlayers:6748, liveHtml:6749, liveBind:6771, rlCreate:6786, rlJoin:6796, rlEnter:6810, rlStart:6826, rlOpenGame:6833, rlSend:6851, rlLeave:6856, duelStats:6865, duelWins:6866, miniShip:6869, shipLine:6870, shipPickHtml:6871, shipPickBind:6873, duelHtml:6874, duelBind:6879, duelOpen:6880, duelDone:6886, mduelStats:6893, mduelWins:6894, MDF:6896, mdPick:6897, mduelHtml:6898, mduelBind:6909, mduelPlay:6910, swimSave:6922, raceSave:6929, newsSeen:6949, newsPopSeen:6950, newsMark:6951, newsItem:6952, newsBannerHtml:6953, newsBannerInit:6957, newsHtml:6960, newsPopHtml:6961, notifyTurn:6992, hintHtml:7005, hintMark:7019, endAsk:7024, endAskClose:7031, bind:7032, nodePos:7094, mapBase:7099, mapVert:7110, vertify:7111, smokerSees:7126, tvWide:7134, tvInvOpen:7135, tvInvClose:7144, dkBgSrc:7161, FORT:7162, asp3On:7172, dkOn:7173, dkFocus:7174, dkSea:7180, dkBig:7181, dkImg:7182, dkArt:7184, dkWeather:7196, dkNeigh:7197, dkLabel:7198, dkAv:7204, dkWait:7206, dkOv:7207, dkShake:7209, dkFlash:7210, dkBanner:7211, dkSpot:7213, dkPlay:7276, dkEvents:7287, aspRoar:7306, OS_ON:7314, osShipKey:7317, osState:7318, osBusy:7329, osLand:7335, osRender:7339, dkRender:7347, dkHintOk:7524, dkHintHide:7525, dkPreload:7527, dkWv:7532, dkFx:7550, dkZoomTo:7569, dkZoomApply:7574, dkSailLaftel:7594, deckLoader:7632, SLN:7647, dkSailPath:7648, dkSailGo:7656, dkSail:7664, dkReveal:7700, navBfs:7709, navFor:7712, NAV2:7719, navW:7720, navNb:7722, navThreat:7727, navRoutes:7740, navPlan:7760, navPlan0:7766, navDanger:7777, navRisk:7783, navName:7784, navQuick:7785, navOpen:7805, mapCourse:7839, navClose:7853, renderMap:7863, worldPreviewHtml:7956, seaInfo:7977, pickSteps:7978, autoSea:7982, seaTaken:7983, seaPick:7990, pickBar:7994, pickNudge:7998, heroHtml:8003, gdFind:8007, gdSteps:8008, gdClose:8032, gdDraw:8033, startGuide:8058, gdAsk:8064, secHash:8095, secretOk:8096, secretAsk:8097, charBtn:8104, chBtn:8107, chSnap:8111, chFlip:8112, chSndReset:8123, chVid:8124, chInfo:8159, modalKey:8161, setModalKeep:8162, renderSetup:8163, safeId:8271, genCode:8272, hashState:8273, encMove:8278, decMove:8279, doMove:8280, botTurnLock:8291, submit:8296, pushMove:8305, onMoves:8314, drain:8318, netRebuild:8339, startOnline:8349, streamTop:8360, streamSide:8368, tvScene:8375, tvDecks:8398, renderStream:8417, netWatch:8438, streamLeave:8457, netErr:8462, loadScript:8467, fbLoad:8468, fbDb:8473, localUid:8486, netInit:8487, netJoin:8498, reactShow:8528, reactSend:8533, reactSub:8539, setSeat:8558, netRollOrder:8562, netStart:8568, netLeave:8576, netBanner:8582, renderLobby:8587, bNeed:8671, bPirateNames:8672, bWithRng:8673, bOppSide:8674, bSimWin:8687, bCardCost:8698, bPasCost:8699, bPrep:8700, bPrepCtx:8745, bPrepFor:8771, bNb:8776, bMap:8781, bStepToward:8802, bTypeNodes:8809, bUnknown:8810, bHolders:8811, bAvgWin:8813, bPvpWin:8819, bL:8826, bGuardReady:8827, bFreePons:8831, bFlagSpot:8833, bAllFreePons:8839, bGoal:8841, bVal:8896, bPend:8901, bFromNode:8976, bTurnSimple:8984, bTurn:9011, bGal:9148, botMove:9154, botSchedule:9168
+### Живой заезд: до 4 кораблей на общей трассе (Firebase racelive/<код>), боты ведёт (с 6735)
+rlName:6737, rlCode:6738, rlRef:6739, rlRender:6740, rlErr:6741, rlInit:6742, rlPlayers:6749, liveHtml:6750, liveBind:6772, rlCreate:6787, rlJoin:6797, rlEnter:6811, rlStart:6827, rlOpenGame:6834, rlSend:6852, rlLeave:6857, duelStats:6866, duelWins:6867, miniShip:6870, shipLine:6871, shipPickHtml:6872, shipPickBind:6874, duelHtml:6875, duelBind:6880, duelOpen:6881, duelDone:6887, mduelStats:6894, mduelWins:6895, MDF:6897, mdPick:6898, mduelHtml:6899, mduelBind:6910, mduelPlay:6911, swimSave:6923, raceSave:6930, newsSeen:6950, newsPopSeen:6951, newsMark:6952, newsItem:6953, newsBannerHtml:6954, newsBannerInit:6958, newsHtml:6961, newsPopHtml:6962, notifyTurn:6994, hintHtml:7007, hintMark:7021, endAsk:7026, endAskClose:7033, bind:7034, nodePos:7096, mapBase:7101, mapVert:7112, vertify:7113, smokerSees:7128, rdApply:7138, tvWide:7206, tvInvOpen:7207, tvInvClose:7216, dkBgSrc:7233, FORT:7234, asp3On:7244, dkOn:7245, dkFocus:7246, dkSea:7252, dkBig:7253, dkImg:7254, dkArt:7256, dkWeather:7268, dkNeigh:7269, dkLabel:7270, dkAv:7276, dkWait:7278, dkOv:7279, dkShake:7281, dkFlash:7282, dkBanner:7283, dkSpot:7285, dkPlay:7348, dkEvents:7359, aspRoar:7378, OS_ON:7386, osShipKey:7389, osState:7390, osBusy:7401, osLand:7407, osRender:7411, dkRender:7419, dkHintOk:7596, dkHintHide:7597, dkPreload:7599, dkWv:7604, dkFx:7622, dkZoomTo:7641, dkZoomApply:7646, dkSailLaftel:7666, deckLoader:7704, SLN:7719, dkSailPath:7720, dkSailGo:7728, dkSail:7736, dkReveal:7772, navBfs:7781, navFor:7784, NAV2:7791, navW:7792, navNb:7794, navThreat:7799, navRoutes:7812, navPlan:7832, navPlan0:7838, navDanger:7849, navRisk:7855, navName:7856, navQuick:7857, navOpen:7877, mapCourse:7911, navClose:7925, renderMap:7935, worldPreviewHtml:8028, seaInfo:8049, pickSteps:8050, autoSea:8054, seaTaken:8055, seaPick:8062, pickBar:8066, pickNudge:8070, heroHtml:8075, gdFind:8079, gdSteps:8080, gdClose:8104, gdDraw:8105, startGuide:8130, gdAsk:8136, secHash:8167, secretOk:8168, secretAsk:8169, charBtn:8176, chBtn:8179, chSnap:8183, chFlip:8184, chSndReset:8195, chVid:8196, chInfo:8231, modalKey:8233, setModalKeep:8234, renderSetup:8235, safeId:8343, genCode:8344, hashState:8345, encMove:8350, decMove:8351, doMove:8352, botTurnLock:8363, submit:8368, pushMove:8377, onMoves:8386, drain:8390, netRebuild:8411, startOnline:8421, streamTop:8432, streamSide:8440, tvScene:8447, tvDecks:8470, renderStream:8489, netWatch:8510, streamLeave:8529, netErr:8534, loadScript:8539, fbLoad:8540, fbDb:8545, localUid:8558, netInit:8559, netJoin:8570, reactShow:8600, reactSend:8605, reactSub:8611, setSeat:8630, netRollOrder:8634, netStart:8640, netLeave:8648, netBanner:8654, renderLobby:8659, bNeed:8743, bPirateNames:8744, bWithRng:8745, bOppSide:8746, bSimWin:8759, bCardCost:8770, bPasCost:8771, bPrep:8772, bPrepCtx:8817, bPrepFor:8843, bNb:8848, bMap:8853, bStepToward:8874, bTypeNodes:8881, bUnknown:8882, bHolders:8883, bAvgWin:8885, bPvpWin:8891, bL:8898, bGuardReady:8899, bFreePons:8903, bFlagSpot:8905, bAllFreePons:8911, bGoal:8913, bVal:8968, bPend:8973, bFromNode:9048, bTurnSimple:9056, bTurn:9083, bGal:9220, botMove:9226, botSchedule:9240
 
-### V143: обучающая партия — с нуля до победы за пару ходов (с 9192)
-tutGateOn:9200, tutGate:9201, tutIntro:9202, startTutorial:9212, tutSetup:9221, tutGuard:9230, tutTarget:9239, tutRestrict:9268, tutCoach:9273, tutFinale:9299, tutOffer:9307
+### V143: обучающая партия — с нуля до победы за пару ходов (с 9264)
+tutGateOn:9272, tutGate:9273, tutIntro:9274, startTutorial:9284, tutSetup:9293, tutGuard:9302, tutTarget:9311, tutRestrict:9340, tutCoach:9345, tutFinale:9371, tutOffer:9379
 
-### V140: кнопка «Назад» на телефоне — шаг назад вместо закрытия игры (с 9316)
-backStep:9317, saveWrite:9484, saveClear:9485, saveBegin:9486, saveMove:9487, resumeInfo:9489, resumeCardHtml:9495, resumeLocal:9502, resumeNet:9503, exitGame:9504, saveRestore:9515
+### V140: кнопка «Назад» на телефоне — шаг назад вместо закрытия игры (с 9388)
+backStep:9389, saveWrite:9556, saveClear:9557, saveBegin:9558, saveMove:9559, resumeInfo:9561, resumeCardHtml:9567, resumeLocal:9574, resumeNet:9575, exitGame:9576, saveRestore:9587
 
 ## Прочие файлы
 

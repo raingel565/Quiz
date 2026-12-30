@@ -2,7 +2,7 @@
  Duel3D повторяет вызовы DuelScene (open, round, finish, close), поэтому игра показывает готовый бой в 3D без переделки.
  Duel3D.fight ведёт бой руками. Откат: ?d3=0 или localStorage.d3='0' вернёт стикменов и бой на шкале */
 (()=>{'use strict';
-const V=7,URL_='assets/duel3d/index.html?v='+V;
+const V=8,URL_='assets/duel3d/index.html?v='+V;
 let bad=false;
 const flag=()=>{try{return !/[?&]d3=0\b/.test(location.search)&&localStorage.d3!=='0'}catch(e){return true}};
 const gl=(()=>{let r=null;return()=>{if(r===null){try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');r=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){r=false}}return r}})();
