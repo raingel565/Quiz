@@ -47,6 +47,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {apply as neonApply} from '../neon.js?v=3';
 import {RexBody,ON as REXB} from '../rexbody.js?v=1';
+import {AspidBody} from '../aspidbody.js?v=6';
 import {U as RXU,sculpt as rexSculpt} from '../rexlook.js?v=1';
 import {Sea,SEA_VS,seaGrid} from '../sea3d.js?v=1';
 import {BoomFX,BOOM,boomOn} from '../boomfx.js?v=2';
@@ -540,7 +541,7 @@ function updEnemies(dt){
   G.flash=Math.max(0,G.flash-dt*2.2);G.bt=Math.max(0,G.bt-dt);
 }
 // монстр-Аспид — настоящая 3D-модель посреди арены: вокруг неё можно плавать
-if(!DU)new LGLTF().load('../deck/aspid.glb',g=>{const b=new T.Box3().setFromObject(g.scene),sz=b.getSize(new T.Vector3()),cc=b.getCenter(new T.Vector3()),k=26/Math.max(sz.x,sz.y,sz.z);const w=new T.Group();g.scene.position.sub(cc);w.add(g.scene);w.scale.setScalar(k);w.position.set(-150,sz.y*k*.3,320);w.rotation.y=2.4;sc.add(w);OB.push({pos:w.position,r:Math.max(sz.x,sz.z)*k*.35,m:w});ASPID=w},undefined,()=>{});let ASPID=null;
+// Аспид: см. ниже, рядом с Рексусом
 /* ствол пушки от первого лица у Канонира (Meshy): виден внизу по центру, при наводке чуть запаздывает и «качается», откат при выстреле; на корабле не рисуется. ?cannon=0 — выкл */
 const VM=new T.Scene(),VMH=new T.HemisphereLight(0xffffff,0x445566,1.6),VMD=new T.DirectionalLight(0xffffff,2.2);VMD.position.set(2,3,2);VM.add(VMH,VMD);
 const vm={g:new T.Group(),sy:0,sp:0,py:0,pp:0,rec:0,ok:false},VMK=Q.get('cannon')==='0'?0:.95;vm.g.position.set(0,-.62,-1.65);const VMR=new T.Group();VMR.add(vm.g);VM.add(VMR); // VMR следует за камерой Канонира
@@ -610,6 +611,47 @@ function rexUpd(dt){const R0=REXO;if(!R0)return;window.__rexstep=rexUpd;
   [L.legL,L.legR].forEach((l,i)=>{const r=R0.rings[i],p=R0.body.localToWorld(l.p0.clone());const u=(ph/(Math.PI)+i*.5)%1,sc_=R0.k*(.18+.5*u);r.position.set(p.x,.25,p.z);r.scale.setScalar(sc_);r.material.opacity=.45*(1-u);r.visible=!(REXL&&FOAM.on);
     // лапа опустилась — круг по воде; пена вокруг лап — в общей карте пены (foamStep)
     if(REXL){l.fw=p;const dn=Math.cos(ph+i*Math.PI)>0;if(l.dn===false&&dn&&sea&&sp>.6&&Math.hypot(p.x-ship.x,p.z-ship.z)<260)sea.spawnWave(p.x,p.z,.8,46);l.dn=dn}})}
+/* живой Аспид (assets/aspidbody.js): гнётся по 64 узлам, плывёт петлёй вокруг своего места, тело повторяет путь головы; горбы стоят на воде, спина скользит через них.
+   Рядом с кораблём замедляется, высоко поднимает шею, смотрит на корабль и ревёт. Рельеф панциря, свет от солнца и неба, тени на самом себе, пена и круги у воды. Откат: ?aspb=0 или localStorage aspb=0 */
+let ASPID=null;const ASPB=onA('aspb');function onA(k){try{const q=Q.get(k);return q!=null?q!=='0':localStorage.getItem(k)!=='0'}catch(e){return true}}
+CFG.asp={x:-150,z:320,r:62,scale:20,v:7,near:150};
+if(!DU&&ASPB)LATE.run(()=>AspidBody.load(T,'../aspid/',TOUCH).then(a=>{const C=CFG.asp;a.scale=C.scale;sc.add(a.g);
+  if(REXSH)a.shadows();const A=ASPID=window.__asp={a,h:0,hd:0,x:C.x+C.r,z:C.z,cx:C.x,cz:C.z,v:C.v,up:0,look:0,rt:99,cd:0,d:0,tr:[],q:[...Array(64)].map(()=>new T.Vector3()),ob:[]};
+  for(let i=0;i<180;i++){const g=-i/C.r;A.tr.push([C.x+Math.cos(g)*C.r,C.z+Math.sin(g)*C.r])}
+  // столкновения: голова, шея у воды и горбы — корабль и ядра бьются о само тело
+  for(const [n,r] of[[1,4.4],[9,3],[16,3.4],[22,3.8],[35,3.6],[43,3.2],[52,2.4]]){const o={pos:new T.Vector3(0,-50,0),r,m:null,asp:n};A.ob.push(o);OB.push(o)}
+  aspUpd(.001)}).catch(e=>console.error('aspb',e.message)));
+else if(!DU)new LGLTF().load('../deck/aspid.glb',g=>{const b=new T.Box3().setFromObject(g.scene),sz=b.getSize(new T.Vector3()),cc=b.getCenter(new T.Vector3()),k=26/Math.max(sz.x,sz.y,sz.z);const w=new T.Group();g.scene.position.sub(cc);w.add(g.scene);w.scale.setScalar(k);w.position.set(-150,sz.y*k*.3,320);w.rotation.y=2.4;sc.add(w);OB.push({pos:w.position,r:Math.max(sz.x,sz.z)*k*.35,m:w})},undefined,()=>{});
+const aspW=x=>Math.atan2(Math.sin(x),Math.cos(x)),aspS=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};let aspN=0;
+function aspUpd(dt){const S=ASPID;if(!S)return;window.__aspstep=aspUpd;const C=CFG.asp,a=S.a,dx=ship.x-S.x,dz=ship.z-S.z,ds=Math.hypot(dx,dz),near=G.mode==='arena'?aspS(C.near,C.near*.55,ds):0;
+  // место петли: у своего дома, но не под лапами Рексуса
+  let hx=C.x,hz=C.z;if(REXO){const p=REXO.holder.position,X=hx-p.x,Z=hz-p.z,d=Math.hypot(X,Z)||1,m=C.r+REXO.k*.8+25;if(d<m){hx=p.x+X/d*m;hz=p.z+Z/d*m}}
+  S.cx+=Math.max(-3*dt,Math.min(3*dt,hx-S.cx));S.cz+=Math.max(-3*dt,Math.min(3*dt,hz-S.cz));
+  S.v+=(C.v*(1-.62*near)-S.v)*Math.min(1,dt*.8);S.up+=((.34+.66*near)-S.up)*Math.min(1,dt*.7);
+  const rx=S.x-S.cx,rz=S.z-S.cz,rr=Math.hypot(rx,rz)||1,tg=Math.atan2(-rz,rx)+Math.max(-1,Math.min(1,(rr-C.r)/22)); // курс: касательная к петле плюс возврат на радиус
+  S.hd+=Math.max(-.32*dt,Math.min(.32*dt,aspW(-tg-S.hd)));if(S.d===0)S.hd=-tg;
+  const mv=S.v*dt;S.x+=Math.sin(S.hd)*mv;S.z+=Math.cos(S.hd)*mv;S.d+=mv;S.h+=mv;while(S.h>=1){S.h-=1;S.tr.unshift([S.x-Math.sin(S.hd)*S.h,S.z-Math.cos(S.hd)*S.h]);S.tr.length=180}
+  // взгляд и рёв
+  const lk=aspW(Math.atan2(dx,dz)-S.hd),see=near*aspS(2.5,1.9,Math.abs(lk));S.look+=((see>.05?Math.max(-1.3,Math.min(1.3,lk)):.25*Math.sin(tt*.35))-S.look)*Math.min(1,dt*1.8);
+  S.rt+=dt;S.cd-=dt;if(see>.6&&S.up>.85&&S.cd<=0&&!PAUSE){S.rt=0;S.cd=26+Math.random()*14;snd('sfx_aspid_roar.mp3',.55*(1-ds/C.near*.5))}
+  const ro=aspS(.15,.6,S.rt)*(1-aspS(2.5,3.2,S.rt)),U=a.U;S.ro=ro;a.jaw=.05+ro*(.86+.05*Math.sin(tt*37));a.turn[0]=.04*Math.sin(tt*1.1)+ro*.03*Math.sin(tt*31);a.turn[1]=.03*Math.sin(tt*.8);
+  U.uR.value.set((S.rt-.3)*.75,ro*.4);U.uT.value=tt;
+  // форма тела: туловище идёт по пройденному пути, горбы стоят на воде; от узла nb вперёд встаёт шея ровной дугой к кораблю
+  const L=a.len,sg=L/63,nb=28,yy=(u,D)=>{const w=aspS(0,L*.13,u),e=aspS(L*.42,L*.6,u);return-5.2*(1-w)+(-.9-.9*e+(1.75-1.1*e)*Math.sin((D-u)/3.6)+.35*Math.sin((D-u)/7.9+1))*w};
+  let u=0;for(let i=nb;i<64;i++){const k=Math.min(177,Math.max(0,u-S.h)),j=k|0,f=k-j,P=S.tr[j],N=S.tr[j+1],y=yy(u,S.d),e=.6,yd=(yy(u+e,S.d)-y)/e;
+    if(u<=S.h)S.q[i].set(S.x-Math.sin(S.hd)*u,y,S.z-Math.cos(S.hd)*u);else S.q[i].set(P[0]+(N[0]-P[0])*f,y,P[1]+(N[1]-P[1])*f);u+=sg/Math.sqrt(1+yd*yd)}
+  a.neck(S.q,nb,S.hd,sg,(.30+1.18*S.up)*(1+.02*Math.sin(tt*1.3)),-.12-.12*near+.18*ro,S.look+.10*Math.sin(tt*.7));
+  let i=0;a.along((x,o,v)=>{o.copy(S.q[Math.min(63,i++)]);v.set(0,1,0)},L,0,0);
+  for(const o of S.ob)o.pos.copy(a.p[o.asp]);
+  // круги на воде там, где спина входит и выходит
+  S.fo=(S.fo||0)+dt;if(S.fo>.5&&sea&&ds<260&&!PAUSE){S.fo=0;let n=0;for(let q=0;q<62&&n<2;q++){const j=6+(q+aspN*17)%56,p=a.p[j],r=a.p[j+1]||p;if((p.y+.9)*(r.y+.9)<0){sea.spawnWave(p.x,p.z,.42,26);n++}}aspN++}}
+/* свет Аспида: цвет и направление от солнца, в шторм холодный край и ярче неон, молния высвечивает силуэт */
+function aspLight(){const S=ASPID;if(!S||!S.a)return;const U=S.a.U,c=CU.sunCol.value,st=LK.storm,v=1-st*.72;U.uRc.value.set(c.r,c.g,c.b).multiplyScalar(.62*v).addScaledVector(rexRm,.75+st*.9+LK.flash*3);U.uRd.value.copy(SUND);U.uRd.value.y=Math.max(.45,U.uRd.value.y);U.uRd.value.normalize();U.uRim.value=1.15;U.uTn.value=(LKN==='day'?1.0:1.12)+st*.55;U.uNe.value=(LKN==='day'?.55:.95)+st*.45;U.uWm.value=LKN==='sunset'?1:.45;U.uWl.value=4}
+/* карта теней одна: её получает тот зверь, что ближе к кораблю */
+let shWho='';function beastShadow(){if(!REXSH)return;const A=ASPID&&ASPID.a?ASPID:null,Rx=REXO,da=A?Math.hypot(A.x-ship.x,A.z-ship.z):1e9,dr=Rx?Math.hypot(Rx.holder.position.x-ship.x,Rx.holder.position.z-ship.z)-Rx.k*.4:1e9;
+  if(A&&!R.shadowMap.enabled){R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;sun.castShadow=true;const w=sun.shadow;w.mapSize.set(1024,1024);w.radius=3;w.bias=-.0012;sc.add(sun.target)}
+  const who=da<dr?'a':Rx?'r':'';if(!who)return;const w=sun.shadow,q=w.camera;if(who!==shWho){shWho=who;const e=who==='a'?38:Rx.k*1.35,k=who==='a'?20:Rx.k;w.normalBias=who==='a'?.22:Rx.k*.014;q.left=q.bottom=-e;q.right=q.top=e;q.near=k*.5;q.far=who==='a'?170:Rx.k*6;q.updateProjectionMatrix()}
+  if(who!=='a')return;const p=A.a.p[18];sun.target.position.set(p.x,4,p.z);sun.position.copy(sun.target.position).addScaledVector(LD,85);if(da<420&&(++aspFr&1))R.shadowMap.needsUpdate=true}let aspFr=0;
 /* ───── этап «Прорыв»: заплыв по полосам, Канонир расчищает путь и отбивается от преследователей ───── */
 CFG.swim={lanes:5,laneW:14,baseV:34,vInc:2,goal:650,goalInc:220,rowGap:48,mineHp:1,hitRock:5,hitMine:6,z0:3000};
 const SW={obs:[],z0:0,goal:0,v:0,nextZ:0,chT:0};let fadeT=0;
@@ -794,7 +836,7 @@ for(int i=0;i<${F.N};i++){if(i>=cnt)break;vec2 d=w-P[i].xy;float L=P[i].w,W=V[i]
   EN.forEach(e=>{const v=dt>0?Math.hypot(e.x-(e._fx==null?e.x:e._fx),e.z-(e._fz==null?e.z:e._fz))/dt:0;e._fx=e.x;e._fz=e.z;e._fs=(e._fs||0)+((Math.min(v,40))-(e._fs||0))*Math.min(1,dt*4);const k=e.boss?1.6:1;add(e.x,e.z,e.h,CFG.enemyLen*.94*k,CFG.enemyLen*.15*k,Math.min(1,e._fs/CFG.vMax*1.1))});
   if(sea)for(const e of sea.I)if(e.on&&e.c>.05&&n<F.N){F.P[n].set(e.x,e.z,0,e.r+5);F.V[n].set(Math.min(1,e.c*.9),e.r,2,0);n++}
   if(REXL&&REXO)for(const l of[REXO.L.legL,REXO.L.legR])if(l.fw)add(l.fw.x,l.fw.z,0,REXO.k*.36,REXO.k*.18,0,1);
-  OB.forEach(o=>(REXL&&REXO&&o.m===REXO.holder)||add(o.pos.x,o.pos.z,0,o.r*2.05,o.r*1.02,0,1));
+  OB.forEach(o=>(REXL&&REXO&&o.m===REXO.holder)||o.asp!=null&&(o.pos.y>o.r||o.pos.y<-o.r)||add(o.pos.x,o.pos.z,0,o.r*2.05*(o.asp?1.15:1),o.r*1.02*(o.asp?1.15:1),0,1));
   const U=F.u;U.o.value=F.a.texture;U.of.value.set((nx-F.x)/F.A,(nz-F.z)/F.A);U.c.value.set(nx,nz);U.dt.value=dt;U.t.value=tt;U.k.value=j?0:1;U.cnt.value=n;F.x=nx;F.z=nz;
   const ac=R.autoClear,old=R.getRenderTarget();R.setScissorTest(false);R.setRenderTarget(F.b);R.render(F.s,F.cam);R.setRenderTarget(old);R.autoClear=ac;const q=F.a;F.a=F.b;F.b=q;WU.fT.value=F.a.texture;WU.fC.value.set(nx,nz,F.A,1)}
 function mirTune(ms){if(Q.get('mirror')==='1'||document.hidden)return;if(!MIR.on||MIR.q<=0){ /* отражение уже выключено, а кадр всё ещё долгий — убираем bloom, цвет остаётся */ if(POST.bl||POST.vl){MIR.ema+=(Math.min(ms,100)-MIR.ema)*.03;if(MIR.ema>27){if((POST.bad+=ms)>2500)POST.bl=POST.vl=0}else POST.bad=0}return}MIR.t+=ms;if(MIR.t<4000)return;MIR.ema+=(Math.min(ms,100)-MIR.ema)*.03;if(MIR.ema>27){if((MIR.bad+=ms)>2500){MIR.bad=0;MIR.ema=16;MIR.t=1500;MIR.q=MIR.q>.35?.3:0}}else MIR.bad=0}
@@ -869,7 +911,7 @@ function ripple(x,y,z,r){if(!sea)return;const d=y-sea.height(x,z);if(d>r*1.6+2)r
 /* в расчётах ниже высота воды = waveH*.8 */
 function waveH(x,z){if(sea)return sea.height(x,z)*1.25;return (Math.sin(x*.11+tt*.9)*.55+Math.sin(z*.15-tt*.7)*.4+Math.sin((x+z)*.23+tt*1.4)*.22)*LK.amp}
 function frame(now){
-  mirTune(now-last);const dt=Math.min(.05,(now-last)/1000)*(DU?DUEL.ts:1);last=now;tt+=dt;WU.t.value=tt;if(sea&&!PAUSE)sea.step(dt);lookStep(dt);seaUpd();rexUpd(dt);vmUpd(dt);
+  mirTune(now-last);const dt=Math.min(.05,(now-last)/1000)*(DU?DUEL.ts:1);last=now;tt+=dt;WU.t.value=tt;if(sea&&!PAUSE)sea.step(dt);lookStep(dt);seaUpd();rexUpd(dt);aspUpd(dt);vmUpd(dt);
   joinPoll();pzPoll();if(!PAUSE){overPoll();upPoll()}if(started&&!PAUSE)step(dt);
   const sr=sea?rideWave(ship,ship.x,ship.z,ship.h,CFG.shipLen,dt):null;ship.g.position.set(ship.x,(sr?sr.y:waveH(ship.x,ship.z)*.8)+(DU?DUEL.dy:0),ship.z);
   ship.roll+=((-ship.om*.22)-ship.roll)*Math.min(1,dt*4);ship.pitch+=((-(ship.spd/CFG.vMax)*.05)-ship.pitch)*Math.min(1,dt*3);
@@ -881,7 +923,7 @@ function frame(now){
   cam.position.set(ship.x-Math.sin(camH)*back,up+(sr?sr.y*.55:waveH(ship.x,ship.z)*.3),ship.z-Math.cos(camH)*back);
   cam.lookAt(ship.x+Math.sin(camH)*CFG.shipLen*.5,3.2,ship.z+Math.cos(camH)*CFG.shipLen*.5);
   if(DU)DUEL.camera(dt,sr?sr.y:0);
-  water.position.set(sea?ship.x:Math.round(ship.x/10)*10,0,sea?ship.z:Math.round(ship.z/10)*10);sun.position.set(ship.x+LD.x*100,LD.y*100,ship.z+LD.z*100);sun.target.position.set(ship.x,0,ship.z);rexLight();
+  water.position.set(sea?ship.x:Math.round(ship.x/10)*10,0,sea?ship.z:Math.round(ship.z/10)*10);sun.position.set(ship.x+LD.x*100,LD.y*100,ship.z+LD.z*100);sun.target.position.set(ship.x,0,ship.z);rexLight();aspLight();beastShadow();
   if(!DU)camPos();cam.position.x+=(Math.random()-.5)*G.flash*1.2;cam.position.y+=(Math.random()-.5)*G.flash*1.2;
   for(let i=WK.length-1;i>=0;i--){const m=WK[i];m.userData.a+=dt;const k=m.userData.a/2.4;m.scale.setScalar(2.2+k*5);m.material.opacity=.5*(1-k);if(k>=1){sc.remove(m);m.material.dispose();WK.splice(i,1)}}
   // HUD

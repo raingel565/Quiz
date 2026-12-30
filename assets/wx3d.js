@@ -9,8 +9,8 @@ import {apply as neon} from './neon.js?v=3';
 import {RexBody,ON as RB} from './rexbody.js?v=1';
 import {AquaBelt} from './wxaqua.js?v=2';
 import {SeasHand} from './wxtarai.js?v=2';
-import {Weathers} from './wxmore.js?v=8';
-import {AspidBody} from './aspidbody.js?v=4';
+import {Weathers} from './wxmore.js?v=10';
+import {AspidBody} from './aspidbody.js?v=6';
 const KINDS={aqua:2.6,tarai:1.7,storm:3.1,still:3,buster:2}; // с какой секунды сценария начинается повторный показ
 const ASP=(()=>{try{return !/[?&]asp=0/.test(location.search)&&localStorage.getItem('asp')!=='0'}catch(e){return true}})(),KN=k=>k==='seaking'?'belt':k==='zunvid'?'zun':k;if(ASP)KINDS.belt=2.9;if(RB)KINDS.zun=2.2;
 const IDS=['raid','king','wave','donat','destr','shark','neo','renn','hunt','dozor','love','base'];

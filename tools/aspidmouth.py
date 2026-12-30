@@ -86,7 +86,7 @@ Va=[];Fa=[];o=0
 for k in M:Va.append(opened(M[k][0],M[k][3],.45));Fa.append(M[k][1]+o);o+=len(M[k][0])
 hd=S<.03;hf=I[hd[I].all(1)];Va.append(opened(P,J,.45));Fa.append(hf+o);tm=trimesh.Trimesh(np.vstack(Va),np.vstack(Fa),process=False);dirs=nz(rng.normal(size=(72,3)));buf=b'';HD={'parts':{}}
 # куски старой кожи, которые торчат внутрь пасти: их треугольники прячем
-yt_,yb_,w_=[np.interp(P[:,0],x,v_) for v_ in(yt,yb,w)];ins=(P[:,0]>-.150)&(P[:,0]<.03)&(P[:,1]<yt_-.004)&(P[:,1]>yb_+.006)&(abs(P[:,2])<w_*.93)&(S<.06);cut=np.where(ins[I].all(1)&(P[I][:,:,0]<.02).all(1))[0];print('спрятано треугольников кожи',len(cut))
+yt_,yb_,w_=[np.interp(P[:,0],x,v_) for v_ in(yt,yb,w)];ins=(P[:,0]>-.150)&(P[:,0]<.03)&(P[:,1]<yt_-.004)&(P[:,1]>yb_+.006)&(abs(P[:,2])<w_*.93)&(S<.06);fl=(S<0)&(P[:,0]>-.10)&(P[:,0]<-.045)&(abs(P[:,2])<.094)&(P[:,1]>-.105)&(P[:,1]<-.045);cut=np.where(ins[I].all(1)&(P[I][:,:,0]<.02).all(1)|fl[I].all(1))[0];print('спрятано треугольников кожи',len(cut))
 def add(a):
     global buf
     while len(buf)%4:buf+=b'\0'
