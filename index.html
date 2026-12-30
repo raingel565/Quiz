@@ -153,7 +153,7 @@ table.t td,table.t th{border:1px solid var(--line);padding:3px 6px;text-align:ce
 #qoov h2{margin:0}
 #qoov .tgrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
 #qoov .seg{display:flex;gap:4px}
-#qoov .seg .btn.on,#qoov .tg.on{background:var(--accent);color:var(--accent-ink)}
+#qoov .seg .btn.on,#qoov .tg.on{background:#2f7fd0!important;color:#fff!important}
 #qoov .rp{border-left:3px solid var(--line);padding:2px 0 2px 10px;font-size:13px}
 #qoov .rph{margin-top:8px;font-weight:800;color:var(--accent)}
 #qoov .ach{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13px}
@@ -2198,12 +2198,12 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 .mdfs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mdfs button{font:inherit;font-size:13px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}.mdfs button.on{background:rgba(224,162,26,.25);border-color:#e0a21a}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N453</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N454</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=8"></script>
 <script src="assets/cine.js?v=1"></script>
 <script src="assets/duel-scene.js?v=25"></script>
-<script src="assets/duel3d/host.js?v=7"></script>
+<script src="assets/duel3d/host.js?v=8"></script>
 <script src="assets/deck/sea.js?v=6"></script>
 <script>
 (function(){
@@ -6354,7 +6354,7 @@ function installRow(){
   return '<div class="tgrow"><div><b>Приложение на телефон</b><div class="small">Иконка на экране, запуск без адресной строки, офлайн-запуск.</div></div><div style="text-align:right">'+body+'</div></div>';
 }
 // ---------- V21: настройки, повтор хода, статистика, достижения ----------
-const SET={theme:'dark',hints:false,adv:true,notif:false,music:true,toast:'one',quick:true,cineOn:true}; // quick — быстрые показы: короче плашки, кубики и паузы ботов; повтор ролика погоды 4 с (выключается в настройках)
+const SET={theme:'dark',hints:false,adv:true,notif:false,music:true,toast:'one',txt:'norm',quick:true,cineOn:true}; // quick — быстрые показы: короче плашки, кубики и паузы ботов; повтор ролика погоды 4 с (выключается в настройках)
 (function(){try{Object.assign(SET,JSON.parse(localStorage.getItem('gl_set')||'{}'))}catch(e){}})();
 function setSave(){try{localStorage.setItem('gl_set',JSON.stringify(SET))}catch(e){}}
 function applyTheme(){const r=document.documentElement;if(SET.theme==='light')r.setAttribute('data-theme','light');else r.setAttribute('data-theme','dark')}
@@ -6459,6 +6459,7 @@ function setHtml(){
   const nsup=typeof Notification==='undefined';
   let h='<h2>Настройки</h2>'+installRow()+refreshRow()+tlRow()
    +'<div class="tgrow"><b>Тема</b><div class="seg">'+seg('theme','dark','Тёмная')+seg('theme','light','Светлая')+'</div></div>'
+   +(RDON?'<div class="tgrow"><div><b>Размер текста</b><div class="small">Для телевизора: окна, действия и инвентарь.</div></div><div class="seg">'+seg('txt','norm','Обычный')+seg('txt','big','Крупнее')+'</div></div>':'')
    +'<div class="tgrow"><div><b>Уведомления в игре</b><div class="small">«Строка» — одна короткая строка внизу; полный список всегда в «📜 Что было».</div></div><div class="seg">'+seg('toast','off','Выкл')+seg('toast','one','Строка')+seg('toast','all','Все')+'</div></div>'
    +'<div class="tgrow"><div><b>Режим экономии</b><div class="small">Меньше анимаций, без размытия и фонового видео на палубе. Помогает, если телефон греется или быстро садится.</div></div><button class="btn tg'+(ecoOn()?' on':'')+'" data-qo="eco">'+(ecoOn()?'Вкл':'Выкл')+'</button></div>'
    +'<div class="tgrow"><div><b>Статичный пейзаж</b><div class="small">Море на палубе без живой воды и волн — как раньше. Включи, если вода тормозит.</div></div><button class="btn tg'+(SET.still?' on':'')+'" data-qo="still">'+(SET.still?'Вкл':'Выкл')+'</button></div>'
@@ -6972,6 +6973,7 @@ document.addEventListener('click',async ev=>{
   if(k==='tlreset'){try{localStorage.removeItem(TL_KEY)}catch(e){}qoOpen('settings');return}
   if(k==='theme'){SET.theme=bt.dataset.v;setSave();applyTheme()}
   else if(k==='install'){if(DEFER){try{DEFER.prompt();await DEFER.userChoice}catch(e){}DEFER=null}}
+  else if(k==='txt'){SET.txt=bt.dataset.v;setSave();rdApply()}
   else if(k==='toast'){SET.toast=bt.dataset.v;setSave();const h=document.getElementById('toasts');if(h){h.classList.toggle('one',SET.toast==='one');if(SET.toast==='off')h.querySelectorAll('.toast').forEach(e=>e.remove())}}
   else if(k==='still'){SET.still=!SET.still;setSave();try{DK.sig='';render()}catch(e){}}
   else if(k==='eco'){SET.eco=!ecoOn();setSave();ecoApply();try{DK.sig='';render()}catch(e){}}
@@ -7131,6 +7133,76 @@ const DK_CONS=/[?&]console(=1|&|$)/.test(location.search),DK_WIDE={belt:.378,sti
 // ТВ-вид партии: см. CSS body.tvx (откат: ?tvx=0 или localStorage.tvx=0)
 const TVX=DK_CONS&&!/[?&]tvx=0/.test(location.search)&&(()=>{try{return localStorage.getItem('tvx')!=='0'}catch(e){return true}})();
 if(TVX)document.body.classList.add('tvx');
+/* Консоль, режим чтения (класс rd): светлее и плотнее подписи, без растянутых заглавных, окна крупнее. Настройка «Размер текста». Откат: ?rd=0 или localStorage rd=0 */
+const RDON=DK_CONS&&!/[?&]rd=0\b/.test(location.search)&&(()=>{try{return localStorage.getItem('rd')!=='0'}catch(e){return true}})();
+function rdApply(){if(!RDON)return;const b=SET.txt==='big';document.body.classList.add('rd');document.body.classList.toggle('rdbig',b);document.body.style.setProperty('--rdz',b?'1.55':'1.36');if(!/[?&]fs=/.test(location.search))document.body.style.setProperty('--cfs',b?'1.42':'1.3')}
+if(RDON){const st=document.createElement('style');st.textContent=`
+body.rd,html[data-theme] body.rd,body.rd .ov,body.rd .ov.solid,body.rd .modal,body.rd #qoov{--muted:#c3d3e6}
+/* окна крупнее; высота и ширина считаются в тех же единицах, поэтому окно не вылезает за экран */
+body.rd #qoov .modal,body.rd #tutin .modal,body.rd .ov:not(.lb):not(.solid):not(#tvinv) .modal{zoom:var(--rdz);max-height:calc((100vh - 28px)/var(--rdz));max-width:min(var(--rdw,620px),calc(96vw/var(--rdz)))}
+body.rd #modal .ov:not(.lb):not(.solid) .modal{--rdw:900px}
+body.rd #tvinv .modal{zoom:calc(var(--rdz) - .22)}
+body.rd .modal,body.rd #side,body.rd #top{-webkit-font-smoothing:antialiased}
+body.rd .modal .small,body.rd .modal small,body.rd .modal p,body.rd .modal li{font-weight:500;line-height:1.42}
+body.rd .ov:not(.lb) .modal .small,body.rd .ov:not(.lb) .modal small,body.rd #qoov .small{font-size:12.5px!important;color:#ccdaea!important}
+body.rd.lbn .ov.lb .lbh button{font-size:16px!important}
+body.rd .ov:not(.lb) .modal .grp>b,body.rd .ov:not(.lb) .modal .blk>b{font-size:12.5px!important;font-weight:600!important;line-height:1.4}
+body.rd.lbn .ov.lb .modal .grp>b,body.rd.lbn .ov.lb .lbmain .lbcard .lbh>b{font:600 17px/1.3 Manrope,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#d3e0ee!important}
+body.rd.lbn .ov.lb .modal small{font-size:max(16px,1em);color:#d3e0ee}
+body.rd #deck .dkgalb{font-size:15px!important}
+body.rd #qoov .small{font-size:12.5px;margin-top:2px}
+/* мелкие заголовки: обычные буквы вместо растянутых заглавных */
+body.rd .bt,body.rd h3.mh,body.rd .modal h3,body.rd .modal .bt,body.rd .grp>b,body.rd .modal .blk>b,body.rd .modal b.bt{text-transform:none!important;letter-spacing:0!important}
+body.rd.ingame #side .card h3.mh{text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;color:#c3d3e6!important}
+body.rd.ingame #side .bt{font-size:13px;color:#d3e0ee}
+body.rd .modal .bt,body.rd .modal .grp>b{font-size:13px!important;color:#d3e0ee!important;line-height:1.35}
+body.rd #tvinv h3{opacity:1;color:#c3d3e6;font-size:15px}
+/* кнопки действий */
+body.rd.ingame #side .btn.act,body.rd.ingame #side .btn.act .al{font-size:13.2px;font-weight:650;letter-spacing:0}
+body.rd .btn.act .ac{font-size:12.5px!important;color:#bfe0ff!important;letter-spacing:0}
+body.rd .btn.act:disabled,body.rd .btn.act[disabled]{opacity:.72!important}
+body.rd .btn{letter-spacing:0}
+body.rd #side .pc small{font-size:12.5px;font-weight:700;color:#2b3a4a;opacity:1}
+body.rd #qoov .seg{gap:4px}body.rd #qoov .seg .btn{padding:7px 11px!important}
+body.rd #qoov .seg .btn.on,body.rd #qoov .tg.on{background:#2f7fd0!important;color:#fff!important}
+body.rd #qoov .ach.lock{opacity:.78}
+/* подписи поверх моря: плотнее подложка */
+body.rd #deck .dkpill,body.rd #deck .dkap{font-size:17px;font-weight:650;background:rgba(9,15,25,.84);color:#f1f7fc;padding:8px 14px}
+body.rd.tvx.ingame #deck .dklb{font-size:20px;background-color:rgba(9,15,25,.84);color:#f4f9fd}body.rd.tvx.ingame #deck .dklb small{font-size:16.5px;color:#d5e2ee;opacity:1}
+body.rd.tvx.ingame #deck .dkcur{font-size:18px}body.rd.tvx.ingame #deck .dkcur b{font-size:18px!important}
+body.rd #cmhint,body.rd #cmhint div{font-size:17px!important}
+body.rd #toasts.one .toast{font-size:17px;max-width:900px;padding:9px 18px;background-color:rgba(9,15,25,.92);color:#f4f9fd}
+body.rd #dicefx{zoom:1.15}
+/* главный экран */
+body.rd.lbn .cyh .cys{font-size:14px!important;letter-spacing:.04em!important;text-transform:none!important;color:#c3d3e6!important;font-weight:500}
+body.rd.lbn .lbgrp{text-transform:none!important;letter-spacing:0!important;font-size:17px!important;color:#c3d3e6!important}
+body.rd.lbn .grp>b,body.rd.lbn .ov.lb .modal b.sec{font-size:17px!important;color:#d3e0ee!important}
+body.rd.lbn .mneed{font-size:15px!important;color:#d3e0ee!important;font-weight:500!important}
+body.rd.lbn .mode b,body.rd.lbn .mode .mh b{font-size:18px!important;letter-spacing:0!important}
+body.rd.lbn .mode small{color:#dbe6f2!important}
+body.rd.lbn .seat .botl{font-size:16px!important;color:#dbe6f2!important}
+body.rd.lbn .seatph{color:#c3d3e6!important}
+body.rd.lbn .lbhint{color:#c3d3e6!important}body.rd.lbn .lbhint b{color:#fff!important}
+body.rd.lbn .ossec b{font-weight:600!important;letter-spacing:0!important;font-size:19px!important}body.rd.lbn .ossec small{font-size:16px!important;color:#dbe6f2!important}
+body.rd .osbeta,body.rd.lbn .lbi i{font-size:13.5px!important;letter-spacing:0!important}
+body.rd.lbn .lbgo,body.rd .endfab{letter-spacing:.02em!important}
+body.rd.lbn #go{font-size:18px!important}
+body.rd.lbn input::placeholder{color:#a9bdd4!important;opacity:1}
+/* экран телевизора часто отдаёт браузеру 1280×720 точек: там те же размеры выглядят в полтора раза крупнее */
+@media (max-width:1500px){
+body.rd{--rdz:1.14!important}body.rd.rdbig{--rdz:1.28!important}
+body.rd #tvinv .modal{zoom:calc(var(--rdz) - .1)}
+body.rd.lbn .cyh .cys{font-size:11px!important}body.rd.lbn .lbgrp,body.rd.lbn .grp>b,body.rd.lbn .ov.lb .lbmain .lbcard .lbh>b{font-size:13px!important}
+body.rd.lbn .mneed{font-size:11px!important;letter-spacing:-.02em!important}body.rd.lbn .mode b,body.rd.lbn .mode .mh b{font-size:14px!important}body.rd.lbn .ov.lb .modal small,body.rd.lbn .ossec small{font-size:12.5px!important}
+body.rd.lbn .ossec b{font-size:15px!important}body.rd.lbn .seat .botl,body.rd.lbn .ov.lb .lbh button{font-size:13px!important}body.rd.lbn #go{font-size:15px!important}
+body.rd .osbeta,body.rd.lbn .lbi i{font-size:11px!important}
+body.rd #deck .dkpill,body.rd #deck .dkap,body.rd #cmhint,body.rd #cmhint div,body.rd #toasts.one .toast{font-size:13.5px!important}body.rd #deck .dkpill,body.rd #deck .dkap{padding:6px 11px}
+body.rd.tvx.ingame #deck .dklb{font-size:16px}body.rd.tvx.ingame #deck .dklb small{font-size:13px}body.rd.tvx.ingame #deck .dkcur,body.rd.tvx.ingame #deck .dkcur b{font-size:14px!important}
+body.rd #dicefx{zoom:1}
+}
+/* подсказка кнопки «Действия» не должна лежать поверх открытого окна */
+body.rd:has(#tvinv) #cmhint,body.rd:has(#modal .ov:not(.lb)) #cmhint{display:none!important}
+`;document.head.appendChild(st);rdApply()}
 const tvWide=()=>TVX&&innerWidth>=1200;
 function tvInvOpen(i){
   const p=G&&G.players[i];if(!p)return;tvInvClose();
