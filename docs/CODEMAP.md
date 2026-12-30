@@ -109,7 +109,7 @@ backStep:9271, saveWrite:9438, saveClear:9439, saveBegin:9440, saveMove:9441, re
 ## Прочие файлы
 
 - `assets/aspid3d.js` (61 стр.) init:10, load:20, draw:40, loop:53
-- `assets/aspidbody.js` (58 стр.) 
+- `assets/aspidbody.js` (71 стр.) 
 - `assets/boomfx.js` (90 стр.) 
 - `assets/cine.js` (30 стр.) on:6, tick:13
 - `assets/col.html` (21 стр.) 
