@@ -90,7 +90,7 @@ body{background:#0b0908}
 .row.mag button{padding:3px 4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center}.row.mag button i{margin:0 0 3px}.row.mag button::before{background:#7f93ab!important}.row.mag .hv::before{background:#e8893c!important;width:30px;margin-left:-15px}
 .row.mag{grid-template-columns:1fr 1fr 1fr}
 .row.def{grid-template-columns:repeat(var(--dn,4),1fr)!important}.row.def button{grid-column:auto!important}
-.row .cd{opacity:.5}.row .cd::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--c,0)*100%);background:#f0c066}
+.row .stl i{color:#ff8468}.row.def.brk button{box-shadow:0 0 0 2px rgba(240,170,60,.95)}.row .cd{opacity:.5}.row .cd::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--c,0)*100%);background:#f0c066}
 #queue,#pickf{display:none!important}
 .modal_{position:fixed;inset:0;margin:auto;width:min(340px,86vw);height:max-content;padding:18px;border-radius:20px;text-align:center;display:grid;gap:12px}
 .modal_[hidden]{display:none}.modal_ h3{margin:0;font-size:20px;font-weight:650}.modal_ p{margin:0;font-size:13px;opacity:.75}.modal_ ul{margin:0;padding-left:18px;text-align:left;display:grid;gap:8px;font-size:14px}
@@ -172,6 +172,8 @@ const GFX_CFG={
  rival:1,              // 1: проработанная голова и мягкие тени на стыках у соперника, 0: прежний человечек
  lights:{lamp:1,halo:1,staff:1,mist:1,embers:1,vignette:1}, // живой свет и воздух, 0 выключает пункт; в low: без света посоха и фонарей, дымка в один слой
  combo:{on:true,ai:.16,chain:3,scale:.85}, // связки приёмов; ai: доля у компьютера, chain: ударов подряд, scale: урон каждого следующего
+ // правила файтинга: win — сколько последних ударов помнит соперник, stale — сила повтора (1-й, 2-й, 3-й…), brk — после скольких пропущенных подряд можно вырваться, brkCd — перезарядка рывка. Откат: ?wise=0
+ wise:{on:Q.get('wise')!=='0',win:5,sec:7,stale:[1,.85,.65,.5,.4,.35],brk:2,brkCd:3},
  aim:Q.get('arms')!=='0',            // рука выпрямляется по линии струи, луча и выстрела; false: прежние позы
  arms:Q.get('arms')!=='0',           // цельные руки с локтем, мышцами и складками у бойцов без файла модели; false: прежние шарики
  fingers:true,         // живые кисти с пальцами у обоих; false: у соперника прежние шарики, у Наоми всегда сжатая кисть
@@ -2313,10 +2315,20 @@ const SHOW=MODE==='show',NAMES=[Q.get('ln')||NM(KL),Q.get('rn')||NM(KR)],AI=clam
 let ME=Q.get('me')==='1'?1:0;const WHO=()=>NAMES;let auto=SHOW,slow=false,over=0,wins=[0,0],rep={m:null,n:0},live=0,clock=0,PTS=[0,0],HALF_=[0,0],round=0,roundOver=0;
 // очки раунда приходят из игры: характеристика, карта и пассивки. Прибавляются к очкам каждого удара
 const pts=(f,m)=>{const i=F[0]===f?0:1,v=Math.max(3,m.dmg+PTS[i]+(f.fists&&m.atk&&!m.ranged?3:0));return HALF_[i]?Math.max(2,v*.5):v};
+/* Правила файтинга (как принято в жанре): повтор слабеет и читается, пойманный на повторе раскрывается, из серии ударов можно вырваться */
+const WISE=GFX_CFG.wise,wise=()=>WISE.on&&!SHOW;
+const reps=(f,k)=>{if(!wise()||!f.log)return 0;let n=0;for(const q of f.log)if(q[0]===k&&T-q[1]<WISE.sec)n++;return n};
+const staleK=n=>WISE.stale[Math.min(n,WISE.stale.length-1)];
+const STAG={...REACT.recoil,free:.95,k:REACT.recoil.k.map(([t,q,e],i,a)=>[i===a.length-1?1:t,q,e])};if(REACT.recoil.k.length===2)STAG.k=[STAG.k[0],[.62,STAG.k[0][1],'lin'],STAG.k[1]];
+// удар прочитан: нападавший раскрыт, защитник бьёт в ответ
+const caught=(a,d)=>{if(!wise())return false;d.hits=0;const n=a.rp||0;if(n<2)return false;a.play(STAG);a.q=[];a.nx=null;d.ctr=1;if(a===F[ME])say('Приём прочитан!',1);else say('Раскрылся! Бей',1);return true};
+// вырваться из серии: толчок, нападавший отшатывается
+const canBrk=f=>wise()&&(f.hits||0)>=WISE.brk&&!(f.bcd>0)&&f.mv&&!f.mv.down&&!f.mv.atk&&f.busy&&f.hp>0;
+function breakOut(f){const o=f.opp;f.hits=0;f.bcd=WISE.brkCd;f.plan=null;f.q=[];f.play(MOVES.block);const pt=V((f.x+o.x)/2,1.1,.05);if(!o.mv?.down){o.done=1;o.play(STAG);o.q=[];o.nx=null}o.push(.75);ring.material.color.set(0xffffff);hitFx(f,o,MOVES.block.atk?MOVES.block:MOVES.thrust,pt,'clash');f.ctr=1;say(f===F[ME]?'Вырвались!':'Соперник вырвался',1)}
 const NATU=[0,0];let msgT=0;const say=(s,d=.9)=>{if(SHOW)return;$('msg').textContent=s;$('msg').classList.add('on');msgT=d};
 const NUMS=[];const dnum=(f,n,big)=>{if(SHOW)return;const e=document.createElement('b');e.className='dn'+(big?' big':'')+(f===F[ME]?' my':'');e.textContent='−'+n;$('nums').append(e);NUMS.push({e,x:f.x+fr(-.15,.15),y:1.75,t:0})};
 const numStep=dt=>{for(let i=NUMS.length-1;i>=0;i--){const q=NUMS[i];q.t+=dt;if(q.t>.95){q.e.remove();NUMS.splice(i,1);continue}mv1.set(q.x,q.y+q.t*.55,.1).project(cam);q.e.style.transform='translate(-50%,-50%) translate('+((mv1.x*.5+.5)*W).toFixed(1)+'px,'+((.5-mv1.y*.5)*H).toFixed(1)+'px) scale('+(1+.35*Math.max(0,1-q.t*7)).toFixed(2)+')';q.e.style.opacity=Math.min(1,(.95-q.t)*4)}};
-function hurt(f,d,kind,back){const mx=f.mx;f.hp=Math.max(0,f.hp-d);f.q=[];f.nx=null;
+function hurt(f,d,kind,back){const mx=f.mx;f.hp=Math.max(0,f.hp-d);f.q=[];f.nx=null;f.ctr=0;f.hits=(T-(f.hitT??-9)<1.1?f.hits||0:0)+1;f.hitT=T;
  if(SHOW){if(f.ko){f.hp=0}else f.hp=Math.max(1,f.hp)}
  if(f.hp<=0&&!SHOW&&f.nat){f.nat=0;NATU[F.indexOf(f)]=1;f.hp=Math.round(mx*.35);say('Нацу: второе дыхание',1.6);kind='fall'}
  if(f.hp<=0){f.play(REACT.ko);f.push(.7);if(SHOW)slowT=.7;else slowT=1.1;over=2.6;const w=f.opp;w.q=[];setTimeout(()=>{if(over&&!w.mv?.down)w.play(REACT.win)},SHOW?620/SPD:900);if(!SHOW)endRound(F[0]===w?0:1)}
@@ -2327,24 +2339,25 @@ function resolve(a,d,m){
  if(d.hp<=0||(d.mv&&d.mv.down&&!(d.mv.air&&d.t<d.mv.air)))return;
  if(!FH&&d.kit&&GFX_CFG.naomi.immune&&m.element==='lightning'){onMagicImpact(a,d,m,pt,'miss');for(let i=0;i<4;i++){mv2.set(d.x+fr(-.45,.45),fr(.2,1.8),fr(-.4,.4));greenBolt(d.mid,mv2,.3,.22,.01,1)}say('Иммунитет к погоде');return}
  if(d.wallT>0&&!m.ranged){d.wallT=0;a.play(REACT.recoil);a.push(.6);a.hp=Math.max(1,a.hp-7);hud();pt.set((a.x+d.x)/2,1,.05);ring.material.color.set(MAGIC.fire.ring);hitFx(d,a,MOVES.wall,pt,'block');onMagicImpact(d,a,MOVES.wall,pt,'block');say('Огненная стена обожгла');return}
- if(by('block')){pt.lerp(d.fists?V().addVectors(d.fh,d.fh2).multiplyScalar(.5):d.staff.getWorldPosition(V()),.6);d.push(.22);a.play(REACT.recoil);ring.material.color.set(0xffffff);hitFx(a,d,m,pt,'block');onMagicImpact(a,d,m,pt,'block');if(!auto)say('Блок');return}
- if(!FH&&(FS||dist>rch(a,m)+.4)||by('jump')||by('duck')||m.ranged&&by('back')){onMagicImpact(a,d,m,pt,'miss');defOk(d);if(!auto)say(me?'Мимо':'Увернулись');return}
+ if(by('block')){pt.lerp(d.fists?V().addVectors(d.fh,d.fh2).multiplyScalar(.5):d.staff.getWorldPosition(V()),.6);d.push(.22);a.play(REACT.recoil);ring.material.color.set(0xffffff);hitFx(a,d,m,pt,'block');onMagicImpact(a,d,m,pt,'block');if(!auto&&!caught(a,d)){say('Блок');if(wise()&&d!==F[ME])d.ctr=1}return}
+ if(!FH&&(FS||dist>rch(a,m)+.4)||by('jump')||by('duck')||(m.ranged||wise())&&by('back')){onMagicImpact(a,d,m,pt,'miss');defOk(d);if(!auto){const rd=by('jump')||by('duck')||by('back')||d.mv===MOVES.back;if(!(rd&&caught(a,d))){say(me?'Мимо':'Увернулись');if(rd&&wise()&&d!==F[ME])d.ctr=1}}return}
  const dm=d.mv;if(!FH&&dm&&dm.atk&&!d.done&&!isKick(dm)&&!isKick(m)&&!m.ranged&&!dm.ranged&&dm.hit-d.t<.07){pt.lerp(d.mid,.5);a.play(REACT.recoil);d.play(REACT.recoil);a.push(.3);d.push(.3);ring.material.color.set(0xffffff);hitFx(a,d,m,pt,'clash');onMagicImpact(a,d,m,pt,'clash');if(dm.element!=='none')onMagicImpact(d,a,dm,pt,'clash');say(a.fists||d.fists?'Удары столкнулись':'Палки столкнулись');return}
  const broke=d.is('block');ring.material.color.set(0xffffff);pt.x=d.x-d.side*-.12;if(m===MOVES.over||m===MOVES.jover)pt.y=1.5;
  
  if(broke&&!auto)say('Блок пробит');
  if(m.burn&&d.wet>0)say('Мокрую не поджечь');const wet=m.element==='spark'&&d.wet>0;if(wet){d.wet=0;say('Молния по мокрому')}
  a.landed=1;a.chain=(a.chain||0)+1;const air=d.mv&&d.mv.air;if(m.slam)groundWave(d.x,1,1.9);if(a.chain>1)comboHit(a);
- const dmg=Math.round(pts(a,m)*(a.chain>1?GFX_CFG.combo.scale**(a.chain-1):1)*(wet?GFX_CFG.naomi.wetBonus:1)*(broke?.6:1)*rnd(.93,1.07));dnum(d,dmg,m.heavy||a.chain>1);hurt(d,dmg,air?'fall':m.re?m.re:m===MOVES.sweep?'fall':m===MOVES.over||m===MOVES.spin?'head':'mid',m.pb!=null?m.pb:m===MOVES.kick?.9:m===MOVES.spin?.6:m.element!=='none'?.5:.28);hitFx(a,d,m,pt,'hit');onMagicImpact(a,d,m,pt,'hit');if(m.burn){if(d.wet>0)d.wet=0;else d.burn=GFX_CFG.king.burn}if(m.wx==='rain'){d.burn=0;d.wet=GFX_CFG.naomi.wetTime;if(!auto)say(d===F[ME]?'Вы промокли':'Соперник промок')}}
+ const dmg=Math.round(pts(a,m)*(a.chain>1?GFX_CFG.combo.scale**(a.chain-1):1)*(wet?GFX_CFG.naomi.wetBonus:1)*(broke?.6:1)*(wise()?staleK(a.rp||0):1)*rnd(.93,1.07));dnum(d,dmg,m.heavy||a.chain>1);hurt(d,dmg,air?'fall':m.re?m.re:m===MOVES.sweep?'fall':m===MOVES.over||m===MOVES.spin?'head':'mid',m.pb!=null?m.pb:m===MOVES.kick?.9:m===MOVES.spin?.6:m.element!=='none'?.5:.28);hitFx(a,d,m,pt,'hit');onMagicImpact(a,d,m,pt,'hit');if(m.burn){if(d.wet>0)d.wet=0;else d.burn=GFX_CFG.king.burn}if(m.wx==='rain'){d.burn=0;d.wet=GFX_CFG.naomi.wetTime;if(!auto)say(d===F[ME]?'Вы промокли':'Соперник промок')}}
 
 const SPEC=F.map(f=>f.kitm),ATK=['thrust','side','over','sweep','kick','spin'],DEF=['block','back','jump','duck'];
 const pick=a=>a[Math.random()*a.length|0],ready=(f,k)=>!(f.cd&&f.cd[k]>0);
 const aiAtk=f=>{const L=f.kitm.filter(k=>ready(f,k));if(f.kg&&!(f.wallT>0)&&!(f.wcd>0)&&Math.random()<.1)return'wall';return L.length&&Math.random()<.42?pick(L):pick(ATK)};
 const CDL=4,CDH=10,cdOf=m=>m.element==='none'||m.combo?0:m.heavy?CDH:CDL;
-function strike(f,k){const pl=!SHOW&&f===F[ME],m=MOVES[k];if(!f.chainKeep)f.chain=0;f.chainKeep=0;f.play(m,m.atk&&!SHOW&&!pl&&!f.bot?m.combo?.75:.5+.26*AI:1);if(m.atk||m.kg)onMagicCharge(f,m);if(!SHOW){const c=cdOf(m);if(c)(f.cd=f.cd||{})[k]=c}
+function strike(f,k,qk){const pl=!SHOW&&f===F[ME],m=MOVES[k];if(m.atk&&wise()){f.rp=reps(f,k);(f.log=f.log||[]).push([k,T]);if(f.log.length>WISE.win)f.log.shift()}if(!m.atk||!f.opp.mv||f.opp.mv!==STAG)f.hits=0;f.ctr=0;if(!f.chainKeep)f.chain=0;f.chainKeep=0;f.play(m,m.atk&&!SHOW&&!pl&&!f.bot?qk?1:m.combo?.75:.5+.26*AI+(WISE.on?.14*AI:0):1);if(m.atk||m.kg)onMagicCharge(f,m);if(!SHOW){const c=cdOf(m);if(c)(f.cd=f.cd||{})[k]=c}
  if(m.atk&&!SHOW){const o=f.opp;if(o!==F[ME]||o.bot){if(pl){rep.n=rep.m===k?rep.n+1:0;rep.m=k}
-   o.plan=Math.random()<clamp(.18+.34*AI+rep.n*.14+(m.heavy?.08:0),0,.86)?{k:pick(m.safe),in:Math.max(.02,m.hit/f.sp-rnd(.16,.24))}:null}
-  if(!pl&&!f.bot)say(NAMES[f===F[0]?0:1]+': '+mvN(k,f).toLowerCase(),m.hit/f.sp)}}
+   o.plan=Math.random()<(wise()?clamp(.16+.44*AI+(f.rp||0)*(.17+.16*AI)+(m.heavy?.08:0),0,f.rp>1?.97:.8):clamp(.18+.34*AI+rep.n*.14+(m.heavy?.08:0),0,.86))?{k:pick(m.safe),in:Math.max(.02,m.hit/f.sp-rnd(.16,.24))}:null;
+   if(wise()&&canBrk(o)&&Math.random()<clamp(.25+.5*AI+(f.rp||0)*.2,0,.95))o.brkIn=m.hit/f.sp*rnd(.3,.75)}
+  if(!pl&&!f.bot&&!qk)say(NAMES[f===F[0]?0:1]+': '+mvN(k,f).toLowerCase(),m.hit/f.sp)}}
 const mvName=m=>{for(const k in MOVES)if(MOVES[k]===m)return k};
 const comboFor=(f,k)=>{if(!GFX_CFG.combo.on||!f.mv)return null;const C=COMBO[mvName(f.mv)];return C&&f.t<C.win[1]&&(k===f.kitm[3]&&f.kit&&C.storm||C[k])||null};
 const chainOpen=f=>!!(GFX_CFG.combo.on&&f.mv&&f.mv.atk&&f.landed&&!f.mv.ranged&&(f.chain||0)<GFX_CFG.combo.chain&&f.t>=f.mv.hit&&f.t<f.mv.free+.1);
@@ -2355,10 +2368,14 @@ function tryCombo(f){const mine=f===F[ME]&&!SHOW&&!f.bot,k=mine?f.q[0]:f.nx;if(!
  if(f.nx&&!f.busy)f.nx=null}
 const CSTART=Object.keys(COMBO);function aiCombo(f){const s=pick(CSTART),L=Object.keys(COMBO[s]).filter(k=>k!=='win'&&k!=='storm');if(Math.random()<.6){strike(f,s);f.nx=pick(L)}else{strike(f,pick(['side','over','thrust']));f.nx=pick(['kick','spin','sweep'])}}
 function brain(f,dt){if(over||SHOW&&!f.plan||!SHOW&&!live)return;const o=f.opp;
+ if(wise()){
+  if(f.brkIn>0&&(f.brkIn-=dt)<=0&&canBrk(f)){breakOut(f);return}
+  if(f.plan&&f.busy&&f.plan.in-dt<=0&&o.mv&&o.mv.atk&&!o.done&&o.t<o.mv.hit-.05)f.plan.in=dt+.001; // ещё оглушён: защита ждёт, пока есть смысл
+  if(f.ctr&&!o.mv?.down){const df=f.mv&&DEF.some(k=>MOVES[k]===f.mv);if(!f.busy||f.mv===MOVES.block&&f.t>.16||f.mv===MOVES.back&&f.t>.3){const open=o.mv===STAG;f.ctr=0;if(open||Math.random()<.25+.6*AI){const L=(open?['over','side','spin']:['thrust','side','kick']).concat(f.kitm.filter(k=>ready(f,k)&&MOVES[k].hit<=(open?.75:.5)));f.plan=null;strike(f,pick(L),open);f.think=rnd(.2,.6)*(1.3-.7*AI);if(open&&Math.random()<.3+.5*AI)f.nx=pick(['kick','spin','sweep','side']);return}}}}
  if(f.plan&&(f.plan.in-=dt)<=0){const k=f.plan.k;f.plan=null;if(SHOW?!f.mv||!f.busy:!f.busy&&o.mv&&o.mv.atk&&!o.done){strike(f,k);f.think=rnd(.25,.6)*(1.3-.6*AI);return}}
  if(SHOW||f.plan||f.busy||o.mv?.down)return;f.think-=dt;
- if(f.think<=0){if(Math.random()<.1+.12*AI)aiCombo(f);else strike(f,aiAtk(f));f.think=rnd(.9,1.9)*(1.3-.75*AI)}}
-function reset(){over=0;NUMS.forEach(q=>q.e.remove());NUMS.length=0;F.forEach((f,i)=>{gxEnd(f);f.hp=f.mx=f.mx||100;f.cd={};f.ko=0;f.force='';f.x=f.side*-1.5;f.mv=null;f.q=[];f.plan=null;f.px=null;f.think=1+i*.5;f.pose=copy(G0(f));f.hist=[];f.rib.forEach(r=>r.init=0);f.sk?.reset();f.ax=null;f.ft=null;if(f.tp){f.tp.i=-1;f.tp.ox=f.tp.oz=f.tp.ry=0;f.tp.s=1}if(f.rm){f.rm.end=9;f.rm.k=0}if(f.bz){f.bz.t=9;f.bz.a=0;f.bz.dk=0}f.wob=null;f.vis=null;f.wet=0;f.burn=0;f.wallT=0;f.wcd=0;if(KING)KF.id='';f.nx=null;f.chain=0;f.landed=0;WX.k=0;WX.hit=0;f.hF.value=0;Object.assign(f.imp,{y:0,l:0,r:0,vy:0,vl:0,vr:0})});rep={m:null,n:0};hud()}
+ if(f.think<=0){if(Math.random()<.1+.12*AI)aiCombo(f);else strike(f,aiAtk(f));f.think=rnd(.9,1.9)*(1.3-.75*AI)*(WISE.on?.8:1)}}
+function reset(){over=0;NUMS.forEach(q=>q.e.remove());NUMS.length=0;F.forEach((f,i)=>{gxEnd(f);f.hp=f.mx=f.mx||100;f.cd={};f.ko=0;f.force='';f.x=f.side*-1.5;f.mv=null;f.q=[];f.plan=null;f.px=null;f.think=1+i*.5;f.pose=copy(G0(f));f.hist=[];f.rib.forEach(r=>r.init=0);f.sk?.reset();f.ax=null;f.ft=null;if(f.tp){f.tp.i=-1;f.tp.ox=f.tp.oz=f.tp.ry=0;f.tp.s=1}if(f.rm){f.rm.end=9;f.rm.k=0}if(f.bz){f.bz.t=9;f.bz.a=0;f.bz.dk=0}f.wob=null;f.vis=null;f.wet=0;f.burn=0;f.wallT=0;f.wcd=0;if(KING)KF.id='';f.nx=null;f.chain=0;f.landed=0;f.log=[];f.rp=0;f.hits=0;f.bcd=0;f.ctr=0;f.brkIn=0;WX.k=0;WX.hit=0;f.hF.value=0;Object.assign(f.imp,{y:0,l:0,r:0,vy:0,vl:0,vr:0})});rep={m:null,n:0};hud()}
 
 /* ───────── Интерфейс боя */
 document.body.classList.add(SHOW?'show':'fight');const btn={},f0=F[ME];$('n0').textContent=NAMES[0];$('n1').textContent=NAMES[1];$('w'+ME).classList.add('me');
@@ -2367,18 +2384,18 @@ const KEY={thrust:'1',side:'2',over:'3',sweep:'4',kick:'5',spin:'6',block:'Q',ba
 f0.kitm.forEach((k,i)=>KEY[k]='7890−='[i]);CODE.Minus=f0.kitm[4];CODE.Equal=f0.kitm[5];
 for(const[id,l]of[['atk',ATK],['mag',f0.kitm],['def',myDef]])for(const k of l){const b=document.createElement('button'),s=document.createElement('span');s.textContent=k==='wall'?'Стена':mvN(k,f0);b.append(s);if(MOVES[k].atk){const i=document.createElement('i');b.append(i);b.p_=i}const kb=document.createElement('kbd');kb.textContent=KEY[k];b.append(kb);b.id='m-'+k;if(id==='mag')b.classList.toggle('hv',!!MOVES[k].heavy);b.addEventListener('pointerdown',e=>{e.preventDefault();cmd(k)});b.addEventListener('click',e=>{if(e.detail===0)cmd(k)});$(id).append(b);btn[k]=b}
 $('panel').style.setProperty('--dn',myDef.length);
-function cmd(k){wake();if(over||!live)return;const f=F[ME];if(!ready(f,k))return;if(k==='wall'&&f.wcd>0){say('Стена ещё остывает');return}if(f.mv?.down&&f.busy)return;
+function cmd(k){wake();if(over||!live)return;const f=F[ME];if(!ready(f,k))return;if(k==='wall'&&f.wcd>0){say('Стена ещё остывает');return}if(f.mv?.down&&f.busy)return;if(DEF.includes(k)&&canBrk(f)){breakOut(f);return}
  if(!MOVES[k].atk&&!MOVES[k].kg){f.q=[];const m=f.mv;if(!f.busy||(m.atk&&f.t<m.hit*.5)){strike(f,k);return}}
  if(f.q.length<2)f.q.push(k)}
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||SHOW)return;if(e.code==='Escape'){askExit();return}const n=/^(Digit|Numpad)([0-9])$/.exec(e.code),k=n?[...ATK,...f0.kitm][(+n[2]+9)%10]:CODE[e.code];if(k&&MOVES[k]){e.preventDefault();cmd(k)}});
 function hud(){F.forEach((f,i)=>{$('h'+i).style.width=Math.max(0,f.hp/f.mx*100)+'%'});$('pips0').textContent='●'.repeat(wins[0])+'○'.repeat(Math.max(0,WNEED-wins[0]));$('pips1').textContent='○'.repeat(Math.max(0,WNEED-wins[1]))+'●'.repeat(wins[1])}
-const ptsLabels=()=>{for(const k in btn)if(btn[k].p_)btn[k].p_.textContent=Math.round(pts(F[ME],MOVES[k]))};
+const ptsLabels=()=>{for(const k in btn)if(btn[k].p_)btn[k].p_.textContent=Math.round(pts(F[ME],MOVES[k])*staleK(reps(F[ME],k)))};let stS='',stT=0;
 function sync(){$('snd').textContent=sound?'🔊':'🔇';hud();size()}
 $('snd').onclick=()=>{wake();sound=!sound;sync()};for(const k of['atk','mag'])$('t-'+k).onclick=()=>setTab(k);const setTab=k=>{$('panel').dataset.tab=k;for(const q of['atk','mag'])$('t-'+q).setAttribute('aria-pressed',q===k)};
 try{const q=localStorage.getItem('stick-quality');if(q==='high'||q==='low'){GFX_CFG.quality=q;setQ(q)}}catch(e){}
 let uiP=0,cdS='';
 const defOk=f=>{if(SHOW||f!==F[ME])return;const k=DEF.find(k=>MOVES[k]===f.mv);if(k&&!calm)btn[k].animate([{boxShadow:'0 0 0 2px rgba(24,132,94,.9),0 0 18px rgba(38,170,120,.7)'},{boxShadow:'0 0 0 11px rgba(24,132,94,0),0 0 26px rgba(38,170,120,0)'}],{duration:420,easing:'ease-out'})};
-function ui(){if(SHOW)return;const f=F[ME],e=F[1-ME],tel=live&&!over&&e.mv&&e.mv.atk&&!e.done;
+function ui(){if(SHOW)return;if(wise()&&(stT=(stT+1)%6)===0){let q='';for(const k in btn)if(btn[k].p_)q+=reps(F[ME],k);if(q!==stS){stS=q;ptsLabels();for(const k in btn)if(btn[k].p_)btn[k].classList.toggle('stl',reps(F[ME],k)>1)}}if(wise()){const q=live&&canBrk(F[ME]);if(q!==ui.b){ui.b=q;$('def').classList.toggle('brk',q);if(q)say('Защита: вырваться!',.8)}}const f=F[ME],e=F[1-ME],tel=live&&!over&&e.mv&&e.mv.atk&&!e.done;
  for(const k in btn){const b=btn[k],c=f.cd&&f.cd[k]>0?f.cd[k]/cdOf(MOVES[k]):k==='wall'&&f.wcd>0?f.wcd/GFX_CFG.king.wallCd:0;b.classList.toggle('now',f.mv===MOVES[k]);b.classList.toggle('cmb',live&&!over&&f.mv!==MOVES[k]&&!c&&(!!comboFor(f,k)||!!MOVES[k].atk&&chainOpen(f)));b.classList.toggle('tip',!!tel&&f.mv!==MOVES[k]&&e.mv.safe.includes(k));const s=c?(Math.ceil(c*50)/50).toFixed(2):'0';if(b.cs_!==s){b.cs_=s;b.style.setProperty('--c',s);b.classList.toggle('cd',!!c)}}
  const pg=tel?Math.round(clamp(e.t/e.mv.hit,0,1)*10)/10:0;if(pg!==uiP)$('def').style.setProperty('--p',uiP=pg);
  const t=String(Math.ceil(Math.max(0,clock)));if($('clk').textContent!==t)$('clk').textContent=t;$('clk').classList.toggle('low',live&&clock<10)}
@@ -2401,7 +2418,7 @@ function onHost(m){if(!m||!m.d3)return;if(m.d3==='verdict'){if(m.out>=0)wins[m.o
 addEventListener('message',e=>{if(e.source===parent)onHost(e.data)});
 function askExit(){if(!$('ask').hidden){$('ask').hidden=true;pausd=0;return}pausd=1;$('ask').hidden=false;$('stay').focus()}
 let pausd=0;$('x').onclick=askExit;$('stay').onclick=()=>{$('ask').hidden=true;pausd=0};$('quit').onclick=()=>send_({t:'quit',r:round,live:roundOver?0:1});
-const HELP='<h3>Как драться</h3><ul><li>На кнопке удара написаны его очки: сколько здоровья он снимет. Тяжёлые приёмы бьют сильнее, но дольше замахиваются и остывают.</li><li>Соперник замахнулся: зелёная рамка внизу показывает верную защиту.</li><li>Попали: сразу жмите другой удар, будет комбо.</li></ul><button id="go">В бой</button>';
+const HELP='<h3>Как драться</h3><ul><li>На кнопке удара написаны его очки: сколько здоровья он снимет. Тяжёлые приёмы бьют сильнее, но дольше замахиваются и остывают.</li><li>Соперник замахнулся: зелёная рамка внизу показывает верную защиту.</li><li>Попали: сразу жмите другой удар, будет комбо.</li><li>Один и тот же удар слабеет, и соперник учится его ловить. Меняйте приёмы.</li><li>Пропустили два удара подряд: нажмите любую защиту, чтобы вырваться.</li></ul><button id="go">В бой</button>';
 function begin(){sync();let seen=1;try{seen=localStorage.getItem('d3help')}catch(e){}if(seen||Q.get('quick')){startRound(0);return}reset();ptsLabels();crd(HELP);$('go').focus();$('go').onclick=()=>{wake();try{localStorage.setItem('d3help','1')}catch(e){}startRound(0)}}
 /* Геймпад: X прямой, Y сверху, B пинок, A прыжок; LB и RB + кнопка: приёмы */
 let PB=[];const pad=()=>{const gl=navigator.getGamepads?.()||[],g=Q.get('gp')?gl[+Q.get('gp')]:[...gl].find(q=>q&&q.connected);if(!g)return;const b=g.buttons.map(q=>q.pressed),ax=g.axes,h=i=>b[i]&&!PB[i],D_=[ax[1]<-.6,ax[1]>.6,ax[0]<-.6,ax[0]>.6];D_.forEach((v,i)=>b[12+i]=b[12+i]||v);
@@ -2447,7 +2464,7 @@ let last=performance.now(),T=0;
 let sizeT=0;function frame(now){requestAnimationFrame(frame);pace(now-last);const D_=Math.min(.12,(now-last)/1000),n_=Math.ceil(D_/.04)||1,d=D_/n_;last=now;if(!SHOW)pad();if(pausd)return;const g=window.__g,nd=g.nodraw;for(let i=1;i<SPD*n_;i++){g.nodraw=1;tick(d)}g.nodraw=nd;tick(d)}
 let shT=0;
 function tick(raw){let s=slow?.35:1;const held=stop>1e-4;if(held){stop-=raw;s=0}if(slowT>0){slowT-=raw;s*=.3}const dt=raw*s,fdt=raw*(slow?.35:1)*(held?.25:1)*(slowT>0?.4:1);T+=dt;shT+=raw; // held: боевой таймер стоит, эффекты идут медленно
- for(const f of F){if(f.cd)for(const k in f.cd)if(f.cd[k]>0)f.cd[k]-=dt;if(SHOW||f!==F[ME]||f.bot)brain(f,dt);else if(live&&f.q.length&&!f.busy&&!over)strike(f,f.q.shift())}
+ for(const f of F){if(f.bcd>0)f.bcd-=dt;if(f.cd)for(const k in f.cd)if(f.cd[k]>0)f.cd[k]-=dt;if(SHOW||f!==F[ME]||f.bot)brain(f,dt);else if(live&&f.q.length&&!f.busy&&!over)strike(f,f.q.shift())}
  wtStep(dt);if(!SHOW){numStep(raw);if(live){clock-=dt;if(clock<=0){const a=F[0].hp/F[0].mx,b=F[1].hp/F[1].mx;endRound(Math.abs(a-b)<.02?-1:a>b?0:1,1)}}}
  for(const f of F)tryCombo(f);for(const f of F)f.upd(dt,T);
  juice(dt,raw*(slow?.35:1));magic(dt,raw*(slow?.35:1));shake*=Math.exp(-raw*7.5);if(shake<.004)shake=0;
