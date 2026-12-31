@@ -1156,6 +1156,20 @@ html:not(.dsold) .dshist{gap:4px}
 html:not(.dsold) .dshist span{padding:4px 8px;font-size:11.5px;background:rgba(255,255,255,.04)}
 html:not(.dsold) .dsdet{border:0;background:rgba(255,255,255,.04);border-radius:12px;padding:6px 12px}
 html:not(.dsold) .dsdet summary{font-size:12.5px;opacity:.7}
+/* N455: быстрый итог автобоя */
+.modal.dqk{gap:8px;padding:14px;max-width:520px;overflow:hidden}.modal.dqk>*{flex:none}.modal.dqk .dqb{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}.dqb>*{flex:none}
+.dqw{flex:none;border:0;background:rgba(255,255,255,.07);color:inherit;font:600 12.5px/1 var(--f-body,inherit);padding:9px 12px;border-radius:99px;cursor:pointer}
+.dqt{text-align:center;font-size:20px;font-weight:700;color:#8fd0ff;overflow-wrap:anywhere}.dqt.draw{color:inherit}
+.dqh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}
+.dqs{font-size:22px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dqn{display:flex;flex-direction:column;gap:2px;min-width:0}.dqn.r{text-align:right}.dqn b{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}.dqn small{font-size:12px;line-height:1.3;opacity:.72}
+.dqr{background:rgba(127,150,180,.09);border-radius:12px;padding:8px 12px}
+.dqrh{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:4px}.dqrh b{font-weight:600}.dqrh span{opacity:.85;text-align:right}
+.dqg{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.dqc{display:flex;flex-direction:column}.dqc span{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:1.5;opacity:.78}.dqc i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dqc .t{margin-top:auto;opacity:1;font-weight:600;font-size:14px;border-top:1px solid rgba(127,150,180,.25)}.dqc.vic .t i{color:#5fd39a;font-weight:800}
+.dqn small:first-of-type{white-space:nowrap;letter-spacing:-.01em}@media(max-width:380px){.dqn small{font-size:11px}}.dqf .btn{width:100%;display:block;text-align:center;padding:12px;font-size:15px;border-radius:12px}
+body.rd .dqn small,body.rd .dqc span{opacity:.95}body.rd #modal .ov:not(.lb):not(.solid) .modal.dqk{--rdw:560px}
 /* пока не брошены кубики дохода, на палубе нет ни текстов, ни кнопок, ни пасхалок: видны только сцена и видео погоды */
 #deck .dkui,#deck .dklb,#deck .dknav,#deck .dkwho,#deck .dkegg,#deck .dkegght,#deck .dkgal,#deck .dkgalb{transition:opacity .45s ease}
 body.dgate-inc #deck .dkui,body.dgate-inc #deck .dklb,body.dgate-inc #deck .dknav,body.dgate-inc #deck .dkwho,body.dgate-inc #deck .dkegg,body.dgate-inc #deck .dkegght,body.dgate-inc #deck .dkgal,body.dgate-inc #deck .dkgalb{opacity:0!important;pointer-events:none!important}
@@ -2198,7 +2212,7 @@ html:not(.lbold) body.lbn .lbtools.bot .coopt i{position:static;margin-left:2px;
 .nbd{position:absolute;right:10px;bottom:12px;display:flex;gap:5px}.nbd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.nbd i.on{background:#fff}
 .mdfs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mdfs button{font:inherit;font-size:13px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}.mdfs button.on{background:rgba(224,162,26,.25);border-color:#e0a21a}
 </style>
-<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N454</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
+<div id="app"><div id="top"></div><div id="now"></div><main><section id="mapwrap"><button class="btn pvz" id="mapz" data-mapz></button><button class="btn" id="mapdk" data-dkon>⛵ Палуба</button><button class="btn" id="mapme" data-mapme style="margin:0 0 6px 6px;padding:4px 10px;font-size:13px">📍 Где я</button><button class="btn" id="maplg" data-maplg aria-expanded="false">ℹ️ Легенда</button><div id="mapscroll"><svg id="map" viewBox="8 106 1572 860" role="img" aria-label="Игровое поле"></svg></div><div class="legend" id="legend"></div><div id="toasts" aria-live="polite"></div></section><aside id="side"></aside></main></div><div id="ver" title="Новая версия">N455</div><nav id="bnav" aria-label="Разделы"><button data-go="#mapwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Карта</span></button><button data-go=".pr1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Действия</span></button><button data-go=".pr2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="14" rx="2"/><path d="M9 20h8a2 2 0 0 0 2-2V8"/></svg><span>Инвентарь</span></button><button data-go=".pr3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 15.5c3 0 6 1 6 3.5"/></svg><span>Игроки</span></button><button data-go=".pr4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg><span>Журнал</span></button></nav>
 <div id="modal"></div>
 <script src="assets/ships.js?v=8"></script>
 <script src="assets/cine.js?v=1"></script>
@@ -4429,7 +4443,7 @@ const DCH_ON=!(/[?&]dch=0\b/.test(location.search)||localStorage.dch==='0'); // 
 function duelChoice(canManual){return new Promise(res=>{
   if(!document.getElementById('dchcss')){const st=document.createElement('style');st.id='dchcss';st.textContent='#dch{position:fixed;inset:0;z-index:9600;background:rgba(6,10,16,.78);display:flex;align-items:center;justify-content:center;font:14px system-ui,sans-serif;color:#eef3f8}#dch .b{background:#0f1722;border:1px solid #2a3a52;border-radius:14px;padding:16px;width:min(340px,88vw);display:flex;flex-direction:column;gap:10px}#dch h3{margin:0;font-size:16px;font-weight:700}#dch p{margin:0;color:#8d98ab;font-size:12px}#dch button{font:inherit;font-weight:600;color:#eef3f8;background:#1b2535;border:1px solid #2f3d55;border-radius:10px;padding:11px;cursor:pointer;text-align:left}#dch button small{display:block;font-weight:400;color:#8d98ab;margin-top:2px}#dch button:disabled{opacity:.4;cursor:default}';document.head.appendChild(st)}
   const o=document.createElement('div');o.id='dch';
-  o.innerHTML='<div class="b"><h3>Как провести бой?</h3><button data-c="auto">Авто-бой<small>'+(d3on()?'Кубики решают, бой показывают в 3D':'Исход считается сразу')+'</small></button><button data-c="manual"'+(canManual?'':' disabled')+'>'+(d3on()?'Свой бой':'Ручной бой')+'<small>'+(canManual?(d3on()?'Вы управляете бойцом. Карты и пассивки усиливают каждый удар':'Тапы по шкале удара'):'Пока только против NPC')+'</small></button></div>';
+  o.innerHTML='<div class="b"><h3>Как провести бой?</h3><button data-c="auto">Авто-бой<small>'+(DQK?'Сразу итог и подробности':d3on()?'Кубики решают, бой показывают в 3D':'Исход считается сразу')+'</small></button><button data-c="manual"'+(canManual?'':' disabled')+'>'+(d3on()?'Свой бой':'Ручной бой')+'<small>'+(canManual?(d3on()?'Вы управляете бойцом. Карты и пассивки усиливают каждый удар':'Тапы по шкале удара'):'Пока только против NPC')+'</small></button></div>';
   document.body.appendChild(o);
   o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;o.remove();res(b.dataset.c)})});}
 function manualOk(pe,p){return !!(pe&&pe.type==='prep'&&pe.opp&&pe.opp.npc&&!pe.opp.team&&window.DuelScene&&p&&!p.bot&&!window.__nor&&!window.__rep&&!UI.mdBusy)}
@@ -5881,7 +5895,7 @@ function nowHtml(){
     const w=G.players[pe.who]||p;
     const M={
       prep:['Подготовка к дуэли: '+w.name+' выкладывает карты','Затем бросок d12 и раунды (до 2 побед из 3)'],
-      duelResult:['Идёт дуэль: раунды и броски кубиков','Затем итог: награда, трофей, отступление или арест'],
+      duelResult:['Итог дуэли: раунды и броски кубиков','Затем итог: награда, трофей, отступление или арест'],
       retreat:['Отступление после поражения: '+w.name+' выбирает локацию','Затем игра продолжается'],
       arrest:['Проигрыш бойцу Рубежа: решение о взятке','Взятка — свобода и ход продолжается; арест — 2 хода в тюрьме'],
       escape:['Карта «Побег из тюрьмы»: сыграть или нет','Иначе — взятка или арест'],
@@ -6100,6 +6114,22 @@ function dzRoll(pe,ks){
   });
   setTimeout(()=>{tms.forEach(clearInterval);fin()},800);
 }
+// N455: автобой сразу показывает итог и подробности, без кубиков и 3D (просьба Максима 31.12). Откат: ?dqk=0 или localStorage.dqk=0
+const DQK=!(/[?&]dqk=0\b/.test(location.search)||(()=>{try{return localStorage.dqk==='0'}catch(e){return false}})());
+function dsQuickHtml(pe){
+  const res=pe.res,w=res.winner,sg=v=>(v<0?'−':'+')+Math.abs(v);
+  const pas=i=>{const x=res.st[i],l=x.s.pas.map(c=>c.kind==='pas'?PAS[c.key].n:TRE[c.key].n);return l.length?esc(l.join(', '))+(x.keys.length?'':' (отключены Найри)'):'без пассивок'};
+  const who=i=>'<div class="dqn'+(w===i?' vic':'')+(i?' r':'')+'"><b>'+mav(pe.names[i])+esc(pe.names[i])+'</b><small>атака '+res.st[i].s.A+(res.pg&&res.pg[i]?' (с пингвином)':'')+' · уклонение '+res.st[i].s.U+'</small><small>'+pas(i)+'</small></div>';
+  let h='<div class="ov"><div class="modal dqk"><div class="dshd"><h2>'+esc(pe.title)+'</h2>'+(window.DuelScene&&!window.__nor&&dsMode()!=='off'?'<button class="dqw" data-dz="watch">Посмотреть бой</button>':'')+'</div>'
+   +'<div class="dqt'+(w===-1?' draw':'')+'">'+(w===-1?'Боевая ничья':'Победа: '+esc(pe.names[w]))+'</div><div class="dqh">'+who(0)+'<div class="dqs">'+res.w[0]+' : '+res.w[1]+'</div>'+who(1)+'</div><div class="dqb">';
+  res.rounds.forEach((R,r)=>{
+    const c=R.cur,col=k=>{
+      const x=c[k],A=res.st[k].s.A,ef=x.att-A-x.val-x.roll,ex=R.sc[k]-(x.att-c[1-k].ev)-(R.nat&&R.nat[k]?20:0)+(R.abs&&R.abs[1-k]||0),L=[['Атака',A],[x.ann?'Карта (отменена)':'Карта',x.val?sg(x.val):x.ann?'0':'нет'],['Кубик',x.nodice?'не бросает':sg(x.roll)]];
+      if(ef)L.push(['Эффекты',sg(ef)]);L.push(['Уклонение врага',sg(-c[1-k].ev)]);if(R.nat&&R.nat[k])L.push(['Нацу','+20']);if(ex)L.push([x.nodice&&x.cap?'Не бьёт девушек':res.st[1-k].s.ch==='roger'?'Воля Денвера':'Поправка',sg(ex)]);if(R.abs&&R.abs[1-k])L.push(['Реверс врага',sg(-R.abs[1-k])]);
+      return '<div class="dqc'+(R.out===k?' vic':'')+'">'+L.map(l=>'<span>'+l[0]+'<i>'+l[1]+'</i></span>').join('')+'<span class="t">Итог<i>'+R.sc[k]+'</i></span></div>'};
+    h+='<div class="dqr"><div class="dqrh"><b>Раунд '+(r+1)+'</b><span>'+(R.out===-1?'ничья'+(R.marco?': Восставший из Рая':R.smoke?': Белый Охотник ушёл в дым':''):'за '+esc(pe.names[R.out])+(R.sc[0]===R.sc[1]?' (при равенстве решает клинок)':''))+'</span></div><div class="dqg">'+col(0)+col(1)+'</div></div>'});
+  return h+'</div><div class="dqf"><button class="btn primary" data-a="0">Продолжить</button></div></div></div>';
+}
 function dsCompactHtml(pe,Z,side,line,wins){
   const res=pe.res,n=res.rounds.length,W=res.W||2,last=Z.shown>0?res.rounds[Z.shown-1].out:-2;
   const crowns=i=>Array.from({length:W},(_,k)=>'<i class="dscr'+(k<wins[i]?' on'+(k===wins[i]-1&&last===i?' pop':''):'')+'">'+(k<wins[i]?'👑':'')+'</i>').join('');
@@ -6172,8 +6202,9 @@ function dsMount(){
 const mav=(n,big)=>n==='Мергер'?'<img class="dsav'+(big?' big':'')+'" src="assets/npc/merger-av.webp" alt="">':'';
 function resultHtml(pe){
   const res=pe.res;
-  if(!UI.dz||UI.dz.key!==pe){const sig=dzSig(pe);if(UI.dz&&UI.dz.sig===sig)UI.dz.key=pe;else{if(UI.dz){clearTimeout(UI.dz.at);if(UI.dz.sc)UI.dz.sc.close()}const mn=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length||x.s.tap.f));UI.dz={key:pe,sig,shown:mn?res.rounds.length:0,spin:[false,false],done:[false,false],fast:mn||dsMode()==='fast',nosc:mn,ready:mn,sc:null,at:0,busy:false,q:Promise.resolve()}}}
+  if(!UI.dz||UI.dz.key!==pe){const sig=dzSig(pe);if(UI.dz&&UI.dz.sig===sig)UI.dz.key=pe;else{if(UI.dz){clearTimeout(UI.dz.at);if(UI.dz.sc)UI.dz.sc.close()}const mn=res.st.some(x=>x.s.tap&&(x.s.tap.a.length||x.s.tap.e.length||x.s.tap.f));UI.dz={key:pe,sig,shown:mn||DQK?res.rounds.length:0,spin:[false,false],done:[false,false],fast:mn||dsMode()==='fast',qk:DQK&&!mn,nosc:mn||DQK,ready:mn||DQK,sc:null,at:0,busy:false,q:Promise.resolve()}}}
   const Z=UI.dz,n=res.rounds.length;
+  if(Z.qk)return dsQuickHtml(pe);
   const wins=[0,0];
   for(let r=0;r<Z.shown;r++){const o=res.rounds[r].out;if(o>=0)wins[o]++}
   const side=i=>{
@@ -7055,6 +7086,7 @@ function bind(){
     const Z=UI.dz;if(!Z||!pe)return;
     const n=pe.res.rounds.length,act=b.dataset.dz;
     if(act==='mode'){dzMode(pe,Z);return}
+    if(act==='watch'){Object.assign(Z,{qk:false,nosc:false,ready:!dsWanted(pe),shown:0,at:0,busy:false,spin:[false,false],done:[false,false],q:Promise.resolve()});render();return}
     if(act==='mode-on'){try{localStorage.setItem('gl_dscene','on')}catch(e){}Z.fast=false;clearTimeout(Z.at);Z.at=0;render();return}
     if(act==='result'){clearTimeout(Z.at);Z.at=0;Z.nosc=true;if(Z.sc){try{Z.sc.close()}catch(e){}Z.sc=null}Z.q=Promise.resolve();Z.ready=true;Z.busy=false;Z.fast=true;Z.shown=n;Z.spin=[false,false];Z.done=[false,false];render();return}
     if(act==='skip'){
@@ -9246,6 +9278,7 @@ function botSchedule(){
   let delay=pe&&pe.type==='duelResult'?(duelSpect(pe)?900:4000):(pe&&pe.type==='prep'?2000:2000);
   if(G.sim&&delay>600)delay=pe&&pe.type==='duelResult'?900:600; // бета: боты ходят «одновременно», без долгих пауз
   if(quickOn())delay=Math.min(delay,pe&&pe.type==='duelResult'&&!duelSpect(pe)?2800:1200);
+  if(DQK&&pe&&pe.type==='prep'&&pe.opp&&pe.opp.i!=null&&!pe.opp.bot&&!G.players[G.cur].bot)delay=Math.min(delay,150); // N455: человек вызвал бота, итог нужен сразу
   if(BOTSKIP)delay=40;
   BOTTIMER=setTimeout(function tick(){
     BOTTIMER=null;
